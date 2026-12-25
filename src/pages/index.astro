@@ -1,0 +1,43 @@
+---
+import Base from '../layouts/Base.astro';
+---
+
+<Base title="Red Maple Gaming Studio">
+  <main>
+    <img src="/red-maple-emblem.svg" alt="" width="96" height="130" />
+    <h1>Red Maple Gaming Studio</h1>
+    <p class="lead">Tools and games for turn-based RPGs.</p>
+    <p class="soon">Our new website is on its way.</p>
+  </main>
+</Base>
+
+<style>
+  main {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 48px 24px;
+    text-align: center;
+  }
+  img {
+    height: 130px;
+    width: auto;
+    margin-bottom: 16px;
+  }
+  h1 {
+    margin: 0;
+    font-size: clamp(2rem, 6vw, 3.5rem);
+    letter-spacing: 0.02em;
+  }
+  .lead {
+    margin: 0;
+    font-size: 1.25rem;
+  }
+  .soon {
+    margin: 16px 0 0;
+    color: var(--muted);
+  }
+</style>
