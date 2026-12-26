@@ -59,7 +59,7 @@ export const FEATURES: { title: string; text: string; image: string; edition: Ed
 ];
 
 type Cell = true | false | string;
-export const COMPARE: { feature: string; lite: Cell; note?: string; core: Cell }[] = [
+export const COMPARE: { feature: string; lite: Cell; note?: string; core: Cell; ai?: boolean }[] = [
   { feature: 'Game sets, Home, Settings and Search', lite: true, core: true },
   { feature: 'Classes, tier tree and promotions', lite: true, core: true },
   { feature: 'Units', lite: true, note: 'gear lists view only', core: true },
@@ -74,7 +74,7 @@ export const COMPARE: { feature: string; lite: Cell; note?: string; core: Cell }
   { feature: 'Class animations', lite: 'View only', core: true },
   { feature: 'Six languages, Dark and White themes', lite: true, core: true },
   { feature: 'C# runtime and full source code', lite: true, core: true },
-  { feature: 'AI Connection (MCP)', lite: 'Included, edits every kind and field like Core Kit', core: 'Included' },
+  { feature: 'AI Connection (MCP)', lite: 'Included, edits every kind and field like Core Kit', core: 'Included', ai: true },
   { feature: 'Sample game set', lite: 'Lite parts only', core: 'Full Sample Kingdom' },
   { feature: 'Support', lite: 'Discord community', core: 'Discord and support email' },
   { feature: 'Paid add-ons later', lite: false, core: true },

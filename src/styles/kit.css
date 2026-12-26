@@ -1,3 +1,4 @@
+@import './lang.css';
 /* Kit pages, Figma S9 in style K5: deep purple and gold. The studio bar inside .ktop keeps the studio look. */
 .kit {
   --kbg: #1d1a2e;
@@ -203,65 +204,6 @@
   padding: 0 18px;
 }
 
-/* ---------- Language ---------- */
-.lang {
-  position: relative;
-}
-.lang__btn {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  height: 40px;
-  padding: 0 12px;
-  border: 1px solid var(--kline);
-  border-radius: 8px;
-  background: var(--kpanel);
-  color: var(--ktext);
-  font-size: 14px;
-  white-space: nowrap;
-  cursor: pointer;
-}
-.lang__btn:hover {
-  border-color: var(--gold);
-}
-.lang__caret {
-  width: 10px;
-  height: 6px;
-  color: var(--gold2);
-}
-.lang__list {
-  position: absolute;
-  right: 0;
-  top: calc(100% + 6px);
-  z-index: 5;
-  min-width: 190px;
-  margin: 0;
-  padding: 6px;
-  list-style: none;
-  border: 1px solid var(--gold);
-  border-radius: 10px;
-  background: var(--kdeep);
-  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.5);
-}
-.lang__list li {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  min-height: 40px;
-  padding: 0 10px;
-  border-radius: 6px;
-  font-size: 15px;
-  cursor: pointer;
-}
-.lang__list li:hover,
-.lang__list li:focus {
-  background: var(--kpanel2);
-}
-.lang__list li[aria-selected='true'] {
-  color: var(--gold2);
-  font-weight: 600;
-}
-
 /* ---------- Overview ---------- */
 .khero {
   padding: 56px 0 64px;
@@ -398,6 +340,25 @@
   display: block;
   color: var(--kmute);
   font-size: 13px;
+}
+.kcmp__ai th,
+.kcmp__ai td,
+.kcmp__ai td:last-child {
+  background: rgba(124, 92, 255, 0.24);
+  font-weight: 700;
+}
+.kcmp__ai th {
+  box-shadow: inset 4px 0 0 var(--gold);
+}
+.kcmp__chip {
+  display: inline-block;
+  margin-left: 8px;
+  padding: 1px 7px;
+  border-radius: 5px;
+  background: var(--gold);
+  color: #17102b;
+  font-size: 12px;
+  line-height: 18px;
 }
 .kcmp .yes {
   color: var(--gold2);

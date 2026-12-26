@@ -11,6 +11,8 @@
   },
   "dependencies": {
     "@fontsource/cinzel": "^6.0.0",
+    "@fontsource/cormorant-garamond": "^6.0.0",
+    "@fontsource/eb-garamond": "^6.0.0",
     "@fontsource/inter": "^6.0.0",
     "@fontsource/jetbrains-mono": "^6.0.0",
     "@fontsource/lato": "^6.0.0",

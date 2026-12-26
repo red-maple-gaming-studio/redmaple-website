@@ -80,8 +80,8 @@ const guides = [
         <tbody>
           {
             COMPARE.map((c) => (
-              <tr>
-                <th scope="row">{c.feature}</th>
+              <tr class={c.ai ? 'kcmp__ai' : undefined}>
+                <th scope="row">{c.feature}{c.ai && <span class="kcmp__chip" aria-hidden="true">AI</span>}</th>
                 {[c.lite, c.core].map((v, i) => (
                   <td>
                     {v === true ? <span class="yes">Yes</span> : v === false ? <span class="no">No</span> : v}

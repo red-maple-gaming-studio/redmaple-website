@@ -1,6 +1,10 @@
 ---
-// Language dropdown (names only) for the Docs and Tutorial pages. src/scripts/kit.ts does the switching.
+// Language dropdown (names only) for the Docs, Tutorial and game pages. src/scripts/lang.ts does the switching.
 import { LANGS, I18N } from '../../data/kit';
+interface Props {
+  dict?: Record<string, Record<string, string>>;
+}
+const { dict = I18N } = Astro.props;
 ---
 
 <div class="lang" data-lang>
@@ -18,4 +22,4 @@ import { LANGS, I18N } from '../../data/kit';
     }
   </ul>
 </div>
-<script type="application/json" id="kit-i18n" set:html={JSON.stringify(I18N)} />
+<script type="application/json" id="kit-i18n" set:html={JSON.stringify(dict)} />

@@ -1,0 +1,61 @@
+/* Language dropdown. The page sets the colours: --kline, --kpanel, --kpanel2, --kdeep, --ktext, --gold, --gold2. */
+.lang {
+  position: relative;
+}
+.lang__btn {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 40px;
+  padding: 0 12px;
+  border: 1px solid var(--kline);
+  border-radius: 8px;
+  background: var(--kpanel);
+  color: var(--ktext);
+  font-size: 14px;
+  white-space: nowrap;
+  cursor: pointer;
+}
+.lang__btn:hover {
+  border-color: var(--gold);
+}
+.lang__caret {
+  width: 10px;
+  height: 6px;
+  color: var(--gold2);
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+}
+.lang__list {
+  position: absolute;
+  right: 0;
+  top: calc(100% + 6px);
+  z-index: 5;
+  min-width: 190px;
+  margin: 0;
+  padding: 6px;
+  list-style: none;
+  border: 1px solid var(--gold);
+  border-radius: 10px;
+  background: var(--kdeep);
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.5);
+}
+.lang__list li {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 40px;
+  padding: 0 10px;
+  border-radius: 6px;
+  font-size: 15px;
+  cursor: pointer;
+}
+.lang__list li:hover,
+.lang__list li:focus {
+  background: var(--kpanel2);
+}
+.lang__list li[aria-selected='true'] {
+  color: var(--gold2);
+  font-weight: 600;
+}

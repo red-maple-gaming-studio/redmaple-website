@@ -1,24 +1,46 @@
-/* The game's own page, Figma S7: navy, parchment and gold, Cinzel headings. */
+@import './lang.css';
+/* The game's own page, Figma S7: warm brown-black, parchment and gold.
+   Cinzel titles, Cormorant Garamond headings, EB Garamond text. */
 .game,
 .gtop {
-  --navy: #14213f;
-  --navy2: #0b1429;
+  --ink: #1a1410;
+  --ink2: #2a2018;
   --parch: #f7efdc;
   --parch2: #eadcbb;
   --gold: #a87a26;
   --goldl: #e3c378;
+  --cream: #f8edd6;
   --gink: #2b2417;
+  /* Language dropdown */
+  --gold2: #e3c378;
+  --kline: #6b532f;
+  --kpanel: #241b14;
+  --kpanel2: #3a2c1f;
+  --kdeep: #1a1410;
+  --ktext: #f8edd6;
   color: var(--gink);
-  font-size: 17px;
-  line-height: 1.65;
+  font-family: 'EB Garamond', Garamond, 'Times New Roman', serif;
+  font-size: 19px;
+  line-height: 1.6;
 }
-.game h1,
-.game h2,
-.game h3,
 .gnav,
-.game .gbtn,
-.gchars b {
-  font-family: 'Cinzel', serif;
+.game h1,
+.gsec > h2,
+.ghero__soon,
+.gbtn {
+  font-family: 'Cinzel', 'EB Garamond', serif;
+}
+/* Cinzel has no Vietnamese letters */
+.game [lang='vi'],
+.gnav [lang='vi'] {
+  font-family: 'Cormorant Garamond', serif;
+}
+.game h3,
+.gtrail h2,
+.glead,
+.gquote {
+  font-family: 'Cormorant Garamond', 'EB Garamond', serif;
+  font-weight: 600;
 }
 .game {
   background: var(--parch);
@@ -29,109 +51,119 @@
   margin: 14px auto;
   color: var(--gold);
 }
+
+/* ---------- Hero ---------- */
 .ghero {
   position: relative;
+  padding: 28px max(24px, calc(50% - 600px)) 72px;
+  background: radial-gradient(60% 520px at 72% 300px, #3b2a1b, transparent), var(--ink);
+  color: var(--cream);
+}
+.ghero > .lang {
+  z-index: 5;
+  width: fit-content;
+  margin-left: auto;
+}
+.ghero .lang__btn {
+  font: 600 16px 'EB Garamond', serif;
+}
+.ghero__main {
   display: grid;
   place-items: center;
-  overflow: hidden;
-  min-height: min(820px, calc(100vh - 64px));
-  padding: 70px 20px;
-  background: radial-gradient(70% 70% at 50% 45%, #35558f, var(--navy) 60%, var(--navy2));
-  color: #fdf6e4;
+  min-height: min(560px, calc(100vh - 220px));
+  padding: 24px 0 48px;
   text-align: center;
 }
-.ghero__rose {
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  width: min(960px, 170vw);
-  translate: -50% -46%;
+.ghero--art .ghero__main {
+  grid-template-columns: 1fr 1.05fr;
+  gap: 40px;
+}
+.ghero--art .ghero__text {
+  justify-self: start;
+  text-align: left;
+}
+.ghero--art .ghero__text .gfil {
+  margin-left: 0;
+}
+.ghero--art .ghero__cta {
+  justify-content: flex-start;
+}
+.ghero__art {
+  width: 100%;
+  max-height: 540px;
+  object-fit: contain;
+}
+.ghero__soon {
   color: var(--goldl);
-  opacity: 0.32;
-}
-.ghero__frame {
-  position: relative;
-  width: min(760px, 100%);
-  padding: 64px 40px;
-  border: 1px solid var(--goldl);
-  outline: 3px solid var(--gold);
-  outline-offset: 7px;
-  background: rgba(11, 20, 41, 0.72);
-}
-/* Corner diamonds on the double frame */
-.ghero__frame > i {
-  position: absolute;
-  width: 26px;
-  height: 26px;
-  rotate: 45deg;
-  border: 2px solid var(--goldl);
-  background: var(--navy);
-}
-.ghero__frame > i:nth-of-type(1) {
-  top: -18px;
-  left: -18px;
-}
-.ghero__frame > i:nth-of-type(2) {
-  top: -18px;
-  right: -18px;
-}
-.ghero__frame > i:nth-of-type(3) {
-  bottom: -18px;
-  left: -18px;
-}
-.ghero__frame > i:nth-of-type(4) {
-  bottom: -18px;
-  right: -18px;
+  font-weight: 700;
+  font-size: 20px;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
 }
 .ghero h1 {
   margin-top: 10px;
-  font-size: clamp(38px, 7vw, 78px);
-  line-height: 1.1;
-  font-weight: 700;
+  font-size: clamp(42px, 6.4vw, 84px);
+  line-height: 1.05;
+  font-weight: 900;
+  text-transform: uppercase;
   background: linear-gradient(#fff6dc, #e3c378 60%, #b98a36);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
 }
 .ghero .gfil,
-.gsec--navy .gfil {
+.gsec--dark .gfil {
   color: var(--goldl);
 }
 .ghero__line {
-  margin-bottom: 26px;
+  font-size: 23px;
 }
-.ghero__line {
-  margin-bottom: 6px !important;
+.ghero__plat {
+  margin-top: 4px;
+  color: #d3c0a0;
 }
-.ghero__dev {
-  margin-bottom: 26px;
-  color: #c9d3ea;
-  font-size: 14px;
+.ghero__plat i {
+  margin: 0 6px;
+  color: var(--gold);
+  font-size: 11px;
+  font-style: normal;
+  vertical-align: 2px;
 }
-/* The Dragon logo stands behind the title, on the right */
-.ghero__art {
-  position: absolute;
-  top: 6%;
-  right: max(2%, calc(50% - 700px));
-  width: min(54%, 760px);
-  height: 88%;
-  object-fit: contain;
+.ghero__cta {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 18px;
+  margin-top: 28px;
 }
-@media (min-width: 901px) {
-  .ghero--art {
-    place-items: center start;
-    padding-left: max(48px, calc(50% - 620px));
-  }
-  .ghero--art .ghero__frame {
-    width: min(660px, 58%);
-  }
+.gtrail {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 32px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  text-align: center;
+}
+.gtrail h2 {
+  margin-top: 16px;
+  font-size: 24px;
+  line-height: 1.2;
+}
+.gtrail svg {
+  width: 56px;
+  height: 56px;
+  fill: none;
+  stroke: var(--goldl);
+  stroke-width: 1.5;
 }
 /* Intro film: covers the hero, under the bar */
 .gintro {
   position: absolute;
-  inset: 0;
-  z-index: 2;
-  background: var(--navy2);
+  inset: 0 0 auto;
+  z-index: 6;
+  height: min(100%, calc(100svh - 64px));
+  background: var(--ink);
   opacity: 1;
   transition: opacity 0.4s;
 }
@@ -152,7 +184,7 @@
   padding: 0 18px;
   border: 2px solid #fff;
   border-radius: 999px;
-  background: rgba(11, 20, 41, 0.45);
+  background: rgba(26, 20, 16, 0.45);
   color: #fff;
   font: 700 13px 'Poppins', sans-serif;
   letter-spacing: 0.06em;
@@ -160,7 +192,7 @@
   cursor: pointer;
 }
 .gintro__skip:hover {
-  background: rgba(11, 20, 41, 0.8);
+  background: rgba(26, 20, 16, 0.8);
 }
 .gintro__short {
   display: none;
@@ -172,22 +204,39 @@
 }
 .gbtn {
   display: inline-flex;
+  flex-direction: column;
   align-items: center;
-  min-height: 50px;
-  padding: 0 32px;
-  border: 1px solid var(--navy2);
+  justify-content: center;
+  min-height: 54px;
+  padding: 6px 28px;
+  border: 1px solid var(--ink);
   outline: 1px solid var(--gold);
   outline-offset: 3px;
   background: linear-gradient(#f3dc9f, #cf9f45);
   color: #20180a;
   font-weight: 700;
+  font-size: 17px;
+  line-height: 1.3;
 }
 .gbtn:hover {
   background: linear-gradient(#fbe9b8, #dcae55);
 }
 .gbtn:focus-visible {
-  outline: 3px solid #2f6bd8;
+  outline: 3px solid #fff;
 }
+.gbtn--off,
+.gbtn--off:hover {
+  border-color: #6b532f;
+  outline-color: #6b532f;
+  background: var(--ink2);
+  color: #cbb793;
+  cursor: not-allowed;
+}
+.gbtn--off small {
+  font: 400 15px 'EB Garamond', serif;
+}
+
+/* ---------- Bar ---------- */
 .gtop {
   position: sticky;
   top: 0;
@@ -214,7 +263,7 @@
   font-size: 16px;
 }
 .gnav a:hover {
-  background: var(--navy);
+  background: var(--ink);
   color: #fdf6e4;
 }
 /* Opens the studio menu. The art is one file: GAME_MENU_ART in data/site.ts. */
@@ -230,12 +279,12 @@
   padding: 0;
   border: 1px solid #b8863b;
   border-radius: 12px;
-  background: linear-gradient(160deg, #1b2a50, var(--navy2));
+  background: linear-gradient(160deg, #3a2c1f, var(--ink));
   color: #e3c378;
   cursor: pointer;
 }
 .gmenu:hover {
-  background: #22345f;
+  background: #46362a;
 }
 .gmenu:focus-visible {
   outline: 3px solid #2f6bd8;
@@ -258,122 +307,141 @@
 .gmenu[aria-expanded='true'] svg {
   transform: rotate(180deg);
 }
+
+/* ---------- Sections ---------- */
 .gsec {
   scroll-margin-top: 64px;
-}
-.gsec {
   padding: 84px max(24px, calc(50% - 540px));
   text-align: center;
   background: linear-gradient(var(--parch), #fffaf0 50%, var(--parch));
 }
-.gsec--navy {
-  background: linear-gradient(var(--navy), #1d3059 50%, var(--navy));
-  color: #fdf6e4;
-  border-block: 3px double var(--goldl);
+.gsec--dark {
+  border-block: 3px double var(--gold);
+  background: linear-gradient(var(--ink), var(--ink2) 50%, var(--ink));
+  color: var(--cream);
 }
-.gsec h2 {
-  font-size: clamp(30px, 4vw, 44px);
+.gsec > h2 {
+  font-size: clamp(28px, 4vw, 44px);
   line-height: 1.2;
   font-weight: 700;
 }
+.gsec h3 {
+  margin-top: 16px;
+  font-size: 23px;
+  line-height: 1.2;
+}
+.glead,
+.gquote,
+.gsec p,
+.ghero__line {
+  text-wrap: balance;
+}
+.glead {
+  margin: 22px auto 8px;
+  max-width: 24em;
+  font-size: clamp(25px, 3vw, 34px);
+  line-height: 1.25;
+}
 .gstory {
   display: grid;
-  grid-template-columns: 1fr 1.25fr;
+  grid-template-columns: 1fr 1.1fr;
   align-items: center;
   gap: 56px;
+  margin-top: 30px;
+  text-align: left;
 }
-.gstory__text {
-  max-width: 44ch;
-  margin: 0 auto;
+.gquote {
+  margin: 0 0 20px;
+  padding: 4px 0 4px 24px;
+  border-left: 3px solid var(--goldl);
+  color: var(--goldl);
+  font-size: clamp(25px, 3vw, 34px);
+  font-style: italic;
+  line-height: 1.25;
 }
+/* Empty picture and film frames */
 .gframe {
   display: grid;
-  place-items: center;
-  aspect-ratio: 16 / 10;
-  margin: 6px;
-  border: 1px solid var(--gold);
-  outline: 2px solid var(--gold);
-  outline-offset: 4px;
-  background: linear-gradient(150deg, #cbd6ea, #e9dfc6);
-  color: #3a3526;
-  font-size: 15px;
-}
-.gsec--navy .gframe {
-  border-color: var(--goldl);
-  outline-color: var(--goldl);
-  background: linear-gradient(150deg, #29406f, #16244a);
-  color: #dfe6f5;
-}
-.gchars {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 28px;
-  margin: 30px 0 0;
-  padding: 0;
-  list-style: none;
-}
-.gchars b,
-.gchars span {
-  display: block;
-}
-.gchars b {
-  margin-top: 16px;
-}
-.gchars span {
-  color: #c9d3ea;
-  font-size: 14px;
-}
-/* Church window arch */
-.gchar {
-  display: grid;
-  place-items: center;
-  aspect-ratio: 3 / 4.4;
+  place-content: center;
+  justify-items: center;
+  gap: 10px;
+  aspect-ratio: 16 / 9;
   margin: 6px;
   border: 1px solid var(--goldl);
   outline: 2px solid var(--gold);
   outline-offset: 4px;
-  border-radius: 50% 50% 0 0 / 34% 34% 0 0;
-  background: radial-gradient(80% 60% at 50% 40%, #4a6cae, #1a2c55);
+  background: radial-gradient(70% 80% at 50% 45%, #3f2f20, #211912);
+  color: #d9c7a6;
 }
-.gbattle {
+.gchars,
+.gsys {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
-  gap: 32px;
-  margin-top: 30px;
+  gap: 36px 28px;
+  margin: 34px 0 0;
+  padding: 0;
+  list-style: none;
 }
-.gbattle h3 {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 12px;
-  margin-top: 20px;
-  font-size: 22px;
-}
-.gbattle p {
-  margin-top: 6px;
-}
-.ggal {
+.gchar {
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 20px;
-  margin-top: 30px;
+  align-items: end;
+  overflow: hidden;
+  aspect-ratio: 1 / 1.1;
+  margin: 6px;
+  border: 1px solid var(--goldl);
+  outline: 2px solid var(--gold);
+  outline-offset: 4px;
+  background: radial-gradient(70% 60% at 50% 42%, #8a6a3f, #3a2a1b);
 }
-.ggal > :first-child {
-  grid-column: span 2;
-  grid-row: span 2;
-  aspect-ratio: auto;
+.gchar svg {
+  display: block;
+  width: 82%;
+  margin: 0 auto;
+  fill: var(--ink);
 }
-.gsec--news .gbtn {
-  margin-top: 26px;
+.ginfo {
+  width: min(760px, 100%);
+  margin: 30px auto 0;
+  border-collapse: collapse;
+  border-top: 3px double var(--gold);
+  border-bottom: 3px double var(--gold);
+  text-align: left;
+}
+.ginfo th,
+.ginfo td {
+  padding: 13px 18px;
+  border-bottom: 1px solid #d9c593;
+}
+.ginfo th {
+  width: 38%;
+  background: var(--parch2);
+  font: 600 21px/1.3 'Cormorant Garamond', serif;
 }
 @media (max-width: 900px) {
   .ghero {
-    padding: 50px 32px;
+    padding: 16px 20px 56px;
+  }
+  .ghero__main {
+    min-height: 0;
+    padding: 28px 0 44px;
+  }
+  .ghero--art .ghero__main {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+  .ghero--art .ghero__text {
+    justify-self: center;
+    text-align: center;
+  }
+  .ghero--art .ghero__text .gfil {
+    margin-left: auto;
+  }
+  .ghero--art .ghero__cta {
+    justify-content: center;
   }
   .ghero__art {
-    right: 0;
-    width: 100%;
-    opacity: 0.45;
+    order: -1;
+    max-height: 300px;
   }
   .gintro__skip {
     right: 20px;
@@ -386,9 +454,6 @@
   }
   .gintro__short {
     display: inline;
-  }
-  .ghero__frame {
-    padding: 44px 20px;
   }
   .gnav {
     gap: 8px;
@@ -403,21 +468,30 @@
   .gnav a {
     padding: 12px clamp(4px, 1.4vw, 18px);
     font-size: clamp(10.5px, 2.95vw, 15px);
+    white-space: nowrap;
   }
   .gsec {
-    padding-block: 60px;
+    padding: 60px 20px;
   }
-  .gstory,
-  .gbattle {
+  .gstory {
     grid-template-columns: 1fr;
-    gap: 36px;
+    gap: 32px;
   }
-  .gchars,
-  .ggal {
+}
+@media (max-width: 600px) {
+  .gtrail,
+  .gsys {
+    grid-template-columns: 1fr;
+  }
+  .gchars {
     grid-template-columns: 1fr 1fr;
+    gap: 26px 16px;
   }
-  .ggal > :first-child {
-    aspect-ratio: 16 / 10;
-    grid-row: auto;
+  .gsec h3 {
+    font-size: 20px;
+  }
+  .ginfo th,
+  .ginfo td {
+    padding: 11px 10px;
   }
 }
