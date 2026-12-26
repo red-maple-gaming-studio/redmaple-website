@@ -1,0 +1,1665 @@
+{
+ "classes": [
+  {
+   "id": "class_rider",
+   "name": "Rider",
+   "sprite": "rider.png",
+   "size": "2x2",
+   "tier": "tier1",
+   "levelCap": 10,
+   "from_": [],
+   "stats": {
+    "hp": 26,
+    "str": 9,
+    "mag": 1,
+    "skl": 6,
+    "def": 5,
+    "mdf": 2,
+    "mov": 7
+   },
+   "growth": {
+    "hp": [
+     2,
+     4
+    ],
+    "str": [
+     0,
+     1
+    ],
+    "mag": [
+     0,
+     0
+    ],
+    "skl": [
+     0,
+     1
+    ],
+    "def": [
+     0,
+     1
+    ],
+    "mdf": [
+     0,
+     1
+    ],
+    "mov": [
+     0,
+     0
+    ]
+   },
+   "gear": [
+    "cg_cavalry",
+    "cg_plate_armor",
+    "cg_shield"
+   ],
+   "traits": [
+    "trait_riders_pride"
+   ],
+   "status": "draft",
+   "description": "Fast cavalry. Charges the enemy and reaches archers and mages quickly."
+  },
+  {
+   "id": "class_cavalier",
+   "name": "Cavalier",
+   "sprite": "cavalier.png",
+   "size": "2x2",
+   "tier": "tier2",
+   "levelCap": 10,
+   "from_": [
+    "class_rider"
+   ],
+   "stats": {
+    "hp": 30,
+    "str": 10,
+    "mag": 1,
+    "skl": 7,
+    "def": 7,
+    "mdf": 3,
+    "mov": 7
+   },
+   "growth": {
+    "hp": [
+     2,
+     4
+    ],
+    "str": [
+     0,
+     1
+    ],
+    "mag": [
+     0,
+     0
+    ],
+    "skl": [
+     0,
+     1
+    ],
+    "def": [
+     0,
+     1
+    ],
+    "mdf": [
+     0,
+     1
+    ],
+    "mov": [
+     0,
+     0
+    ]
+   },
+   "gear": [
+    "cg_cavalry",
+    "cg_plate_armor"
+   ],
+   "traits": [
+    "trait_iron_skin"
+   ],
+   "status": "draft",
+   "description": "A rider who earned heavier armor. Hits harder and holds the line better than a rider."
+  },
+  {
+   "id": "class_bowman",
+   "name": "Bowman",
+   "sprite": "bowman.png",
+   "size": "1x1",
+   "tier": "tier1",
+   "levelCap": 10,
+   "from_": [],
+   "stats": {
+    "hp": 22,
+    "str": 8,
+    "mag": 1,
+    "skl": 6,
+    "def": 3,
+    "mdf": 3,
+    "mov": 5
+   },
+   "growth": {
+    "hp": [
+     2,
+     4
+    ],
+    "str": [
+     0,
+     1
+    ],
+    "mag": [
+     0,
+     0
+    ],
+    "skl": [
+     0,
+     1
+    ],
+    "def": [
+     0,
+     1
+    ],
+    "mdf": [
+     0,
+     1
+    ],
+    "mov": [
+     0,
+     0
+    ]
+   },
+   "gear": [
+    "cg_short_bow",
+    "cg_light_armor"
+   ],
+   "traits": [],
+   "status": "tested",
+   "description": "Shoots from up to three tiles away. Weak when cavalry reaches them."
+  },
+  {
+   "id": "class_pikeman",
+   "name": "Pikeman",
+   "sprite": "pikeman.png",
+   "size": "1x1",
+   "tier": "tier1",
+   "levelCap": 10,
+   "from_": [],
+   "stats": {
+    "hp": 28,
+    "str": 8,
+    "mag": 1,
+    "skl": 5,
+    "def": 8,
+    "mdf": 2,
+    "mov": 5
+   },
+   "growth": {
+    "hp": [
+     2,
+     4
+    ],
+    "str": [
+     0,
+     1
+    ],
+    "mag": [
+     0,
+     0
+    ],
+    "skl": [
+     0,
+     1
+    ],
+    "def": [
+     0,
+     1
+    ],
+    "mdf": [
+     0,
+     1
+    ],
+    "mov": [
+     0,
+     0
+    ]
+   },
+   "gear": [
+    "cg_pike",
+    "cg_shield"
+   ],
+   "traits": [
+    "trait_iron_skin",
+    "trait_tough"
+   ],
+   "status": "tested",
+   "description": "Slow and sturdy. The pike stops cavalry charges."
+  },
+  {
+   "id": "class_fighter",
+   "name": "Fighter",
+   "sprite": "fighter.png",
+   "size": "1x1",
+   "tier": "tier1",
+   "levelCap": 10,
+   "from_": [],
+   "stats": {
+    "hp": 30,
+    "str": 8,
+    "mag": 1,
+    "skl": 5,
+    "def": 7,
+    "mdf": 2,
+    "mov": 5
+   },
+   "growth": {
+    "hp": [
+     2,
+     4
+    ],
+    "str": [
+     0,
+     1
+    ],
+    "mag": [
+     0,
+     0
+    ],
+    "skl": [
+     0,
+     1
+    ],
+    "def": [
+     0,
+     1
+    ],
+    "mdf": [
+     0,
+     1
+    ],
+    "mov": [
+     0,
+     0
+    ]
+   },
+   "gear": [
+    "cg_fighters_sword",
+    "cg_heavy_armor",
+    "cg_shield"
+   ],
+   "traits": [
+    "trait_cornered"
+   ],
+   "status": "tested",
+   "description": "Foot soldier with a fighter's sword. Good against lightly armored archers and casters."
+  },
+  {
+   "id": "class_medic",
+   "name": "Medic",
+   "sprite": "medic.png",
+   "size": "1x1",
+   "tier": "tier1",
+   "levelCap": 10,
+   "from_": [],
+   "stats": {
+    "hp": 20,
+    "str": 1,
+    "mag": 8,
+    "skl": 5,
+    "def": 1,
+    "mdf": 7,
+    "mov": 5
+   },
+   "growth": {
+    "hp": [
+     2,
+     4
+    ],
+    "str": [
+     0,
+     0
+    ],
+    "mag": [
+     0,
+     1
+    ],
+    "skl": [
+     0,
+     1
+    ],
+    "def": [
+     0,
+     0
+    ],
+    "mdf": [
+     0,
+     1
+    ],
+    "mov": [
+     0,
+     0
+    ]
+   },
+   "gear": [
+    "cg_medics_rod",
+    "cg_light_armor"
+   ],
+   "traits": [],
+   "status": "tested",
+   "description": "Heals allies up to two tiles away. Keep them away from the front."
+  },
+  {
+   "id": "class_militia",
+   "name": "Militia",
+   "sprite": "militia.png",
+   "size": "1x1",
+   "tier": "tier1",
+   "levelCap": 10,
+   "from_": [],
+   "stats": {
+    "hp": 24,
+    "str": 7,
+    "mag": 1,
+    "skl": 8,
+    "def": 3,
+    "mdf": 2,
+    "mov": 5
+   },
+   "growth": {
+    "hp": [
+     2,
+     4
+    ],
+    "str": [
+     0,
+     1
+    ],
+    "mag": [
+     0,
+     0
+    ],
+    "skl": [
+     0,
+     1
+    ],
+    "def": [
+     0,
+     1
+    ],
+    "mdf": [
+     0,
+     1
+    ],
+    "mov": [
+     0,
+     0
+    ]
+   },
+   "gear": [
+    "cg_militia_blade",
+    "cg_plate_armor"
+   ],
+   "traits": [],
+   "status": "tested",
+   "description": "Village volunteers with a blade and borrowed plate. Cheap and steady."
+  },
+  {
+   "id": "class_novice",
+   "name": "Novice",
+   "sprite": "novice.png",
+   "size": "1x1",
+   "tier": "tier1",
+   "levelCap": 10,
+   "from_": [],
+   "stats": {
+    "hp": 18,
+    "str": 1,
+    "mag": 9,
+    "skl": 6,
+    "def": 1,
+    "mdf": 6,
+    "mov": 5
+   },
+   "growth": {
+    "hp": [
+     2,
+     4
+    ],
+    "str": [
+     0,
+     0
+    ],
+    "mag": [
+     0,
+     1
+    ],
+    "skl": [
+     0,
+     1
+    ],
+    "def": [
+     0,
+     0
+    ],
+    "mdf": [
+     0,
+     1
+    ],
+    "mov": [
+     0,
+     0
+    ]
+   },
+   "gear": [
+    "cg_novices_staff",
+    "cg_light_armor"
+   ],
+   "traits": [],
+   "status": "draft",
+   "description": "A young caster. Magic hits heavy armor hard from two tiles away."
+  },
+  {
+   "id": "class_warlord",
+   "name": "Warlord",
+   "sprite": "warlord.png",
+   "size": "4x4",
+   "tier": "boss",
+   "levelCap": 10,
+   "from_": [],
+   "stats": {
+    "hp": 120,
+    "str": 15,
+    "mag": 4,
+    "skl": 8,
+    "def": 11,
+    "mdf": 6,
+    "mov": 4
+   },
+   "growth": {
+    "hp": [
+     2,
+     4
+    ],
+    "str": [
+     0,
+     1
+    ],
+    "mag": [
+     0,
+     0
+    ],
+    "skl": [
+     0,
+     1
+    ],
+    "def": [
+     0,
+     1
+    ],
+    "mdf": [
+     0,
+     1
+    ],
+    "mov": [
+     0,
+     0
+    ]
+   },
+   "gear": [
+    "cg_warlords_glaive",
+    "cg_heavy_armor"
+   ],
+   "traits": [],
+   "status": "draft",
+   "description": "The boss: a huge armored warlord with a glaive. The sprite is a stand-in until real art exists."
+  },
+  {
+   "id": "class_scout",
+   "name": "Scout",
+   "sprite": "scout.png",
+   "size": "2x2",
+   "tier": "tier2",
+   "levelCap": 10,
+   "from_": [
+    "class_rider"
+   ],
+   "stats": {
+    "hp": 24,
+    "str": 8,
+    "mag": 1,
+    "skl": 9,
+    "def": 4,
+    "mdf": 3,
+    "mov": 7
+   },
+   "growth": {
+    "hp": [
+     2,
+     4
+    ],
+    "str": [
+     0,
+     1
+    ],
+    "mag": [
+     0,
+     0
+    ],
+    "skl": [
+     0,
+     1
+    ],
+    "def": [
+     0,
+     1
+    ],
+    "mdf": [
+     0,
+     1
+    ],
+    "mov": [
+     0,
+     0
+    ]
+   },
+   "gear": [
+    "cg_cavalry",
+    "cg_light_armor"
+   ],
+   "traits": [],
+   "status": "draft",
+   "description": "A light rider who scouts ahead."
+  },
+  {
+   "id": "class_knight",
+   "name": "Knight",
+   "sprite": "knight.png",
+   "size": "2x2",
+   "tier": "tier3",
+   "levelCap": 10,
+   "from_": [
+    "class_cavalier",
+    "class_scout"
+   ],
+   "stats": {
+    "hp": 36,
+    "str": 12,
+    "mag": 1,
+    "skl": 8,
+    "def": 10,
+    "mdf": 4,
+    "mov": 7
+   },
+   "growth": {
+    "hp": [
+     2,
+     4
+    ],
+    "str": [
+     0,
+     1
+    ],
+    "mag": [
+     0,
+     0
+    ],
+    "skl": [
+     0,
+     1
+    ],
+    "def": [
+     0,
+     1
+    ],
+    "mdf": [
+     0,
+     1
+    ],
+    "mov": [
+     0,
+     0
+    ]
+   },
+   "gear": [
+    "cg_cavalry",
+    "cg_heavy_armor"
+   ],
+   "traits": [],
+   "status": "draft",
+   "description": "A mounted knight in heavy armor."
+  },
+  {
+   "id": "class_hussar",
+   "name": "Hussar",
+   "sprite": "hussar.png",
+   "size": "2x2",
+   "tier": "tier3",
+   "levelCap": 10,
+   "from_": [
+    "class_cavalier",
+    "class_scout"
+   ],
+   "stats": {
+    "hp": 32,
+    "str": 12,
+    "mag": 1,
+    "skl": 10,
+    "def": 7,
+    "mdf": 4,
+    "mov": 7
+   },
+   "growth": {
+    "hp": [
+     2,
+     4
+    ],
+    "str": [
+     0,
+     1
+    ],
+    "mag": [
+     0,
+     0
+    ],
+    "skl": [
+     0,
+     1
+    ],
+    "def": [
+     0,
+     1
+    ],
+    "mdf": [
+     0,
+     1
+    ],
+    "mov": [
+     0,
+     0
+    ]
+   },
+   "gear": [
+    "cg_cavalry",
+    "cg_plate_armor"
+   ],
+   "traits": [],
+   "status": "draft",
+   "description": "A fast heavy rider."
+  }
+ ],
+ "traits": [
+  {
+   "id": "trait_tough",
+   "name": "Tough",
+   "group": "defense",
+   "rarity": "common",
+   "usedOn": [
+    "any"
+   ],
+   "trigger": "always",
+   "chance": 100,
+   "target": "self",
+   "action": "statMod",
+   "stat": "st_hp",
+   "value": 10,
+   "valueType": "percent",
+   "of": "maxHp",
+   "effectText": "More HP",
+   "icon": "tough.png"
+  },
+  {
+   "id": "trait_lucky",
+   "name": "Lucky",
+   "group": "attack",
+   "rarity": "common",
+   "usedOn": [
+    "any"
+   ],
+   "trigger": "always",
+   "chance": 100,
+   "target": "self",
+   "action": "statMod",
+   "stat": "bs_crt",
+   "value": 5,
+   "valueType": "flat",
+   "effectText": "+5% Crit chance",
+   "icon": "lucky.png"
+  },
+  {
+   "id": "trait_swift",
+   "name": "Swift",
+   "group": "attack",
+   "rarity": "common",
+   "usedOn": [
+    "classGear",
+    "equipment"
+   ],
+   "trigger": "always",
+   "chance": 100,
+   "target": "self",
+   "action": "statMod",
+   "stat": "turnOrder",
+   "value": 3,
+   "valueType": "flat",
+   "effectText": "Acts sooner",
+   "icon": "swift.png"
+  },
+  {
+   "id": "trait_charge",
+   "name": "Charge",
+   "group": "attack",
+   "rarity": "uncommon",
+   "usedOn": [
+    "class",
+    "classGear"
+   ],
+   "trigger": "always",
+   "chance": 100,
+   "condition": {
+    "round": 1
+   },
+   "target": "self",
+   "action": "damageMod",
+   "value": 25,
+   "valueType": "percent",
+   "of": "damageDealt",
+   "effectText": "+25% damage in round 1",
+   "icon": "charge.png"
+  },
+  {
+   "id": "trait_sharpshooter",
+   "name": "Sharpshooter",
+   "group": "attack",
+   "rarity": "uncommon",
+   "usedOn": [
+    "any"
+   ],
+   "trigger": "always",
+   "chance": 100,
+   "condition": {
+    "attack": "ranged"
+   },
+   "target": "self",
+   "action": "damageMod",
+   "value": 15,
+   "valueType": "percent",
+   "of": "damageDealt",
+   "effectText": "+15% ranged damage",
+   "icon": "sharpshooter.png"
+  },
+  {
+   "id": "trait_pikemans_nerve",
+   "name": "Pikeman's Nerve",
+   "group": "attack",
+   "rarity": "uncommon",
+   "usedOn": [
+    "class",
+    "classGear"
+   ],
+   "trigger": "always",
+   "chance": 100,
+   "condition": {
+    "vsClassGear": "cg_cavalry"
+   },
+   "target": "self",
+   "action": "damageMod",
+   "value": 20,
+   "valueType": "percent",
+   "of": "damageDealt",
+   "effectText": "+20% damage vs Cavalry",
+   "icon": "pikemans_nerve.png"
+  },
+  {
+   "id": "trait_steady_aim",
+   "name": "Steady Aim",
+   "group": "attack",
+   "rarity": "uncommon",
+   "usedOn": [
+    "classGear"
+   ],
+   "trigger": "always",
+   "chance": 100,
+   "target": "self",
+   "action": "statMod",
+   "stat": "bs_hit",
+   "value": 8,
+   "valueType": "flat",
+   "effectText": "+8 Hit",
+   "icon": "sharpshooter.png"
+  },
+  {
+   "id": "trait_keen_eye",
+   "name": "Keen Eye",
+   "group": "attack",
+   "rarity": "uncommon",
+   "usedOn": [
+    "classGear"
+   ],
+   "trigger": "always",
+   "chance": 100,
+   "target": "self",
+   "action": "statMod",
+   "stat": "bs_crt",
+   "value": 7,
+   "valueType": "flat",
+   "effectText": "+7 Crit",
+   "icon": "sharpshooter.png"
+  },
+  {
+   "id": "trait_arrow_ward",
+   "name": "Arrow Ward",
+   "group": "defense",
+   "rarity": "rare",
+   "usedOn": [
+    "classGear",
+    "equipment"
+   ],
+   "trigger": "whenHit",
+   "chance": 100,
+   "condition": {
+    "attack": "ranged"
+   },
+   "target": "self",
+   "action": "damageMod",
+   "value": -20,
+   "valueType": "percent",
+   "of": "damageTaken",
+   "effectText": "−20% damage from ranged hits",
+   "icon": "arrow_ward.png"
+  },
+  {
+   "id": "trait_iron_skin",
+   "name": "Iron Skin",
+   "group": "defense",
+   "rarity": "rare",
+   "usedOn": [
+    "any"
+   ],
+   "trigger": "whenHit",
+   "chance": 100,
+   "condition": {
+    "damageType": "physical"
+   },
+   "target": "self",
+   "action": "damageMod",
+   "value": -10,
+   "valueType": "percent",
+   "of": "damageTaken",
+   "effectText": "−10% Physical damage taken",
+   "icon": "iron_skin.png"
+  },
+  {
+   "id": "trait_riders_pride",
+   "name": "Rider's Pride",
+   "group": "attack",
+   "rarity": "rare",
+   "usedOn": [
+    "class"
+   ],
+   "trigger": "always",
+   "chance": 100,
+   "condition": {
+    "round": 1,
+    "usingClassGear": "cg_cavalry"
+   },
+   "target": "self",
+   "action": "damageMod",
+   "value": 10,
+   "valueType": "percent",
+   "of": "damageDealt",
+   "effectText": "+10% damage in round 1 with Cavalry",
+   "icon": "riders_pride.png"
+  },
+  {
+   "id": "trait_lifesteal",
+   "name": "Lifesteal",
+   "group": "attack",
+   "rarity": "epic",
+   "usedOn": [
+    "classGear",
+    "equipment"
+   ],
+   "trigger": "onHit",
+   "chance": 100,
+   "target": "self",
+   "action": "heal",
+   "value": 20,
+   "valueType": "percent",
+   "of": "damageDealt",
+   "effectText": "Heals 20% of the damage dealt",
+   "icon": "lifesteal.png"
+  },
+  {
+   "id": "trait_thorns",
+   "name": "Thorns",
+   "group": "defense",
+   "rarity": "epic",
+   "usedOn": [
+    "classGear",
+    "equipment"
+   ],
+   "trigger": "whenHit",
+   "chance": 100,
+   "condition": {
+    "attack": "melee"
+   },
+   "target": "attacker",
+   "action": "damage",
+   "value": 10,
+   "valueType": "percent",
+   "of": "damageTaken",
+   "effectText": "Returns 10% of melee damage",
+   "icon": "thorns.png"
+  },
+  {
+   "id": "trait_last_stand",
+   "name": "Last Stand",
+   "group": "defense",
+   "rarity": "legendary",
+   "usedOn": [
+    "classGear",
+    "equipment"
+   ],
+   "trigger": "beforeDeath",
+   "chance": 100,
+   "target": "self",
+   "action": "preventDeath",
+   "value": 1,
+   "valueType": "flat",
+   "effectText": "Survives one killing blow",
+   "icon": "last_stand.png"
+  },
+  {
+   "id": "trait_cornered",
+   "name": "Cornered",
+   "group": "attack",
+   "rarity": "legendary",
+   "usedOn": [
+    "any"
+   ],
+   "trigger": "whenHit",
+   "chance": 100,
+   "condition": {
+    "hpBelowPercent": 30
+   },
+   "target": "self",
+   "action": "statMod",
+   "stat": "st_str",
+   "value": 30,
+   "valueType": "percent",
+   "effectText": "Stronger below 30% HP",
+   "icon": "cornered.png"
+  },
+  {
+   "id": "trait_armor_break",
+   "name": "Armor Break",
+   "group": "attack",
+   "rarity": "legendary",
+   "usedOn": [
+    "classGear",
+    "equipment"
+   ],
+   "trigger": "onHit",
+   "chance": 100,
+   "condition": {
+    "damageType": "physical"
+   },
+   "target": "target",
+   "action": "statMod",
+   "stat": "st_def",
+   "value": -3,
+   "valueType": "flat",
+   "effectText": "Target loses 3 DEF",
+   "icon": "armor_break.png"
+  }
+ ],
+ "gear": [
+  {
+   "id": "cg_cavalry",
+   "name": "Cavalry",
+   "weaponType": "lance",
+   "damageType": "physical",
+   "mapRange": 1,
+   "moveRange": 0,
+   "advantageVs": [
+    {
+     "targetKind": "armor",
+     "targetId": "cg_light_armor",
+     "bonusPercent": 15
+    }
+   ],
+   "description": "Riders fight from the saddle, riding in fast to hit archers and casters hard.",
+   "traits": [
+    "trait_charge",
+    "trait_swift"
+   ],
+   "sprite": "cavalry.png"
+  },
+  {
+   "id": "cg_short_bow",
+   "name": "Short Bow",
+   "weaponType": "bow",
+   "damageType": "physical",
+   "mapRange": 3,
+   "moveRange": 0,
+   "advantageVs": [
+    {
+     "targetKind": "armor",
+     "targetId": "cg_light_armor",
+     "bonusPercent": 20
+    },
+    {
+     "targetKind": "armor",
+     "targetId": "cg_plate_armor",
+     "bonusPercent": 30
+    }
+   ],
+   "description": "A short yew bow. Hits targets up to 3 tiles away.",
+   "traits": [
+    "trait_sharpshooter",
+    "trait_steady_aim",
+    "trait_keen_eye"
+   ],
+   "sprite": "short_bow.png"
+  },
+  {
+   "id": "cg_pike",
+   "name": "Pike",
+   "weaponType": "pike",
+   "damageType": "physical",
+   "mapRange": 1,
+   "moveRange": 0,
+   "advantageVs": [
+    {
+     "targetKind": "armor",
+     "targetId": "cg_heavy_armor",
+     "bonusPercent": 25
+    },
+    {
+     "targetKind": "classGear",
+     "targetId": "cg_cavalry",
+     "bonusPercent": 25
+    }
+   ],
+   "description": "Twice as long as a sword and much harder to charge into.",
+   "traits": [
+    "trait_pikemans_nerve"
+   ],
+   "sprite": "pike.png"
+  },
+  {
+   "id": "cg_fighters_sword",
+   "name": "Fighter's Sword",
+   "weaponType": "sword",
+   "damageType": "physical",
+   "mapRange": 1,
+   "moveRange": 0,
+   "advantageVs": [
+    {
+     "targetKind": "armor",
+     "targetId": "cg_light_armor",
+     "bonusPercent": 10
+    }
+   ],
+   "description": "A short iron blade for close fighting.",
+   "traits": [
+    "trait_thorns"
+   ],
+   "sprite": "fighters_sword.png"
+  },
+  {
+   "id": "cg_militia_blade",
+   "name": "Militia Blade",
+   "weaponType": "sword",
+   "damageType": "physical",
+   "mapRange": 1,
+   "moveRange": 0,
+   "advantageVs": [
+    {
+     "targetKind": "armor",
+     "targetId": "cg_light_armor",
+     "bonusPercent": 10
+    }
+   ],
+   "description": "A plain blade from the village armory.",
+   "traits": [],
+   "sprite": "militia_blade.png"
+  },
+  {
+   "id": "cg_novices_staff",
+   "name": "Novice's Staff",
+   "weaponType": "staff",
+   "damageType": "magic",
+   "mapRange": 2,
+   "moveRange": 0,
+   "advantageVs": [
+    {
+     "targetKind": "armor",
+     "targetId": "cg_heavy_armor",
+     "bonusPercent": 15
+    }
+   ],
+   "description": "A first staff for a young caster. Hits targets up to 2 tiles away.",
+   "traits": [],
+   "sprite": "novices_staff.png"
+  },
+  {
+   "id": "cg_medics_rod",
+   "name": "Medic's Rod",
+   "weaponType": "staff",
+   "damageType": "heal",
+   "mapRange": 2,
+   "moveRange": 0,
+   "description": "A rod hung with herb pouches. Heals an ally up to 2 tiles away.",
+   "traits": [
+    "trait_last_stand"
+   ],
+   "sprite": "medics_rod.png"
+  },
+  {
+   "id": "cg_warlords_glaive",
+   "name": "Warlord's Glaive",
+   "weaponType": "pike",
+   "damageType": "physical",
+   "mapRange": 1,
+   "moveRange": 0,
+   "advantageVs": [
+    {
+     "targetKind": "armor",
+     "targetId": "cg_plate_armor",
+     "bonusPercent": 15
+    }
+   ],
+   "description": "The boss's heavy glaive. No art yet: it uses the missing sprite.",
+   "traits": [],
+   "sprite": "missing_sprite.png"
+  },
+  {
+   "id": "cg_plate_armor",
+   "name": "Plate armor",
+   "role": "armor",
+   "damageTaken": [
+    {
+     "kind": "physical",
+     "taken": 0.9,
+     "when": "any"
+    },
+    {
+     "kind": "magic",
+     "taken": 1.1,
+     "when": "any"
+    }
+   ],
+   "description": "Steel plates over mail. The unit takes less from swords, spears and arrows, but more from magic.",
+   "traits": [],
+   "sprite": "plate_armor.png"
+  },
+  {
+   "id": "cg_light_armor",
+   "name": "Light armor",
+   "role": "armor",
+   "damageTaken": [
+    {
+     "kind": "physical",
+     "taken": 1.0,
+     "when": "any"
+    },
+    {
+     "kind": "magic",
+     "taken": 1.0,
+     "when": "any"
+    }
+   ],
+   "description": "Takes normal Physical and Magic damage.",
+   "traits": [],
+   "sprite": "light_armor.png"
+  },
+  {
+   "id": "cg_heavy_armor",
+   "name": "Heavy armor",
+   "role": "armor",
+   "damageTaken": [
+    {
+     "kind": "physical",
+     "taken": 0.8,
+     "when": "any"
+    },
+    {
+     "kind": "magic",
+     "taken": 1.2,
+     "when": "any"
+    }
+   ],
+   "description": "Takes 20% less Physical damage and 20% more Magic damage.",
+   "traits": [],
+   "sprite": "heavy_armor.png"
+  },
+  {
+   "id": "cg_shield",
+   "name": "Shield",
+   "role": "shield",
+   "damageTaken": [
+    {
+     "kind": "physical",
+     "taken": 0.8,
+     "when": "ranged"
+    }
+   ],
+   "description": "Takes 20% less Physical damage from attackers 2 or more tiles away.",
+   "traits": [],
+   "sprite": "shield.png"
+  }
+ ],
+ "units": [
+  {
+   "id": "un_captain_aldo",
+   "name": "Captain Aldo",
+   "classId": "class_pikeman",
+   "level": 5,
+   "team": "team_allies",
+   "traits": []
+  },
+  {
+   "id": "un_rider",
+   "name": "Rider",
+   "classId": "class_rider",
+   "level": 3,
+   "team": "team_allies",
+   "traits": []
+  },
+  {
+   "id": "un_militia",
+   "name": "Militia",
+   "classId": "class_militia",
+   "level": 3,
+   "team": "team_allies",
+   "traits": []
+  },
+  {
+   "id": "un_medic",
+   "name": "Medic",
+   "classId": "class_medic",
+   "level": 2,
+   "team": "team_allies",
+   "traits": []
+  },
+  {
+   "id": "un_archer_chief",
+   "name": "Archer chief",
+   "classId": "class_bowman",
+   "level": 4,
+   "team": "team_enemies",
+   "traits": [
+    "trait_tough"
+   ]
+  },
+  {
+   "id": "un_bowman",
+   "name": "Bowman",
+   "classId": "class_bowman",
+   "level": 3,
+   "team": "team_enemies",
+   "traits": []
+  },
+  {
+   "id": "un_fighter",
+   "name": "Fighter",
+   "classId": "class_fighter",
+   "level": 3,
+   "team": "team_enemies",
+   "traits": []
+  },
+  {
+   "id": "un_hill_raider",
+   "name": "Hill raider",
+   "classId": "class_fighter",
+   "level": 3,
+   "team": "team_enemies",
+   "traits": []
+  }
+ ],
+ "scenario": {
+  "name": "Bridge ambush",
+  "description": "Four allies (Pikeman, Rider, Militia, Medic) against bowmen and fighters on open ground, with a raider arriving on turn 3.",
+  "units": [
+   {
+    "unitId": "un_captain_aldo",
+    "side": "player",
+    "zone": "zone_allies"
+   },
+   {
+    "unitId": "un_rider",
+    "side": "player",
+    "zone": "zone_allies"
+   },
+   {
+    "unitId": "un_militia",
+    "side": "player",
+    "zone": "zone_allies"
+   },
+   {
+    "unitId": "un_medic",
+    "side": "player",
+    "zone": "zone_allies"
+   },
+   {
+    "unitId": "un_archer_chief",
+    "side": "enemy",
+    "zone": "zone_bridge",
+    "ai": "hold"
+   },
+   {
+    "unitId": "un_bowman",
+    "side": "enemy",
+    "zone": "zone_bridge",
+    "ai": "charge"
+   },
+   {
+    "unitId": "un_fighter",
+    "side": "enemy",
+    "zone": "zone_bridge",
+    "ai": "charge"
+   },
+   {
+    "unitId": "un_hill_raider",
+    "side": "enemy",
+    "zone": "zone_hill",
+    "ai": "charge"
+   }
+  ],
+  "zones": [
+   {
+    "id": "zone_allies",
+    "name": "Ally zone",
+    "side": "player",
+    "from": [
+     0,
+     2
+    ],
+    "to": [
+     2,
+     6
+    ]
+   },
+   {
+    "id": "zone_bridge",
+    "name": "Enemy zone 1",
+    "side": "enemy",
+    "from": [
+     13,
+     3
+    ],
+    "to": [
+     15,
+     5
+    ],
+    "turn": 1
+   },
+   {
+    "id": "zone_hill",
+    "name": "Enemy reinforcements",
+    "side": "enemy",
+    "from": [
+     12,
+     0
+    ],
+    "to": [
+     15,
+     1
+    ],
+    "turn": 3
+   }
+  ]
+ },
+ "minDamage": 1,
+ "teams": [
+  {
+   "id": "team_allies",
+   "name": "Allies",
+   "colour": "blue",
+   "control": "player",
+   "order": 1,
+   "default": true
+  },
+  {
+   "id": "team_enemies",
+   "name": "Enemies",
+   "colour": "red",
+   "control": "ai",
+   "order": 2,
+   "default": true
+  }
+ ],
+ "moveTypes": {
+  "version": 1,
+  "moveTypes": [
+   {
+    "id": "mt_land",
+    "name": "Land",
+    "colour": "green",
+    "order": 1,
+    "default": true
+   },
+   {
+    "id": "mt_sea",
+    "name": "Sea",
+    "colour": "blue",
+    "order": 2,
+    "default": true
+   },
+   {
+    "id": "mt_fly",
+    "name": "Fly",
+    "colour": "purple",
+    "order": 3,
+    "default": true
+   }
+  ]
+ },
+ "rarities": {
+  "version": 1,
+  "rarities": [
+   {
+    "id": "common",
+    "name": "Common",
+    "colour": "grey",
+    "order": 1,
+    "default": true
+   },
+   {
+    "id": "uncommon",
+    "name": "Uncommon",
+    "colour": "green",
+    "order": 2,
+    "default": true
+   },
+   {
+    "id": "rare",
+    "name": "Rare",
+    "colour": "blue",
+    "order": 3,
+    "default": true
+   },
+   {
+    "id": "epic",
+    "name": "Epic",
+    "colour": "purple",
+    "order": 4,
+    "default": true
+   },
+   {
+    "id": "legendary",
+    "name": "Legendary",
+    "colour": "orange",
+    "order": 5,
+    "default": true
+   }
+  ]
+ },
+ "tiers": [
+  {
+   "id": "tier1",
+   "name": "Tier 1",
+   "parent": null,
+   "order": 0
+  },
+  {
+   "id": "tier2",
+   "name": "Tier 2",
+   "parent": "tier1",
+   "order": 0
+  },
+  {
+   "id": "tier3",
+   "name": "Tier 3",
+   "parent": "tier2",
+   "order": 0
+  },
+  {
+   "id": "boss",
+   "name": "Boss",
+   "parent": null,
+   "order": 1
+  }
+ ],
+ "battle": [
+  {
+   "id": "bs_atk",
+   "name": "Attack",
+   "short": "ATK",
+   "terms": [
+    {
+     "stat": "st_str",
+     "times": 1
+    },
+    {
+     "gearAndTraits": true
+    }
+   ],
+   "round": "down",
+   "percent": false,
+   "usedFor": [
+    "physicalAttack"
+   ]
+  },
+  {
+   "id": "bs_mat",
+   "name": "Magic attack",
+   "short": "MAT",
+   "terms": [
+    {
+     "stat": "st_mag",
+     "times": 1
+    },
+    {
+     "gearAndTraits": true
+    }
+   ],
+   "round": "down",
+   "percent": false,
+   "usedFor": [
+    "magicAttack",
+    "healPower"
+   ]
+  },
+  {
+   "id": "bs_hit",
+   "name": "Hit",
+   "short": "HIT",
+   "terms": [
+    {
+     "value": 70
+    },
+    {
+     "stat": "st_skl",
+     "times": 2
+    },
+    {
+     "gearAndTraits": true
+    }
+   ],
+   "round": "down",
+   "min": 0,
+   "max": 100,
+   "percent": true,
+   "usedFor": [
+    "hitChance"
+   ]
+  },
+  {
+   "id": "bs_avo",
+   "name": "Avoid",
+   "short": "AVO",
+   "terms": [
+    {
+     "stat": "st_skl",
+     "times": 1
+    },
+    {
+     "gearAndTraits": true
+    }
+   ],
+   "round": "down",
+   "min": 0,
+   "max": 100,
+   "percent": true,
+   "usedFor": [
+    "avoid"
+   ]
+  },
+  {
+   "id": "bs_crt",
+   "name": "Crit",
+   "short": "CRT",
+   "terms": [
+    {
+     "stat": "st_skl",
+     "times": 0.5
+    },
+    {
+     "gearAndTraits": true
+    }
+   ],
+   "round": "down",
+   "min": 0,
+   "max": 100,
+   "percent": true,
+   "usedFor": [
+    "critChance"
+   ]
+  },
+  {
+   "id": "bs_grd",
+   "name": "Guard",
+   "short": "GRD",
+   "terms": [
+    {
+     "stat": "st_def",
+     "times": 0.5
+    },
+    {
+     "gearAndTraits": true
+    }
+   ],
+   "round": "oneDecimal",
+   "percent": false,
+   "usedFor": [
+    "physicalGuard"
+   ]
+  },
+  {
+   "id": "bs_mgd",
+   "name": "Magic Guard",
+   "short": "MGD",
+   "terms": [
+    {
+     "stat": "st_mdf",
+     "times": 0.5
+    },
+    {
+     "gearAndTraits": true
+    }
+   ],
+   "round": "oneDecimal",
+   "percent": false,
+   "usedFor": [
+    "magicGuard"
+   ]
+  }
+ ]
+}

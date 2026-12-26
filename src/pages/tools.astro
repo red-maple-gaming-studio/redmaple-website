@@ -2,7 +2,7 @@
 import Base from '../layouts/Base.astro';
 import PageHero from '../components/PageHero.astro';
 import Icon from '../components/Icon.astro';
-import { KIT_URL } from '../data/site';
+import { KIT_URL, BETA_URL } from '../data/site';
 
 const features = [
   { img: '/shots/class-sm.webp', icon: 'fighter', title: 'Classes and traits', text: 'Give every unit a role, stats and special moves.' },
@@ -20,8 +20,8 @@ const features = [
         <h2 class="h-xl tools__title">Make the tactics RPG you want to play</h2>
         <p class="lead">Design classes and traits, paint maps, set up battles and test them right away. No code needed for the basics.</p>
         <div class="btn-row">
-          <a class="btn btn--red btn--lg" href={KIT_URL}>Visit the kit site</a>
-          <a class="btn btn--outline-wine btn--lg" href={KIT_URL}>Join the beta</a>
+          <a class="btn btn--red btn--lg" href={KIT_URL}>Visit the kit page</a>
+          <a class="btn btn--outline-wine btn--lg" href={BETA_URL}>Join the beta</a>
         </div>
       </div>
       <div class="tools__art">
@@ -45,9 +45,9 @@ const features = [
       <div class="cta">
         <div>
           <h2>Want the full feature list?</h2>
-          <p>The kit has its own site with every feature, the docs and the beta sign-up.</p>
+          <p>The kit has its own page with every feature, a demo you can try, the docs and tutorials.</p>
         </div>
-        <a class="btn btn--red btn--lg" href={KIT_URL}>Go to the kit site</a>
+        <a class="btn btn--red btn--lg" href={KIT_URL}>Go to the kit page</a>
       </div>
     </div>
   </section>

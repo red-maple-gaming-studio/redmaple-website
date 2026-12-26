@@ -2,7 +2,7 @@
 import Base from '../layouts/Base.astro';
 import PageHero from '../components/PageHero.astro';
 import Placeholder from '../components/Placeholder.astro';
-import { KIT_URL } from '../data/site';
+import { KIT_URL, BETA_URL } from '../data/site';
 ---
 
 <Base title="Our games · Red Maple Gaming Studio" description="Every Red Maple project in one place: the Creation Editor kit and a new game in development." current="/games/">
@@ -27,7 +27,7 @@ import { KIT_URL } from '../data/site';
             <p class="gcard__sub">Creator toolkit<br />Classes · Maps · Battles</p>
             <div class="gcard__btns">
               <a class="btn btn--outline btn--sm" href={KIT_URL}>Learn more</a>
-              <a class="btn btn--white btn--sm" href={KIT_URL}>Join beta</a>
+              <a class="btn btn--white btn--sm" href={BETA_URL}>Join beta</a>
             </div>
           </div>
         </article>

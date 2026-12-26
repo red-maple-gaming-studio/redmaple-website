@@ -1,0 +1,17 @@
+---
+// A real editor screenshot (opens the full picture) or a blank frame until there is one.
+const { image, caption } = Astro.props as { image?: string; caption: string };
+---
+
+<figure class="gshot">
+  {
+    image ? (
+      <a href={image} target="_blank" rel="noopener">
+        <img src={image} width="1440" height="900" alt={caption} loading="lazy" />
+      </a>
+    ) : (
+      <div class="gshot__blank">Screenshot to come</div>
+    )
+  }
+  <figcaption>{caption}</figcaption>
+</figure>

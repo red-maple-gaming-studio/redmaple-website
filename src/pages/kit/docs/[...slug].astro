@@ -1,0 +1,82 @@
+---
+import GuideShell from '../../../components/kit/GuideShell.astro';
+import Shot from '../../../components/kit/Shot.astro';
+import { DOCS_PAGES, DOCS_GROUPS, docsHref } from '../../../lib/kit-docs';
+export function getStaticPaths() {
+  return DOCS_PAGES.map((p, i) => ({ params: { slug: p.slug || undefined }, props: { i } }));
+}
+const { i } = Astro.props;
+const page = DOCS_PAGES[i];
+const link = (p?: (typeof DOCS_PAGES)[number]) => (p ? { href: docsHref(p.slug), label: p.title } : null);
+const groups = DOCS_GROUPS.map((g) => ({
+  label: g,
+  items: DOCS_PAGES.filter((p) => p.group === g).map((p) => ({ href: docsHref(p.slug), label: p.nav, current: p === page })),
+}));
+---
+
+<GuideShell title={page.title} description={page.description} tab="docs" home={!page.slug} chip={page.chip} groups={groups} toc={page.toc} prev={link(DOCS_PAGES[i - 1])} next={link(DOCS_PAGES[i + 1])}>
+  {
+    page.blocks.map((b) => {
+      switch (b.type) {
+        case 'lead':
+          return <p class="glead">{b.text}</p>;
+        case 'meta':
+          return <p class="gmeta">{b.text}</p>;
+        case 'p':
+          return <p>{b.text}</p>;
+        case 'h4':
+          return <h4>{b.text}</h4>;
+        case 'h2':
+          return <h2 id={b.id}>{b.text}</h2>;
+        case 'tip':
+          return (
+            <aside class="tip">
+              {b.title && <b>{b.title}</b>}
+              <p>{b.body}</p>
+            </aside>
+          );
+        case 'step':
+          return (
+            <section class="step" id={b.id}>
+              <h2><span class="step__n"><span class="sr">Step </span>{b.n}</span>{b.title}</h2>
+              {b.body.map((t) => <p>{t}</p>)}
+            </section>
+          );
+        case 'shot':
+          return <Shot image={b.image} caption={b.caption} />;
+        case 'table':
+          return (
+            <div class="gtable" tabindex="0" role="region" aria-label="Table">
+              <table>
+                <thead><tr>{b.head.map((h) => <th scope="col">{h}</th>)}</tr></thead>
+                <tbody>{b.rows.map((r) => <tr>{r.map((c) => <td>{c}</td>)}</tr>)}</tbody>
+              </table>
+            </div>
+          );
+        case 'code':
+          return <pre class="gcode" tabindex="0"><code>{b.code}</code></pre>;
+        case 'list':
+          return <ul>{b.items.map((t) => <li>{t}</li>)}</ul>;
+        case 'guides':
+          return (
+            <div class="gcards">
+              {b.items.map((g) => (
+                <a href={docsHref(g.slug)}><b>{g.title}</b><span>{g.text}</span></a>
+              ))}
+            </div>
+          );
+        case 'traits':
+          return b.groups.map((g) => (
+            <>
+              <h3 class="tgroup">{g.label}</h3>
+              <div class="gcards">
+                {g.cards.map((c) => (
+                  <div><b>{c.name}</b><span>{c.description}</span><small>{c.details}</small></div>
+                ))}
+              </div>
+            </>
+          ));
+      }
+    })
+  }
+</GuideShell>

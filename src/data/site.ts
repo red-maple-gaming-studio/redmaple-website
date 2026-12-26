@@ -1,5 +1,8 @@
 // Links and lists shared by every page.
-export const KIT_URL = 'https://neoprototype.ca/projects/details/rpg-kit';
+export const KIT_URL = '/kit/';
+// Beta sign-up still lives on the company site.
+export const BETA_URL = 'https://neoprototype.ca/projects/details/rpg-kit';
+export const GAME_URL = '/games/untitled-game/';
 
 // Social accounts are not decided yet: every link stays "#" until they are.
 export const SOCIALS = [

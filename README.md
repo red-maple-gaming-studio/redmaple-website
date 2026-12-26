@@ -15,7 +15,9 @@ The custom domain is set in `public/CNAME` and in the repo's Pages settings.
 ## What is where
 
 - Pages: `src/pages/` (home, games, devlog, tools, studio, press-kit), shared parts in `src/components/`, styles in `src/styles/site.css` (values from the Figma S8 tokens).
-- Links: `src/data/site.ts` (kit site link; social links stay `#` until the accounts are decided).
+- Links: `src/data/site.ts` (kit, game and beta links; social links stay `#` until the accounts are decided).
+- Kit pages (`/kit/`, own K5 look): `src/pages/kit/`, `src/components/kit/`, `src/layouts/Kit.astro`, `src/styles/kit.css`; copy, links and page languages in `src/data/kit.ts`; guides in `src/kit/docs/*.md`.
+- Lite editor demo (1024 px and up): `src/scripts/lite/` (rules and screens), `src/styles/lite-demo.css`, sample data in `src/data/lite-sample.json`.
 - Intro: `src/components/Intro.astro` and `src/scripts/intro.ts` (home page only, skipped with reduced motion).
 - Pictures: `public/shots/` are stand-ins from the Creation Editor; the untitled game uses empty frames.
 - Logos: `public/logo/` (SVG), `public/press/` (PNG and the press kit zips).

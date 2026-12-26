@@ -3,11 +3,12 @@ import Icon from './Icon.astro';
 import { NAV, UTIL } from '../data/site';
 interface Props {
   current?: string;
+  fixed?: boolean; // false: never turns into the slim sticky bar (kit pages have their own)
 }
-const { current = '' } = Astro.props;
+const { current = '', fixed = true } = Astro.props;
 ---
 
-<header class="site-header" data-header>
+<header class="site-header" data-header data-header-static={!fixed || undefined}>
   <div class="hdr">
     <div class="hdr__top">
       <a class="hdr__brand" href="/" aria-label="Red Maple Gaming Studio, home" data-brand>

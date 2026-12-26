@@ -1,0 +1,31 @@
+---
+import GuideShell from '../../../components/kit/GuideShell.astro';
+import Shot from '../../../components/kit/Shot.astro';
+import { TUTORIALS, tutorialHref } from '../../../data/kit';
+export function getStaticPaths() {
+  return TUTORIALS.map((t, i) => ({ params: { slug: t.slug }, props: { i } }));
+}
+const { i } = Astro.props;
+const t = TUTORIALS[i];
+const all = { href: '/kit/tutorials/', label: 'All tutorials' };
+const link = (x?: (typeof TUTORIALS)[number]) => (x ? { href: tutorialHref(x.slug), label: x.title } : all);
+const groups = [{ label: 'Tutorials', items: TUTORIALS.map((x) => ({ href: tutorialHref(x.slug), label: x.title, current: x === t })) }];
+---
+
+<GuideShell title={t.title} description={t.intro} tab="tutorials" groups={groups} toc={t.steps.map((s, n) => ({ id: `step-${n + 1}`, label: s.title }))} prev={link(TUTORIALS[i - 1])} next={link(TUTORIALS[i + 1])}>
+  <p class="glead">{t.intro}</p>
+  <p class="gmeta">{t.meta.join(' · ')}</p>
+  <aside class="tip"><b data-t="Before you start">Before you start</b><p>{t.before}</p></aside>
+  {
+    t.steps.map((s, n) => (
+      <>
+        <section class="step" id={`step-${n + 1}`}>
+          <h2><span class="step__n"><span class="sr">Step </span>{n + 1}</span>{s.title}</h2>
+          <p>{s.text}</p>
+        </section>
+        <Shot caption={s.shot} />
+      </>
+    ))
+  }
+  <aside class="tip"><b>{t.endTitle}</b><p>{t.end}</p></aside>
+</GuideShell>

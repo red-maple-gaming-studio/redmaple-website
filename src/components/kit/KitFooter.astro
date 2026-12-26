@@ -1,0 +1,21 @@
+---
+import KitIcon from './KitIcon.astro';
+import { KIT_NAME, KIT_TABS, UNITY_NOTICE } from '../../data/kit';
+import { DISCORD_URL } from '../../data/site';
+---
+
+<footer class="kfoot">
+  <div class="kwrap">
+    <div class="kfoot__row">
+      <a class="kbar__brand" href="/kit/"><KitIcon size={34} /><span>{KIT_NAME}</span></a>
+      <nav class="kfoot__links" aria-label="Footer">
+        {KIT_TABS.map((t) => <a href={t.href}>{t.label}</a>)}
+        <a href="/kit/docs/changelog/">Changelog</a>
+        <a href={DISCORD_URL}>Discord</a>
+        <a href="/studio/#contact">Support</a>
+      </nav>
+    </div>
+    <p class="kfoot__legal">{UNITY_NOTICE}</p>
+    <p class="kfoot__legal">© <a href="/">Red Maple Gaming Studio</a></p>
+  </div>
+</footer>

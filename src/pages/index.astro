@@ -4,7 +4,7 @@ import Intro from '../components/Intro.astro';
 import Wave from '../components/Wave.astro';
 import Icon from '../components/Icon.astro';
 import Placeholder from '../components/Placeholder.astro';
-import { KIT_URL } from '../data/site';
+import { KIT_URL, BETA_URL } from '../data/site';
 
 const posts = [
   { img: '/shots/map-sm.webp', tag: 'Devlog #1', phoneTag: 'Tools', title: 'Building the class editor', cat: 'Tools' },
@@ -31,7 +31,7 @@ const posts = [
         <p class="panel__sub">Build your own tactics RPG: classes, maps and battles</p>
         <div class="panel__btns">
           <a class="btn btn--outline" href={KIT_URL}>Learn more</a>
-          <a class="btn btn--white" href={KIT_URL}>Join beta</a>
+          <a class="btn btn--white" href={BETA_URL}>Join beta</a>
         </div>
       </div>
     </article>
@@ -84,7 +84,7 @@ const posts = [
             <p class="fcard__sub"><span class="hide-phone">Toolkit · Classes, maps and battles</span><span class="show-phone">Toolkit · In development</span></p>
             <div class="fcard__btns">
               <a class="btn btn--outline btn--sm" href={KIT_URL}>Learn more</a>
-              <a class="btn btn--white btn--sm" href={KIT_URL}>Join beta</a>
+              <a class="btn btn--white btn--sm" href={BETA_URL}>Join beta</a>
             </div>
           </div>
         </article>

@@ -1,0 +1,41 @@
+---
+// Hero of the kit page: the interactive Lite editor on 1024 px and up, Lite screenshots below that.
+const shots = [
+  { src: '/kit/lite/classes.webp', caption: 'Classes, with the selected class on the right' },
+  { src: '/kit/lite/home.webp', caption: 'Home, with what to make first' },
+  { src: '/kit/lite/equipment.webp', caption: 'Core-only parts show greyed in Lite' },
+];
+---
+
+<div class="demo">
+  <div class="demo__live">
+    <div class="lite" data-lite role="region" aria-label="Interactive demo of the Turn-Based RPG Kit Lite editor"><p class="lite__wait">Loading the demo…</p></div>
+    <p class="demo__note">Live demo with sample data. Click around: nothing is saved.</p>
+  </div>
+  <div class="demo__shots" tabindex="0" role="region" aria-label="Turn-Based RPG Kit Lite screenshots">
+    {
+      shots.map((s, i) => (
+        <figure>
+          <img src={s.src} width="1440" height="810" alt={s.caption} loading={i ? 'lazy' : 'eager'} />
+          <figcaption>{s.caption}</figcaption>
+        </figure>
+      ))
+    }
+  </div>
+</div>
+<noscript><style>.demo__live{display:none!important}.demo__shots{display:flex!important}</style></noscript>
+
+<script>
+  // The demo's code only loads on screens that show it.
+  const wide = matchMedia('(min-width: 1024px)');
+  const root = document.querySelector<HTMLElement>('[data-lite]');
+  let done = false;
+  const load = async () => {
+    if (done || !root || !wide.matches) return;
+    done = true;
+    const { mount } = await import('../../scripts/lite/demo');
+    mount(root);
+  };
+  wide.addEventListener('change', load);
+  load();
+</script>

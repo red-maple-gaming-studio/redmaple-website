@@ -1,0 +1,88 @@
+---
+// Shared frame of the guide and tutorial pages: title band, side menu, content, "On this page", Previous / Next.
+import Kit from '../../layouts/Kit.astro';
+import { KIT_NAME } from '../../data/kit';
+interface Link {
+  href: string;
+  label: string;
+}
+interface Props {
+  title: string;
+  description: string;
+  tab: 'docs' | 'tutorials';
+  chip?: string | null;
+  home?: boolean;
+  groups: { label: string; items: (Link & { current: boolean })[] }[];
+  toc?: { id: string; label: string }[];
+  prev?: Link | null;
+  next?: Link | null;
+}
+const { title, description, tab, chip, home, groups, toc = [], prev, next } = Astro.props;
+const root = tab === 'docs' ? { href: '/kit/docs/', label: 'Docs' } : { href: '/kit/tutorials/', label: 'Tutorials' };
+const current = groups.flatMap((g) => g.items).find((i) => i.current);
+---
+
+<Kit title={`${title} · ${KIT_NAME}`} description={description} tab={tab} lang>
+  <header class="gband">
+    <div class="kwrap gband__in">
+      <div>
+        <nav class="crumbs" aria-label="Breadcrumb">
+          <a href="/kit/">{KIT_NAME}</a><span aria-hidden="true">›</span>
+          {
+            home ? (
+              <span aria-current="page" data-t={root.label}>{root.label}</span>
+            ) : (
+              <>
+                <a href={root.href} data-t={root.label}>{root.label}</a>
+                <span aria-hidden="true">›</span>
+                <span aria-current="page">{title}</span>
+              </>
+            )
+          }
+        </nav>
+        <h1 class="gband__title">{title}</h1>
+      </div>
+      {chip && <span class="chip">{chip}</span>}
+    </div>
+  </header>
+  <div class="kwrap guide">
+    <aside class="side">
+      <button type="button" class="side__btn" aria-expanded="false" aria-controls="side-nav" data-side-btn>
+        <span><small data-t={tab === 'docs' ? 'Docs menu' : 'Tutorials'}>{tab === 'docs' ? 'Docs menu' : 'Tutorials'}</small><b>{current?.label}</b></span>
+        <svg viewBox="0 0 10 6" aria-hidden="true"><path d="M1 1l4 4 4-4"></path></svg>
+      </button>
+      <nav id="side-nav" class="side__nav" aria-label={root.label}>
+        {
+          groups.map((g) => (
+            <>
+              <p class="side__group" data-t={g.label}>{g.label}</p>
+              {g.items.map((i) => (
+                <a href={i.href} class={i.current ? 'is-current' : ''} aria-current={i.current ? 'page' : undefined} data-t={i.label}>
+                  {i.label}
+                </a>
+              ))}
+            </>
+          ))
+        }
+      </nav>
+    </aside>
+    <article class="gbody">
+      <p class="gnote" hidden data-lang-note data-t="This page is in English for now. Only the menus are translated.">This page is in English for now. Only the menus are translated.</p>
+      <slot />
+      <nav class="gpager" aria-label="Previous and next">
+        {prev ? <a href={prev.href}><small>← <span data-t="Previous">Previous</span></small><b>{prev.label}</b></a> : <span />}
+        {next && <a class="gpager__next" href={next.href}><small><span data-t="Next">Next</span> →</small><b>{next.label}</b></a>}
+      </nav>
+    </article>
+    <aside class="toc" aria-label="On this page">
+      {
+        toc.length > 0 && (
+          <>
+            <p data-t="On this page">On this page</p>
+            <ul data-toc>{toc.map((t) => <li><a href={`#${t.id}`}>{t.label}</a></li>)}</ul>
+          </>
+        )
+      }
+    </aside>
+  </div>
+</Kit>

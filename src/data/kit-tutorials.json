@@ -1,0 +1,216 @@
+[
+ {
+  "slug": "start-here-your-first-battle",
+  "title": "Start here: your first battle",
+  "meta": [
+   "Lite and Core",
+   "5 steps",
+   "about 5 minutes",
+   "Sample Kingdom"
+  ],
+  "intro": "Change one class, play the sample battle and see the change in a real attack. These are the same 5 steps as the Start here card on Home in the editor.",
+  "before": "Import the kit and open it from Window › Turn-Based RPG Kit › Editor (in Lite: Editor Lite). The Start here card sits at the top of Home the first time a project opens the kit.",
+  "steps": [
+   {
+    "title": "Meet Sample Kingdom",
+    "text": "On Home, press Start on the Start here card. The kit opens Sample Kingdom, a ready-made game set with classes, units and one battle, Bridge ambush.",
+    "shot": "Home with the Start here card on step 1 of 5"
+   },
+   {
+    "title": "Change a class",
+    "text": "The guide opens Classes › Rider on the Combat tab. Change Rider's STR from 9 to 13. The kit saves by itself, so there is no Save button.",
+    "shot": "Classes › Rider › Combat with the guide bubble on STR"
+   },
+   {
+    "title": "Open the battle",
+    "text": "The guide opens Scenarios › Bridge ambush on its Summary. Press Play test to play the battle right in the editor.",
+    "shot": "Bridge ambush Summary with the guide on Play test"
+   },
+   {
+    "title": "See the change",
+    "text": "Pick the Rider, choose Attack and look at the attack preview. Damage now shows 10, up from 7, because Rider has STR 19. Press Attack and watch the hit play in the battle scene.",
+    "shot": "The Rider's attack preview with the gold ring on the Damage value"
+   },
+   {
+    "title": "Play the demo scene",
+    "text": "Back on Home, press Open demo scene. Unity opens Samples/Scenes/Battle.unity. Press Play in Unity to play Bridge ambush the way a player sees it.",
+    "shot": "The demo scene playing in Unity's Game view"
+   }
+  ],
+  "endTitle": "What's next",
+  "end": "Rider keeps STR 13 until you change it back. Next, make a class of your own in Make your first class."
+ },
+ {
+  "slug": "make-your-first-class",
+  "title": "Make your first class",
+  "meta": [
+   "Lite and Core",
+   "6 steps",
+   "about 10 minutes",
+   "Sample Kingdom"
+  ],
+  "intro": "Make a new tier 1 class, a Lancer, give it Core stats and class gear, compare it with Pikeman and turn it into a unit you can put in a battle.",
+  "before": "Open Sample Kingdom from Game sets first. Every change saves by itself, and Undo takes back any step.",
+  "steps": [
+   {
+    "title": "Add the class",
+    "text": "Open Classes from the side menu and press + New class. The class editor opens on its General tab.",
+    "shot": "Classes list with the + New class button"
+   },
+   {
+    "title": "Name it and place it in the tree",
+    "text": "Type Lancer as the Class name and press Generate ID. Set Tier to 1, a Level cap and a Move type. Leave Promotes from empty, because tier 1 is where units start.",
+    "shot": "Class editor › General with Lancer filled in"
+   },
+   {
+    "title": "Set its Core stats",
+    "text": "Open the Combat tab. In CORE STATS, type the Base · Lv 1 value and the Growth per level range for HP, STR, MAG, SKL, DEF and MDF. The At Lv 10 column and the read-only BATTLE STATS change as you type.",
+    "shot": "Class editor › Combat with Core stats and Battle stats"
+   },
+   {
+    "title": "Give it class gear",
+    "text": "Under CLASS GEAR, add the gear this class fights with, for example the same weapon gear the Pikeman uses. Its bonuses show in Gear + traits and in SUMMARY · TRAITS + CLASS GEAR.",
+    "shot": "Class gear cards and the Summary on the Combat tab"
+   },
+   {
+    "title": "Compare it with Pikeman",
+    "text": "In the right panel, open Comparison and pick Pikeman. The stats sit side by side, so you can see whether Lancer hits harder or lasts longer.",
+    "shot": "Comparison of Lancer and Pikeman"
+   },
+   {
+    "title": "Make a unit from it",
+    "text": "Open the Units tab next to Classes and press + New unit. Pick Lancer as its class and give it a name and a level. The unit is ready to join a battle.",
+    "shot": "Units tab with the new Lancer unit"
+   }
+  ],
+  "endTitle": "What's next",
+  "end": "Put your Lancer in a battle in Make a small battle and play test it."
+ },
+ {
+  "slug": "make-a-trait-for-class-gear",
+  "title": "Make a trait for class gear",
+  "meta": [
+   "Lite and Core",
+   "5 steps",
+   "about 8 minutes",
+   "Sample Kingdom"
+  ],
+  "intro": "Make a trait called Sharp Edge that adds 5 Crit, put it on a class gear and see the class's Battle stats go up.",
+  "before": "A trait is a small rule: when it fires, who it touches and what it changes. Traits has its own page in the side menu.",
+  "steps": [
+   {
+    "title": "Add the trait",
+    "text": "Open Traits and press + New trait. Type Sharp Edge as the name and press Generate ID.",
+    "shot": "Traits list with the new trait open in the editor"
+   },
+   {
+    "title": "Say where it is used",
+    "text": "A new trait starts with Used on Any. Leave only Class gear ticked, so the trait can go on class gear and nowhere else.",
+    "shot": "Used on chips with only Class gear ticked"
+   },
+   {
+    "title": "Say what it does",
+    "text": "Set Trigger to Always, Chance to 100, Target to Self, Action to Change a stat, Stat to Crit (under Battle stats), Value to +5 and Duration to Always on.",
+    "shot": "Trait editor with every part filled in for Sharp Edge"
+   },
+   {
+    "title": "Put it on class gear",
+    "text": "Open Class gear, pick the Fighter's weapon gear and add Sharp Edge to its traits.",
+    "shot": "Class gear editor with Sharp Edge in its traits"
+   },
+   {
+    "title": "See it on the class",
+    "text": "Open Classes › Fighter › Combat. Crit in BATTLE STATS is 5 higher, and SUMMARY · TRAITS + CLASS GEAR lists Sharp Edge.",
+    "shot": "Fighter's Combat tab with the higher Crit"
+   }
+  ],
+  "endTitle": "What's next",
+  "end": "Every trait that changes a stat works the same way. The sample Short Bow uses two of them, Steady Aim and Keen Eye."
+ },
+ {
+  "slug": "make-a-small-battle-and-play-test-it",
+  "title": "Make a small battle and play test it",
+  "meta": [
+   "Lite and Core",
+   "6 steps",
+   "about 10 minutes",
+   "Sample Kingdom"
+  ],
+  "intro": "Make a new scenario on the default map, pick both teams, mark where they start and play it in Play test.",
+  "before": "A scenario is one battle on a map of 16 × 9 tiles. In Core you can also paint terrain such as forest and water on it. In Lite the map is open ground.",
+  "steps": [
+   {
+    "title": "Add the scenario",
+    "text": "Open Scenarios and press + New scenario. Name it Training field.",
+    "shot": "Scenario list with the + New scenario button"
+   },
+   {
+    "title": "Pick the units",
+    "text": "On Battle setup, fill up to 4 ally slots and 4 enemy slots. + Add unit picks a saved unit from Classes › Units, like your Lancer, or makes a quick unit for this scenario only.",
+    "shot": "Battle setup with allies and enemies picked"
+   },
+   {
+    "title": "Mark the zones",
+    "text": "Open Map. With Select area, drag an Ally zone where your team starts and an Enemy zone that appears on turn 1, then drag each unit onto its zone. The counter shows Allies 4 / 4 and Enemies 4 / 4.",
+    "shot": "Map with an ally zone and an enemy zone"
+   },
+   {
+    "title": "Set the goal",
+    "text": "Open Goals. The goal is Defeat all: you win when every enemy falls.",
+    "shot": "Goals with Defeat all"
+   },
+   {
+    "title": "Check that it is ready",
+    "text": "Open Summary. Ready to play? lists any problem with a link to fix it. When every check passes, the scenario is ready.",
+    "shot": "Summary with every check passed"
+   },
+   {
+    "title": "Play it",
+    "text": "Press Play test. Move a unit, pick a target and watch each attack play in the battle scene. Switch Speed to Fast if you want it quicker.",
+    "shot": "Play test with a unit moving on the map"
+   }
+  ],
+  "endTitle": "What's next",
+  "end": "When the battle plays the way you want, build it as a game in Build your battle as a game."
+ },
+ {
+  "slug": "build-your-battle-as-a-game",
+  "title": "Build your battle as a game",
+  "meta": [
+   "Lite and Core",
+   "5 steps",
+   "about 10 minutes plus Unity's build time"
+  ],
+  "intro": "Turn a ready scenario into a game for Windows or macOS that anyone can play, with no editor inside.",
+  "before": "Unity needs the build module for your platform. Add Windows or Mac Build Support in Unity Hub first.",
+  "steps": [
+   {
+    "title": "Pick a ready scenario",
+    "text": "Open Scenarios. A scenario that passes its Summary checks has Export ▾ under Play. If Export is off, its tooltip says what to fix.",
+    "shot": "Scenario list with Export ▾ on a ready row"
+   },
+   {
+    "title": "Pick the platform",
+    "text": "Open Export ▾ and pick Windows (.exe) or macOS (.app). A platform whose build module isn't installed shows a warning and can't be picked.",
+    "shot": "Export ▾ menu open on a scenario"
+   },
+   {
+    "title": "Check the Export dialog",
+    "text": "The dialog shows the output folder, Builds/(platform)/(scenario id)/, the build name and the start scene, which is fixed for now. Three checks confirm the build module, that editor code stays out and that the scenario data goes into StreamingAssets.",
+    "shot": "Export dialog with its three checks"
+   },
+   {
+    "title": "Build it",
+    "text": "Press Build. Unity shows its own build progress window, and Cancel there stops the build. The build holds only this game set.",
+    "shot": "Unity's build progress window"
+   },
+   {
+    "title": "Play your game",
+    "text": "When the build ends, press Open folder and start the game. Every conversation plays, and the game has no editor or test tools in it.",
+    "shot": "Build finished with Open folder and Copy path"
+   }
+  ],
+  "endTitle": "Share the data too",
+  "end": "To share the data instead of a game, use Export game set… on the game set's menu. It saves one .gameset.zip that another project can import."
+ }
+]

@@ -1,0 +1,38 @@
+---
+// Top of every kit page: the studio bar, collapsed into the leaf button, and the kit's own bar under it.
+import Header from '../Header.astro';
+import KitIcon from './KitIcon.astro';
+import LangSelect from './LangSelect.astro';
+import { KIT_NAME, KIT_TABS, LITE_URL } from '../../data/kit';
+interface Props {
+  tab: string;
+  lang?: boolean;
+}
+const { tab, lang = false } = Astro.props;
+---
+
+<div class="ktop" data-ktop>
+  <div class="ktop__studio" id="studio-bar" inert data-studio-bar>
+    <div class="ktop__clip"><Header fixed={false} /></div>
+  </div>
+  <div class="kbar">
+    <button type="button" class="leaf" aria-expanded="false" aria-controls="studio-bar" aria-label="Show the Red Maple studio menu" data-leaf>
+      <img src="/kit/leaf.svg" width="26" height="38" alt="" />
+      <svg class="leaf__arrow" viewBox="0 0 10 6" aria-hidden="true"><path d="M1 1l4 4 4-4"></path></svg>
+    </button>
+    <a class="kbar__brand" href="/kit/"><KitIcon size={34} /><span>{KIT_NAME}</span></a>
+    <nav class="kbar__tabs" aria-label="Kit">
+      {
+        KIT_TABS.map((t) => (
+          <a href={t.href} class={t.key === tab ? 'is-current' : ''} aria-current={t.key === tab ? 'page' : undefined} data-t={t.label}>
+            {t.label}
+          </a>
+        ))
+      }
+    </nav>
+    <div class="kbar__end">
+      {lang && <LangSelect />}
+      <a class="kbtn kbtn--gold kbtn--sm kbar__cta" href={LITE_URL} data-t="Get Lite free">Get Lite free</a>
+    </div>
+  </div>
+</div>

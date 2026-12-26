@@ -1,0 +1,47 @@
+---
+// The kit's own pages (Figma S9, style K5): deep purple and gold, apart from the studio look.
+import '@fontsource/poppins/400.css';
+import '@fontsource/poppins/500.css';
+import '@fontsource/poppins/600.css';
+import '@fontsource/poppins/700.css';
+import '@fontsource/poppins/900.css';
+import '../styles/site.css';
+import '../styles/kit.css';
+import Menu from '../components/Menu.astro';
+import KitTop from '../components/kit/KitTop.astro';
+import KitFooter from '../components/kit/KitFooter.astro';
+interface Props {
+  title: string;
+  description: string;
+  tab: 'overview' | 'docs' | 'tutorials';
+  lang?: boolean;
+}
+const { title, description, tab, lang = false } = Astro.props;
+---
+
+<!doctype html>
+<html lang="en" class="kit-html">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="canonical" href={new URL(Astro.url.pathname, Astro.site)} />
+    <meta name="description" content={description} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:image" content={new URL('/kit/lite/classes.webp', Astro.site)} />
+    <meta name="theme-color" content="#160A2E" />
+    <title>{title}</title>
+  </head>
+  <body class="kit">
+    <a class="skip-link" href="#main">Skip to content</a>
+    <KitTop tab={tab} lang={lang} />
+    <Menu />
+    <main id="main"><slot /></main>
+    <KitFooter />
+    <script>
+      import '../scripts/menu';
+      import '../scripts/kit';
+    </script>
+  </body>
+</html>

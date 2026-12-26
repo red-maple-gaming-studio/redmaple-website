@@ -1,0 +1,26 @@
+---
+// Language dropdown (flag + name) for the Docs and Tutorial pages. src/scripts/kit.ts does the switching.
+import { LANGS, I18N } from '../../data/kit';
+const files = import.meta.glob('../../assets/flags/*.svg', { query: '?raw', import: 'default', eager: true }) as Record<string, string>;
+const flag = (code: string) =>
+  'data:image/svg+xml,' + encodeURIComponent(files[`../../assets/flags/${code}.svg`]);
+---
+
+<div class="lang" data-lang>
+  <button type="button" class="lang__btn" aria-haspopup="listbox" aria-expanded="false" aria-controls="lang-list" data-lang-btn>
+    <img src={flag('gb')} width="20" height="15" alt="" data-lang-flag />
+    <span data-lang-name>English</span>
+    <svg class="lang__caret" viewBox="0 0 10 6" aria-hidden="true"><path d="M1 1l4 4 4-4"></path></svg>
+  </button>
+  <ul class="lang__list" id="lang-list" role="listbox" aria-label="Language" hidden data-lang-list>
+    {
+      LANGS.map((l) => (
+        <li role="option" tabindex="-1" lang={l.code} data-code={l.code} aria-selected={l.code === 'en' ? 'true' : 'false'}>
+          <img src={flag(l.flag)} width="20" height="15" alt="" />
+          <span>{l.name}</span>
+        </li>
+      ))
+    }
+  </ul>
+</div>
+<script type="application/json" id="kit-i18n" set:html={JSON.stringify(I18N)} />
