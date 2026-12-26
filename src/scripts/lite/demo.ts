@@ -43,7 +43,7 @@ const CORE: Record<string, [string, string]> = {
   paint: ['Paint terrain', 'Paint forest, water and forts tile by tile. In Lite the map is open ground.'],
 };
 const RAIL = [
-  ['home', 'Home', 'home'], ['classes', 'Classes', 'classes'], ['traits', 'Traits', 'traits'], ['gear', 'Class gear', 'trait-weapons'],
+  ['sets', 'Game sets', 'game-sets'], ['home', 'Home', 'home'], ['classes', 'Classes', 'classes'], ['traits', 'Traits', 'traits'], ['gear', 'Class gear', 'trait-weapons'],
   ['equipment', 'Equipment', 'equipment'], ['consumables', 'Consumables', 'consumables'], ['terrain', 'Terrain', 'terrain'], ['portraits', 'Portraits', 'portraits'],
   ['scenarios', 'Scenarios', 'scenarios'], ['rules', 'Rules', 'rules'], ['settings', 'Settings', 'settings'],
 ];
@@ -277,6 +277,8 @@ export function mount(root: HTMLElement) {
     }
     return `<div class="page"><div class="cols rl"><nav class="pn list" aria-label="Rules">${items.map(([v, l]) => btn('rule', v === 'resources' ? `${l}<em>Core</em>` : l, { v, c: `li${v === 'resources' ? ' core' : ''}`, on: ui.rule === v })).join('')}</nav>${body}</div></div>`;
   };
+  const sets = () =>
+    `<div class="page">${panel('Game sets · 1', `<div class="cards">${btn('tab', `<b>Sample Kingdom</b><span>${doc.classes.length} classes · ${doc.traits.length} traits · 1 scenario</span>`, { v: 'home', c: 'card' })}</div><p class="note">A game set holds all the data of one game. This demo has the sample set.</p>`, '', 'grow')}</div>`;
   const settings = () =>
     `<div class="page">${panel('Appearance', `<p class="kv"><span>Theme</span><span class="bar in">${btn('theme', 'Dark', { v: 'dark', c: 'lpill', on: !ui.light })}${btn('theme', 'White', { v: 'white', c: 'lpill', on: ui.light })}</span></p><p class="note">The real editor also comes in six languages.</p>`)}
     ${panel('Demo', `<p class="note">This is a web copy of the Lite editor for trying things out. Nothing you change here is saved.</p>${btn('reset', 'Reset the demo')}`)}</div>`;
@@ -298,11 +300,11 @@ export function mount(root: HTMLElement) {
     const scroll = root.querySelector('.rows')?.scrollTop ?? 0;
     const page = CORE[ui.tab] && RAIL.some((r) => r[0] === ui.tab)
       ? `<div class="page">${panel(CORE[ui.tab][0], coreMsg(ui.tab), '', 'grow')}</div>`
-      : ({ home, classes, traits, gear: gears, scenarios, rules, settings } as Record<string, () => string>)[ui.tab]();
+      : ({ sets, home, classes, traits, gear: gears, scenarios, rules, settings } as Record<string, () => string>)[ui.tab]();
     const crumb = RAIL.find((r) => r[0] === ui.tab)![1];
     root.classList.toggle('light', ui.light);
-    root.innerHTML = `<header class="top"><b class="name">Turn-Based RPG Kit Lite</b><span class="crumb">Sample Kingdom <i>›</i> ${crumb}</span><div class="find">${ico('search')}<input type="search" data-in="search" data-k="in:search" value="${esc(ui.search)}" placeholder="Search classes, traits, gear…" aria-label="Search the game set">${results()}</div></header>
-      <nav class="rail" aria-label="Editor">${RAIL.map(([v, l, i]) => btn('tab', `${ico(i)}<span>${l}</span>${CORE[v] ? '<i class="dot"></i>' : ''}`, { v, c: CORE[v] ? 'rb dim' : 'rb', on: ui.tab === v, aria: CORE[v] ? `${l}, Core only` : l })).join('')}</nav>
+    root.innerHTML = `<header class="top"><b class="name">Turn-Based RPG Kit Lite</b><span class="crumb">Sample Kingdom${ui.tab === 'home' || ui.tab === 'sets' ? '' : ` <i>›</i> <b>${crumb}</b>`}</span><div class="find">${ico('search')}<input type="search" data-in="search" data-k="in:search" value="${esc(ui.search)}" placeholder="Search classes, traits, gear…" aria-label="Search the game set">${results()}</div></header>
+      <nav class="rail" aria-label="Editor">${RAIL.map(([v, l, i]) => btn('tab', `${ico(i)}<span>${l}</span>${CORE[v] ? '<i class="dot"></i>' : ''}`, { v, c: `rb${CORE[v] ? ' dim' : ''}${['home', 'classes', 'settings'].includes(v) ? ' sep' : ''}${v === 'rules' ? ' last' : ''}`, on: ui.tab === v, aria: CORE[v] ? `${l}, Core only` : l })).join('')}</nav>
       <div class="body">${page}</div>`;
     const rows = root.querySelector('.rows');
     if (rows) rows.scrollTop = scroll;

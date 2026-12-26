@@ -4,7 +4,7 @@ import '@fontsource/lato/700.css';
 import '../../styles/lite-demo.css';
 import Kit from '../../layouts/Kit.astro';
 import LiteDemo from '../../components/kit/LiteDemo.astro';
-import { KIT_NAME, CORE_URL, LITE_URL, WHY, FEATURES, COMPARE, FAQ, TUTORIALS, tutorialHref } from '../../data/kit';
+import { KIT_NAME, CORE_URL, LITE_URL, WHY, FEATURES, COMPARE, FAQ, TUTORIALS, tutorialHref, UNITY_NOTICE } from '../../data/kit';
 const guides = [
   ['getting-started', 'Getting started'],
   ['classes', 'Classes'],
@@ -20,8 +20,8 @@ const guides = [
       <h1>Build your tactics RPG inside Unity.</h1>
       <p class="khero__lead">Design classes, traits, gear and damage in one editor window, then play test the battle without writing code.</p>
       <div class="khero__cta">
-        <a class="kbtn kbtn--gold" href={CORE_URL}>Get Core</a>
-        <a class="kbtn" href={LITE_URL}>Get Lite free</a>
+        <a class="kbtn kbtn--gold" href={LITE_URL}>Get Lite free</a>
+        <a class="kbtn" href={CORE_URL}>Get Core</a>
       </div>
       <p class="khero__soon">Coming soon to the Unity Asset Store</p>
     </div>
@@ -114,10 +114,11 @@ const guides = [
     <div class="kwrap">
       <h2>Start with Lite, move to Core when you need it.</h2>
       <div class="khero__cta">
-        <a class="kbtn kbtn--gold" href={CORE_URL}>Get Core</a>
-        <a class="kbtn" href={LITE_URL}>Get Lite free</a>
+        <a class="kbtn kbtn--gold" href={LITE_URL}>Get Lite free</a>
+        <a class="kbtn" href={CORE_URL}>Get Core</a>
       </div>
       <p class="khero__soon">Coming soon to the Unity Asset Store</p>
+      <p class="kend__notice">{UNITY_NOTICE}</p>
     </div>
   </section>
 </Kit>

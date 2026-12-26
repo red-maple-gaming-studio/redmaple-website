@@ -149,11 +149,12 @@ input {
 .pill {
   display: inline-flex;
   align-items: center;
-  height: 30px;
-  padding: 0 14px;
+  width: fit-content;
+  padding: 8px 18px;
   border-radius: 999px;
   font-weight: 700;
   font-size: 13px;
+  line-height: 1.25;
 }
 .pill--white {
   background: #fff;
@@ -168,8 +169,7 @@ input {
   color: var(--ink);
 }
 .pill--sm {
-  height: 24px;
-  padding: 0 10px;
+  padding: 6px 14px;
   font-size: 12px;
 }
 
@@ -270,9 +270,9 @@ input {
 .hdr__nav a {
   display: flex;
   align-items: center;
-  gap: 9px;
+  gap: 10px;
   font-weight: 700;
-  font-size: 14px;
+  font-size: 16px;
   color: var(--wine);
 }
 .hdr__nav a span {
@@ -296,7 +296,7 @@ input {
   margin-left: auto;
 }
 .hdr__search input {
-  width: 212px;
+  width: 190px;
   height: 30px;
   padding: 0 14px;
   border: 1px solid var(--wine);
@@ -348,10 +348,10 @@ input {
     padding: 0 20px;
   }
   .is-slim .hdr__nav {
-    gap: 20px;
+    gap: 18px;
   }
   .is-slim .hdr__search input {
-    width: 168px;
+    width: 140px;
   }
 }
 html {

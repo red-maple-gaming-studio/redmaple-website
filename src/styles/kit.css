@@ -41,6 +41,8 @@
   border-radius: 10px;
   color: var(--gold2);
   font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
   white-space: nowrap;
   transition: background-color 0.15s, transform 0.15s;
 }
@@ -173,6 +175,22 @@
   margin-left: auto;
 }
 
+.kdisc {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 40px;
+  padding: 0 14px;
+  border: 1px solid var(--kline);
+  border-radius: 8px;
+  background: var(--kpanel);
+  font-size: 14px;
+  font-weight: 600;
+}
+.kdisc:hover {
+  border-color: var(--gold);
+}
+
 /* ---------- Language ---------- */
 .lang {
   position: relative;
@@ -240,7 +258,10 @@
 /* ---------- Overview ---------- */
 .khero {
   padding: 56px 0 64px;
-  background: radial-gradient(90% 70% at 50% 0, #3a1f74 0, rgba(58, 31, 116, 0) 100%);
+  background:
+    radial-gradient(38% 34% at 22% 46%, rgba(134, 72, 232, 0.5), transparent),
+    radial-gradient(34% 32% at 80% 40%, rgba(233, 185, 73, 0.2), transparent),
+    radial-gradient(90% 70% at 50% 0, #46239a 0, transparent 100%);
   text-align: center;
 }
 .khero h1 {
@@ -260,7 +281,7 @@
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
-  gap: 14px;
+  gap: 12px;
   margin-top: 28px;
 }
 .khero__soon {
@@ -800,32 +821,38 @@
 }
 
 /* ---------- Footer ---------- */
+.kend__notice {
+  max-width: 90ch;
+  margin: 48px auto 0;
+  color: var(--kmute);
+  font-size: 13px;
+}
 .kfoot {
-  padding: 34px 0 40px;
+  padding: 20px 0;
   background: #0f0622;
   border-top: 1px solid var(--kline);
+  font-size: 14px;
 }
 .kfoot__row {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: 16px 32px;
+  gap: 10px 24px;
+}
+.kfoot__name {
+  font-weight: 700;
 }
 .kfoot__links {
   display: flex;
   flex-wrap: wrap;
-  gap: 8px 24px;
-  font-size: 15px;
+  gap: 6px 20px;
+}
+.kfoot__legal {
+  color: var(--kmute);
 }
 .kfoot a:hover {
   color: var(--gold2);
-}
-.kfoot__legal {
-  max-width: 90ch;
-  margin-top: 16px;
-  color: var(--kmute);
-  font-size: 13px;
 }
 
 @media (max-width: 1100px) {
@@ -935,6 +962,36 @@
   }
 }
 @media (max-width: 600px) {
+  .kbar {
+    gap: 0 8px;
+    padding-right: 10px;
+  }
+  .kbar__tabs {
+    width: calc(100% + 10px);
+    margin-right: -10px;
+  }
+  .kbar__brand {
+    gap: 8px;
+    font-size: 14px;
+  }
+  .kbar__brand svg {
+    width: 28px;
+    height: 28px;
+  }
+  .kdisc {
+    width: 40px;
+    padding: 0;
+    justify-content: center;
+  }
+  .kdisc span {
+    display: none;
+  }
+  .kbar__end {
+    gap: 6px;
+  }
+  .lang__btn {
+    gap: 6px;
+  }
   .kbar__cta {
     display: none;
   }
@@ -946,7 +1003,7 @@
     margin-top: 12px;
   }
   .lang__btn {
-    padding: 0 10px;
+    padding: 0 8px;
   }
   .lang__btn > span {
     display: none;

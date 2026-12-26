@@ -3,6 +3,8 @@
 import Header from '../Header.astro';
 import KitIcon from './KitIcon.astro';
 import LangSelect from './LangSelect.astro';
+import SocialIcon from '../SocialIcon.astro';
+import { DISCORD_URL } from '../../data/site';
 import { KIT_NAME, KIT_TABS, LITE_URL } from '../../data/kit';
 interface Props {
   tab: string;
@@ -32,6 +34,7 @@ const { tab, lang = false } = Astro.props;
     </nav>
     <div class="kbar__end">
       {lang && <LangSelect />}
+      <a class="kdisc" href={DISCORD_URL} aria-label="Discord"><SocialIcon name="discord" size={22} /><span>Discord</span></a>
       <a class="kbtn kbtn--gold kbtn--sm kbar__cta" href={LITE_URL} data-t="Get Lite free">Get Lite free</a>
     </div>
   </div>
