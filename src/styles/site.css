@@ -980,10 +980,15 @@ html.menu-open {
   position: absolute;
   left: calc(50% - 550px);
   top: -50px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
   width: 180px;
   height: 180px;
   border-radius: 50%;
-  object-fit: cover;
+  background: #f4263b;
+  border: 6px solid #ffc83d;
+  box-sizing: border-box;
 }
 .socials__dots {
   position: absolute;
