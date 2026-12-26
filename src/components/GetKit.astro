@@ -1,6 +1,8 @@
 ---
-// The two store buttons, wherever a card or page points at the kit.
+// Explore the kit, then the two store buttons, wherever a card or page points at the kit.
+// The store pair wraps as one, so on a narrow card Explore the kit has its own row.
 import { CORE_URL, LITE_URL, GET_CORE, GET_LITE } from '../data/kit';
+import { KIT_URL } from '../data/site';
 interface Props {
   size?: string;
   tone?: 'dark' | 'light';
@@ -8,5 +10,8 @@ interface Props {
 const { size = '', tone = 'dark' } = Astro.props;
 ---
 
-<a class={`btn ${tone === 'light' ? 'btn--outline-wine' : 'btn--outline'} ${size}`} href={LITE_URL}>{GET_LITE}</a>
-<a class={`btn ${tone === 'light' ? 'btn--red' : 'btn--white'} ${size}`} href={CORE_URL}>{GET_CORE}</a>
+<a class={`btn ${tone === 'light' ? 'btn--outline-wine' : 'btn--outline'} ${size}`} href={KIT_URL}>Explore the kit</a>
+<div class="btn-pair">
+  <a class={`btn ${tone === 'light' ? 'btn--outline-wine' : 'btn--outline'} ${size}`} href={LITE_URL}>{GET_LITE}</a>
+  <a class={`btn ${tone === 'light' ? 'btn--red' : 'btn--white'} ${size}`} href={CORE_URL}>{GET_CORE}</a>
+</div>

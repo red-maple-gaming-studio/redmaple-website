@@ -2,9 +2,9 @@
 import tutorialsJson from './kit-tutorials.json';
 
 export const KIT_NAME = 'Turn-Based RPG Kit';
-// Not live yet: '#' until the Unity Asset Store pages are.
-export const CORE_URL = '#';
-export const LITE_URL = '#';
+// Until the Unity Asset Store pages are live, both go to the Lite Kit / Core Kit table on the kit page.
+export const CORE_URL = '/kit/#compare';
+export const LITE_URL = '/kit/#compare';
 export const LITE_VERSION = 'v1.0.5';
 export const GET_CORE = 'Get Core Kit';
 export const GET_LITE = 'Get Lite Kit (Free)';

@@ -1479,12 +1479,10 @@ html.menu-open {
   font-size: 36px;
   line-height: 54px;
 }
-.tools__more a {
-  font-weight: 700;
-  color: var(--red-dark);
-}
-.tools__more {
-  margin-top: 18px;
+.btn-pair {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
 }
 .btn-row {
   display: flex;
