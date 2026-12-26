@@ -3,7 +3,7 @@ import Base from '../layouts/Base.astro';
 import PageHero from '../components/PageHero.astro';
 import Icon from '../components/Icon.astro';
 import Placeholder from '../components/Placeholder.astro';
-import { KIT_URL, DISCORD_URL } from '../data/site';
+import { KIT_URL, GAME_URL, DISCORD_URL } from '../data/site';
 
 const values = [
   { icon: 'quest', title: 'Plans that matter', text: 'Every choice on the map should change the outcome.' },
@@ -48,7 +48,7 @@ const values = [
         <article class="mrow">
           <Placeholder class="mrow__ph" />
           <div><h3>Untitled game</h3><p>New game · Name to be announced</p></div>
-          <a class="btn btn--wine btn--sm" href="/#devlog">Follow</a>
+          <a class="btn btn--wine btn--sm" href={GAME_URL}>See the game</a>
         </article>
       </div>
       <h2 class="h-xl">The team</h2>

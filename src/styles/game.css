@@ -1,0 +1,272 @@
+/* The game's own page, Figma S7: navy, parchment and gold, Cinzel headings. */
+.game {
+  --navy: #14213f;
+  --navy2: #0b1429;
+  --parch: #f7efdc;
+  --parch2: #eadcbb;
+  --gold: #a87a26;
+  --goldl: #e3c378;
+  --gink: #2b2417;
+  color: var(--gink);
+  background: var(--parch);
+  font-size: 17px;
+  line-height: 1.65;
+}
+.game h1,
+.game h2,
+.game h3,
+.game .gnav,
+.game .gbtn,
+.gchars b {
+  font-family: 'Cinzel', serif;
+}
+.gfil {
+  display: block;
+  max-width: 70%;
+  margin: 14px auto;
+  color: var(--gold);
+}
+.ghero {
+  position: relative;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  min-height: min(820px, 100vh);
+  padding: 160px 20px 70px;
+  background: radial-gradient(70% 70% at 50% 45%, #35558f, var(--navy) 60%, var(--navy2));
+  color: #fdf6e4;
+  text-align: center;
+}
+.ghero__rose {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: min(960px, 170vw);
+  translate: -50% -46%;
+  color: var(--goldl);
+  opacity: 0.32;
+}
+.ghero__frame {
+  position: relative;
+  width: min(760px, 100%);
+  padding: 64px 40px;
+  border: 1px solid var(--goldl);
+  outline: 3px solid var(--gold);
+  outline-offset: 7px;
+  background: rgba(11, 20, 41, 0.72);
+}
+/* Corner diamonds on the double frame */
+.ghero__frame > i {
+  position: absolute;
+  width: 26px;
+  height: 26px;
+  rotate: 45deg;
+  border: 2px solid var(--goldl);
+  background: var(--navy);
+}
+.ghero__frame > i:nth-of-type(1) {
+  top: -18px;
+  left: -18px;
+}
+.ghero__frame > i:nth-of-type(2) {
+  top: -18px;
+  right: -18px;
+}
+.ghero__frame > i:nth-of-type(3) {
+  bottom: -18px;
+  left: -18px;
+}
+.ghero__frame > i:nth-of-type(4) {
+  bottom: -18px;
+  right: -18px;
+}
+.ghero h1 {
+  margin-top: 10px;
+  font-size: clamp(38px, 7vw, 78px);
+  line-height: 1.1;
+  font-weight: 700;
+  background: linear-gradient(#fff6dc, #e3c378 60%, #b98a36);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+.ghero .gfil,
+.gsec--navy .gfil {
+  color: var(--goldl);
+}
+.ghero__line {
+  margin-bottom: 26px;
+}
+.ghero__slot {
+  position: relative;
+  margin-top: 44px;
+  color: #c9d3ea;
+  font-size: 14px;
+}
+.gbtn {
+  display: inline-flex;
+  align-items: center;
+  min-height: 50px;
+  padding: 0 32px;
+  border: 1px solid var(--navy2);
+  outline: 1px solid var(--gold);
+  outline-offset: 3px;
+  background: linear-gradient(#f3dc9f, #cf9f45);
+  color: #20180a;
+  font-weight: 700;
+}
+.gbtn:hover {
+  background: linear-gradient(#fbe9b8, #dcae55);
+}
+.gbtn:focus-visible {
+  outline: 3px solid #2f6bd8;
+}
+.gnav {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  border-block: 3px double var(--gold);
+  background: linear-gradient(#fffaf0, var(--parch2));
+}
+.gnav a {
+  padding: 15px 26px;
+  font-weight: 700;
+  font-size: 16px;
+}
+.gnav a:hover {
+  background: var(--navy);
+  color: #fdf6e4;
+}
+.gsec {
+  padding: 84px max(24px, calc(50% - 540px));
+  text-align: center;
+  background: linear-gradient(var(--parch), #fffaf0 50%, var(--parch));
+}
+.gsec--navy {
+  background: linear-gradient(var(--navy), #1d3059 50%, var(--navy));
+  color: #fdf6e4;
+  border-block: 3px double var(--goldl);
+}
+.gsec h2 {
+  font-size: clamp(30px, 4vw, 44px);
+  line-height: 1.2;
+  font-weight: 700;
+}
+.gstory {
+  display: grid;
+  grid-template-columns: 1fr 1.25fr;
+  align-items: center;
+  gap: 56px;
+}
+.gstory__text {
+  max-width: 44ch;
+  margin: 0 auto;
+}
+.gframe {
+  display: grid;
+  place-items: center;
+  aspect-ratio: 16 / 10;
+  margin: 6px;
+  border: 1px solid var(--gold);
+  outline: 2px solid var(--gold);
+  outline-offset: 4px;
+  background: linear-gradient(150deg, #cbd6ea, #e9dfc6);
+  color: #3a3526;
+  font-size: 15px;
+}
+.gsec--navy .gframe {
+  border-color: var(--goldl);
+  outline-color: var(--goldl);
+  background: linear-gradient(150deg, #29406f, #16244a);
+  color: #dfe6f5;
+}
+.gchars {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 28px;
+  margin: 30px 0 0;
+  padding: 0;
+  list-style: none;
+}
+.gchars b,
+.gchars span {
+  display: block;
+}
+.gchars b {
+  margin-top: 16px;
+}
+.gchars span {
+  color: #c9d3ea;
+  font-size: 14px;
+}
+/* Church window arch */
+.gchar {
+  display: grid;
+  place-items: center;
+  aspect-ratio: 3 / 4.4;
+  margin: 6px;
+  border: 1px solid var(--goldl);
+  outline: 2px solid var(--gold);
+  outline-offset: 4px;
+  border-radius: 50% 50% 0 0 / 34% 34% 0 0;
+  background: radial-gradient(80% 60% at 50% 40%, #4a6cae, #1a2c55);
+}
+.gbattle {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 32px;
+  margin-top: 30px;
+}
+.gbattle h3 {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  margin-top: 20px;
+  font-size: 22px;
+}
+.gbattle p {
+  margin-top: 6px;
+}
+.ggal {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 20px;
+  margin-top: 30px;
+}
+.ggal > :first-child {
+  grid-column: span 2;
+  grid-row: span 2;
+  aspect-ratio: auto;
+}
+.gsec--news .gbtn {
+  margin-top: 26px;
+}
+@media (max-width: 900px) {
+  .ghero {
+    padding: 120px 32px 50px;
+  }
+  .ghero__frame {
+    padding: 44px 20px;
+  }
+  .gnav a {
+    padding: 12px 14px;
+    font-size: 15px;
+  }
+  .gsec {
+    padding-block: 60px;
+  }
+  .gstory,
+  .gbattle {
+    grid-template-columns: 1fr;
+    gap: 36px;
+  }
+  .gchars,
+  .ggal {
+    grid-template-columns: 1fr 1fr;
+  }
+  .ggal > :first-child {
+    aspect-ratio: 16 / 10;
+    grid-row: auto;
+  }
+}

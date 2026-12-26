@@ -4,7 +4,7 @@ import Intro from '../components/Intro.astro';
 import Wave from '../components/Wave.astro';
 import Icon from '../components/Icon.astro';
 import Placeholder from '../components/Placeholder.astro';
-import { KIT_URL, BETA_URL } from '../data/site';
+import { KIT_URL, BETA_URL, GAME_URL } from '../data/site';
 
 const posts = [
   { img: '/shots/map-sm.webp', tag: 'Devlog #1', phoneTag: 'Tools', title: 'Building the class editor', cat: 'Tools' },
@@ -43,7 +43,7 @@ const posts = [
         <h2 class="panel__title">Untitled game</h2>
         <p class="panel__sub">Name to be announced</p>
         <div class="panel__btns">
-          <a class="btn btn--outline" href="/games/">Read more</a>
+          <a class="btn btn--outline" href={GAME_URL}>Read more</a>
           <a class="btn btn--white" href="#devlog">Follow</a>
         </div>
       </div>
@@ -95,7 +95,7 @@ const posts = [
             <h3 class="fcard__title">Untitled game</h3>
             <p class="fcard__sub">New game · Details to come</p>
             <div class="fcard__btns">
-              <a class="btn btn--outline btn--sm" href="/games/">Read more</a>
+              <a class="btn btn--outline btn--sm" href={GAME_URL}>Read more</a>
               <a class="btn btn--white btn--sm" href="#devlog">Follow</a>
             </div>
           </div>
