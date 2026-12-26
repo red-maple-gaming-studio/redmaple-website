@@ -1,0 +1,71 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import Icon from '../components/Icon.astro';
+import Dots from '../components/Dots.astro';
+import Placeholder from '../components/Placeholder.astro';
+import { KIT_URL, DISCORD_URL } from '../data/site';
+
+const values = [
+  { icon: 'quest', title: 'Plans that matter', text: 'Every choice on the map should change the outcome.' },
+  { icon: 'gem', title: 'Readable art', text: 'Clear pixel art, so you can read a big battle at a glance.', dark: true },
+  { icon: 'key', title: 'Tools for everyone', text: 'The same tools we use, made simple enough for you.' },
+];
+---
+
+<Base title="The studio · Red Maple Gaming Studio" description="Red Maple Gaming Studio is a small independent team making tactics games and the tools to build them." current="/studio/">
+  <PageHero title="The studio" text="Red Maple Gaming Studio is a small independent team making tactics games and the tools to build them." />
+  <section class="section studio">
+    <div class="wrap who">
+      <div>
+        <h2 class="h-xl">Who we are</h2>
+        <p class="lead">We love games where a good plan wins. We are building the Creation Editor kit so anyone can make a tactics RPG, and we are using it to make a new game of our own. We will share more about that game soon.</p>
+      </div>
+      <div class="who__art" aria-hidden="true">
+        <Dots class="who__dots" cols={7} rows={5} seed={13} />
+        <img src="/shots/class-sm.webp" alt="" loading="lazy" />
+        <Placeholder class="who__ph" />
+      </div>
+    </div>
+    <div class="wrap">
+      <h2 class="h-xl">What we care about</h2>
+      <div class="cards3">
+        {
+          values.map((v) => (
+            <article class={`value${v.dark ? ' value--dark' : ''}`}>
+              <Icon name={v.icon} size={48} />
+              <h3>{v.title}</h3>
+              <p>{v.text}</p>
+            </article>
+          ))
+        }
+      </div>
+      <h2 class="h-xl">What we are making</h2>
+      <div class="making">
+        <article class="mrow">
+          <img src="/shots/class-sm.webp" alt="" loading="lazy" />
+          <div><h3>Creation Editor</h3><p>Creator toolkit · In development</p></div>
+          <a class="btn btn--wine btn--sm" href={KIT_URL}>See the kit</a>
+        </article>
+        <article class="mrow">
+          <Placeholder class="mrow__ph" />
+          <div><h3>Untitled game</h3><p>New game · Name to be announced</p></div>
+          <a class="btn btn--wine btn--sm" href="/#devlog">Follow</a>
+        </article>
+      </div>
+      <h2 class="h-xl">The team</h2>
+      <div class="team">
+        {[1, 2, 3, 4].map(() => (
+          <div class="member"><span class="member__photo" aria-hidden="true"></span><strong>Team member</strong><span>Role to come</span></div>
+        ))}
+      </div>
+      <div class="cta" id="contact">
+        <div>
+          <h2 class="cta__big">Say hello</h2>
+          <p>Press, partners, artists and players are all welcome.<br />Email address to come.</p>
+        </div>
+        <a class="btn btn--red btn--lg" href={DISCORD_URL}>Join our Discord</a>
+      </div>
+    </div>
+  </section>
+</Base>

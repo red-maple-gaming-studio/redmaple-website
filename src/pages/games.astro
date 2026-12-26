@@ -1,0 +1,59 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import Placeholder from '../components/Placeholder.astro';
+import Dots from '../components/Dots.astro';
+import { KIT_URL } from '../data/site';
+---
+
+<Base title="Our games · Red Maple Gaming Studio" description="Every Red Maple project in one place: the Creation Editor kit and a new game in development." current="/games/">
+  <PageHero title="Our games" text="Every Red Maple project in one place, from squad battles to the tools behind them." />
+  <section class="section games">
+    <div class="wrap">
+      <div class="filters" data-filter="#games-grid">
+        <div class="pills">
+          <button type="button" class="fpill" data-tag="all" aria-pressed="true">All</button>
+          <button type="button" class="fpill" data-tag="games" aria-pressed="false">Games</button>
+          <button type="button" class="fpill" data-tag="tools" aria-pressed="false">Tools</button>
+          <button type="button" class="fpill" data-tag="dev" aria-pressed="false">In development</button>
+        </div>
+        <button type="button" class="platform" aria-haspopup="listbox" aria-expanded="false">Platform: All <span aria-hidden="true">▾</span></button>
+      </div>
+      <div class="ggrid" id="games-grid">
+        <article class="gcard" data-tags="tools dev">
+          <img class="gcard__bg" src="/shots/class-sm.webp" alt="" loading="lazy" />
+          <div class="gcard__text">
+            <span class="pill pill--amber pill--sm">In development</span>
+            <h2 class="gcard__title">Creation Editor</h2>
+            <p class="gcard__sub">Creator toolkit<br />Classes · Maps · Battles</p>
+            <span class="squares" aria-hidden="true"><i></i><i></i></span>
+            <div class="gcard__btns">
+              <a class="btn btn--outline btn--sm" href={KIT_URL}>Learn more</a>
+              <a class="btn btn--white btn--sm" href={KIT_URL}>Join beta</a>
+            </div>
+          </div>
+        </article>
+        <article class="gcard" data-tags="games dev">
+          <Placeholder class="gcard__ph" />
+          <div class="gcard__text">
+            <span class="pill pill--amber pill--sm">In development</span>
+            <h2 class="gcard__title">Untitled game</h2>
+            <p class="gcard__sub">New game<br />Name to be announced</p>
+            <span class="squares" aria-hidden="true"><i></i><i></i></span>
+            <div class="gcard__btns">
+              <a class="btn btn--outline btn--sm" href="/devlog/">Read more</a>
+              <a class="btn btn--white btn--sm" href="/#devlog">Follow</a>
+            </div>
+          </div>
+        </article>
+        <article class="gcard gcard--more" data-tags="games tools dev">
+          <span class="gcard__plus" aria-hidden="true"></span>
+          <h2 class="gcard__more-title">More to come</h2>
+          <p>Sign up to the devlog to hear first.</p>
+          <a class="btn btn--red btn--sm" href="/#devlog">Sign up</a>
+        </article>
+      </div>
+      <Dots class="games__dots" cols={14} rows={4} color="#E8D6D9" seed={17} />
+    </div>
+  </section>
+</Base>

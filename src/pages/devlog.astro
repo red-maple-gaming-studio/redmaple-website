@@ -1,0 +1,70 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import Placeholder from '../components/Placeholder.astro';
+
+const posts = [
+  { img: '/shots/class-sm.webp', tag: 'Tools', tags: 'tools', title: 'Building the class editor', text: 'What a class needs, and how the editor keeps it simple.' },
+  { img: '/shots/home-sm.webp', tag: 'Studio news', tags: 'news', title: 'Hello from Red Maple', text: 'Who we are and what we are making.' },
+  { img: '', tag: 'New game', tags: 'news design', title: 'Something new is coming', text: 'A first hint at our next game. No name yet.' },
+  { img: '/shots/map-sm.webp', tag: 'Tools', tags: 'tools', title: 'Maps you can paint', text: 'A first look at the map editor.' },
+  { img: '/shots/class-sm.webp', tag: 'Tools', tags: 'tools', title: 'Battles you can test', text: 'Try a battle right inside the editor.' },
+  { img: '', tag: 'Studio news', tags: 'news design', title: 'How we plan a game', text: 'Our process from first idea to first playtest.' },
+];
+---
+
+<Base title="Devlog · Red Maple Gaming Studio" description="Notes from the studio: how we design, build and test our games and tools." current="/devlog/">
+  <PageHero title="Devlog" text="Notes from the studio: how we design, build and test our games and tools." />
+  <section class="section devlog">
+    <div class="wrap">
+      <div class="filters" data-filter="#posts">
+        <div class="pills">
+          <button type="button" class="fpill" data-tag="all" aria-pressed="true">All</button>
+          <button type="button" class="fpill" data-tag="design" aria-pressed="false">Design</button>
+          <button type="button" class="fpill" data-tag="tools" aria-pressed="false">Tools</button>
+          <button type="button" class="fpill" data-tag="art" aria-pressed="false">Art</button>
+          <button type="button" class="fpill" data-tag="news" aria-pressed="false">Studio news</button>
+        </div>
+      </div>
+      <article class="dfeat">
+        <img src="/shots/class.webp" alt="" />
+        <div class="dfeat__text">
+          <span class="pill pill--amber pill--sm">Latest · Tools</span>
+          <h2>Building the Creation Editor</h2>
+          <p>What the kit does today, what comes next, and how to join the beta.</p>
+        </div>
+        <span class="btn btn--white btn--lg dfeat__btn" aria-disabled="true">Read post</span>
+      </article>
+      <div class="pgrid" id="posts">
+        {
+          posts.map((p) => (
+            <article class="pcard" data-tags={p.tags}>
+              {p.img ? <img src={p.img} alt="" loading="lazy" /> : <Placeholder class="pcard__ph" label="Picture to come" />}
+              <div class="pcard__text">
+                <span class="tag">{p.tag}</span>
+                <h3>{p.title}</h3>
+                <p>{p.text}</p>
+              </div>
+            </article>
+          ))
+        }
+      </div>
+      <nav class="pager" aria-label="Pages">
+        <span class="is-current" aria-current="page">1</span>
+        <span aria-disabled="true">2</span>
+        <span aria-disabled="true">3</span>
+        <span aria-disabled="true" aria-label="Next page">→</span>
+      </nav>
+      <form class="strip" onsubmit="return false">
+        <div>
+          <h2>Get the devlog in your inbox</h2>
+          <p>New posts, playtest invites and studio news.</p>
+        </div>
+        <div class="strip__form">
+          <input type="email" placeholder="Email" aria-label="Email" autocomplete="email" />
+          <button class="btn btn--red" type="submit">Sign up</button>
+        </div>
+      </form>
+    </div>
+  </section>
+</Base>

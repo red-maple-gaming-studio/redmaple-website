@@ -1,0 +1,24 @@
+---
+// A loose grid of small rounded squares, as on the Figma bands. Same pattern on every build.
+interface Props {
+  cols: number;
+  rows: number;
+  color?: string;
+  size?: number;
+  gap?: number;
+  seed?: number;
+  fill?: number; // share of cells that get a dot
+  class?: string;
+}
+const { cols, rows, color = '#FFC83D', size = 10, gap = 24, seed = 7, fill = 0.62, class: cls = '' } = Astro.props;
+let s = seed;
+const rand = () => ((s = (s * 9301 + 49297) % 233280) / 233280);
+const cells: { x: number; y: number }[] = [];
+for (let r = 0; r < rows; r++) for (let c = 0; c < cols; c++) if (rand() < fill) cells.push({ x: c * gap, y: r * gap });
+const w = (cols - 1) * gap + size;
+const h = (rows - 1) * gap + size;
+---
+
+<svg class={`dots ${cls}`} width={w} height={h} viewBox={`0 0 ${w} ${h}`} aria-hidden="true">
+  {cells.map((d) => <rect x={d.x} y={d.y} width={size} height={size} rx={size * 0.225} fill={color} />)}
+</svg>

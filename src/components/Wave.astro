@@ -1,0 +1,12 @@
+---
+// The wave edge under a dark band: the band dips lower in the middle.
+interface Props {
+  fill?: string;
+  class?: string;
+}
+const { fill = '#FFFFFF', class: cls = '' } = Astro.props;
+---
+
+<svg class={`wave ${cls}`} viewBox="0 0 1440 62" preserveAspectRatio="none" aria-hidden="true">
+  <path d={`M0 0C300 0 470 62 720 62C970 62 1140 0 1440 0V62H0Z`} fill={fill}></path>
+</svg>

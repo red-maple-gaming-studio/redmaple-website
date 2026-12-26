@@ -1,49 +1,60 @@
 ---
+import '@fontsource/poppins/400.css';
+import '@fontsource/poppins/500.css';
+import '@fontsource/poppins/600.css';
+import '@fontsource/poppins/700.css';
+import '@fontsource/poppins/900.css';
+import '../styles/site.css';
+import Header from '../components/Header.astro';
+import Menu from '../components/Menu.astro';
+import SocialsBand from '../components/SocialsBand.astro';
+import Footer from '../components/Footer.astro';
+
 interface Props {
   title: string;
-  description?: string;
+  description: string;
+  current?: string;
+  home?: boolean;
 }
-const { title, description = 'Red Maple Gaming Studio makes tools and games for turn-based RPGs.' } = Astro.props;
+const { title, description, current = '', home = false } = Astro.props;
 ---
 
 <!doctype html>
-<html lang="en">
+<html lang="en" class={home ? 'is-home' : ''}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="canonical" href={new URL(Astro.url.pathname, Astro.site)} />
     <meta name="description" content={description} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:image" content={new URL('/shots/class.webp', Astro.site)} />
+    <meta name="theme-color" content="#3A0E1C" />
     <title>{title}</title>
+    {
+      home && (
+        <script is:inline>
+          // Studio intro on the home page: decided before first paint, never with reduced motion.
+          try {
+            if (!matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.classList.add('intro-on');
+          } catch (e) {}
+        </script>
+      )
+    }
   </head>
   <body>
-    <slot />
+    <a class="skip-link" href="#main">Skip to content</a>
+    <Header current={current} />
+    <Menu current={current} />
+    <slot name="intro" />
+    <main id="main">
+      <slot />
+    </main>
+    <SocialsBand class={home ? 'socials--home' : ''} />
+    <Footer />
+    <script>
+      import '../scripts/menu';
+    </script>
   </body>
 </html>
-
-<style is:global>
-  :root {
-    color-scheme: dark;
-    --bg: #0b0708;
-    --text: #fff5ea;
-    --muted: #b9aca3;
-    --red: #f4263b;
-  }
-  * {
-    box-sizing: border-box;
-  }
-  html,
-  body {
-    margin: 0;
-    min-height: 100%;
-  }
-  body {
-    background: radial-gradient(ellipse at 50% 30%, #1f0f12 0%, var(--bg) 70%);
-    color: var(--text);
-    font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
-    line-height: 1.6;
-  }
-  a {
-    color: var(--red);
-  }
-</style>

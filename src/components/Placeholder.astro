@@ -1,0 +1,14 @@
+---
+// Empty picture frame for art that does not exist yet.
+interface Props {
+  label?: string;
+  tone?: 'dark' | 'light';
+  class?: string;
+}
+const { label, tone = 'dark', class: cls = '' } = Astro.props;
+---
+
+<div class={`ph ph--${tone} ${cls}`}>
+  <svg class="ph__icon" viewBox="0 0 56 26" aria-hidden="true"><path d="M0 26L17 4L28 17L36 7L56 26Z"></path></svg>
+  {label && <span class="ph__label">{label}</span>}
+</div>

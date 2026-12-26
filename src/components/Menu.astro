@@ -1,0 +1,35 @@
+---
+import Icon from './Icon.astro';
+import { NAV, UTIL, SOCIALS, DISCORD_URL } from '../data/site';
+interface Props {
+  current?: string;
+}
+const { current = '' } = Astro.props;
+---
+
+<div class="menu" id="menu" hidden data-menu>
+  <div class="menu__bar">
+    <a href="/" aria-label="Red Maple Gaming Studio, home"><img src="/logo/red-maple-logo-on-dark.svg" width="87" height="40" alt="Red Maple" /></a>
+    <button class="menu__close" type="button" aria-label="Close menu" data-menu-close>
+      <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M2 2L18 18M18 2L2 18"></path></svg>
+    </button>
+  </div>
+  <form class="menu__search" role="search" onsubmit="return false">
+    <input type="search" placeholder="Search" aria-label="Search" />
+  </form>
+  <nav class="menu__nav" aria-label="Main">
+    {NAV.map((n) => (
+      <a href={n.href} class={current === n.href ? 'is-current' : ''}>
+        <Icon name={n.icon} size={30} />
+        <span>{n.label}</span>
+      </a>
+    ))}
+  </nav>
+  <nav class="menu__util" aria-label="Studio">
+    {UTIL.filter((l) => l.label !== 'Discord').map((l) => <a href={l.href}>{l.label}</a>)}
+  </nav>
+  <a class="btn btn--red menu__discord" href={DISCORD_URL}>Join our Discord</a>
+  <div class="menu__socials">
+    {SOCIALS.map((s) => <a href={s.href} aria-label={s.name}>{s.key}</a>)}
+  </div>
+</div>

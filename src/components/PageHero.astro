@@ -1,0 +1,19 @@
+---
+// Wine page header with a wave edge, used by every inner page.
+import Dots from './Dots.astro';
+import Wave from './Wave.astro';
+interface Props {
+  title: string;
+  text: string;
+}
+const { title, text } = Astro.props;
+---
+
+<section class="phero">
+  <div class="wrap phero__inner">
+    <h1 class="phero__title">{title}</h1>
+    <p class="phero__text">{text}</p>
+  </div>
+  <Dots class="phero__dots" cols={8} rows={6} seed={5} />
+  <Wave />
+</section>

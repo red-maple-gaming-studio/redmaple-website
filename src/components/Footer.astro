@@ -1,0 +1,23 @@
+---
+import { FOOTER_LINKS, SOCIALS } from '../data/site';
+---
+
+<footer class="footer">
+  <div class="wrap">
+    <a href="/" class="footer__logo" aria-label="Red Maple Gaming Studio, home">
+      <img src="/logo/red-maple-logo-on-dark.svg" width="127" height="58" alt="Red Maple" loading="lazy" />
+    </a>
+    <div class="footer__row">
+      <nav class="footer__links" aria-label="Footer">
+        {FOOTER_LINKS.map((l) => <a href={l.href}>{l.label}</a>)}
+      </nav>
+      <div class="footer__socials">
+        {SOCIALS.map((s) => <a href={s.href} aria-label={s.name}>{s.key}</a>)}
+      </div>
+    </div>
+    <div class="footer__bottom">
+      <span class="footer__by">Website by Red Maple Gaming Studio</span>
+      <span>© Red Maple Gaming Studio</span>
+    </div>
+  </div>
+</footer>

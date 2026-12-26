@@ -1,43 +1,201 @@
 ---
 import Base from '../layouts/Base.astro';
+import Intro from '../components/Intro.astro';
+import Dots from '../components/Dots.astro';
+import Wave from '../components/Wave.astro';
+import Icon from '../components/Icon.astro';
+import Placeholder from '../components/Placeholder.astro';
+import { KIT_URL } from '../data/site';
+
+const posts = [
+  { img: '/shots/map-sm.webp', tag: 'Devlog #1', phoneTag: 'Tools', title: 'Building the class editor', cat: 'Tools' },
+  { img: '/shots/class-sm.webp', tag: 'Devlog #2', phoneTag: 'Tools', title: 'Maps you can paint', cat: 'Tools' },
+  { img: '/shots/home-sm.webp', tag: 'Studio', phoneTag: 'Studio', title: 'Hello from Red Maple', cat: 'Studio news' },
+];
 ---
 
-<Base title="Red Maple Gaming Studio">
-  <main>
-    <img src="/red-maple-emblem.svg" alt="" width="96" height="130" />
-    <h1>Red Maple Gaming Studio</h1>
-    <p class="lead">Tools and games for turn-based RPGs.</p>
-    <p class="soon">Our new website is on its way.</p>
-  </main>
-</Base>
+<Base
+  title="Red Maple Gaming Studio"
+  description="Red Maple is a small independent studio making tactics games and the tools to build them: the Creation Editor kit and a new game we will announce soon."
+  home
+>
+  <Intro slot="intro" />
 
-<style>
-  main {
-    min-height: 100vh;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    gap: 8px;
-    padding: 48px 24px;
-    text-align: center;
-  }
-  img {
-    height: 130px;
-    width: auto;
-    margin-bottom: 16px;
-  }
-  h1 {
-    margin: 0;
-    font-size: clamp(2rem, 6vw, 3.5rem);
-    letter-spacing: 0.02em;
-  }
-  .lead {
-    margin: 0;
-    font-size: 1.25rem;
-  }
-  .soon {
-    margin: 16px 0 0;
-    color: var(--muted);
-  }
-</style>
+  <!-- Two project panels with the top bar floating over them -->
+  <section class="panels" aria-label="Our projects">
+    <article class="panel panel--kit">
+      <img class="panel__bg" src="/shots/class.webp" width="1440" height="900" alt="" />
+      <div class="panel__text">
+        <span class="pill pill--white">In development</span>
+        <p class="panel__eyebrow">Creator toolkit</p>
+        <h2 class="panel__title">Creation Editor</h2>
+        <p class="panel__sub">Build your own tactics RPG: classes, maps and battles</p>
+        <div class="panel__btns">
+          <a class="btn btn--outline" href={KIT_URL}>Learn more</a>
+          <a class="btn btn--white" href={KIT_URL}>Join beta</a>
+        </div>
+      </div>
+    </article>
+    <article class="panel panel--game">
+      <Placeholder class="panel__ph" label="Key art to come" />
+      <div class="panel__text">
+        <span class="pill pill--red">In development</span>
+        <p class="panel__eyebrow">New game</p>
+        <h2 class="panel__title">Untitled game</h2>
+        <p class="panel__sub">Name to be announced</p>
+        <div class="panel__btns">
+          <a class="btn btn--outline" href="/games/">Read more</a>
+          <a class="btn btn--white" href="#devlog">Follow</a>
+        </div>
+      </div>
+    </article>
+  </section>
+
+  <!-- Studio line with a picture collage -->
+  <section class="band band--wine studio-line">
+    <div class="wrap studio-line__inner">
+      <div class="studio-line__text">
+        <h1 class="studio-line__title">
+          <span class="hide-phone">We make tactics games<br />and the tools<br />to build them.</span>
+          <span class="show-phone">We make tactics games and the tools to build them.</span>
+          <span class="amber">Made by Red Maple.</span>
+        </h1>
+        <p class="studio-line__lead">A small independent studio. Right now: the Creation Editor kit and a new game we will announce soon.</p>
+        <a class="btn btn--white btn--lg" href="/studio/">About the studio</a>
+      </div>
+      <div class="collage" aria-hidden="true">
+        <Dots class="collage__dots" cols={12} rows={8} color="#FFFFFF" seed={3} fill={0.45} />
+        <img class="collage__a" src="/shots/class-sm.webp" alt="" loading="lazy" />
+        <img class="collage__b" src="/shots/home-sm.webp" alt="" loading="lazy" />
+        <img class="collage__c" src="/shots/map-sm.webp" alt="" loading="lazy" />
+      </div>
+    </div>
+    <Wave />
+  </section>
+
+  <!-- Featured projects -->
+  <section class="section featured">
+    <div class="wrap">
+      <h2 class="h-xl h-xxl">Featured projects</h2>
+      <div class="fcards">
+        <article class="fcard">
+          <img class="fcard__bg" src="/shots/class-sm.webp" alt="" loading="lazy" />
+          <div class="fcard__text">
+            <span class="pill pill--amber pill--sm">Soon</span>
+            <h3 class="fcard__title">Creation Editor</h3>
+            <p class="fcard__sub"><span class="hide-phone">Toolkit · Classes, maps and battles</span><span class="show-phone">Toolkit · In development</span></p>
+            <span class="squares hide-phone" aria-hidden="true"><i></i><i></i></span>
+            <div class="fcard__btns">
+              <a class="btn btn--outline btn--sm" href={KIT_URL}>Learn more</a>
+              <a class="btn btn--white btn--sm" href={KIT_URL}>Join beta</a>
+            </div>
+          </div>
+        </article>
+        <article class="fcard fcard--empty">
+          <Placeholder class="fcard__ph" label="Screenshot to come" />
+          <div class="fcard__text">
+            <span class="pill pill--amber pill--sm">New</span>
+            <h3 class="fcard__title">Untitled game</h3>
+            <p class="fcard__sub">New game · Details to come</p>
+            <span class="squares hide-phone" aria-hidden="true"><i></i><i></i></span>
+            <div class="fcard__btns">
+              <a class="btn btn--outline btn--sm" href="/games/">Read more</a>
+              <a class="btn btn--white btn--sm" href="#devlog">Follow</a>
+            </div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Devlog sign-up -->
+  <section class="section signup hide-phone" id="devlog">
+    <div class="wrap signup__inner">
+      <form class="signup__form" onsubmit="return false">
+        <h2 class="h-lg">Get the devlog</h2>
+        <p class="signup__lead">Hear first when we show a new project, open a playtest or post a devlog.</p>
+        <label class="field"><span>Name:*</span><input type="text" name="name" placeholder="Name" autocomplete="name" required /></label>
+        <label class="field"><span>Email:*</span><input type="email" name="email" placeholder="Email" autocomplete="email" required /></label>
+        <fieldset class="checks">
+          <legend>I would like to receive:*</legend>
+          <label><input type="checkbox" name="news" /> Devlog posts and studio news</label>
+          <label><input type="checkbox" name="playtest" /> Playtest invites</label>
+        </fieldset>
+        <button class="btn btn--red signup__btn" type="submit">Sign up</button>
+      </form>
+      <div class="signup__art">
+        <Dots class="signup__dots" cols={3} rows={7} seed={9} />
+        <img src="/shots/battle-sm.webp" alt="" loading="lazy" />
+      </div>
+    </div>
+  </section>
+
+  <!-- Latest devlog -->
+  <section class="band band--wine latest">
+    <div class="wrap">
+      <div class="latest__head">
+        <Icon name="scroll" size={84} class="latest__icon hide-phone" />
+        <h2 class="h-xl h-xxl latest__title">Latest devlog</h2>
+        <div class="latest__arrows hide-phone">
+          <button type="button" aria-label="Previous posts" data-scroll="#latest-row" data-dir="-1">←</button>
+          <button type="button" aria-label="Next posts" data-scroll="#latest-row" data-dir="1">→</button>
+        </div>
+      </div>
+      <Dots class="latest__dots hide-phone" cols={12} rows={3} seed={21} />
+      <div class="latest__row" id="latest-row">
+        {
+          posts.map((p) => (
+            <article class="lcard">
+              <img src={p.img} alt="" loading="lazy" />
+              <div class="lcard__text">
+                <span class="pill pill--amber pill--sm"><span class="hide-phone">{p.tag}</span><span class="show-phone">{p.phoneTag}</span></span>
+                <h3>{p.title}</h3>
+                <p>{p.cat}</p>
+              </div>
+            </article>
+          ))
+        }
+      </div>
+      <p class="latest__swipe show-phone">Swipe for more →</p>
+      <Dots class="latest__reddots hide-phone" cols={11} rows={2} color="#F4263B" fill={1} />
+      <div class="latest__more hide-phone"><a class="btn btn--white btn--lg" href="/devlog/">See all posts</a></div>
+    </div>
+    <Wave class="hide-phone" />
+  </section>
+
+  <!-- Work with Red Maple -->
+  <section class="work hide-phone">
+    <div class="wrap work__inner">
+      <div class="work__text">
+        <h2 class="h-md">Work with Red Maple</h2>
+        <p>We are a small team that loves tactics games, pixel art and good tools. We are always happy to hear from artists, writers, testers and other studios who want to work with us.</p>
+        <p>Sound like you? Say hello.</p>
+        <a class="btn btn--red" href="/studio/#contact">Get in touch</a>
+      </div>
+      <img class="work__art" src="/shots/battle-sm.webp" alt="" loading="lazy" />
+    </div>
+    <div class="work__blush" aria-hidden="true"></div>
+  </section>
+
+  <!-- Our games, Tools for creators -->
+  <section class="duo hide-phone">
+    <div class="wrap duo__inner">
+      <article class="duo__card">
+        <div class="duo__text">
+          <h3>Our games</h3>
+          <p>See the Creation Editor kit and the new game we are making, all in one place.</p>
+          <a class="btn btn--wine btn--xs" href="/games/">Explore games</a>
+        </div>
+        <div class="duo__art"><Icon name="squad" size={120} /></div>
+      </article>
+      <article class="duo__card">
+        <div class="duo__text">
+          <h3>Tools for creators</h3>
+          <p>The Creation Editor kit lets you build your own classes, maps and battles.</p>
+          <a class="btn btn--wine btn--xs" href="/tools/">See the toolkit</a>
+        </div>
+        <div class="duo__art"><Icon name="settings" size={120} /></div>
+      </article>
+    </div>
+  </section>
+</Base>

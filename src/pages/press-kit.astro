@@ -1,0 +1,65 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import Placeholder from '../components/Placeholder.astro';
+
+const facts = [
+  ['Studio', 'Red Maple Gaming Studio'],
+  ['Based in', 'Open'],
+  ['Founded', 'Open'],
+  ['Projects', 'Creation Editor (in development)<br>Untitled game (in development)'],
+  ['Website', 'Open'],
+  ['Press contact', 'Open'],
+];
+const logos = [
+  { name: 'On dark', file: 'red-maple-logo-on-dark', tone: 'dark' },
+  { name: 'On light', file: 'red-maple-logo-on-light', tone: 'light' },
+  { name: 'Mark only', file: 'red-maple-mark-on-light', tone: 'blush' },
+];
+const shots = ['class', 'home', 'map', 'battle'];
+---
+
+<Base title="Press kit · Red Maple Gaming Studio" description="Logos, screenshots and facts for press and creators. Free to use when you write about us." current="/press-kit/">
+  <PageHero title="Press kit" text="Logos, screenshots and facts for press and creators. Free to use when you write about us." />
+  <section class="section press">
+    <div class="wrap facts">
+      <div>
+        <h2 class="h-xl">Fact sheet</h2>
+        <dl class="facts__list">
+          {facts.map(([k, v]) => (<div><dt>{k}</dt><dd set:html={v} /></div>))}
+        </dl>
+      </div>
+      <aside class="dlcard">
+        <h3>Everything in one file</h3>
+        <p>Logos, screenshots and the fact sheet.</p>
+        <a class="btn btn--white btn--sm" href="/press/red-maple-press-kit.zip" download>Download all (ZIP)</a>
+      </aside>
+    </div>
+    <div class="wrap">
+      <h2 class="h-xl">Logos</h2>
+      <div class="cards3">
+        {
+          logos.map((l) => (
+            <article class={`logo-card logo-card--${l.tone}`}>
+              <img src={`/logo/${l.file}.svg`} alt={`Red Maple logo, ${l.name.toLowerCase()}`} loading="lazy" />
+              <h3>{l.name}</h3>
+              <span class="logo-card__dl">
+                <a href={`/press/${l.file}.png`} download>PNG</a> · <a href={`/logo/${l.file}.svg`} download>SVG</a>
+              </span>
+            </article>
+          ))
+        }
+      </div>
+      <h2 class="h-xl">Screenshots</h2>
+      <h3 class="h-sub">Creation Editor</h3>
+      <div class="shots">
+        {shots.map((s) => (<a href={`/shots/${s}.webp`}><img src={`/shots/${s}-sm.webp`} alt="Creation Editor screenshot" loading="lazy" /></a>))}
+      </div>
+      <h3 class="h-sub">Untitled game</h3>
+      <div class="shots">
+        {[1, 2, 3, 4].map(() => <Placeholder tone="light" />)}
+      </div>
+      <a class="btn btn--red shots-dl" href="/press/red-maple-screenshots.zip" download>Download screenshots</a>
+    </div>
+  </section>
+</Base>

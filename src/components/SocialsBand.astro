@@ -1,0 +1,17 @@
+---
+import Dots from './Dots.astro';
+import { SOCIALS } from '../data/site';
+interface Props {
+  class?: string;
+}
+const { class: cls = '' } = Astro.props;
+---
+
+<section class={`socials ${cls}`}>
+  <img class="socials__art" src="/shots/battle-sm.webp" width="180" height="180" alt="" loading="lazy" />
+  <Dots class="socials__dots" cols={4} rows={8} gap={22} seed={11} />
+  <h2 class="socials__title">Follow us on socials</h2>
+  <div class="socials__row">
+    {SOCIALS.map((s) => <a class="socials__btn" href={s.href} aria-label={s.name}>{s.key}</a>)}
+  </div>
+</section>

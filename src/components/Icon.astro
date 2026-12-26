@@ -1,0 +1,11 @@
+---
+// One icon from the Classes file (Original set); each SVG has its own dark tile.
+interface Props {
+  name: string;
+  size?: number;
+  class?: string;
+}
+const { name, size = 24, class: cls = '' } = Astro.props;
+---
+
+<img class={`icon ${cls}`} src={`/icons/${name}.svg`} width={size} height={size} alt="" loading="lazy" />
