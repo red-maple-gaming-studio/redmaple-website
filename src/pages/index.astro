@@ -1,7 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
 import Intro from '../components/Intro.astro';
-import Dots from '../components/Dots.astro';
 import Wave from '../components/Wave.astro';
 import Icon from '../components/Icon.astro';
 import Placeholder from '../components/Placeholder.astro';
@@ -64,7 +63,6 @@ const posts = [
         <a class="btn btn--white btn--lg" href="/studio/">About the studio</a>
       </div>
       <div class="collage" aria-hidden="true">
-        <Dots class="collage__dots" cols={12} rows={8} color="#FFFFFF" seed={3} fill={0.45} />
         <img class="collage__a" src="/shots/class-sm.webp" alt="" loading="lazy" />
         <img class="collage__b" src="/shots/home-sm.webp" alt="" loading="lazy" />
         <img class="collage__c" src="/shots/map-sm.webp" alt="" loading="lazy" />
@@ -84,7 +82,6 @@ const posts = [
             <span class="pill pill--amber pill--sm">Soon</span>
             <h3 class="fcard__title">Creation Editor</h3>
             <p class="fcard__sub"><span class="hide-phone">Toolkit · Classes, maps and battles</span><span class="show-phone">Toolkit · In development</span></p>
-            <span class="squares hide-phone" aria-hidden="true"><i></i><i></i></span>
             <div class="fcard__btns">
               <a class="btn btn--outline btn--sm" href={KIT_URL}>Learn more</a>
               <a class="btn btn--white btn--sm" href={KIT_URL}>Join beta</a>
@@ -97,7 +94,6 @@ const posts = [
             <span class="pill pill--amber pill--sm">New</span>
             <h3 class="fcard__title">Untitled game</h3>
             <p class="fcard__sub">New game · Details to come</p>
-            <span class="squares hide-phone" aria-hidden="true"><i></i><i></i></span>
             <div class="fcard__btns">
               <a class="btn btn--outline btn--sm" href="/games/">Read more</a>
               <a class="btn btn--white btn--sm" href="#devlog">Follow</a>
@@ -124,7 +120,6 @@ const posts = [
         <button class="btn btn--red signup__btn" type="submit">Sign up</button>
       </form>
       <div class="signup__art">
-        <Dots class="signup__dots" cols={3} rows={7} seed={9} />
         <img src="/shots/battle-sm.webp" alt="" loading="lazy" />
       </div>
     </div>
@@ -141,7 +136,6 @@ const posts = [
           <button type="button" aria-label="Next posts" data-scroll="#latest-row" data-dir="1">→</button>
         </div>
       </div>
-      <Dots class="latest__dots hide-phone" cols={12} rows={3} seed={21} />
       <div class="latest__row" id="latest-row">
         {
           posts.map((p) => (
@@ -157,7 +151,6 @@ const posts = [
         }
       </div>
       <p class="latest__swipe show-phone">Swipe for more →</p>
-      <Dots class="latest__reddots hide-phone" cols={11} rows={2} color="#F4263B" fill={1} />
       <div class="latest__more hide-phone"><a class="btn btn--white btn--lg" href="/devlog/">See all posts</a></div>
     </div>
     <Wave class="hide-phone" />

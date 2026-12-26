@@ -21,7 +21,7 @@ const { current = '' } = Astro.props;
   <nav class="menu__nav" aria-label="Main">
     {NAV.map((n) => (
       <a href={n.href} class={current === n.href ? 'is-current' : ''}>
-        <Icon name={n.icon} size={30} />
+        <Icon name={n.icon} size={46} />
         <span>{n.label}</span>
       </a>
     ))}

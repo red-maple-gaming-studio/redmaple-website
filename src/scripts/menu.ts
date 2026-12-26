@@ -17,6 +17,22 @@ document.addEventListener('keydown', (e) => {
 });
 menu?.querySelectorAll('a').forEach((a) => a.addEventListener('click', () => setOpen(false)));
 
+// Slim header: once the full bar has scrolled away, a one-row bar stays at the top.
+const siteHeader = document.querySelector<HTMLElement>('[data-header]');
+if (siteHeader && !siteHeader.hasAttribute('data-header-static')) {
+  const SHOW_AT = 140; // just past the full bar
+  let slim = false;
+  const update = () => {
+    const next = window.scrollY > SHOW_AT;
+    if (next === slim) return;
+    slim = next;
+    siteHeader.classList.toggle('is-slim', slim);
+    siteHeader.classList.toggle('is-in', slim);
+  };
+  window.addEventListener('scroll', update, { passive: true });
+  update();
+}
+
 // Filter pills (Games, Devlog): show cards whose data-tags contain the picked tag.
 document.querySelectorAll<HTMLElement>('[data-filter]').forEach((bar) => {
   const target = document.querySelector<HTMLElement>(bar.dataset.filter!);

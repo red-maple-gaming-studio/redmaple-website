@@ -172,16 +172,6 @@ input {
   padding: 0 10px;
   font-size: 12px;
 }
-.squares {
-  display: flex;
-  gap: 10px;
-}
-.squares i {
-  width: 20px;
-  height: 20px;
-  border-radius: 5px;
-  background: #f3e6e8;
-}
 
 /* ---------- Placeholder frame ---------- */
 .ph {
@@ -269,7 +259,7 @@ input {
 .hdr__bottom {
   display: flex;
   align-items: center;
-  height: 46px;
+  height: 54px;
   padding: 0 28px 0 24px;
   background: var(--blush);
 }
@@ -280,7 +270,7 @@ input {
 .hdr__nav a {
   display: flex;
   align-items: center;
-  gap: 7px;
+  gap: 9px;
   font-weight: 700;
   font-size: 14px;
   color: var(--wine);
@@ -318,6 +308,54 @@ input {
 .hdr__search input::placeholder,
 .menu__search input::placeholder {
   color: var(--mute);
+}
+
+/* Slim bar that stays on top once the page scrolls: logo, 4 links and search in one row. */
+.site-header.is-slim {
+  position: fixed;
+}
+.site-header.is-slim.is-in {
+  animation: slimIn 0.28s var(--ease);
+}
+@media (prefers-reduced-motion: reduce) {
+  .site-header.is-slim.is-in {
+    animation: none;
+  }
+}
+@keyframes slimIn {
+  from {
+    transform: translateY(-100%);
+  }
+}
+@media (min-width: 901px) {
+  .is-slim .hdr {
+    display: flex;
+    height: 52px;
+  }
+  .is-slim .hdr__top {
+    height: 100%;
+    padding: 0 22px 0 24px;
+  }
+  .is-slim .hdr__brand img {
+    height: 32px;
+  }
+  .is-slim .hdr__util {
+    display: none;
+  }
+  .is-slim .hdr__bottom {
+    flex: 1;
+    height: 100%;
+    padding: 0 20px;
+  }
+  .is-slim .hdr__nav {
+    gap: 20px;
+  }
+  .is-slim .hdr__search input {
+    width: 168px;
+  }
+}
+html {
+  scroll-padding-top: 72px;
 }
 
 /* ---------- Phone menu ---------- */
@@ -594,11 +632,6 @@ html.menu-open {
   border-radius: 18px;
   box-shadow: 0 12px 30px rgba(0, 0, 0, 0.35);
 }
-.collage__dots {
-  position: absolute;
-  left: 0;
-  top: 0;
-}
 .collage__a {
   left: 40px;
   top: 0;
@@ -677,9 +710,6 @@ html.menu-open {
   margin-top: 2px;
   font-weight: 500;
   font-size: 15px;
-}
-.fcard .squares {
-  margin-top: 28px;
 }
 .fcard__btns,
 .gcard__btns {
@@ -778,11 +808,6 @@ html.menu-open {
   border: 6px solid var(--wine);
   border-radius: 28px;
 }
-.signup__dots {
-  position: absolute;
-  right: -56px;
-  top: 10px;
-}
 
 /* Latest devlog */
 .latest {
@@ -813,9 +838,6 @@ html.menu-open {
   color: var(--wine);
   font-size: 18px;
   cursor: pointer;
-}
-.latest__dots {
-  margin: 0 0 14px 640px;
 }
 .latest__row {
   display: flex;
@@ -865,9 +887,6 @@ html.menu-open {
   top: 88px;
   font-weight: 500;
   font-size: 13px;
-}
-.latest__reddots {
-  margin-top: 22px;
 }
 .latest__more {
   text-align: center;
@@ -985,11 +1004,6 @@ html.menu-open {
   border-radius: 50%;
   object-fit: cover;
 }
-.socials__dots {
-  position: absolute;
-  left: calc(50% + 530px);
-  top: 24px;
-}
 .socials__title {
   font-weight: 700;
   font-size: 40px;
@@ -1069,11 +1083,6 @@ html.menu-open {
   font-size: 18px;
   line-height: 28px;
 }
-.phero__dots {
-  position: absolute;
-  left: calc(50% + 320px);
-  top: 170px;
-}
 .phero + .section {
   padding-top: 48px;
 }
@@ -1145,9 +1154,6 @@ html.menu-open {
   font-size: 13px;
   line-height: 19px;
 }
-.gcard .squares {
-  margin-top: 12px;
-}
 .gcard__btns {
   gap: 32px;
 }
@@ -1181,10 +1187,6 @@ html.menu-open {
   font-size: 14px;
   line-height: 21px;
   color: var(--mute);
-}
-.games__dots {
-  display: block;
-  margin: 50px auto -80px;
 }
 
 /* Devlog */
@@ -1372,11 +1374,6 @@ html.menu-open {
   object-position: left top;
   border-radius: 18px;
 }
-.tools__dots {
-  position: absolute;
-  right: 20px;
-  top: -24px;
-}
 .cards3 {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
@@ -1457,11 +1454,6 @@ html.menu-open {
   position: relative;
   width: 440px;
   height: 340px;
-}
-.who__dots {
-  position: absolute;
-  left: 200px;
-  top: -10px;
 }
 .who__art img {
   position: absolute;
@@ -2134,9 +2126,6 @@ html.intro-leaving .intro__skip {
     padding: 60px 20px 50px;
   }
   .socials__art,
-  .socials__dots {
-    display: none;
-  }
   .socials__title {
     font-size: 28px;
   }
@@ -2198,9 +2187,6 @@ html.intro-leaving .intro__skip {
     font-size: 15px;
     line-height: 23px;
   }
-  .phero__dots {
-    display: none;
-  }
   .filters {
     flex-direction: column;
     align-items: flex-start;
@@ -2223,9 +2209,6 @@ html.intro-leaving .intro__skip {
   }
   .gcard--more {
     height: 300px;
-  }
-  .games__dots {
-    display: none;
   }
   .dfeat {
     height: 360px;
@@ -2273,9 +2256,6 @@ html.intro-leaving .intro__skip {
     height: auto;
     aspect-ratio: 3 / 2;
   }
-  .tools__dots {
-    display: none;
-  }
   .cta {
     flex-direction: column;
     align-items: flex-start;
@@ -2300,9 +2280,6 @@ html.intro-leaving .intro__skip {
   .who__ph {
     width: 46%;
     height: 200px;
-  }
-  .who__dots {
-    display: none;
   }
   .mrow {
     grid-template-columns: 110px 1fr;
@@ -2363,6 +2340,15 @@ html.intro-leaving .intro__skip {
   }
 
   /* Intro on phones: big logo in the middle, lands at the left of the top bar */
+  .is-slim .hdr {
+    box-shadow: 0 6px 18px rgba(23, 11, 13, 0.28);
+  }
+  .is-slim .hdr__top {
+    height: 54px;
+  }
+  .is-slim .hdr__brand img {
+    height: 34px;
+  }
   html.intro-on .intro {
     --L: 198px;
   }
