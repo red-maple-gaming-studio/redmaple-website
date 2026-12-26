@@ -5,9 +5,10 @@ export const KIT_NAME = 'Turn-Based RPG Kit';
 // Not live yet: '#' until the Unity Asset Store pages are.
 export const CORE_URL = '#';
 export const LITE_URL = '#';
-// Placeholder until Lite has a version number.
-export const LITE_VERSION = 'v0.0.0';
-// The kit's Discord invite, as in the editor and the company site's kit page.
+export const LITE_VERSION = 'v1.0.5';
+export const GET_CORE = 'Get Core Kit';
+export const GET_LITE = 'Get Lite Kit (Free)';
+// The studio's Discord invite, used on every page (see site.ts).
 export const KIT_DISCORD_URL = 'https://discord.gg/zpW6JG34F';
 
 export const KIT_TABS = [
@@ -17,7 +18,7 @@ export const KIT_TABS = [
 ];
 
 export const UNITY_NOTICE =
-  'Unity is a trademark or registered trademark of Unity Technologies or its affiliates in the U.S. and elsewhere. This product and site are not sponsored by or affiliated with Unity Technologies or its affiliates.';
+  'Built for Unity® 6 LTS. The Turn-Based RPG Kit is not sponsored by or affiliated with Unity Technologies or its affiliates. Unity is a trademark or registered trademark of Unity Technologies or its affiliates in the U.S. and elsewhere.';
 
 export interface Tutorial {
   slug: string;
@@ -44,17 +45,17 @@ export const WHY = [
   { title: 'Test as you build', text: 'Set up a scenario and play test the battle without writing code.' },
 ];
 
-export type Edition = 'Lite + Core' | 'Core';
+export type Edition = 'Lite Kit + Core Kit' | 'Core Kit';
 export const FEATURES: { title: string; text: string; image: string; edition: Edition }[] = [
-  { title: 'Classes and promotions', text: 'Tier 1 to 3 plus Boss, promotion trees with more than one parent, growth ranges per level.', image: 'w5-076-dark', edition: 'Lite + Core' },
-  { title: 'Traits', text: 'One shared library built from 7 parts: trigger, chance, target, action, value, condition and limits.', image: 'w5-018-dark', edition: 'Lite + Core' },
-  { title: 'Class gear', text: 'Attack, armor and shield gear that belongs to a class, with ranges and advantage over armor.', image: 'w5-025-dark', edition: 'Lite + Core' },
-  { title: 'Damage tuning', text: 'Tune the numbers the battle formula uses and see who hits whom for how much.', image: 'w5-039-dark', edition: 'Lite + Core' },
-  { title: 'Scenario Builder and play test', text: 'Place both teams on a tile map, set goals, then play. Every attack plays in a battle scene.', image: 'w5-053-dark', edition: 'Lite + Core' },
-  { title: 'Units and levels', text: 'Named characters made from a class. They earn XP, level up and promote to the next tier.', image: 'w3-02-units-dark', edition: 'Lite + Core' },
-  { title: 'Terrain painting', text: 'Move costs, who can enter and terrain traits, painted tile by tile on scenario maps.', image: 'w3-06-scenario-terrain-dark', edition: 'Core' },
-  { title: 'Portraits and conversations', text: 'Face images and talk sprites for the conversations before and during a battle.', image: 'w3-07-portraits-dark', edition: 'Core' },
-  { title: 'Consumables', text: 'Potions and other items that fire traits when used, with a carry limit per unit.', image: 'w3-05-consumables-dark', edition: 'Core' },
+  { title: 'Classes and promotions', text: 'Tier 1 to 3 plus Boss, promotion trees with more than one parent, growth ranges per level.', image: 'w5-076-dark', edition: 'Lite Kit + Core Kit' },
+  { title: 'Traits', text: 'One shared library built from 7 parts: trigger, chance, target, action, value, condition and limits.', image: 'w5-018-dark', edition: 'Lite Kit + Core Kit' },
+  { title: 'Class gear', text: 'Attack, armor and shield gear that belongs to a class, with ranges and advantage over armor.', image: 'w5-025-dark', edition: 'Lite Kit + Core Kit' },
+  { title: 'Damage tuning', text: 'Tune the numbers the battle formula uses and see who hits whom for how much.', image: 'w5-039-dark', edition: 'Lite Kit + Core Kit' },
+  { title: 'Scenario Builder and play test', text: 'Place both teams on a tile map, set goals, then play. Every attack plays in a battle scene.', image: 'w5-053-dark', edition: 'Lite Kit + Core Kit' },
+  { title: 'Units and levels', text: 'Named characters made from a class. They earn XP, level up and promote to the next tier.', image: 'w3-02-units-dark', edition: 'Lite Kit + Core Kit' },
+  { title: 'Terrain painting', text: 'Move costs, who can enter and terrain traits, painted tile by tile on scenario maps.', image: 'w3-06-scenario-terrain-dark', edition: 'Core Kit' },
+  { title: 'Portraits and conversations', text: 'Face images and talk sprites for the conversations before and during a battle.', image: 'w3-07-portraits-dark', edition: 'Core Kit' },
+  { title: 'Consumables', text: 'Potions and other items that fire traits when used, with a carry limit per unit.', image: 'w3-05-consumables-dark', edition: 'Core Kit' },
 ];
 
 type Cell = true | false | string;
@@ -73,25 +74,44 @@ export const COMPARE: { feature: string; lite: Cell; note?: string; core: Cell }
   { feature: 'Class animations', lite: 'View only', core: true },
   { feature: 'Six languages, Dark and White themes', lite: true, core: true },
   { feature: 'C# runtime and full source code', lite: true, core: true },
+  { feature: 'AI Connection (MCP)', lite: 'Included, edits every kind and field like Core Kit', core: 'Included' },
+  { feature: 'Sample game set', lite: 'Lite parts only', core: 'Full Sample Kingdom' },
+  { feature: 'Support', lite: 'Discord community', core: 'Discord and support email' },
   { feature: 'Paid add-ons later', lite: false, core: true },
+];
+
+export const GET = [
+  { title: 'Full C# source code', text: 'Every editor and the runtime layer, in the namespace RedMapleGS.' },
+  { title: 'A sample to start from', text: 'The Sample Kingdom game set and a demo battle scene you can play right away.' },
+  { title: 'Docs and a Discord server', text: 'Step-by-step guides on this site, and a place to ask questions.' },
+  { title: 'Made for Unity 6 LTS', text: 'Made for Unity 6 LTS (6000.0). No sign-up, no DRM, no time limit.' },
+];
+export const ACTION = [
+  { image: 'w5-055-dark', caption: 'Conversation before the battle' },
+  { image: 'w5-056-dark', caption: 'Player phase' },
+  { image: 'w5-057-dark', caption: 'Pick where to go' },
+  { image: 'w5-058-dark', caption: 'Attack scene' },
+  { image: 'w5-059-dark', caption: 'Enemy phase' },
+  { image: 'w5-060-dark', caption: 'Victory' },
 ];
 
 export const FAQ = [
   { q: 'Do I need to write code?', a: 'No. You design classes, rules and battles in the editor and play test them without code. To read the data in your own game you use the small C# API.' },
   { q: 'What does the kit make?', a: 'The data for a tactics RPG (classes, units, traits, items and rules) and battles you can play test. Your game’s menus, story and art stay yours.' },
-  { q: 'Can I start with Lite and move to Core?', a: 'Yes. Both use the same data files and folders, so every game set you made in Lite opens in Core as it is.' },
+  { q: 'Can I start with Lite Kit and move to Core Kit?', a: 'Yes. Both use the same data files and folders, so every game set you made in Lite Kit opens in Core Kit as it is.' },
   { q: 'Which languages does the editor speak?', a: 'Six: English, Tiếng Việt, Simplified Chinese, Traditional Chinese, Japanese and Korean. Pick one in Settings › Appearance & language.' },
   { q: 'Which Unity version do I need?', a: 'The kit is made for Unity 6 LTS (6000.0).' },
+  { q: 'Where do I get help?', a: 'The docs on this site, and our Discord server.' },
 ];
 
 // ---------- Page languages (Docs and Tutorials) ----------
 export const LANGS = [
-  { code: 'en', flag: 'gb', name: 'English' },
-  { code: 'vi', flag: 'vn', name: 'Tiếng Việt' },
-  { code: 'zh-Hans', flag: 'cn', name: '简体中文' },
-  { code: 'zh-Hant', flag: 'tw', name: '繁體中文' },
-  { code: 'ja', flag: 'jp', name: '日本語' },
-  { code: 'ko', flag: 'kr', name: '한국어' },
+  { code: 'en', name: 'English' },
+  { code: 'vi', name: 'Tiếng Việt' },
+  { code: 'zh-Hans', name: '简体中文' },
+  { code: 'zh-Hant', name: '繁體中文' },
+  { code: 'ja', name: '日本語' },
+  { code: 'ko', name: '한국어' },
 ];
 
 // Labels around the guides. Editor names match the kit's own translations. The guides themselves are English for now.
@@ -133,7 +153,8 @@ const T: Record<string, [string, string, string, string, string]> = {
   'Start tutorial': ['Bắt đầu hướng dẫn', '开始教程', '開始教學', 'チュートリアルを始める', '튜토리얼 시작'],
   'Ask on Discord': ['Hỏi trên Discord', '在 Discord 提问', '在 Discord 提問', 'Discord で質問', 'Discord에서 질문하기'],
   'Search the docs': ['Tìm trong tài liệu', '搜索文档', '搜尋文件', 'ドキュメントを検索', '문서 검색'],
-  'Get Lite free': ['Tải Lite miễn phí', '免费获取 Lite', '免費取得 Lite', 'Lite を無料で入手', 'Lite 무료로 받기'],
+  'Get Lite Kit (Free)': ['Tải Lite Kit (Miễn phí)', '获取 Lite Kit（免费）', '取得 Lite Kit（免費）', 'Lite Kit を入手（無料）', 'Lite Kit 받기(무료)'],
+  'Get Core Kit': ['Tải Core Kit', '获取 Core Kit', '取得 Core Kit', 'Core Kit を入手', 'Core Kit 받기'],
   'This page is in English for now. Only the menus are translated.': [
     'Trang này hiện chỉ có tiếng Anh. Mới dịch phần menu.',
     '本页内容目前只有英文，仅菜单已翻译。',

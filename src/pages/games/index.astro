@@ -1,11 +1,12 @@
 ---
 import Base from '../../layouts/Base.astro';
 import PageHero from '../../components/PageHero.astro';
-import Placeholder from '../../components/Placeholder.astro';
-import { KIT_URL, BETA_URL, GAME_URL } from '../../data/site';
+import DragonArt from '../../components/DragonArt.astro';
+import GetKit from '../../components/GetKit.astro';
+import { KIT_URL, GAME_URL, GAME_NAME, GAME_LINE } from '../../data/site';
 ---
 
-<Base title="Our games · Red Maple Gaming Studio" description="Every Red Maple project in one place: the Creation Editor kit and a new game in development." current="/games/">
+<Base title="Our games · Red Maple Gaming Studio" description="Every Red Maple project in one place: the Creation Editor kit and Project Dragon, a tactics RPG in development." current="/games/">
   <PageHero title="Our games" text="Every Red Maple project in one place, from squad battles to the tools behind them." />
   <section class="section games">
     <div class="wrap">
@@ -23,21 +24,20 @@ import { KIT_URL, BETA_URL, GAME_URL } from '../../data/site';
           <img class="gcard__bg" src="/shots/class-sm.webp" alt="" loading="lazy" />
           <div class="gcard__text">
             <span class="pill pill--amber pill--sm">In development</span>
-            <h2 class="gcard__title">Creation Editor</h2>
+            <h2 class="gcard__title"><a href={KIT_URL}>Creation Editor</a></h2>
             <p class="gcard__sub">Creator toolkit<br />Classes · Maps · Battles</p>
             <p class="gcard__plat">PC · Steam</p>
             <div class="gcard__btns">
-              <a class="btn btn--outline btn--sm" href={KIT_URL}>Learn more</a>
-              <a class="btn btn--white btn--sm" href={BETA_URL}>Join beta</a>
+              <GetKit size="btn--sm" />
             </div>
           </div>
         </article>
         <article class="gcard" data-tags="games dev">
-          <Placeholder class="gcard__ph" />
+          <DragonArt class="gcard__ph" />
           <div class="gcard__text">
             <span class="pill pill--amber pill--sm">In development</span>
-            <h2 class="gcard__title">Untitled game</h2>
-            <p class="gcard__sub">New game<br />Name to be announced</p>
+            <h2 class="gcard__title">{GAME_NAME}</h2>
+            <p class="gcard__sub">{GAME_LINE}</p>
             <p class="gcard__plat">PC · Steam</p>
             <div class="gcard__btns">
               <a class="btn btn--outline btn--sm" href={GAME_URL}>Read more</a>

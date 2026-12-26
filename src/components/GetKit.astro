@@ -1,0 +1,12 @@
+---
+// The two store buttons, wherever a card or page points at the kit.
+import { CORE_URL, LITE_URL, GET_CORE, GET_LITE } from '../data/kit';
+interface Props {
+  size?: string;
+  tone?: 'dark' | 'light';
+}
+const { size = '', tone = 'dark' } = Astro.props;
+---
+
+<a class={`btn ${tone === 'light' ? 'btn--outline-wine' : 'btn--outline'} ${size}`} href={LITE_URL}>{GET_LITE}</a>
+<a class={`btn ${tone === 'light' ? 'btn--red' : 'btn--white'} ${size}`} href={CORE_URL}>{GET_CORE}</a>

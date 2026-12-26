@@ -111,7 +111,7 @@
   text-align: left;
 }
 .lite button:disabled {
-  opacity: 0.4;
+  opacity: 0.5;
   cursor: default;
 }
 .lite :focus-visible {
@@ -137,13 +137,15 @@
   grid-column: 1 / -1;
   display: flex;
   align-items: center;
-  gap: 18px;
-  padding: 0 24px 0 104px;
+  gap: 14px;
+  padding: 0 16px;
   border-bottom: 2px solid var(--b);
 }
 .lite .name {
   color: var(--g);
-  font-size: 23px;
+  font-size: 28px;
+  font-weight: 900;
+  line-height: 1;
   letter-spacing: 0.01em;
   text-transform: uppercase;
   white-space: nowrap;
@@ -190,7 +192,8 @@
   color: var(--m);
 }
 .lite .find input {
-  width: 260px;
+  width: 250px;
+  padding-right: 62px;
 }
 .lite .results {
   position: absolute;
@@ -238,6 +241,7 @@
   border-radius: 6px;
   color: var(--t);
   font-size: 12px;
+  font-weight: 700;
 }
 .lite .rb:not(.on):hover {
   background: var(--r);
@@ -379,6 +383,8 @@
   border-radius: 3px;
   background: var(--r2);
   color: var(--t);
+  font-size: 13.5px;
+  font-weight: 700;
 }
 .lite .b:not(:disabled):hover {
   border-color: var(--g);
@@ -408,8 +414,10 @@
   border-radius: 999px;
   background: var(--r2);
   color: var(--t);
+  font-size: 13.5px;
+  font-weight: 700;
 }
-.lite .lpill:hover {
+.lite .lpill:not(:disabled):hover {
   box-shadow: inset 0 0 0 1px var(--g);
 }
 .lite .lpill.on {
@@ -538,6 +546,8 @@
   background: var(--r);
 }
 .lite .row.head {
+  white-space: nowrap;
+  font-weight: 700;
   min-height: 28px;
   background: var(--r2);
   color: var(--m);
@@ -551,19 +561,19 @@
   background: var(--sel);
 }
 .lite .cl {
-  grid-template-columns: 48px minmax(104px, 1.3fr) 66px 86px 34px 52px repeat(4, 30px) minmax(100px, 1.2fr) 62px;
+  grid-template-columns: minmax(250px, 2fr) 34px 34px 50px repeat(4, 30px) minmax(100px, 1fr) 62px;
 }
 .lite .cl .x {
   color: var(--m);
 }
 .lite .un {
-  grid-template-columns: 1.4fr 1fr 130px 80px;
+  grid-template-columns: 1.4fr 1fr 130px 70px;
 }
 .lite .tr {
-  grid-template-columns: minmax(130px, 1fr) 1.7fr 78px;
+  grid-template-columns: minmax(130px, 1fr) 66px 1.7fr 78px;
 }
 .lite .ge {
-  grid-template-columns: 1.7fr 1fr 1fr 60px 60px;
+  grid-template-columns: 1.6fr 1fr 74px 72px 66px 62px;
 }
 .lite .cs {
   grid-template-columns: 50px 130px 1fr;
@@ -1002,6 +1012,10 @@
   padding: 12px;
   border-radius: 3px;
 }
+.lite .five .card b {
+  font-size: 25px;
+  line-height: 1.15;
+}
 .lite .five .card span:not(.st) {
   font-size: 12px;
   line-height: 1.35;
@@ -1056,6 +1070,285 @@
 .lite .bar .st {
   justify-self: auto;
 }
+/* Top bar */
+.lite .emb {
+  flex: none;
+  width: 40px;
+  height: 40px;
+  object-fit: contain;
+}
+.lite div.crumb {
+  position: relative;
+  color: var(--m);
+}
+.lite .gs {
+  color: var(--g);
+  font-weight: 700;
+}
+.lite .results.gsm {
+  right: auto;
+  left: 0;
+  top: 30px;
+  width: 220px;
+}
+.lite .find kbd {
+  position: absolute;
+  right: 7px;
+  padding: 0 5px;
+  border: 1px solid var(--l);
+  border-radius: 4px;
+  font: 11px/17px 'Lato', system-ui, sans-serif;
+  pointer-events: none;
+}
+.lite .disc {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 38px;
+  height: 30px;
+  border: 1px solid var(--l);
+  border-radius: 5px;
+  background: var(--r2);
+  color: #7b87f5;
+}
+.lite.light .disc {
+  color: #4752c4;
+}
+.lite .disc:hover {
+  border-color: var(--g);
+}
+.lite .disc .ico {
+  width: 18px;
+  height: 18px;
+}
+.lite .keys {
+  color: var(--m);
+  font-size: 12px;
+  white-space: nowrap;
+}
+
+/* Rows that select on any click */
+.lite .row.rsel {
+  cursor: pointer;
+}
+.lite:focus {
+  outline: none;
+}
+.lite .cap {
+  text-transform: capitalize;
+}
+
+.lite .g span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Promotion tree */
+.lite .tree {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  align-self: stretch;
+}
+.lite .tree.h {
+  padding-left: 28px;
+}
+.lite .tree .tw {
+  flex: none;
+  position: relative;
+  background: var(--r);
+}
+.lite .tree i.tw {
+  visibility: hidden;
+}
+.lite .from {
+  flex: none;
+  padding: 1px 7px;
+  border: 1px solid #c9a65c;
+  border-radius: 999px;
+  background: #efe1bf;
+  color: #7a5a1e;
+  font-size: 11px;
+  font-weight: 700;
+}
+.lite .ln {
+  position: absolute;
+  top: -5px;
+  height: calc(50% + 5px);
+  width: 1.5px;
+  background: #b8862b;
+}
+.lite .ln.on {
+  height: calc(100% + 5px);
+}
+.lite .ln.h {
+  top: 50%;
+  width: 22px;
+  height: 1.5px;
+}
+.lite .ln.stem {
+  top: calc(50% + 10px);
+  height: calc(50% - 9px);
+}
+
+/* Rules */
+.lite .list h5 {
+  margin: 12px 0 2px;
+  font-size: 12px;
+}
+.lite .list h5:first-child {
+  margin-top: 0;
+}
+.lite .list .li {
+  min-height: 32px;
+}
+.lite .fld {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr);
+  align-items: center;
+  gap: 10px;
+  min-height: 38px;
+  margin-bottom: 4px;
+}
+.lite .fld > span {
+  color: var(--m);
+}
+.lite .fld input {
+  width: 100%;
+}
+.lite input:disabled {
+  color: var(--m);
+  cursor: not-allowed;
+}
+.lite .pside.narrow .fld {
+  grid-template-columns: 1fr;
+  gap: 2px;
+  margin-bottom: 8px;
+}
+.lite .set {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2px 28px;
+}
+.lite .ord {
+  margin: 0;
+  padding-left: 18px;
+}
+.lite .sw {
+  display: inline-block;
+  flex: none;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+}
+.lite .sws {
+  display: flex;
+  gap: 6px;
+}
+.lite button.swb {
+  display: grid;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  border: 1px solid var(--l);
+  border-radius: 5px;
+  opacity: 0.8;
+}
+.lite button.swb.on {
+  border: 2px solid var(--g);
+  opacity: 1;
+}
+.lite button.tog {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  opacity: 0.75;
+}
+.lite .tog i {
+  position: relative;
+  width: 34px;
+  height: 18px;
+  border-radius: 9px;
+  background: var(--l);
+}
+.lite .tog i::after {
+  content: '';
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: #fff;
+}
+.lite .tog.on i {
+  background: var(--g);
+}
+.lite .tog.on i::after {
+  left: 18px;
+}
+.lite .arr {
+  color: #b8862b;
+}
+.lite button.tip {
+  position: relative;
+  display: inline-grid;
+  place-items: center;
+  width: 16px;
+  height: 16px;
+  border: 1px solid var(--m);
+  border-radius: 50%;
+  background: none;
+  color: var(--m);
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 1;
+  cursor: help;
+}
+.lite .tip:is(:hover, :focus)::after {
+  content: attr(data-tip);
+  position: absolute;
+  z-index: 4;
+  bottom: calc(100% + 6px);
+  left: 50%;
+  width: 200px;
+  padding: 8px 10px;
+  border: 1px solid var(--b);
+  border-radius: 5px;
+  background: var(--p);
+  color: var(--t);
+  font-size: 12.5px;
+  font-weight: 400;
+  line-height: 1.4;
+  text-align: left;
+  white-space: normal;
+  transform: translateX(-50%);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.4);
+}
+.lite .term:last-child .tip::after {
+  left: auto;
+  right: -8px;
+  transform: none;
+}
+.lite div.calc {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 8px;
+}
+.lite .term b,
+.lite .term small {
+  display: block;
+  white-space: nowrap;
+}
+
+@media (max-width: 1400px) {
+  .lite .keys {
+    display: none;
+  }
+}
 @media (max-width: 1240px) {
   .lite .cl .x {
     display: none;
@@ -1071,16 +1364,31 @@
     padding: 0 7px;
   }
   .lite .name {
-    font-size: 18px;
+    font-size: 22px;
   }
   .lite .find input {
-    width: 210px;
+    width: 230px;
+  }
+  .lite .tree {
+    gap: 6px;
+  }
+  .lite .tree .cell {
+    gap: 6px;
+  }
+  .lite .from {
+    padding: 1px 5px;
+  }
+  .lite .five .card b {
+    font-size: 21px;
+  }
+  .lite .ge {
+    grid-template-columns: 1.6fr 1fr 66px 64px 60px 58px;
   }
   .lite .cols {
     grid-template-columns: minmax(0, 1fr) 290px;
   }
   .lite .cl {
-    grid-template-columns: 40px minmax(100px, 1.4fr) 28px repeat(5, 26px) minmax(120px, 1.4fr);
+    grid-template-columns: minmax(244px, 2fr) 24px repeat(5, 24px) minmax(66px, 1fr);
     gap: 6px;
   }
   .lite .cl > :last-child {
@@ -1089,4 +1397,7 @@
   .lite .two {
     gap: 14px;
   }
+}
+.lite .head i {
+  font-style: normal;
 }

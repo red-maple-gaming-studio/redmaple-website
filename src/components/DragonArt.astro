@@ -1,0 +1,12 @@
+---
+// Project Dragon's transparent logo as card or cover art. An empty frame until public/games/project-dragon/logo.png is added.
+import Placeholder from './Placeholder.astro';
+import { GAME_LOGO, GAME_NAME } from '../data/site';
+import { hasFile } from '../lib/public-file';
+interface Props {
+  class?: string;
+}
+const { class: cls = '' } = Astro.props;
+---
+
+{hasFile(GAME_LOGO) ? <div class={`dragon ${cls}`}><img src={GAME_LOGO} alt={GAME_NAME} loading="lazy" /></div> : <Placeholder class={cls} />}

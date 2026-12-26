@@ -16,7 +16,7 @@ In Unity, open Window > Package Manager, choose My Assets, find Turn-Based RPG K
 
 ### Step 2: Open the editor
 
-From the menu bar choose Window › Turn-Based RPG Kit › Editor (in Lite: Editor Lite). The window opens on the Game sets list, where each game set you make has its own card: its icon, name and kind (Classic), and how many resources, traits, class gear, equipment, classes and scenarios it holds.
+From the menu bar choose Window › Turn-Based RPG Kit › Editor (in Lite Kit: Editor Lite). The window opens on the Game sets list, where each game set you make has its own card: its icon, name and kind (Classic), and how many resources, traits, class gear, equipment, classes and scenarios it holds.
 
 [SCREENSHOT w5-002-dark: Unity menu bar open at Window › Turn-Based RPG Kit, with AI Connection and Editor]
 

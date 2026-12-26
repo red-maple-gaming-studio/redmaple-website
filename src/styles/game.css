@@ -1,5 +1,6 @@
 /* The game's own page, Figma S7: navy, parchment and gold, Cinzel headings. */
-.game {
+.game,
+.gtop {
   --navy: #14213f;
   --navy2: #0b1429;
   --parch: #f7efdc;
@@ -8,17 +9,19 @@
   --goldl: #e3c378;
   --gink: #2b2417;
   color: var(--gink);
-  background: var(--parch);
   font-size: 17px;
   line-height: 1.65;
 }
 .game h1,
 .game h2,
 .game h3,
-.game .gnav,
+.gnav,
 .game .gbtn,
 .gchars b {
   font-family: 'Cinzel', serif;
+}
+.game {
+  background: var(--parch);
 }
 .gfil {
   display: block;
@@ -31,8 +34,8 @@
   display: grid;
   place-items: center;
   overflow: hidden;
-  min-height: min(820px, 100vh);
-  padding: 160px 20px 70px;
+  min-height: min(820px, calc(100vh - 64px));
+  padding: 70px 20px;
   background: radial-gradient(70% 70% at 50% 45%, #35558f, var(--navy) 60%, var(--navy2));
   color: #fdf6e4;
   text-align: center;
@@ -97,11 +100,75 @@
 .ghero__line {
   margin-bottom: 26px;
 }
-.ghero__slot {
-  position: relative;
-  margin-top: 44px;
+.ghero__line {
+  margin-bottom: 6px !important;
+}
+.ghero__dev {
+  margin-bottom: 26px;
   color: #c9d3ea;
   font-size: 14px;
+}
+/* The Dragon logo stands behind the title, on the right */
+.ghero__art {
+  position: absolute;
+  top: 6%;
+  right: max(2%, calc(50% - 700px));
+  width: min(54%, 760px);
+  height: 88%;
+  object-fit: contain;
+}
+@media (min-width: 901px) {
+  .ghero--art {
+    place-items: center start;
+    padding-left: max(48px, calc(50% - 620px));
+  }
+  .ghero--art .ghero__frame {
+    width: min(660px, 58%);
+  }
+}
+/* Intro film: covers the hero, under the bar */
+.gintro {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  background: var(--navy2);
+  opacity: 1;
+  transition: opacity 0.4s;
+}
+.gintro.is-out {
+  opacity: 0;
+  pointer-events: none;
+}
+.gintro video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.gintro__skip {
+  position: absolute;
+  right: 40px;
+  bottom: 32px;
+  height: 40px;
+  padding: 0 18px;
+  border: 2px solid #fff;
+  border-radius: 999px;
+  background: rgba(11, 20, 41, 0.45);
+  color: #fff;
+  font: 700 13px 'Poppins', sans-serif;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+.gintro__skip:hover {
+  background: rgba(11, 20, 41, 0.8);
+}
+.gintro__short {
+  display: none;
+}
+@media (scripting: none) {
+  .gintro {
+    display: none;
+  }
 }
 .gbtn {
   display: inline-flex;
@@ -121,12 +188,25 @@
 .gbtn:focus-visible {
   outline: 3px solid #2f6bd8;
 }
+.gtop {
+  position: sticky;
+  top: 0;
+  z-index: 60;
+}
 .gnav {
   display: flex;
-  justify-content: center;
-  flex-wrap: wrap;
-  border-block: 3px double var(--gold);
+  align-items: center;
+  gap: 16px;
+  height: 64px;
+  padding: 0 24px;
+  border-bottom: 3px double var(--gold);
   background: linear-gradient(#fffaf0, var(--parch2));
+}
+.gnav__links {
+  display: flex;
+  justify-content: center;
+  flex: 1;
+  padding-right: 60px;
 }
 .gnav a {
   padding: 15px 26px;
@@ -136,6 +216,50 @@
 .gnav a:hover {
   background: var(--navy);
   color: #fdf6e4;
+}
+/* Opens the studio menu. The art is one file: GAME_MENU_ART in data/site.ts. */
+.gmenu {
+  position: relative;
+  display: grid;
+  justify-items: center;
+  align-content: center;
+  gap: 1px;
+  flex: none;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 1px solid #b8863b;
+  border-radius: 12px;
+  background: linear-gradient(160deg, #1b2a50, var(--navy2));
+  color: #e3c378;
+  cursor: pointer;
+}
+.gmenu:hover {
+  background: #22345f;
+}
+.gmenu:focus-visible {
+  outline: 3px solid #2f6bd8;
+  outline-offset: 2px;
+}
+.gmenu img {
+  width: 38px;
+  height: 31px;
+  object-fit: contain;
+}
+.gmenu svg {
+  width: 9px;
+  height: 5px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  transition: transform 0.28s;
+}
+.gmenu[aria-expanded='true'] svg {
+  transform: rotate(180deg);
+}
+.gsec {
+  scroll-margin-top: 64px;
 }
 .gsec {
   padding: 84px max(24px, calc(50% - 540px));
@@ -244,14 +368,41 @@
 }
 @media (max-width: 900px) {
   .ghero {
-    padding: 120px 32px 50px;
+    padding: 50px 32px;
+  }
+  .ghero__art {
+    right: 0;
+    width: 100%;
+    opacity: 0.45;
+  }
+  .gintro__skip {
+    right: 20px;
+    bottom: 20px;
+    height: 36px;
+    padding: 0 14px;
+  }
+  .gintro__long {
+    display: none;
+  }
+  .gintro__short {
+    display: inline;
   }
   .ghero__frame {
     padding: 44px 20px;
   }
+  .gnav {
+    gap: 8px;
+    padding: 0 0 0 12px;
+  }
+  .gnav__links {
+    justify-content: safe center;
+    padding-right: 0;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
   .gnav a {
-    padding: 12px 14px;
-    font-size: 15px;
+    padding: 12px clamp(4px, 1.4vw, 18px);
+    font-size: clamp(10.5px, 2.95vw, 15px);
   }
   .gsec {
     padding-block: 60px;

@@ -3,8 +3,9 @@ import Base from '../layouts/Base.astro';
 import Intro from '../components/Intro.astro';
 import Wave from '../components/Wave.astro';
 import Icon from '../components/Icon.astro';
-import Placeholder from '../components/Placeholder.astro';
-import { KIT_URL, BETA_URL, GAME_URL } from '../data/site';
+import DragonArt from '../components/DragonArt.astro';
+import GetKit from '../components/GetKit.astro';
+import { KIT_URL, GAME_URL, GAME_NAME, GAME_LINE } from '../data/site';
 
 const posts = [
   { img: '/shots/map-sm.webp', tag: 'Devlog #1', phoneTag: 'Tools', title: 'Building the class editor', cat: 'Tools' },
@@ -15,7 +16,7 @@ const posts = [
 
 <Base
   title="Red Maple Gaming Studio"
-  description="Red Maple is a small independent studio making tactics games and the tools to build them: the Creation Editor kit and a new game we will announce soon."
+  description="Red Maple is a small independent studio making tactics games and the tools to build them: the Creation Editor kit and Project Dragon, a tactics RPG."
   home
 >
   <Intro slot="intro" />
@@ -23,25 +24,24 @@ const posts = [
   <!-- Two project panels with the top bar floating over them -->
   <section class="panels" aria-label="Our projects">
     <article class="panel panel--kit">
-      <img class="panel__bg" src="/shots/class.webp" width="1440" height="900" alt="" />
+      <div class="panel__pic"><img class="panel__bg" src="/shots/class.webp" width="1440" height="900" alt="" /></div>
       <div class="panel__text">
         <span class="pill pill--white">In development</span>
         <p class="panel__eyebrow">Creator toolkit</p>
-        <h2 class="panel__title">Creation Editor</h2>
+        <h2 class="panel__title"><a href={KIT_URL}>Creation Editor</a></h2>
         <p class="panel__sub">Build your own tactics RPG: classes, maps and battles</p>
         <div class="panel__btns">
-          <a class="btn btn--outline" href={KIT_URL}>Learn more</a>
-          <a class="btn btn--white" href={BETA_URL}>Join beta</a>
+          <GetKit />
         </div>
       </div>
     </article>
     <article class="panel panel--game">
-      <Placeholder class="panel__ph" label="Key art to come" />
+      <div class="panel__pic"><DragonArt class="panel__ph" /></div>
       <div class="panel__text">
         <span class="pill pill--red">In development</span>
-        <p class="panel__eyebrow">New game</p>
-        <h2 class="panel__title">Untitled game</h2>
-        <p class="panel__sub">Name to be announced</p>
+        <p class="panel__eyebrow">Tactics RPG</p>
+        <h2 class="panel__title">{GAME_NAME}</h2>
+        <p class="panel__sub">{GAME_LINE}</p>
         <div class="panel__btns">
           <a class="btn btn--outline" href={GAME_URL}>Read more</a>
           <a class="btn btn--white" href="#devlog">Follow</a>
@@ -59,7 +59,7 @@ const posts = [
           <span class="show-phone">We make tactics games and the tools to build them.</span>
           <span class="amber">Made by Red Maple.</span>
         </h1>
-        <p class="studio-line__lead">A small independent studio. Right now: the Creation Editor kit and a new game we will announce soon.</p>
+        <p class="studio-line__lead">A small independent studio. Right now: the Creation Editor kit and Project Dragon, a tactics RPG.</p>
         <a class="btn btn--white btn--lg" href="/studio/">About the studio</a>
       </div>
       <div class="collage" aria-hidden="true">
@@ -80,21 +80,20 @@ const posts = [
           <img class="fcard__bg" src="/shots/class-sm.webp" alt="" loading="lazy" />
           <div class="fcard__text">
             <span class="pill pill--amber pill--sm">Soon</span>
-            <h3 class="fcard__title">Creation Editor</h3>
+            <h3 class="fcard__title"><a href={KIT_URL}>Creation Editor</a></h3>
             <p class="fcard__sub"><span class="hide-phone">Toolkit · Classes, maps and battles</span><span class="show-phone">Toolkit · In development</span></p>
             <p class="fcard__plat hide-phone">PC · Steam</p>
             <div class="fcard__btns">
-              <a class="btn btn--outline btn--sm" href={KIT_URL}>Learn more</a>
-              <a class="btn btn--white btn--sm" href={BETA_URL}>Join beta</a>
+              <GetKit size="btn--sm" />
             </div>
           </div>
         </article>
         <article class="fcard fcard--empty">
-          <Placeholder class="fcard__ph" label="Screenshot to come" />
+          <DragonArt class="fcard__ph" />
           <div class="fcard__text">
             <span class="pill pill--amber pill--sm">New</span>
-            <h3 class="fcard__title">Untitled game</h3>
-            <p class="fcard__sub">New game · Details to come</p>
+            <h3 class="fcard__title">{GAME_NAME}</h3>
+            <p class="fcard__sub">{GAME_LINE}</p>
             <p class="fcard__plat hide-phone">PC · Steam</p>
             <div class="fcard__btns">
               <a class="btn btn--outline btn--sm" href={GAME_URL}>Read more</a>
@@ -178,7 +177,7 @@ const posts = [
       <article class="duo__card">
         <div class="duo__text">
           <h3>Our games</h3>
-          <p>See the Creation Editor kit and the new game we are making, all in one place.</p>
+          <p>See the Creation Editor kit and Project Dragon, the game we are making, all in one place.</p>
           <a class="btn btn--wine btn--xs" href="/games/">Explore games</a>
         </div>
         <div class="duo__art"><Icon name="squad" size={120} /></div>

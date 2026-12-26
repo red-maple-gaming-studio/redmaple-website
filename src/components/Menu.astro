@@ -1,7 +1,7 @@
 ---
 import MenuTile from './MenuTile.astro';
 import SocialIcon from './SocialIcon.astro';
-import { NAV, UTIL, SOCIALS, DISCORD_URL } from '../data/site';
+import { NAV, UTIL, SOCIALS, DISCORD_URL, ext } from '../data/site';
 interface Props {
   current?: string;
 }
@@ -27,10 +27,11 @@ const { current = '' } = Astro.props;
     ))}
   </nav>
   <nav class="menu__util" aria-label="Studio">
+    <a href="/">Home</a>
     {UTIL.filter((l) => l.label !== 'Discord').map((l) => <a href={l.href}>{l.label}</a>)}
   </nav>
-  <a class="btn btn--red menu__discord" href={DISCORD_URL}>Join our Discord</a>
+  <a class="btn btn--red menu__discord" href={DISCORD_URL} {...ext(DISCORD_URL)}>Join our Discord</a>
   <div class="menu__socials">
-    {SOCIALS.map((s) => <a href={s.href} aria-label={s.name}><SocialIcon name={s.key} size={22} /></a>)}
+    {SOCIALS.map((s) => <a href={s.href} {...ext(s.href)} aria-label={s.name}><SocialIcon name={s.key} size={22} /></a>)}
   </div>
 </div>

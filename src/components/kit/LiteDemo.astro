@@ -4,21 +4,21 @@ import { LITE_VERSION } from '../../data/kit';
 const shots = [
   { src: '/kit/lite/classes.webp', caption: 'Class editor' },
   { src: '/kit/lite/home.webp', caption: 'Home' },
-  { src: '/kit/lite/equipment.webp', caption: 'Equipment, a Core-only tab' },
+  { src: '/kit/lite/equipment.webp', caption: 'Equipment, a tab for Core Kit only' },
 ];
 ---
 
 <div class="demo">
   <div class="demo__live">
-    <div class="lite" data-lite role="region" aria-label="Interactive demo of the Turn-Based RPG Kit Lite editor"><p class="lite__wait">Loading the demo…</p></div>
-    <p class="demo__note">A web copy of Lite {LITE_VERSION}, coded for this page. Nothing you change is saved.</p>
+    <div class="lite" data-lite role="region" aria-label="Interactive demo of the Lite Kit editor"><p class="lite__wait">Loading the demo…</p></div>
+    <p class="demo__note">A mini web version of Lite Kit {LITE_VERSION}, made for this page. The full editor in Unity has much more detail. Nothing you change here is saved.</p>
   </div>
-  <div class="demo__shots" tabindex="0" role="region" aria-label="Turn-Based RPG Kit Lite screenshots">
+  <div class="demo__shots" tabindex="0" role="region" aria-label="Lite Kit screenshots">
     {
       shots.map((s, i) => (
         <figure>
           <img src={s.src} width="1440" height="810" alt={s.caption} loading={i ? 'lazy' : 'eager'} />
-          <figcaption>{i + 1} / {shots.length} · {s.caption} · Lite {LITE_VERSION}</figcaption>
+          <figcaption>{i + 1} / {shots.length} · {s.caption} · Lite Kit {LITE_VERSION}</figcaption>
         </figure>
       ))
     }

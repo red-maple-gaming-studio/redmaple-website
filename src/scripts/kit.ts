@@ -1,21 +1,4 @@
-// Kit pages: the studio sheet behind the emblem tile, the language dropdown and the docs side menu.
-const leaf = document.querySelector<HTMLButtonElement>('[data-leaf]');
-const sheet = document.querySelector<HTMLElement>('[data-studio-sheet]');
-function setSheet(open: boolean, focusTile = false) {
-  if (!leaf || !sheet) return;
-  sheet.hidden = !open;
-  leaf.setAttribute('aria-expanded', String(open));
-  if (focusTile) leaf.focus();
-}
-leaf?.addEventListener('click', () => setSheet(sheet!.hidden));
-document.querySelector('[data-sheet-close]')?.addEventListener('click', () => setSheet(false, true));
-document.addEventListener('click', (e) => {
-  if (sheet && !sheet.hidden && !sheet.contains(e.target as Node) && !leaf!.contains(e.target as Node)) setSheet(false);
-});
-document.addEventListener('keydown', (e) => {
-  if (e.key === 'Escape' && sheet && !sheet.hidden) setSheet(false, true);
-});
-
+// Kit pages: the language dropdown and the docs side menu.
 // ---------- Language ----------
 const box = document.querySelector<HTMLElement>('[data-lang]');
 if (box) {
@@ -29,8 +12,7 @@ if (box) {
     const opt = options.find((o) => o.dataset.code === code) ?? options[0];
     code = opt.dataset.code!;
     options.forEach((o) => o.setAttribute('aria-selected', String(o === opt)));
-    btn.querySelector<HTMLImageElement>('[data-lang-flag]')!.src = opt.querySelector('img')!.src;
-    btn.querySelector('[data-lang-name]')!.textContent = opt.querySelector('span')!.textContent;
+    btn.querySelector('[data-lang-name]')!.textContent = opt.textContent!.trim();
     document.querySelectorAll<HTMLElement>('[data-t]').forEach((el) => {
       el.textContent = dict[code]?.[el.dataset.t!] ?? el.dataset.t!;
       if (code === 'en') el.removeAttribute('lang');

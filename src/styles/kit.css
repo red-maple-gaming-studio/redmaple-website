@@ -90,90 +90,6 @@
   top: 0;
   z-index: 60;
 }
-.ssheet {
-  position: absolute;
-  inset: 100% 0 auto;
-  max-height: calc(100vh - 64px);
-  overflow-y: auto;
-  background: var(--blush);
-  color: var(--wine);
-  font-family: 'Poppins', system-ui, sans-serif;
-  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.5);
-}
-.ssheet__in {
-  position: relative;
-  padding: 28px 56px 32px 0;
-}
-.ssheet__util {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px 32px;
-  padding-bottom: 20px;
-  border-bottom: 1px solid var(--line);
-  font-weight: 600;
-  font-size: 15px;
-}
-.ssheet__row {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 18px 36px;
-  margin-top: 22px;
-}
-.ssheet__nav {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 18px 36px;
-}
-.ssheet__nav a {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  font-weight: 700;
-  font-size: 18px;
-}
-.ssheet a:hover {
-  color: var(--red-dark);
-}
-.ssheet :focus-visible {
-  outline-color: var(--red-dark);
-}
-.ssheet input {
-  width: 220px;
-  height: 40px;
-  margin-left: auto;
-  padding: 0 16px;
-  border: 1px solid var(--wine);
-  border-radius: 999px;
-  background: #fff;
-  color: var(--wine);
-}
-.ssheet form {
-  margin-left: auto;
-}
-.ssheet__x {
-  position: absolute;
-  top: 20px;
-  right: 0;
-  display: grid;
-  place-items: center;
-  width: 40px;
-  height: 40px;
-  border: 0;
-  border-radius: 8px;
-  background: none;
-  cursor: pointer;
-}
-.ssheet__x:hover {
-  background: var(--line);
-}
-.ssheet__x svg {
-  width: 16px;
-  fill: none;
-  stroke: currentColor;
-  stroke-width: 2.4;
-  stroke-linecap: round;
-}
 .kbar {
   display: flex;
   align-items: center;
@@ -290,13 +206,6 @@
 /* ---------- Language ---------- */
 .lang {
   position: relative;
-}
-.lang img {
-  box-sizing: content-box;
-  width: 20px;
-  height: 15px;
-  border: 1px solid rgba(244, 233, 216, 0.45);
-  border-radius: 2px;
 }
 .lang__btn {
   display: flex;
@@ -1198,6 +1107,9 @@
   .kbar__cta {
     display: none;
   }
+  .kbar:has(.lang) .kbar__brand span {
+    display: none;
+  }
   .gband__in {
     display: block;
   }
@@ -1207,9 +1119,6 @@
   }
   .lang__btn {
     padding: 0 8px;
-  }
-  .lang__btn > span {
-    display: none;
   }
   .kthemes {
     grid-template-columns: 1fr;
@@ -1234,15 +1143,6 @@
   .kfoot__legal {
     text-align: center;
   }
-  .ssheet form,
-  .ssheet input {
-    width: 100%;
-  }
-  .ssheet__nav {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    width: 100%;
-  }
   .tcards {
     grid-template-columns: 1fr;
   }
@@ -1259,13 +1159,144 @@
   }
 }
 
-/* Tablets and small laptops: the kit icon stands for its name, so every header button fits. */
-@media (min-width: 768px) and (max-width: 1160px) {
+/* Narrower headers: the kit icon stands for its name, then Discord is its icon, so every button fits. */
+@media (min-width: 768px) and (max-width: 1240px) {
   .kbar__brand span {
     position: absolute;
     width: 1px;
     height: 1px;
     overflow: hidden;
     clip-path: inset(50%);
+  }
+}
+@media (min-width: 1241px) and (max-width: 1400px) {
+  .kbar:has(.lang) .kbar__brand span {
+    display: none;
+  }
+}
+@media (min-width: 768px) and (max-width: 1160px) {
+  .kbar:has(.lang) .kdisc {
+    width: 40px;
+  }
+  .kbar:has(.lang) .kdisc span {
+    display: none;
+  }
+  .kbar:has(.lang) .kbar__tabs {
+    margin-left: 0;
+  }
+  .kbar:has(.lang) .kbar__tabs a {
+    padding-inline: 10px;
+  }
+}
+@media (min-width: 901px) and (max-width: 1000px) {
+  .kbar__tabs {
+    margin-left: 0;
+  }
+  .kbar__tabs a {
+    padding-inline: 8px;
+  }
+  .kbar:has(.lang) .kbar__cta--core {
+    display: none;
+  }
+}
+
+/* Unity line under the hero buttons and in the footer */
+.kunity {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 18px;
+  font-size: 13px;
+}
+.kunity span {
+  opacity: 0.8;
+}
+.kunity img {
+  width: 96px;
+  height: 28px;
+  object-fit: contain;
+}
+.kfoot__unity {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-top: 20px;
+  font-size: 12px;
+}
+.kfoot__unity img {
+  flex: none;
+  width: 100px;
+  height: 32px;
+  object-fit: contain;
+}
+.kfoot__unity p {
+  opacity: 0.75;
+}
+
+/* What you get, See it in action */
+.kget {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 28px;
+  margin-top: 32px;
+}
+.kget h3 {
+  padding-top: 16px;
+  border-top: 2px solid var(--gold);
+  font-size: 18px;
+}
+.kget p {
+  margin-top: 8px;
+  color: var(--kmute);
+  font-size: 15px;
+}
+.kact {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+  margin-top: 32px;
+}
+.kact figure {
+  margin: 0;
+}
+.kact a {
+  display: block;
+}
+.kact img {
+  width: 100%;
+  height: auto;
+  border: 1px solid var(--kline);
+  border-radius: 8px;
+}
+.kact a:hover img {
+  border-color: var(--gold);
+}
+.kact figcaption {
+  margin-top: 8px;
+  color: var(--kmute);
+  font-size: 14px;
+}
+.kcmp__note {
+  margin-top: 18px;
+  color: var(--kmute);
+  font-size: 14px;
+}
+@media (max-width: 900px) {
+  .kget,
+  .kact {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+@media (max-width: 600px) {
+  .kget {
+    grid-template-columns: 1fr;
+  }
+  .kact {
+    gap: 16px 12px;
+  }
+  .kfoot__unity {
+    flex-direction: column;
+    text-align: center;
   }
 }

@@ -3,13 +3,13 @@
   "slug": "start-here-your-first-battle",
   "title": "Start here: your first battle",
   "meta": [
-   "Lite and Core",
+   "Lite Kit and Core Kit",
    "5 steps",
    "about 5 minutes",
    "Sample Kingdom"
   ],
   "intro": "Change one class, play the sample battle and see the change in a real attack. These are the same 5 steps as the Start here card on Home in the editor.",
-  "before": "Import the kit and open it from Window › Turn-Based RPG Kit › Editor (in Lite: Editor Lite). The Start here card sits at the top of Home the first time a project opens the kit.",
+  "before": "Import the kit and open it from Window › Turn-Based RPG Kit › Editor (in Lite Kit: Editor Lite). The Start here card sits at the top of Home the first time a project opens the kit.",
   "steps": [
    {
     "title": "Meet Sample Kingdom",
@@ -44,7 +44,7 @@
   "slug": "make-your-first-class",
   "title": "Make your first class",
   "meta": [
-   "Lite and Core",
+   "Lite Kit and Core Kit",
    "6 steps",
    "about 10 minutes",
    "Sample Kingdom"
@@ -90,7 +90,7 @@
   "slug": "make-a-trait-for-class-gear",
   "title": "Make a trait for class gear",
   "meta": [
-   "Lite and Core",
+   "Lite Kit and Core Kit",
    "5 steps",
    "about 8 minutes",
    "Sample Kingdom"
@@ -131,13 +131,13 @@
   "slug": "make-a-small-battle-and-play-test-it",
   "title": "Make a small battle and play test it",
   "meta": [
-   "Lite and Core",
+   "Lite Kit and Core Kit",
    "6 steps",
    "about 10 minutes",
    "Sample Kingdom"
   ],
   "intro": "Make a new scenario on the default map, pick both teams, mark where they start and play it in Play test.",
-  "before": "A scenario is one battle on a map of 16 × 9 tiles. In Core you can also paint terrain such as forest and water on it. In Lite the map is open ground.",
+  "before": "A scenario is one battle on a map of 16 × 9 tiles. In Core Kit you can also paint terrain such as forest and water on it. In Lite Kit the map is open ground.",
   "steps": [
    {
     "title": "Add the scenario",
@@ -177,7 +177,7 @@
   "slug": "build-your-battle-as-a-game",
   "title": "Build your battle as a game",
   "meta": [
-   "Lite and Core",
+   "Lite Kit and Core Kit",
    "5 steps",
    "about 10 minutes plus Unity's build time"
   ],

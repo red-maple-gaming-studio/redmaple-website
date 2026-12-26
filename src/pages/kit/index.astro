@@ -1,10 +1,12 @@
 ---
 import '@fontsource/lato/400.css';
 import '@fontsource/lato/700.css';
+import '@fontsource/lato/900.css';
 import '../../styles/lite-demo.css';
 import Kit from '../../layouts/Kit.astro';
 import LiteDemo from '../../components/kit/LiteDemo.astro';
-import { KIT_NAME, CORE_URL, LITE_URL, WHY, FEATURES, COMPARE, FAQ, TUTORIALS, tutorialHref } from '../../data/kit';
+import UnityBadge from '../../components/kit/UnityBadge.astro';
+import { KIT_NAME, CORE_URL, LITE_URL, WHY, FEATURES, COMPARE, GET, ACTION, FAQ, GET_CORE, GET_LITE, TUTORIALS, tutorialHref } from '../../data/kit';
 const guides = [
   ['getting-started', 'Getting started'],
   ['classes', 'Classes'],
@@ -14,15 +16,16 @@ const guides = [
 ];
 ---
 
-<Kit title={`${KIT_NAME} · Build your tactics RPG inside Unity`} description="An editor for tactics RPGs inside Unity: classes, traits, gear, damage and battles you can play test. Try the Lite editor in your browser." tab="overview">
+<Kit title={`${KIT_NAME} · Build your tactics RPG inside Unity`} description="An editor for tactics RPGs inside Unity: classes, traits, gear, damage and battles you can play test. Try the Lite Kit editor in your browser." tab="overview">
   <section class="khero">
     <div class="kwrap">
       <h1>Build your tactics RPG inside Unity.</h1>
       <p class="khero__lead">Design classes, traits, gear and damage in one editor window, then play test the battle without writing code.</p>
       <div class="khero__cta">
-        <a class="kbtn kbtn--gold" href={LITE_URL}>Get Lite free</a>
-        <a class="kbtn" href={CORE_URL}>Get Core</a>
+        <a class="kbtn kbtn--gold" href={LITE_URL}>{GET_LITE}</a>
+        <a class="kbtn" href={CORE_URL}>{GET_CORE}</a>
       </div>
+      <p class="kunity"><UnityBadge width={96} height={28} /><span>Unity 6 LTS</span></p>
       <p class="khero__soon">Coming soon to the Unity Asset Store</p>
     </div>
     <LiteDemo />
@@ -42,7 +45,7 @@ const guides = [
           FEATURES.map((f) => (
             <article>
               <img src={`/kit/shots/${f.image}.webp`} width="1440" height="900" alt={`${f.title} in the editor`} loading="lazy" />
-              <h3>{f.title} <span class:list={['ked', f.edition === 'Core' && 'ked--core']}>{f.edition}</span></h3>
+              <h3>{f.title} <span class:list={['ked', f.edition === 'Core Kit' && 'ked--core']}>{f.edition}</span></h3>
               <p>{f.text}</p>
             </article>
           ))
@@ -51,12 +54,29 @@ const guides = [
     </div>
   </section>
 
-  <section class="ksec" id="compare">
+  <section class="ksec" id="action">
     <div class="kwrap">
-      <h2>Lite or Core</h2>
-      <p class="ksec__sub">Both use the same data files, so a game set made in Lite opens in Core as it is.</p>
+      <h2>See it in action</h2>
+      <p class="ksec__sub">One battle, play tested in the Core Kit editor. The conversation and the painted river, forest and forts are Core Kit parts.</p>
+      <div class="kact">
+        {
+          ACTION.map((a) => (
+            <figure>
+              <a href={`/kit/shots/${a.image}.webp`}><img src={`/kit/shots/${a.image}.webp`} width="1440" height="900" alt={`Play test: ${a.caption}`} loading="lazy" /></a>
+              <figcaption>{a.caption}</figcaption>
+            </figure>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <section class="ksec ksec--panel" id="compare">
+    <div class="kwrap">
+      <h2>Lite Kit or Core Kit</h2>
+      <p class="ksec__sub">Both use the same data files, so a game set made in Lite Kit opens in Core Kit as it is.</p>
       <table class="kcmp">
-        <thead><tr><th scope="col"><span class="sr">Feature</span></th><th scope="col">Lite</th><th scope="col">Core</th></tr></thead>
+        <thead><tr><th scope="col"><span class="sr">Feature</span></th><th scope="col">Lite Kit</th><th scope="col">Core Kit</th></tr></thead>
         <tbody>
           {
             COMPARE.map((c) => (
@@ -72,8 +92,16 @@ const guides = [
             ))
           }
         </tbody>
-        <tfoot><tr><td></td><td><a class="kbtn kbtn--sm" href={LITE_URL}>Get Lite free</a></td><td><a class="kbtn kbtn--gold kbtn--sm" href={CORE_URL}>Get Core</a></td></tr></tfoot>
+        <tfoot><tr><td></td><td><a class="kbtn kbtn--sm" href={LITE_URL}>{GET_LITE}</a></td><td><a class="kbtn kbtn--gold kbtn--sm" href={CORE_URL}>{GET_CORE}</a></td></tr></tfoot>
       </table>
+      <p class="kcmp__note">In Lite Kit, AI Connection (MCP) can edit every kind and field, the same as Core Kit; only Lite Kit's own pages are limited.</p>
+    </div>
+  </section>
+
+  <section class="ksec" id="get">
+    <div class="kwrap">
+      <h2>What you get</h2>
+      <div class="kget">{GET.map((g) => <div><h3>{g.title}</h3><p>{g.text}</p></div>)}</div>
     </div>
   </section>
 
@@ -112,10 +140,10 @@ const guides = [
 
   <section class="ksec kend">
     <div class="kwrap">
-      <h2>Start with Lite, move to Core when you need it.</h2>
+      <h2>Start with Lite Kit, move to Core Kit when you need it.</h2>
       <div class="khero__cta">
-        <a class="kbtn kbtn--gold" href={LITE_URL}>Get Lite free</a>
-        <a class="kbtn" href={CORE_URL}>Get Core</a>
+        <a class="kbtn kbtn--gold" href={LITE_URL}>{GET_LITE}</a>
+        <a class="kbtn" href={CORE_URL}>{GET_CORE}</a>
       </div>
       <p class="khero__soon">Coming soon to the Unity Asset Store</p>
     </div>

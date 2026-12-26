@@ -2,10 +2,9 @@
 // Top of every kit page: the studio site as one tile (opens a full-width sheet) and the kit's own bar.
 import KitIcon from './KitIcon.astro';
 import LangSelect from './LangSelect.astro';
-import MenuTile from '../MenuTile.astro';
+import StudioSheet from '../StudioSheet.astro';
 import SocialIcon from '../SocialIcon.astro';
-import { NAV, UTIL } from '../../data/site';
-import { KIT_NAME, KIT_TABS, LITE_URL, CORE_URL, KIT_DISCORD_URL } from '../../data/kit';
+import { KIT_NAME, KIT_TABS, LITE_URL, CORE_URL, KIT_DISCORD_URL, GET_CORE, GET_LITE } from '../../data/kit';
 interface Props {
   tab: string;
   lang?: boolean;
@@ -31,23 +30,10 @@ const { tab, lang = false } = Astro.props;
     </nav>
     <div class="kbar__end">
       {lang && <LangSelect />}
-      <a class="kdisc" href={KIT_DISCORD_URL} aria-label="Discord"><SocialIcon name="discord" size={18} /><span>Discord</span></a>
-      <a class="kbtn kbtn--gold kbtn--sm kbar__cta" href={LITE_URL} data-t="Get Lite free">Get Lite free</a>
-      <a class="kbtn kbtn--sm kbar__cta kbar__cta--core" href={CORE_URL}>Get Core</a>
+      <a class="kdisc" href={KIT_DISCORD_URL} target="_blank" rel="noopener" aria-label="Discord"><SocialIcon name="discord" size={18} /><span>Discord</span></a>
+      <a class="kbtn kbtn--gold kbtn--sm kbar__cta" href={LITE_URL} data-t={GET_LITE}>{GET_LITE}</a>
+      <a class="kbtn kbtn--sm kbar__cta kbar__cta--core" href={CORE_URL} data-t={GET_CORE}>{GET_CORE}</a>
     </div>
   </div>
-  <div class="ssheet" id="studio-sheet" hidden data-studio-sheet>
-    <div class="kwrap ssheet__in">
-      <button type="button" class="ssheet__x" aria-label="Close the studio menu" data-sheet-close>
-        <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M2 2L18 18M18 2L2 18"></path></svg>
-      </button>
-      <nav class="ssheet__util" aria-label="Studio">{UTIL.map((l) => <a href={l.href}>{l.label}</a>)}</nav>
-      <div class="ssheet__row">
-        <nav class="ssheet__nav" aria-label="Red Maple site">
-          {NAV.map((n) => <a href={n.href}><MenuTile name={n.icon} />{n.label}</a>)}
-        </nav>
-        <form role="search" onsubmit="return false"><input type="search" placeholder="Search" aria-label="Search the studio site" /></form>
-      </div>
-    </div>
-  </div>
+  <StudioSheet />
 </div>

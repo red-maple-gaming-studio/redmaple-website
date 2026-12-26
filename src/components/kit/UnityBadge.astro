@@ -1,0 +1,11 @@
+---
+// Unity's official "Made with Unity" badge, used as supplied: add the file at one of these paths. Nothing shows until then.
+import { hasFile } from '../../lib/public-file';
+interface Props {
+  width: number;
+  height: number;
+}
+const src = ['/kit/made-with-unity.svg', '/kit/made-with-unity.png'].find(hasFile);
+---
+
+{src && <img src={src} {...Astro.props} alt="Made with Unity" />}

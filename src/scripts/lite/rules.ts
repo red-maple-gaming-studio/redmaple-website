@@ -11,7 +11,7 @@ export interface Trait {
   target: string; action: string; stat?: string; value: number; valueType: string; of?: string; effectText: string;
 }
 export interface Gear {
-  id: string; name: string; role?: string; sprite: string; traits: string[]; damageType?: string; mapRange?: number; weaponType?: string; description?: string;
+  id: string; name: string; role?: string; sprite: string; traits: string[]; damageType?: string; mapRange?: number; moveRange?: number; weaponType?: string; description?: string;
   advantageVs?: { targetKind: string; targetId: string; bonusPercent: number }[];
   damageTaken?: { kind: string; taken: number; when: string }[];
 }

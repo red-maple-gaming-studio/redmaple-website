@@ -1,19 +1,30 @@
 // Links and lists shared by every page.
-export const KIT_URL = '/kit/';
-// Beta sign-up still lives on the company site.
-export const BETA_URL = 'https://neoprototype.ca/projects/details/rpg-kit';
-export const GAME_URL = '/games/untitled-game/';
+import { KIT_DISCORD_URL } from './kit';
 
-// Social accounts are not decided yet: every link stays "#" until they are.
+export const KIT_URL = '/kit/';
+export const GAME_NAME = 'Project Dragon';
+export const GAME_LINE = 'A tactics RPG. More soon.';
+export const GAME_URL = '/games/project-dragon/';
+// Drop the real files at these paths: pages pick them up at the next build, and leave the spot empty until then.
+export const GAME_LOGO = '/games/project-dragon/logo.png';
+export const GAME_INTRO = '/games/project-dragon/intro.mp4';
+export const GAME_POSTER = '/games/project-dragon/intro-poster.jpg';
+// The art on the game page's menu button. Swap this one path to change it.
+export const GAME_MENU_ART = GAME_LOGO;
+
+/** Links to other sites open in a new tab. */
+export const ext = (href: string) => (href.startsWith('http') ? { target: '_blank', rel: 'noopener' } : {});
+
+export const DISCORD_URL = KIT_DISCORD_URL;
+// The other accounts are not decided yet: their links stay "#" until they are.
 export const SOCIALS = [
-  { key: 'discord', name: 'Discord', href: '#' },
+  { key: 'discord', name: 'Discord', href: DISCORD_URL },
   { key: 'youtube', name: 'YouTube', href: '#' },
   { key: 'x', name: 'X', href: '#' },
   { key: 'steam', name: 'Steam', href: '#' },
   { key: 'tiktok', name: 'TikTok', href: '#' },
   { key: 'bluesky', name: 'Bluesky', href: '#' },
 ];
-export const DISCORD_URL = '#';
 
 export const NAV = [
   { href: '/games/', label: 'Games', icon: 'squad' },

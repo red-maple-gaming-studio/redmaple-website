@@ -1,7 +1,8 @@
 ---
 import SocialIcon from '../SocialIcon.astro';
+import UnityBadge from './UnityBadge.astro';
 import { KIT_TABS, KIT_DISCORD_URL, UNITY_NOTICE } from '../../data/kit';
-import { SOCIALS } from '../../data/site';
+import { SOCIALS, ext } from '../../data/site';
 ---
 
 <footer class="kfoot">
@@ -11,13 +12,14 @@ import { SOCIALS } from '../../data/site';
       <nav class="kfoot__links" aria-label="Footer">
         {KIT_TABS.map((t) => <a href={t.href}>{t.label}</a>)}
         <a href="/kit/docs/changelog/">Changelog</a>
-        <a href={KIT_DISCORD_URL}>Ask on Discord</a>
+        <a href={KIT_DISCORD_URL} {...ext(KIT_DISCORD_URL)}>Ask on Discord</a>
         <a href="/studio/#contact">Support</a>
       </nav>
       <div class="kfoot__soc">
-        {SOCIALS.map((s) => <a href={s.key === 'discord' ? KIT_DISCORD_URL : s.href} aria-label={s.name}><SocialIcon name={s.key} size={20} /></a>)}
+        {SOCIALS.map((s) => <a href={s.href} {...ext(s.href)} aria-label={s.name}><SocialIcon name={s.key} size={20} /></a>)}
       </div>
     </div>
-    <p class="kfoot__legal">© Red Maple Gaming Studio. {UNITY_NOTICE}</p>
+    <div class="kfoot__unity"><UnityBadge width={100} height={32} /><p>{UNITY_NOTICE}</p></div>
+    <p class="kfoot__legal">© Red Maple Gaming Studio</p>
   </div>
 </footer>

@@ -22,7 +22,7 @@ In Unity, open Window > Package Manager, choose My Assets, find Turn-Based RPG K
 
 ### Step 3: Open the editor
 
-From the menu bar choose Window › Turn-Based RPG Kit › Editor (in Lite: Editor Lite). The first time, follow Getting started to make a game set and load the sample data.
+From the menu bar choose Window › Turn-Based RPG Kit › Editor (in Lite Kit: Editor Lite). The first time, follow Getting started to make a game set and load the sample data.
 
 [SCREENSHOT w5-071-dark: Unity’s Window menu open on Turn-Based RPG Kit]
 

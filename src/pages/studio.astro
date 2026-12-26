@@ -2,8 +2,8 @@
 import Base from '../layouts/Base.astro';
 import PageHero from '../components/PageHero.astro';
 import Icon from '../components/Icon.astro';
-import Placeholder from '../components/Placeholder.astro';
-import { KIT_URL, GAME_URL, DISCORD_URL } from '../data/site';
+import DragonArt from '../components/DragonArt.astro';
+import { KIT_URL, GAME_URL, GAME_NAME, GAME_LINE, DISCORD_URL, ext } from '../data/site';
 
 const values = [
   { icon: 'quest', title: 'Plans that matter', text: 'Every choice on the map should change the outcome.' },
@@ -18,11 +18,11 @@ const values = [
     <div class="wrap who">
       <div>
         <h2 class="h-xl">Who we are</h2>
-        <p class="lead">We love games where a good plan wins. We are building the Creation Editor kit so anyone can make a tactics RPG, and we are using it to make a new game of our own. We will share more about that game soon.</p>
+        <p class="lead">We love games where a good plan wins. We are building the Creation Editor kit so anyone can make a tactics RPG, and we are using it to make a tactics RPG of our own, Project Dragon. More about it soon.</p>
       </div>
       <div class="who__art" aria-hidden="true">
         <img src="/shots/class-sm.webp" alt="" loading="lazy" />
-        <Placeholder class="who__ph" />
+        <DragonArt class="who__ph" />
       </div>
     </div>
     <div class="wrap">
@@ -46,8 +46,8 @@ const values = [
           <a class="btn btn--wine btn--sm" href={KIT_URL}>See the kit</a>
         </article>
         <article class="mrow">
-          <Placeholder class="mrow__ph" />
-          <div><h3>Untitled game</h3><p>New game · Name to be announced</p></div>
+          <DragonArt class="mrow__ph" />
+          <div><h3>{GAME_NAME}</h3><p>{GAME_LINE} In development</p></div>
           <a class="btn btn--wine btn--sm" href={GAME_URL}>See the game</a>
         </article>
       </div>
@@ -62,7 +62,7 @@ const values = [
           <h2 class="cta__big">Say hello</h2>
           <p>Press, partners, artists and players are all welcome.<br />Email address to come.</p>
         </div>
-        <a class="btn btn--red btn--lg" href={DISCORD_URL}>Join our Discord</a>
+        <a class="btn btn--red btn--lg" href={DISCORD_URL} {...ext(DISCORD_URL)}>Join our Discord</a>
       </div>
     </div>
   </section>

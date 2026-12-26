@@ -1,6 +1,6 @@
 ---
 import MenuTile from './MenuTile.astro';
-import { NAV, UTIL } from '../data/site';
+import { NAV, UTIL, ext } from '../data/site';
 interface Props {
   current?: string;
 }
@@ -15,7 +15,7 @@ const { current = '' } = Astro.props;
         <img class="hdr__logo hdr__logo--light" src="/logo/red-maple-logo-on-light.svg" width="78" height="36" alt="" />
       </a>
       <nav class="hdr__util" aria-label="Studio">
-        {UTIL.map((l) => <a href={l.href}>{l.label}</a>)}
+        {UTIL.map((l) => <a href={l.href} {...ext(l.href)}>{l.label}</a>)}
       </nav>
       <button class="hdr__burger" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="menu" data-menu-open>
         <span></span><span></span><span></span>

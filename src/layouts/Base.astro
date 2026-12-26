@@ -15,8 +15,10 @@ interface Props {
   description: string;
   current?: string;
   home?: boolean;
+  /** Picture for shared links, from public/. */
+  image?: string;
 }
-const { title, description, current = '', home = false } = Astro.props;
+const { title, description, current = '', home = false, image = '/shots/class.webp' } = Astro.props;
 ---
 
 <!doctype html>
@@ -29,7 +31,7 @@ const { title, description, current = '', home = false } = Astro.props;
     <meta name="description" content={description} />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
-    <meta property="og:image" content={new URL('/shots/class.webp', Astro.site)} />
+    <meta property="og:image" content={new URL(image, Astro.site)} />
     <meta name="theme-color" content="#3A0E1C" />
     <title>{title}</title>
     {
@@ -45,8 +47,10 @@ const { title, description, current = '', home = false } = Astro.props;
   </head>
   <body>
     <a class="skip-link" href="#main">Skip to content</a>
-    <Header current={current} />
-    <Menu current={current} />
+    <slot name="header">
+      <Header current={current} />
+      <Menu current={current} />
+    </slot>
     <slot name="intro" />
     <main id="main">
       <slot />

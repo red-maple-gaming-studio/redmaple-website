@@ -1,115 +1,15 @@
 ---
-// The game's own page (Figma S7): storybook heraldry in navy, parchment and gold, after Unicorn Overlord.
-// The game is not announced: every name, picture and story line here is an empty slot. Do not fill them before the announcement.
-import '@fontsource/cinzel/500.css';
-import '@fontsource/cinzel/700.css';
-import '../../styles/game.css';
-import Base from '../../layouts/Base.astro';
-import Filigree from '../../components/Filigree.astro';
-import Icon from '../../components/Icon.astro';
-
-const nav = [
-  ['story', 'Story'],
-  ['characters', 'Characters'],
-  ['battle', 'Battle'],
-  ['gallery', 'Gallery'],
-  ['news', 'News'],
-];
-const characters = ['fighter', 'magic', 'camp', 'victory'];
-const battle = [
-  { icon: 'squad', title: 'Squads', text: 'How you build and lead a squad.' },
-  { icon: 'map', title: 'The map', text: 'How you move and hold ground.' },
-  { icon: 'turn', title: 'Combat', text: 'How a fight plays out.' },
-];
+// Old address. GitHub Pages has no server redirects, so this page sends visitors on.
+import { GAME_URL, GAME_NAME } from '../../data/site';
 ---
 
-<Base title="Untitled game · Red Maple Gaming Studio" description="A new game from Red Maple Gaming Studio, in development. Name to be announced." current="/games/">
-  <div class="game">
-    <section class="ghero">
-      <svg class="ghero__rose" viewBox="-200 -200 400 400" aria-hidden="true">
-        <g fill="none" stroke="currentColor">
-          <circle r="196"></circle><circle r="186"></circle><circle r="118"></circle><circle r="52"></circle><circle r="44"></circle>
-          {
-            Array.from({ length: 16 }, (_, i) => (
-              <g transform={`rotate(${i * 22.5})`}>
-                <path d="M0-52V-118M0-118C-22-140-22-166 0-186C22-166 22-140 0-118M0-70C-9-84-9-98 0-110C9-98 9-84 0-70"></path>
-                <circle cy="-152" r="7"></circle>
-              </g>
-            ))
-          }
-        </g>
-      </svg>
-      <div class="ghero__frame">
-        <i></i><i></i><i></i><i></i>
-        <p class="ghero__by">Red Maple Gaming Studio presents</p>
-        <h1>Untitled game</h1>
-        <Filigree />
-        <p class="ghero__line">In development. Name to be announced.</p>
-        <a class="gbtn" href="/#devlog">Follow the devlog</a>
-      </div>
-      <p class="ghero__slot">Key art to come</p>
-    </section>
-
-    <nav class="gnav" aria-label="Game page">
-      {nav.map(([id, label]) => <a href={`#${id}`}>{label}</a>)}
-    </nav>
-
-    <section class="gsec" id="story">
-      <div class="gstory">
-        <div>
-          <h2>Story</h2>
-          <Filigree />
-          <p class="gstory__text">The story will be told here when the game is announced.</p>
-        </div>
-        <div class="gframe gstory__art"><span>Story art to come</span></div>
-      </div>
-    </section>
-
-    <section class="gsec gsec--navy" id="characters">
-      <h2>Characters</h2>
-      <Filigree />
-      <ul class="gchars">
-        {
-          characters.map((icon) => (
-            <li>
-              <div class="gchar"><Icon name={icon} size={72} /></div>
-              <b>Name to come</b>
-              <span>Portrait to come</span>
-            </li>
-          ))
-        }
-      </ul>
-    </section>
-
-    <section class="gsec" id="battle">
-      <h2>Battle</h2>
-      <Filigree />
-      <div class="gbattle">
-        {
-          battle.map((b) => (
-            <article>
-              <div class="gframe"><span>Screenshot to come</span></div>
-              <h3><Icon name={b.icon} size={36} />{b.title}</h3>
-              <p>{b.text}</p>
-            </article>
-          ))
-        }
-      </div>
-    </section>
-
-    <section class="gsec gsec--navy" id="gallery">
-      <h2>Gallery</h2>
-      <Filigree />
-      <div class="ggal">
-        {['Trailer to come', 'Picture to come', 'Picture to come', 'Picture to come', 'Picture to come'].map((t) => <div class="gframe"><span>{t}</span></div>)}
-      </div>
-    </section>
-
-    <section class="gsec gsec--news" id="news">
-      <h2>News</h2>
-      <Filigree />
-      <p class="gstory__text">No news yet. The devlog hears first.</p>
-      <a class="gbtn" href="/#devlog">Follow the devlog</a>
-    </section>
-  </div>
-</Base>
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta http-equiv="refresh" content={`0; url=${GAME_URL}`} />
+    <link rel="canonical" href={new URL(GAME_URL, Astro.site)} />
+    <title>{GAME_NAME}</title>
+  </head>
+  <body><p><a href={GAME_URL}>This page moved to {GAME_NAME}.</a></p></body>
+</html>

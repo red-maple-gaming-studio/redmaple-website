@@ -2,12 +2,13 @@
 import Base from '../layouts/Base.astro';
 import PageHero from '../components/PageHero.astro';
 import Placeholder from '../components/Placeholder.astro';
+import DragonArt from '../components/DragonArt.astro';
 
 const facts = [
   ['Studio', 'Red Maple Gaming Studio'],
   ['Based in', 'Open'],
   ['Founded', 'Open'],
-  ['Projects', 'Creation Editor (in development)<br>Untitled game (in development)'],
+  ['Projects', 'Creation Editor (in development)<br>Project Dragon (in development)'],
   ['Website', 'Open'],
   ['Press contact', 'Open'],
 ];
@@ -55,9 +56,10 @@ const shots = ['class', 'home', 'map', 'battle'];
       <div class="shots">
         {shots.map((s) => (<a href={`/shots/${s}.webp`}><img src={`/shots/${s}-sm.webp`} alt="Creation Editor screenshot" loading="lazy" /></a>))}
       </div>
-      <h3 class="h-sub">Untitled game</h3>
+      <h3 class="h-sub">Project Dragon</h3>
       <div class="shots">
-        {[1, 2, 3, 4].map(() => <Placeholder tone="light" />)}
+        <DragonArt />
+        {[1, 2, 3].map(() => <Placeholder tone="light" />)}
       </div>
       <a class="btn btn--red shots-dl" href="/press/red-maple-screenshots.zip" download>Download screenshots</a>
     </div>

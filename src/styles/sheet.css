@@ -1,0 +1,116 @@
+/* The studio menu that opens under the kit and game bars. */
+.ssheet {
+  position: absolute;
+  inset: 100% 0 auto;
+  max-height: calc(100vh - 64px);
+  overflow-y: auto;
+  background: var(--blush);
+  color: var(--wine);
+  font-family: 'Poppins', system-ui, sans-serif;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.5);
+}
+.ssheet__in {
+  position: relative;
+  width: min(1240px, calc(100% - 48px));
+  margin: 0 auto;
+  padding: 24px 56px 32px 0;
+}
+.ssheet__util {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 32px;
+  font-weight: 600;
+  font-size: 15px;
+}
+.ssheet__row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 18px 36px;
+  margin-top: 22px;
+}
+.ssheet__nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 18px 36px;
+}
+.ssheet__nav a {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-weight: 700;
+  font-size: 18px;
+}
+.ssheet a:hover {
+  color: var(--red-dark);
+}
+.ssheet :focus-visible {
+  outline-color: var(--red-dark);
+}
+.ssheet input {
+  width: 220px;
+  height: 40px;
+  margin-left: auto;
+  padding: 0 16px;
+  border: 1px solid var(--wine);
+  border-radius: 999px;
+  background: #fff;
+  color: var(--wine);
+}
+.ssheet form {
+  margin-left: auto;
+}
+.ssheet__x {
+  position: absolute;
+  top: 20px;
+  right: 0;
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border: 0;
+  border-radius: 8px;
+  background: none;
+  cursor: pointer;
+}
+.ssheet__x:hover {
+  background: var(--line);
+}
+.ssheet__x svg {
+  width: 16px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.4;
+  stroke-linecap: round;
+}
+.ssheet[hidden] {
+  display: none;
+}
+.ssheet__top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 14px 40px;
+  padding-bottom: 20px;
+  border-bottom: 1px solid var(--line);
+}
+.ssheet__logo img {
+  display: block;
+  width: auto;
+  height: 44px;
+}
+@media (max-width: 600px) {
+  .ssheet__in {
+    width: calc(100% - 40px);
+    padding-right: 0;
+  }
+  .ssheet form,
+  .ssheet input {
+    width: 100%;
+  }
+  .ssheet__nav {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    width: 100%;
+  }
+}

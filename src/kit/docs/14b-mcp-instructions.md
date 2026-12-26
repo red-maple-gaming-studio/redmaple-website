@@ -1,7 +1,7 @@
 # MCP instructions
 <!-- chip: Draft -->
 
-How to connect an AI assistant to the Turn-Based RPG Kit through MCP (Model Context Protocol). MCP works in both Lite and Core. In Lite it reads and edits everything, the same as in Core. This guide is a placeholder and gets filled in later.
+How to connect an AI assistant to the Turn-Based RPG Kit through MCP (Model Context Protocol). MCP works in both Lite Kit and Core Kit. In Lite Kit it reads and edits everything, the same as in Core Kit. This guide is a placeholder and gets filled in later.
 
 > **To be written**  
 > Every part below is empty for now and gets filled in later.

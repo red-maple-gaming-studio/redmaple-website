@@ -521,6 +521,26 @@ html.menu-open {
   background: linear-gradient(180deg, rgba(42, 10, 20, 0) 40%, rgba(42, 10, 20, 0.85) 100%);
   pointer-events: none;
 }
+.panel__pic {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+}
+.dragon {
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  background: radial-gradient(70% 70% at 50% 45%, #35558f, #14213f 60%, #0b1429);
+}
+.dragon img {
+  width: 100%;
+  height: 100%;
+  padding: 6%;
+  object-fit: contain;
+}
+.shots .dragon {
+  aspect-ratio: 16 / 10;
+}
 .panel__ph {
   position: absolute;
   inset: 0;
@@ -532,9 +552,73 @@ html.menu-open {
 .panel__text {
   position: absolute;
   left: 60px;
-  right: 40px;
+  max-width: calc(100% - 100px);
   bottom: 48px;
   z-index: 1;
+}
+/* Hover, mouse only: the picture steps back and the shade closes in on the words. The words stay still. */
+@media (hover: hover) and (pointer: fine) {
+  .panel__pic {
+    transition:
+      transform 0.3s cubic-bezier(0.2, 0.8, 0.2, 1),
+      border-radius 0.3s cubic-bezier(0.2, 0.8, 0.2, 1),
+      box-shadow 0.3s cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+  .panel__bg {
+    transition: opacity 0.3s cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+  .panel::after {
+    transition: opacity 0.3s cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+  .panel__text::before {
+    content: '';
+    position: absolute;
+    z-index: -1;
+    inset: -560px -200px -60px;
+    border-radius: 14px;
+    background: rgba(23, 11, 15, 0.82);
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+    opacity: 0;
+    transition:
+      inset 0.3s cubic-bezier(0.2, 0.8, 0.2, 1),
+      opacity 0.3s cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+  .panel:is(:hover, :focus-within) .panel__pic {
+    transform: scale(0.86);
+    border-radius: 16px;
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
+  }
+  .panel:is(:hover, :focus-within) .panel__bg {
+    opacity: 1;
+  }
+  .panel:is(:hover, :focus-within)::after {
+    opacity: 0;
+  }
+  .panel:is(:hover, :focus-within) .panel__text::before {
+    inset: -24px;
+    opacity: 1;
+  }
+}
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: reduce) {
+  .panel .panel__pic {
+    transition: none;
+    transform: none !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+  }
+  .panel__bg,
+  .panel::after {
+    transition: opacity 0.15s;
+  }
+  .panel__text::before {
+    inset: -24px;
+    transition: opacity 0.15s;
+  }
+}
+.panel__title a,
+.fcard__title a,
+.gcard__title a {
+  color: inherit;
 }
 .panel__eyebrow {
   margin-top: 22px;
@@ -557,6 +641,7 @@ html.menu-open {
 }
 .panel__btns {
   display: flex;
+  flex-wrap: wrap;
   gap: 12px;
   margin-top: 26px;
 }
@@ -756,6 +841,7 @@ html.menu-open {
 .fcard__btns,
 .gcard__btns {
   display: flex;
+  flex-wrap: wrap;
   gap: 12px;
   margin-top: 20px;
 }
@@ -1173,8 +1259,20 @@ html.menu-open {
   font-size: 13px;
   line-height: 19px;
 }
-.gcard__btns {
-  gap: 32px;
+.gcard__ph .ph__icon {
+  margin-top: -190px;
+}
+.fcard__ph .ph__icon {
+  margin-top: -130px;
+}
+.gcard__text {
+  left: 20px;
+  right: 20px;
+}
+.gcard__btns .btn {
+  padding: 0 11px;
+  font-size: 10.5px;
+  letter-spacing: 0.03em;
 }
 .gcard--more {
   display: flex;
@@ -1367,18 +1465,30 @@ html.menu-open {
 /* Tools */
 .tools__intro {
   display: grid;
-  grid-template-columns: 460px 480px;
+  grid-template-columns: minmax(0, 460px) minmax(0, 480px);
+  gap: 20px;
   justify-content: space-between;
   align-items: center;
   margin-bottom: 100px;
+}
+.tools__intro > * {
+  min-width: 0;
 }
 .tools__title {
   margin-top: 16px;
   font-size: 36px;
   line-height: 54px;
 }
+.tools__more a {
+  font-weight: 700;
+  color: var(--red-dark);
+}
+.tools__more {
+  margin-top: 18px;
+}
 .btn-row {
   display: flex;
+  flex-wrap: wrap;
   gap: 12px;
   margin-top: 36px;
 }
@@ -1990,7 +2100,7 @@ html.intro-leaving .intro__skip {
   }
   .panel__text {
     left: 20px;
-    right: 20px;
+    max-width: calc(100% - 40px);
     bottom: 20px;
   }
   .panel__eyebrow {
@@ -2008,11 +2118,13 @@ html.intro-leaving .intro__skip {
   .panel__btns {
     margin-top: 16px;
   }
-  .panel__btns .btn--outline {
-    display: none;
+  .panel__btns .btn {
+    height: 38px;
+    padding: 0 14px;
+    font-size: 11px;
   }
   .panel__ph .ph__icon {
-    margin-top: 0;
+    margin-top: -170px;
   }
 
   .studio-line {
@@ -2073,7 +2185,6 @@ html.intro-leaving .intro__skip {
   }
   .fcard__btns {
     margin-top: 18px;
-    gap: 44px;
   }
   .fcard__ph .ph__label {
     margin-top: 0;
@@ -2204,7 +2315,7 @@ html.intro-leaving .intro__skip {
   }
   .btn-row {
     flex-wrap: wrap;
-    gap: 14px;
+    gap: 12px;
   }
   .tools__art img {
     width: 100%;

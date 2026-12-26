@@ -1,0 +1,30 @@
+---
+// The full studio menu that opens under a page's own bar (kit pages, game page).
+import MenuTile from './MenuTile.astro';
+import '../styles/sheet.css';
+import { NAV, UTIL, ext } from '../data/site';
+---
+
+<div class="ssheet" id="studio-sheet" hidden data-studio-sheet>
+  <div class="ssheet__in">
+    <button type="button" class="ssheet__x" aria-label="Close the studio menu" data-sheet-close>
+      <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M2 2L18 18M18 2L2 18"></path></svg>
+    </button>
+    <div class="ssheet__top">
+      <a class="ssheet__logo" href="/" aria-label="Red Maple Gaming Studio, home"><img src="/logo/red-maple-logo-on-light.svg" width="87" height="40" alt="Red Maple" /></a>
+      <nav class="ssheet__util" aria-label="Studio">
+        <a href="/">Home</a>
+        {UTIL.map((l) => <a href={l.href} {...ext(l.href)}>{l.label}</a>)}
+      </nav>
+    </div>
+    <div class="ssheet__row">
+      <nav class="ssheet__nav" aria-label="Red Maple site">
+        {NAV.map((n) => <a href={n.href}><MenuTile name={n.icon} />{n.label}</a>)}
+      </nav>
+      <form role="search" onsubmit="return false"><input type="search" placeholder="Search" aria-label="Search the studio site" /></form>
+    </div>
+  </div>
+</div>
+<script>
+  import '../scripts/sheet';
+</script>
