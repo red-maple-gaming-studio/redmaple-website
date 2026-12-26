@@ -567,6 +567,10 @@
 .toc a.is-current {
   color: var(--gold2);
 }
+.gbody {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
 .gbody > * + * {
   margin-top: 18px;
 }

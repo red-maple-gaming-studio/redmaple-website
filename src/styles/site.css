@@ -583,6 +583,7 @@ html.menu-open {
 
 /* Studio line */
 .studio-line {
+  overflow-x: clip;
   padding: 96px 0 150px;
 }
 .studio-line__inner {
