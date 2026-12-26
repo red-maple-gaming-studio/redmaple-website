@@ -1,6 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
 import PageHero from '../components/PageHero.astro';
+import ContactButtons from '../components/ContactButtons.astro';
 import Placeholder from '../components/Placeholder.astro';
 
 const posts = [
@@ -55,16 +56,13 @@ const posts = [
         <span aria-disabled="true">3</span>
         <span aria-disabled="true" aria-label="Next page">→</span>
       </nav>
-      <form class="strip" onsubmit="return false">
+      <div class="strip">
         <div>
-          <h2>Get the devlog in your inbox</h2>
-          <p>New posts, playtest invites and studio news.</p>
+          <h2>Get the devlog</h2>
+          <p>Say hello by email, or join our Discord for new posts and playtests.</p>
         </div>
-        <div class="strip__form">
-          <input type="email" placeholder="Email" aria-label="Email" autocomplete="email" />
-          <button class="btn btn--red" type="submit">Sign up</button>
-        </div>
-      </form>
+        <ContactButtons />
+      </div>
     </div>
   </section>
 </Base>

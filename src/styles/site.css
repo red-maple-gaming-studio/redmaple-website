@@ -846,7 +846,7 @@ html.menu-open {
   margin-top: 20px;
 }
 
-/* Sign-up */
+/* Get the devlog */
 .signup {
   padding: 60px 0 80px;
 }
@@ -856,7 +856,7 @@ html.menu-open {
   gap: 40px;
 }
 .signup__form {
-  position: relative;
+  align-self: center;
   width: 460px;
 }
 .signup__lead {
@@ -865,63 +865,6 @@ html.menu-open {
   font-size: 16px;
   line-height: 24px;
   color: var(--mute);
-}
-.field {
-  display: block;
-  margin-bottom: 18px;
-}
-.field span,
-.checks legend {
-  display: block;
-  margin-bottom: 4px;
-  font-weight: 600;
-  font-size: 13px;
-  color: var(--ink);
-}
-.field input,
-.strip input {
-  width: 100%;
-  height: 40px;
-  padding: 0 14px;
-  border: 1.5px solid var(--c9, #c9a9af);
-  border-radius: 6px;
-  font-size: 13px;
-  color: var(--ink);
-}
-.field input::placeholder,
-.strip input::placeholder {
-  color: #b9a1a6;
-}
-.checks {
-  margin: 10px 0 0;
-  padding: 0;
-  border: 0;
-}
-.checks label {
-  display: flex;
-  align-items: center;
-  gap: 14px;
-  margin-top: 12px;
-  font-size: 14px;
-  color: var(--mute);
-}
-.checks input {
-  appearance: none;
-  width: 18px;
-  height: 18px;
-  margin: 0;
-  border: 1.5px solid #c9a9af;
-  border-radius: 3px;
-  background: #fff;
-}
-.checks input:checked {
-  background: var(--red) url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16"><path d="M3 8l3 3 7-7" stroke="white" stroke-width="2" fill="none"/></svg>') center/12px no-repeat;
-  border-color: var(--red);
-}
-.signup__btn {
-  position: absolute;
-  right: 0;
-  bottom: 0;
 }
 .signup__art {
   position: relative;
@@ -1448,15 +1391,6 @@ html.menu-open {
   font-size: 14px;
   color: var(--mute);
 }
-.strip__form {
-  display: flex;
-  gap: 16px;
-}
-.strip input {
-  width: 250px;
-  height: 44px;
-  border-radius: 8px;
-}
 .strip .btn {
   height: 44px;
   border-radius: 6px;
@@ -1483,6 +1417,12 @@ html.menu-open {
   display: flex;
   flex-wrap: wrap;
   gap: 12px;
+}
+.contact-btns .btn {
+  gap: 10px;
+}
+.strip .contact-btns {
+  flex-shrink: 0;
 }
 .btn-row {
   display: flex;
@@ -2188,6 +2128,16 @@ html.intro-leaving .intro__skip {
     margin-top: 0;
   }
 
+  .signup {
+    padding: 40px 0;
+  }
+  .signup__form {
+    width: 100%;
+  }
+  .signup__art {
+    display: none;
+  }
+
   .latest {
     padding: 36px 0 40px;
     background: #4c0f20;
@@ -2295,12 +2245,6 @@ html.intro-leaving .intro__skip {
     flex-direction: column;
     align-items: stretch;
     padding: 28px 20px;
-  }
-  .strip__form {
-    flex-direction: column;
-  }
-  .strip input {
-    width: 100%;
   }
   .tools__intro {
     grid-template-columns: 1fr;

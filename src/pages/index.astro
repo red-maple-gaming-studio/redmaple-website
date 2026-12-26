@@ -4,6 +4,7 @@ import Intro from '../components/Intro.astro';
 import Wave from '../components/Wave.astro';
 import Icon from '../components/Icon.astro';
 import DragonArt from '../components/DragonArt.astro';
+import ContactButtons from '../components/ContactButtons.astro';
 import GetKit from '../components/GetKit.astro';
 import { KIT_URL, GAME_URL, GAME_NAME, GAME_LINE } from '../data/site';
 
@@ -105,21 +106,14 @@ const posts = [
     </div>
   </section>
 
-  <!-- Devlog sign-up -->
-  <section class="section signup hide-phone" id="devlog">
+  <!-- Get the devlog: email and Discord -->
+  <section class="section signup" id="devlog">
     <div class="wrap signup__inner">
-      <form class="signup__form" onsubmit="return false">
+      <div class="signup__form">
         <h2 class="h-lg">Get the devlog</h2>
-        <p class="signup__lead">Hear first when we show a new project, open a playtest or post a devlog.</p>
-        <label class="field"><span>Name:*</span><input type="text" name="name" placeholder="Name" autocomplete="name" required /></label>
-        <label class="field"><span>Email:*</span><input type="email" name="email" placeholder="Email" autocomplete="email" required /></label>
-        <fieldset class="checks">
-          <legend>I would like to receive:*</legend>
-          <label><input type="checkbox" name="news" /> Devlog posts and studio news</label>
-          <label><input type="checkbox" name="playtest" /> Playtest invites</label>
-        </fieldset>
-        <button class="btn btn--red signup__btn" type="submit">Sign up</button>
-      </form>
+        <p class="signup__lead">Say hello by email, or join our Discord to hear first about new projects, playtests and devlog posts.</p>
+        <ContactButtons />
+      </div>
       <div class="signup__art">
         <img src="/shots/battle-sm.webp" alt="" loading="lazy" />
       </div>
