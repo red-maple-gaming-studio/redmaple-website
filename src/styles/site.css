@@ -557,7 +557,7 @@ html.menu-open {
 }
 .panel__btns {
   display: flex;
-  gap: 50px;
+  gap: 12px;
   margin-top: 26px;
 }
 
@@ -701,7 +701,7 @@ html.menu-open {
 }
 .fcard {
   position: relative;
-  height: 500px;
+  height: 400px;
   border-radius: 18px;
   overflow: hidden;
   background: var(--deep);
@@ -747,10 +747,16 @@ html.menu-open {
   font-weight: 500;
   font-size: 15px;
 }
+.fcard__plat,
+.gcard__plat {
+  margin-top: 26px;
+  font-weight: 500;
+  font-size: 14px;
+}
 .fcard__btns,
 .gcard__btns {
   display: flex;
-  gap: 46px;
+  gap: 12px;
   margin-top: 20px;
 }
 
@@ -955,15 +961,17 @@ html.menu-open {
   height: 42px;
 }
 .work__art {
-  width: 220px;
-  height: 360px;
-  margin-right: -20px;
-  object-fit: cover;
-  border-radius: 110px 110px 110px 110px;
-  clip-path: circle(110px at 50% 110px);
-  height: 220px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
   align-self: flex-start;
-  margin-top: 20px;
+  width: 220px;
+  height: 220px;
+  margin: 20px -20px 0 0;
+  border: 8px solid var(--red);
+  border-radius: 50%;
+  background: var(--wine);
 }
 .work__blush {
   position: absolute;
@@ -1017,7 +1025,7 @@ html.menu-open {
   display: flex;
   align-items: center;
   justify-content: center;
-  background: repeating-linear-gradient(-60deg, var(--red) 0 34px, #f54a5b 34px 46px);
+  background: var(--red);
 }
 .duo__art .icon {
   border-radius: 22px;
@@ -1371,7 +1379,7 @@ html.menu-open {
 }
 .btn-row {
   display: flex;
-  gap: 36px;
+  gap: 12px;
   margin-top: 36px;
 }
 .tools__art {
