@@ -37,9 +37,13 @@ const { title, description, current = '', home = false, image = '/shots/class.we
     {
       home && (
         <script is:inline>
-          // Studio intro on the home page: decided before first paint, never with reduced motion.
+          // Studio intro on the home page: decided before first paint, never with reduced motion or once Skip was pressed.
+          let skipped = false;
           try {
-            if (!matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.classList.add('intro-on');
+            skipped = localStorage.getItem('rm-skip-intro-studio') === '1';
+          } catch (e) {}
+          try {
+            if (!skipped && !matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.classList.add('intro-on');
           } catch (e) {}
         </script>
       )

@@ -66,10 +66,29 @@ const TBR = 'To be revealed';
       </ul>
       {
         intro && (
-          <div class="gintro" data-gintro>
-            <video src={GAME_INTRO} poster={poster ? GAME_POSTER : undefined} muted playsinline preload="auto" tabindex="-1" aria-hidden="true"></video>
-            <button type="button" class="gintro__skip" data-gintro-skip aria-label="Skip intro"><span class="gintro__long">Skip intro</span><span class="gintro__short">Skip</span></button>
-          </div>
+          <Fragment>
+            <template id="gintro-tpl">
+              <div class="gintro" data-gintro>
+                <video data-src={GAME_INTRO} poster={poster ? GAME_POSTER : undefined} muted playsinline preload="auto" tabindex="-1" aria-hidden="true"></video>
+                <button type="button" class="gintro__skip" data-gintro-skip aria-label="Skip intro"><span class="gintro__long">Skip intro</span><span class="gintro__short">Skip</span></button>
+              </div>
+            </template>
+            <script is:inline>
+              // Skip pressed on an earlier visit: the film stays in the template and is never requested.
+              (() => {
+                let skipped = false;
+                try {
+                  skipped = localStorage.getItem('rm-skip-intro-project-dragon') === '1';
+                } catch {}
+                const tpl = document.getElementById('gintro-tpl');
+                if (skipped) return;
+                tpl.replaceWith(tpl.content);
+                // Set here: browsers refuse a film address given inside a template.
+                const film = document.querySelector('[data-gintro] video');
+                film.src = film.dataset.src;
+              })();
+            </script>
+          </Fragment>
         )
       }
     </section>

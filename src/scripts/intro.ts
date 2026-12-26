@@ -3,7 +3,9 @@
 // 4.2-4.45 the words and glow fade out, the top bar slides down with its RED MAPLE text, the page fades in;
 // 4.45-5.15 the same emblem moves and shrinks into the bar's empty emblem spot;
 // 5.15     rest: the cover is removed and the header logo is whole.
-// Skip intro (button, Esc or Enter) jumps to 4.2 at once.
+// Skip intro (button, Esc or Enter) jumps to 4.2 at once, and the intro does not load on later visits.
+import { rememberSkip } from './skip-intro';
+
 const html = document.documentElement;
 const intro = document.querySelector<HTMLElement>('[data-intro]');
 const emblem = document.querySelector<HTMLElement>('[data-intro-emblem]');
@@ -62,8 +64,13 @@ if (intro && emblem && brand && html.classList.contains('intro-on')) {
   };
 
   const timer = window.setTimeout(leave, LEAVE_AT - played);
-  skipBtn?.addEventListener('click', leave);
+  const skip = () => {
+    if (leaving) return;
+    rememberSkip('rm-skip-intro-studio');
+    leave();
+  };
+  skipBtn?.addEventListener('click', skip);
   window.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape' || e.key === 'Enter') leave();
+    if (e.key === 'Escape' || e.key === 'Enter') skip();
   });
 }
