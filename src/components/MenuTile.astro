@@ -1,0 +1,6 @@
+---
+// Menu tile: the live site's own icon on its dark tile, 40 px with a 28 px glyph.
+const { name } = Astro.props as { name: string };
+---
+
+<span class="mtile"><img src={`/icons/menu/${name}.svg`} width="28" height="28" alt="" /></span>

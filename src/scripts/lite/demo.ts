@@ -109,20 +109,33 @@ export function mount(root: HTMLElement) {
   // ---------- Pages ----------
   const home = () => {
     const w = (tab: string, icon: string, name: string, n: string) => btn('tab', `${ico(icon)}<b>${name}</b><span>${n}</span>`, { v: tab, c: `wf${CORE[tab] || tab === 'resources' ? ' dim' : ''}` });
-    const cards: [string, string, string][] = [
-      ['classes', 'Classes', `${doc.classes.length} classes`], ['traits', 'Traits', `${doc.traits.length} traits`], ['gear', 'Class gear', `${doc.gear.length} class gear`],
-      ['units', 'Units', `${doc.units.length} units`], ['rules', 'Rules', 'Damage, tiers, teams'], ['equipment', 'Equipment', ''], ['consumables', 'Consumables', ''], ['terrain', 'Terrain', ''], ['portraits', 'Portraits', ''],
+    const core = '<span class="cc">Coming in Core</span>';
+    const cards: [string, string, string, string, string][] = [
+      ['classes', 'Classes', `${doc.classes.length} classes`, 'Tier 1 to 3 and Boss classes, with stats, growth, class gear and traits.', 'classes.json'],
+      ['traits', 'Traits', `${doc.traits.length} traits`, 'Used on classes, class gear, equipment, units and terrain.', 'traits.json'],
+      ['gear', 'Class gear', `${doc.gear.length} class gear`, 'A class can have several, with traits such as Charge and Swift.', 'class_gear.json'],
+      ['equipment', 'Equipment', '0 items', 'No items yet.', 'equipment.json'],
+      ['consumables', 'Consumables', '0 consumables', 'No consumables yet.', 'consumables.json'],
+      ['terrain', 'Terrain', '1 terrain type', "Plains. A tile's abilities come from its traits.", 'terrain.json'],
+      ['portraits', 'Portraits', '0 portraits', 'No portraits yet.', 'portraits.json'],
+      ['units', 'Units', `${doc.units.length} units · in Classes`, 'Named characters made from a class, each with a level and traits.', 'units.json'],
+      ['rules', 'Rules', 'Lists and formulas', 'Resources, teams, move types, tiers, rarity and the damage preview.', '6 data files'],
     ];
-    return `<div class="page">${panel('Workflow · what to make first',
-      `<div class="flow"><div><small>Step 1</small>${w('resources', 'rules', 'Resources', '')}${w('traits', 'traits', 'Traits', String(doc.traits.length))}</div>
-      <div><small>Step 2</small>${w('gear', 'trait-weapons', 'Class gear', String(doc.gear.length))}${w('equipment', 'equipment', 'Equipment', '')}${w('consumables', 'consumables', 'Consumables', '')}</div>
-      <div><small>Step 3</small>${w('classes', 'classes', 'Classes', String(doc.classes.length))}</div>
-      <div><small>Step 4</small>${w('portraits', 'portraits', 'Portraits', '')}${w('rules', 'rules', 'Formula', '')}${w('terrain', 'terrain', 'Terrain', '')}</div>
-      <div><small>Step 5</small>${w('scenarios', 'scenarios', 'Scenarios', '1')}</div></div>`, '<span class="hint">Click a step to open that editor</span>')}
-      <div class="cols">${panel('Editor tabs', `<div class="cards">${cards
-        .map(([t, n, s]) => btn('tab', `<b>${n}</b>${CORE[t] ? '<span class="ctag">Core</span>' : `<span>${s}</span>`}`, { v: t, c: `card${CORE[t] ? ' dim' : ''}` }))
-        .join('')}</div>`)}
-      ${panel('Recent edits', edits.length ? `<ul class="edits">${edits.map((e) => `<li>${esc(e)}</li>`).join('')}</ul>` : '<p class="note">No edits yet. What you change in this demo shows here, newest first.</p>', '', 'side')}</div></div>`;
+    const files = ['classes', 'traits', 'class_gear', 'combat', 'terrain', 'units', 'resources', 'teams', 'move_types'];
+    const quick: [string, string][] = [['newclass', '+ New class'], ['', '+ New trait'], ['', '+ New class gear'], ['', '+ New equipment'], ['', '+ New consumable'], ['', '+ New terrain'], ['', '+ New portrait'], ['', 'Import JSON']];
+    return `<div class="page hm"><div class="bar"><span class="sp"></span>${btn('', 'Import JSON', { off: true })}</div>${panel('Workflow · what to make first',
+      `<div class="flow"><div><small>Step 1</small>${w('resources', 'rules', 'Resources', '4 resources')}${w('traits', 'traits', 'Traits', `${doc.traits.length} traits`)}</div>
+      <div><small>Step 2</small>${w('gear', 'trait-weapons', 'Class gear', `${doc.gear.length} class gear`)}${w('equipment', 'equipment', 'Equipment', '0 items')}${w('consumables', 'consumables', 'Consumables', '0 items')}</div>
+      <div><small>Step 3</small>${w('classes', 'classes', 'Classes', `${doc.classes.length} classes`)}</div>
+      <div><small>Step 4</small>${w('portraits', 'portraits', 'Portraits', '0 portraits')}${w('rules', 'rules', 'Formula', 'Damage')}${w('terrain', 'terrain', 'Terrain', '1 type')}</div>
+      <div><small>Step 5</small>${w('scenarios', 'scenarios', 'Scenarios', '1 scenario')}</div></div>`, '<span class="hint">Click a step to open that editor</span>')}
+      <div class="cols"><div class="stack">${panel('Sample Kingdom · sample game set · demo data', `<p class="note">Game set ID: gs_sample_kingdom · Data folder: GameSets/gs_sample_kingdom/</p><p class="bar"><span class="st tested">✓ All data files found</span><span class="st tested">No warnings</span></p>`)}
+      ${panel('Editor tabs', `<div class="cards five">${cards
+        .map(([t, n, s, d, f]) => btn('tab', `<b>${n}</b>${CORE[t] ? core : '<span class="st tested ok">OK</span>'}<strong>${s}</strong><span>${d}</span><u>${f}</u>`, { v: t, c: `card${CORE[t] ? ' dim' : ''}` }))
+        .join('')}</div>`, '<span class="hint">Click a card to open that tab</span>')}
+      ${panel('Quick actions', `<div class="bar">${quick.map(([a, l]) => btn(a, l, { v: 'q' + l, off: !a })).join('')}</div>`)}</div>
+      <div class="stack">${panel('Recent edits', edits.length ? `<ul class="edits">${edits.map((e) => `<li>${esc(e)}</li>`).join('')}</ul>` : '<p class="none"><b>No edits yet</b><br>What you add or change in this window shows here, newest first.</p>')}
+      ${panel('Data files', `<ul class="files">${files.map((f) => `<li><u>${f}.json</u><span>✓ Loaded</span></li>`).join('')}</ul>`)}</div></div></div>`;
   };
 
   const classRow = (c: UnitClass, depth: number): string => {
@@ -132,7 +145,7 @@ export function mount(root: HTMLElement) {
     const row = `<div class="row cl${c.id === ui.cls ? ' on' : ''}">
       <span style="padding-left:${depth * 14}px">${kids.length ? btn('open', isOpen ? '−' : '+', { v: c.id, c: 'tw', aria: `${isOpen ? 'Hide' : 'Show'} promotions of ${c.name}` }) : '<i class="tw"></i>'}</span>
       ${btn('cls', `${spr('units', c.sprite, 28)}<b>${esc(c.name)}</b>`, { v: c.id, c: 'cell', aria: `Select ${c.name}` })}
-      <span>${tierName(c.tier).replace('Tier ', 'T')}</span><span>${c.stats.hp}</span><span>${c.stats.str}</span><span>${c.stats.mag}</span><span>${c.stats.skl}</span><span>${c.stats.def}</span>
+      <span class="x">${esc(c.size)}</span><span class="x">${esc(c.from_.map((p) => find(doc.classes, p)?.name ?? p).join(', ') || '–')}</span><span>${tierName(c.tier).replace('Tier ', 'T')}</span><span>${c.stats.hp}</span><span>${c.stats.str}</span><span>${c.stats.mag}</span><span>${c.stats.skl}</span><span>${c.stats.def}</span>
       <span class="g">${g ? spr('gear', g.sprite, 18) + esc(g.name) : '–'}</span>${status(c.status)}</div>`;
     return row + (isOpen ? kids.map((k) => classRow(k, depth + 1)).join('') : '');
   };
@@ -149,7 +162,7 @@ export function mount(root: HTMLElement) {
       ? doc.classes.filter((k) => (ui.tier === 'all' || k.tier === ui.tier) && (match(k.name) || gearOf(doc, k).some((g) => match(g.name)))).map((k) => classRow(k, 0)).join('')
       : doc.classes.filter((k) => !k.from_.length || !doc.classes.some((p) => p.id === k.from_[0])).map((k) => classRow(k, 0)).join('');
     const to = doc.classes.filter((k) => k.from_.includes(c.id));
-    const bar = `<div class="bar">${btn('list', `Classes · ${doc.classes.length}`, { v: 'classes', c: 'lpill', on: ui.list === 'classes' })}${btn('list', `Units · ${doc.units.length}`, { v: 'units', c: 'lpill', on: ui.list === 'units' })}${search(ui.list === 'classes' ? 'Class name or class gear…' : 'Unit or class name…')}<span class="sp"></span>${undoBar()}${ui.list === 'classes' ? btn('newclass', '+ New class') : ''}</div>`;
+    const bar = `<div class="bar">${btn('list', `Classes · ${doc.classes.length}`, { v: 'classes', c: 'lpill', on: ui.list === 'classes' })}${btn('list', `Units · ${doc.units.length}`, { v: 'units', c: 'lpill', on: ui.list === 'units' })}${search(ui.list === 'classes' ? 'Class name or class gear…' : 'Unit or class name…')}<span class="sp"></span>${undoBar()}${ui.list === 'classes' ? btn('newclass', '+ New class') : ''}${btn('', 'Import JSON', { off: true })}</div>`;
     if (ui.list === 'units')
       return `<div class="page">${bar}${panel(`Units · ${doc.units.length}`, `<div class="row head un"><span>Unit</span><span>Class</span><span>Level</span><span>Team</span></div>${doc.units
         .filter((u) => match(u.name) || match(find(doc.classes, u.classId)?.name ?? ''))
@@ -158,10 +171,10 @@ export function mount(root: HTMLElement) {
           return `<div class="row un"><span class="cell">${spr('units', k?.sprite ?? 'fighter.png', 28)}<b>${esc(u.name)}</b></span><span>${esc(k?.name ?? 'Missing class')}</span><span>${stepper('lv:' + u.id, u.level, `${u.name} level`)}</span><span class="tm ${u.team === 'team_allies' ? 'ally' : 'foe'}">${u.team === 'team_allies' ? 'Allies' : 'Enemies'}</span></div>`;
         }).join('')}`, '<span class="hint">Named characters made from a class</span>', 'grow')}</div>`;
     return `<div class="page">${bar}<div class="cols">${panel(`Classes · ${doc.classes.length}`,
-      `<div class="bar in">${btn('tier', 'All', { v: 'all', c: 'lpill', on: ui.tier === 'all' })}${TIERS.map(([v, l]) => btn('tier', l, { v, c: 'lpill', on: ui.tier === v })).join('')}</div>
-      <div class="row head cl"><span></span><span>Class</span><span>Tier</span><span>HP</span><span>STR</span><span>MAG</span><span>SKL</span><span>DEF</span><span>Class gear</span><span>Status</span></div>
-      <div class="rows">${rows || '<p class="note">No class matches.</p>'}</div>`, '<span class="hint">Click to select · + shows promotions</span>')}
-      ${panel('Selected class', `<div class="bar in">${btn('edit', 'Edit class', { v: 'general', c: 'b gold' })}${btn('dup', 'Duplicate')}${btn('delclass', 'Delete', { off: doc.classes.length < 2 })}</div>
+      `<div class="bar in"><span class="hint">Tier</span>${btn('tier', 'All', { v: 'all', c: 'lpill', on: ui.tier === 'all' })}${TIERS.map(([v, l]) => btn('tier', l, { v, c: 'lpill', on: ui.tier === v })).join('')}</div>
+      <div class="row head cl"><span></span><span>Class</span><span class="x">Sprite size</span><span class="x">Promotes from</span><span>Tier</span><span>HP · Lv 1</span><span>STR</span><span>MAG</span><span>SKL</span><span>DEF</span><span>Class gear</span><span>Status</span></div>
+      <div class="rows">${rows || '<p class="note">No class matches.</p>'}</div><p class="note">A unit is made from a class: see the Units tab. Promotions are listed under their parent class: + shows them, − hides them.</p>`, '<span class="hint">Click to select · + shows promotions</span>')}
+      ${panel('Selected class', `<div class="bar in">${btn('edit', 'Edit class', { v: 'general', c: 'b gold' })}${btn('dup', 'Duplicate')}${btn('testclass', '▶ Test class')}${btn('delclass', 'Delete', { off: doc.classes.length < 2 })}</div>
       <div class="whois"><span class="frame">${spr('units', c.sprite, 72)}</span><div><h4>${esc(c.name)}</h4><code>${esc(c.id)}</code><small>${tierName(c.tier)} · ${esc(c.size)} tiles</small>${status(c.status)}</div></div>
       <p class="note">${esc(c.description)}</p>${to.length ? `<p class="kv"><small>Promotes to</small> ${to.map((k) => btn('cls', esc(k.name), { v: k.id, c: 'lnk' })).join(', ')}</p>` : ''}
       <h5>Battle stats · Lv 1</h5>${summary(c)}<h5>Class gear</h5><p>${gearOf(doc, c).map((g) => `<span class="chip">${spr('gear', g.sprite, 16)}${esc(g.name)}</span>`).join('')}</p>`, '', 'side')}</div></div>`;
@@ -371,6 +384,8 @@ export function mount(root: HTMLElement) {
     edit: (v) => ((ui.edit = v as typeof ui.edit), (ui.price = false)),
     price: () => (ui.price = true),
     newclass: () => {
+      ui.tab = 'classes';
+      ui.list = 'classes';
       const id = freshId('class_new');
       change('New class added', () =>
         doc.classes.push({ id, name: 'New class', sprite: 'fighter.png', size: '1x1', tier: 'tier1', from_: [], stats: { hp: 24, str: 7, mag: 1, skl: 5, def: 4, mdf: 2, mov: 5 }, growth: {}, gear: ['cg_fighters_sword'], traits: [], status: 'draft', description: '' }),

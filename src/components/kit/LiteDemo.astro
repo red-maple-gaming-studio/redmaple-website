@@ -1,23 +1,24 @@
 ---
 // Hero of the kit page: the interactive Lite editor on 1024 px and up, Lite screenshots below that.
+import { LITE_VERSION } from '../../data/kit';
 const shots = [
-  { src: '/kit/lite/classes.webp', caption: 'Classes, with the selected class on the right' },
-  { src: '/kit/lite/home.webp', caption: 'Home, with what to make first' },
-  { src: '/kit/lite/equipment.webp', caption: 'Core-only parts show greyed in Lite' },
+  { src: '/kit/lite/classes.webp', caption: 'Class editor' },
+  { src: '/kit/lite/home.webp', caption: 'Home' },
+  { src: '/kit/lite/equipment.webp', caption: 'Equipment, a Core-only tab' },
 ];
 ---
 
 <div class="demo">
   <div class="demo__live">
     <div class="lite" data-lite role="region" aria-label="Interactive demo of the Turn-Based RPG Kit Lite editor"><p class="lite__wait">Loading the demo…</p></div>
-    <p class="demo__note">Live demo with sample data. Click around: nothing is saved.</p>
+    <p class="demo__note">A web copy of Lite {LITE_VERSION}, coded for this page. Nothing you change is saved.</p>
   </div>
   <div class="demo__shots" tabindex="0" role="region" aria-label="Turn-Based RPG Kit Lite screenshots">
     {
       shots.map((s, i) => (
         <figure>
           <img src={s.src} width="1440" height="810" alt={s.caption} loading={i ? 'lazy' : 'eager'} />
-          <figcaption>{s.caption}</figcaption>
+          <figcaption>{i + 1} / {shots.length} · {s.caption} · Lite {LITE_VERSION}</figcaption>
         </figure>
       ))
     }

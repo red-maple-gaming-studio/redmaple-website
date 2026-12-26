@@ -1,0 +1,75 @@
+---
+import Kit from '../../../layouts/Kit.astro';
+import AskDiscord from '../../../components/kit/AskDiscord.astro';
+import DocsSearch from '../../../components/kit/DocsSearch.astro';
+import { KIT_NAME } from '../../../data/kit';
+---
+
+<Kit title={`Search the docs · ${KIT_NAME}`} description="Search the kit's guides and tutorials." tab="docs" lang noindex>
+  <header class="gband">
+    <div class="kwrap">
+      <nav class="crumbs" aria-label="Breadcrumb"><a href="/kit/">{KIT_NAME}</a><span aria-hidden="true">›</span><a href="/kit/docs/" data-t="Docs">Docs</a></nav>
+      <h1 class="gband__title" data-t="Search the docs">Search the docs</h1>
+    </div>
+  </header>
+  <div class="kwrap tuts" data-search>
+    <DocsSearch />
+    <p class="gmeta" role="status" data-search-count></p>
+    <ul class="sres" data-search-list></ul>
+    <div class="kempty" hidden data-search-empty>
+      <h2>No results</h2>
+      <p>Check the spelling or try one word, such as “trait” or “terrain”. If the docs don't cover it, ask us.</p>
+      <div class="kempty__row"><AskDiscord /><a class="kbtn kbtn--sm" href="/kit/docs/">All docs</a></div>
+    </div>
+    <noscript><p>The search needs JavaScript. The <a href="/kit/docs/">docs home</a> lists every guide.</p></noscript>
+  </div>
+  <script>
+    import type { Entry } from './search-index.json';
+    const q = (new URLSearchParams(location.search).get('q') ?? '').trim();
+    const input = document.querySelector<HTMLInputElement>('[data-search] [data-docs-q]')!;
+    const count = document.querySelector<HTMLElement>('[data-search-count]')!;
+    const list = document.querySelector<HTMLElement>('[data-search-list]')!;
+    input.value = q;
+    if (!q) input.focus();
+    else run().catch(() => (count.textContent = 'The search could not load. Reload the page to try again.'));
+
+    /** Text with the searched words marked, built from text nodes only. */
+    function marked(text: string, words: string[]) {
+      const f = document.createDocumentFragment();
+      const re = new RegExp(`(${words.map((w) => w.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('|')})`, 'gi');
+      text.split(re).forEach((part, i) => {
+        if (i % 2) f.append(Object.assign(document.createElement('mark'), { textContent: part }));
+        else f.append(part);
+      });
+      return f;
+    }
+    async function run() {
+      const all: Entry[] = await (await fetch('/kit/docs/search-index.json')).json();
+      const words = q.toLowerCase().split(/\s+/);
+      const hits = all
+        .map((e) => {
+          const head = `${e.section || e.title}`.toLowerCase();
+          const body = `${e.title} ${e.section} ${e.text}`.toLowerCase();
+          if (!words.every((w) => body.includes(w))) return { e, score: 0 };
+          return { e, score: words.reduce((n, w) => n + (head.includes(w) ? (e.section ? 5 : 8) : 1), 0) };
+        })
+        .filter((h) => h.score)
+        .sort((a, b) => b.score - a.score);
+      count.textContent = hits.length ? `${hits.length} result${hits.length === 1 ? '' : 's'} for “${q}”${hits.length > 20 ? ', best 20 shown' : ''}` : `Nothing found for “${q}”`;
+      document.querySelector<HTMLElement>('[data-search-empty]')!.hidden = hits.length > 0;
+      for (const { e } of hits.slice(0, 20)) {
+        const at = Math.max(0, e.text.toLowerCase().indexOf(words[0]) - 60);
+        const a = Object.assign(document.createElement('a'), { href: e.href });
+        const b = document.createElement('b');
+        b.append(marked(e.section || e.title, words));
+        const kind = Object.assign(document.createElement('small'), { textContent: e.section ? `${e.kind} › ${e.title}` : e.kind });
+        const p = document.createElement('p');
+        p.append(marked((at ? '…' : '') + e.text.slice(at, at + 170) + (e.text.length > at + 170 ? '…' : ''), words));
+        a.append(b, kind, p);
+        const li = document.createElement('li');
+        li.append(a);
+        list.append(li);
+      }
+    }
+  </script>
+</Kit>

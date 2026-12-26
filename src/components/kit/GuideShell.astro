@@ -1,6 +1,7 @@
 ---
 // Shared frame of the guide and tutorial pages: title band, side menu, content, "On this page", Previous / Next.
 import Kit from '../../layouts/Kit.astro';
+import DocsSearch from './DocsSearch.astro';
 import { KIT_NAME } from '../../data/kit';
 interface Link {
   href: string;
@@ -47,6 +48,7 @@ const current = groups.flatMap((g) => g.items).find((i) => i.current);
   </header>
   <div class="kwrap guide">
     <aside class="side">
+      <DocsSearch />
       <button type="button" class="side__btn" aria-expanded="false" aria-controls="side-nav" data-side-btn>
         <span><small data-t={tab === 'docs' ? 'Docs menu' : 'Tutorials'}>{tab === 'docs' ? 'Docs menu' : 'Tutorials'}</small><b>{current?.label}</b></span>
         <svg viewBox="0 0 10 6" aria-hidden="true"><path d="M1 1l4 4 4-4"></path></svg>
@@ -68,6 +70,7 @@ const current = groups.flatMap((g) => g.items).find((i) => i.current);
     </aside>
     <article class="gbody">
       <p class="gnote" hidden data-lang-note data-t="This page is in English for now. Only the menus are translated.">This page is in English for now. Only the menus are translated.</p>
+      {tab === 'tutorials' && <a class="gall" href="/kit/tutorials/">← <span data-t="All tutorials">All tutorials</span></a>}
       <slot />
       <nav class="gpager" aria-label="Previous and next">
         {prev ? <a href={prev.href}><small>← <span data-t="Previous">Previous</span></small><b>{prev.label}</b></a> : <span />}

@@ -1,18 +1,18 @@
 ---
-import Icon from './Icon.astro';
+import MenuTile from './MenuTile.astro';
 import { NAV, UTIL } from '../data/site';
 interface Props {
   current?: string;
-  fixed?: boolean; // false: never turns into the slim sticky bar (kit pages have their own)
 }
-const { current = '', fixed = true } = Astro.props;
+const { current = '' } = Astro.props;
 ---
 
-<header class="site-header" data-header data-header-static={!fixed || undefined}>
+<header class="site-header" data-header>
   <div class="hdr">
     <div class="hdr__top">
       <a class="hdr__brand" href="/" aria-label="Red Maple Gaming Studio, home" data-brand>
-        <img src="/logo/red-maple-logo-on-dark.svg" width="78" height="36" alt="Red Maple" />
+        <img class="hdr__logo" src="/logo/red-maple-logo-on-dark.svg" width="78" height="36" alt="Red Maple" />
+        <img class="hdr__logo hdr__logo--light" src="/logo/red-maple-logo-on-light.svg" width="78" height="36" alt="" />
       </a>
       <nav class="hdr__util" aria-label="Studio">
         {UTIL.map((l) => <a href={l.href}>{l.label}</a>)}
@@ -25,7 +25,7 @@ const { current = '', fixed = true } = Astro.props;
       <nav class="hdr__nav" aria-label="Main">
         {NAV.map((n) => (
           <a href={n.href} class={current === n.href ? 'is-current' : ''} aria-current={current === n.href ? 'page' : undefined}>
-            <Icon name={n.icon} size={36} />
+            <MenuTile name={n.icon} />
             <span>{n.label}</span>
           </a>
         ))}

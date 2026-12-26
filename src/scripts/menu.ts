@@ -19,7 +19,7 @@ menu?.querySelectorAll('a').forEach((a) => a.addEventListener('click', () => set
 
 // Slim header: once the full bar has scrolled away, a one-row bar stays at the top.
 const siteHeader = document.querySelector<HTMLElement>('[data-header]');
-if (siteHeader && !siteHeader.hasAttribute('data-header-static')) {
+if (siteHeader) {
   const SHOW_AT = 140; // just past the full bar
   let slim = false;
   const update = () => {

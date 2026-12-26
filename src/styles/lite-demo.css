@@ -324,6 +324,9 @@
   min-height: 24px;
   margin-bottom: 10px;
 }
+.kit .lite :is(h3, h4, h5) {
+  font-family: inherit;
+}
 .lite h3 {
   color: var(--g);
   font-size: 15px;
@@ -548,7 +551,10 @@
   background: var(--sel);
 }
 .lite .cl {
-  grid-template-columns: 48px minmax(110px, 1.5fr) 38px repeat(5, 32px) minmax(90px, 1.2fr) 66px;
+  grid-template-columns: 48px minmax(104px, 1.3fr) 66px 86px 34px 52px repeat(4, 30px) minmax(100px, 1.2fr) 62px;
+}
+.lite .cl .x {
+  color: var(--m);
 }
 .lite .un {
   grid-template-columns: 1.4fr 1fr 130px 80px;
@@ -960,7 +966,110 @@
   border-radius: 6px;
   background: var(--r);
 }
+/* Home, laid out as in the editor */
+.lite .hm {
+  gap: 14px;
+}
+.lite .stack {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  min-width: 0;
+}
+.lite .hm .wf {
+  min-height: 32px;
+}
+.lite .hm .wf .ico {
+  width: 16px;
+  height: 16px;
+}
+.lite .hm .wf span {
+  font-size: 12px;
+}
+.lite .hm .flow > div {
+  justify-content: center;
+  gap: 4px;
+}
+.lite .hm .flow > div + div::before {
+  top: calc(50% - 2px);
+}
+.lite .cards.five {
+  grid-template-columns: repeat(4, 1fr);
+}
+.lite .five .card {
+  position: relative;
+  justify-content: flex-start;
+  padding: 12px;
+  border-radius: 3px;
+}
+.lite .five .card span:not(.st) {
+  font-size: 12px;
+  line-height: 1.35;
+}
+.lite .five .ok {
+  position: absolute;
+  top: 12px;
+  right: 10px;
+}
+.lite .five .card .cc {
+  padding: 1px 9px;
+  border: 1px solid #8a6f35;
+  border-radius: 999px;
+  color: var(--g) !important;
+}
+.lite u {
+  margin-top: auto;
+  padding-top: 6px;
+  color: #7aa5e8;
+  font-size: 12px;
+  text-decoration: none;
+}
+.lite.light u {
+  color: #2c5eb0;
+}
+.lite .files {
+  padding: 0;
+  list-style: none;
+}
+.lite .files li {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 5px 0;
+}
+.lite .files u {
+  padding: 0;
+}
+.lite .files span {
+  color: #7ed6a0;
+  font-size: 13px;
+}
+.lite.light .files span {
+  color: #1d6b3d;
+}
+.lite .none {
+  padding: 10px 12px;
+  background: var(--r);
+  color: var(--m);
+  font-size: 13px;
+}
+.lite .bar .st {
+  justify-self: auto;
+}
 @media (max-width: 1240px) {
+  .lite .cl .x {
+    display: none;
+  }
+  .lite .cards.five {
+    grid-template-columns: repeat(3, 1fr);
+  }
+  .lite .hm .wf span {
+    display: none;
+  }
+  .lite .hm .wf {
+    gap: 6px;
+    padding: 0 7px;
+  }
   .lite .name {
     font-size: 18px;
   }

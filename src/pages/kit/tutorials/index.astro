@@ -1,5 +1,6 @@
 ---
 import Kit from '../../../layouts/Kit.astro';
+import AskDiscord from '../../../components/kit/AskDiscord.astro';
 import { KIT_NAME, TUTORIALS, TUTORIAL_SHOTS, tutorialHref } from '../../../data/kit';
 ---
 
@@ -33,6 +34,11 @@ import { KIT_NAME, TUTORIALS, TUTORIAL_SHOTS, tutorialHref } from '../../../data
           </a>
         ))
       }
+      <div class="tcard tcard--ask">
+        <h2>Missing a tutorial?</h2>
+        <p>Tell us which job you want explained next.</p>
+        <AskDiscord />
+      </div>
     </div>
   </div>
 </Kit>

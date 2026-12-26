@@ -1,22 +1,25 @@
 ---
-// The kit's own pages (Figma S9, style K5): deep purple and gold, apart from the studio look.
-import '@fontsource/poppins/400.css';
-import '@fontsource/poppins/500.css';
+// The kit's own pages (Figma S9, style K5 with K4 colours): purple and gold, apart from the studio look.
 import '@fontsource/poppins/600.css';
 import '@fontsource/poppins/700.css';
-import '@fontsource/poppins/900.css';
+import '@fontsource/space-grotesk/500.css';
+import '@fontsource/space-grotesk/700.css';
+import '@fontsource/inter/400.css';
+import '@fontsource/inter/600.css';
+import '@fontsource/inter/700.css';
+import '@fontsource/jetbrains-mono/400.css';
 import '../styles/site.css';
 import '../styles/kit.css';
-import Menu from '../components/Menu.astro';
 import KitTop from '../components/kit/KitTop.astro';
 import KitFooter from '../components/kit/KitFooter.astro';
 interface Props {
   title: string;
   description: string;
-  tab: 'overview' | 'docs' | 'tutorials';
+  tab: 'overview' | 'docs' | 'tutorials' | '';
   lang?: boolean;
+  noindex?: boolean;
 }
-const { title, description, tab, lang = false } = Astro.props;
+const { title, description, tab, lang = false, noindex = false } = Astro.props;
 ---
 
 <!doctype html>
@@ -30,17 +33,16 @@ const { title, description, tab, lang = false } = Astro.props;
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:image" content={new URL('/kit/lite/classes.webp', Astro.site)} />
-    <meta name="theme-color" content="#160A2E" />
+    <meta name="theme-color" content="#1D1A2E" />
+    {noindex && <meta name="robots" content="noindex" />}
     <title>{title}</title>
   </head>
   <body class="kit">
     <a class="skip-link" href="#main">Skip to content</a>
     <KitTop tab={tab} lang={lang} />
-    <Menu />
     <main id="main"><slot /></main>
     <KitFooter />
     <script>
-      import '../scripts/menu';
       import '../scripts/kit';
     </script>
   </body>

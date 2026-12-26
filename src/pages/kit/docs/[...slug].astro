@@ -2,6 +2,12 @@
 import GuideShell from '../../../components/kit/GuideShell.astro';
 import Shot from '../../../components/kit/Shot.astro';
 import { DOCS_PAGES, DOCS_GROUPS, docsHref } from '../../../lib/kit-docs';
+// The editor's own rail icon for each guide card.
+const ICONS: Record<string, string> = {
+  'getting-started': 'home', 'install-and-use-in-your-game': 'game-sets', examples: 'rules', classes: 'classes', traits: 'traits', 'class-gear': 'trait-weapons',
+  equipment: 'equipment', consumables: 'consumables', damage: 'rules', terrain: 'terrain', portraits: 'portraits', settings: 'settings',
+  'scenario-builder': 'scenarios', playtest: 'scenarios', 'search-and-shortcuts': 'search', 'data-files': 'game-sets', 'csharp-api': 'rules', 'mcp-instructions': 'settings', changelog: 'rules',
+};
 export function getStaticPaths() {
   return DOCS_PAGES.map((p, i) => ({ params: { slug: p.slug || undefined }, props: { i } }));
 }
@@ -61,7 +67,7 @@ const groups = DOCS_GROUPS.map((g) => ({
           return (
             <div class="gcards">
               {b.items.map((g) => (
-                <a href={docsHref(g.slug)}><b>{g.title}</b><span>{g.text}</span></a>
+                <a href={docsHref(g.slug)}><i class="gico" style={`--i:url(/kit/sprites/ui/${ICONS[g.slug] ?? 'home'}.png)`}></i><b>{g.title}</b><span>{g.text}</span></a>
               ))}
             </div>
           );

@@ -1,17 +1,23 @@
 ---
-import { KIT_NAME, KIT_TABS } from '../../data/kit';
-import { DISCORD_URL } from '../../data/site';
+import SocialIcon from '../SocialIcon.astro';
+import { KIT_TABS, KIT_DISCORD_URL, UNITY_NOTICE } from '../../data/kit';
+import { SOCIALS } from '../../data/site';
 ---
 
 <footer class="kfoot">
-  <div class="kwrap kfoot__row">
-    <a class="kfoot__name" href="/kit/">{KIT_NAME}</a>
-    <nav class="kfoot__links" aria-label="Footer">
-      {KIT_TABS.map((t) => <a href={t.href}>{t.label}</a>)}
-      <a href="/kit/docs/changelog/">Changelog</a>
-      <a href={DISCORD_URL}>Discord</a>
-      <a href="/studio/#contact">Support</a>
-    </nav>
-    <span class="kfoot__legal">© <a href="/">Red Maple Gaming Studio</a></span>
+  <div class="kwrap">
+    <div class="kfoot__row">
+      <a href="/" aria-label="Red Maple Gaming Studio, home"><img src="/logo/red-maple-logo-on-dark.svg" width="96" height="44" alt="Red Maple" loading="lazy" /></a>
+      <nav class="kfoot__links" aria-label="Footer">
+        {KIT_TABS.map((t) => <a href={t.href}>{t.label}</a>)}
+        <a href="/kit/docs/changelog/">Changelog</a>
+        <a href={KIT_DISCORD_URL}>Ask on Discord</a>
+        <a href="/studio/#contact">Support</a>
+      </nav>
+      <div class="kfoot__soc">
+        {SOCIALS.map((s) => <a href={s.key === 'discord' ? KIT_DISCORD_URL : s.href} aria-label={s.name}><SocialIcon name={s.key} size={20} /></a>)}
+      </div>
+    </div>
+    <p class="kfoot__legal">© Red Maple Gaming Studio. {UNITY_NOTICE}</p>
   </div>
 </footer>

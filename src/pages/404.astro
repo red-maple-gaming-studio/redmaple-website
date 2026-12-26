@@ -1,0 +1,12 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+---
+
+<Base title="Page not found · Red Maple Gaming Studio" description="This page does not exist.">
+  <script is:inline>
+    if (location.pathname.startsWith('/kit/') && location.pathname !== '/kit/not-found/') location.replace('/kit/not-found/');
+  </script>
+  <PageHero title="Page not found" text="This page does not exist, or it has moved." />
+  <section class="section"><div class="wrap btn-row"><a class="btn btn--red btn--lg" href="/">Back to the home page</a></div></section>
+</Base>

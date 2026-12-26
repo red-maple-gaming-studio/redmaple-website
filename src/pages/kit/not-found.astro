@@ -1,0 +1,19 @@
+---
+// The kit's 404 (src/pages/404.astro sends missing /kit/ addresses here).
+import Kit from '../../layouts/Kit.astro';
+import AskDiscord from '../../components/kit/AskDiscord.astro';
+import DocsSearch from '../../components/kit/DocsSearch.astro';
+import { KIT_NAME } from '../../data/kit';
+---
+
+<Kit title={`Page not found · ${KIT_NAME}`} description="This page does not exist." tab="" noindex>
+  <div class="kwrap k404">
+    <b aria-hidden="true">404</b>
+    <h1>This page doesn't exist</h1>
+    <div class="kempty">
+      <p>It may have moved when the docs came to this site. Search for it, or ask us.</p>
+      <DocsSearch />
+      <div class="kempty__row"><a class="kbtn kbtn--gold kbtn--sm" href="/kit/docs/">Docs home</a><AskDiscord /></div>
+    </div>
+  </div>
+</Kit>

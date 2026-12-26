@@ -5,6 +5,10 @@ export const KIT_NAME = 'Turn-Based RPG Kit';
 // Not live yet: '#' until the Unity Asset Store pages are.
 export const CORE_URL = '#';
 export const LITE_URL = '#';
+// Placeholder until Lite has a version number.
+export const LITE_VERSION = 'v0.0.0';
+// The kit's Discord invite, as in the editor and the company site's kit page.
+export const KIT_DISCORD_URL = 'https://discord.gg/zpW6JG34F';
 
 export const KIT_TABS = [
   { key: 'overview', href: '/kit/', label: 'Overview' },
@@ -127,6 +131,8 @@ const T: Record<string, [string, string, string, string, string]> = {
   'Docs menu': ['Menu tài liệu', '文档菜单', '文件選單', 'ドキュメントメニュー', '문서 메뉴'],
   'Before you start': ['Trước khi bắt đầu', '开始之前', '開始之前', '始める前に', '시작하기 전에'],
   'Start tutorial': ['Bắt đầu hướng dẫn', '开始教程', '開始教學', 'チュートリアルを始める', '튜토리얼 시작'],
+  'Ask on Discord': ['Hỏi trên Discord', '在 Discord 提问', '在 Discord 提問', 'Discord で質問', 'Discord에서 질문하기'],
+  'Search the docs': ['Tìm trong tài liệu', '搜索文档', '搜尋文件', 'ドキュメントを検索', '문서 검색'],
   'Get Lite free': ['Tải Lite miễn phí', '免费获取 Lite', '免費取得 Lite', 'Lite を無料で入手', 'Lite 무료로 받기'],
   'This page is in English for now. Only the menus are translated.': [
     'Trang này hiện chỉ có tiếng Anh. Mới dịch phần menu.',

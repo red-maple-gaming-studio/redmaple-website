@@ -1,14 +1,20 @@
-// Kit pages: the leaf button that opens the studio bar, the language dropdown and the docs side menu.
+// Kit pages: the studio sheet behind the emblem tile, the language dropdown and the docs side menu.
 const leaf = document.querySelector<HTMLButtonElement>('[data-leaf]');
-const studioBar = document.querySelector<HTMLElement>('[data-studio-bar]');
-function setStudio(open: boolean) {
-  if (!leaf || !studioBar) return;
+const sheet = document.querySelector<HTMLElement>('[data-studio-sheet]');
+function setSheet(open: boolean, focusTile = false) {
+  if (!leaf || !sheet) return;
+  sheet.hidden = !open;
   leaf.setAttribute('aria-expanded', String(open));
-  leaf.setAttribute('aria-label', open ? 'Hide the Red Maple studio menu' : 'Show the Red Maple studio menu');
-  studioBar.classList.toggle('is-open', open);
-  studioBar.inert = !open;
+  if (focusTile) leaf.focus();
 }
-leaf?.addEventListener('click', () => setStudio(leaf.getAttribute('aria-expanded') !== 'true'));
+leaf?.addEventListener('click', () => setSheet(sheet!.hidden));
+document.querySelector('[data-sheet-close]')?.addEventListener('click', () => setSheet(false, true));
+document.addEventListener('click', (e) => {
+  if (sheet && !sheet.hidden && !sheet.contains(e.target as Node) && !leaf!.contains(e.target as Node)) setSheet(false);
+});
+document.addEventListener('keydown', (e) => {
+  if (e.key === 'Escape' && sheet && !sheet.hidden) setSheet(false, true);
+});
 
 // ---------- Language ----------
 const box = document.querySelector<HTMLElement>('[data-lang]');
@@ -30,6 +36,7 @@ if (box) {
       if (code === 'en') el.removeAttribute('lang');
       else el.lang = code;
     });
+    document.querySelectorAll<HTMLInputElement>('[data-docs-q]').forEach((el) => (el.placeholder = dict[code]?.['Search the docs'] ?? 'Search the docs'));
     document.querySelectorAll<HTMLElement>('[data-lang-note]').forEach((el) => (el.hidden = code === 'en'));
   };
   const setOpen = (open: boolean) => {
