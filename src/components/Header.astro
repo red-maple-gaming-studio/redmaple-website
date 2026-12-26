@@ -1,5 +1,4 @@
 ---
-import Icon from './Icon.astro';
 import { NAV, UTIL } from '../data/site';
 interface Props {
   current?: string;
@@ -11,7 +10,9 @@ const { current = '' } = Astro.props;
   <div class="hdr">
     <div class="hdr__top">
       <a class="hdr__brand" href="/" aria-label="Red Maple Gaming Studio, home" data-brand>
-        <img src="/logo/red-maple-logo-on-dark.svg" width="78" height="36" alt="Red Maple" />
+        <!-- Two layers of one logo: the intro's emblem lands exactly on the emblem layer -->
+        <img class="brand__mark" src="/logo/red-maple-emblem-in-logo-on-dark.svg" width="78" height="36" alt="" data-brand-mark />
+        <img class="brand__text" src="/logo/red-maple-text-in-logo-on-dark.svg" width="78" height="36" alt="Red Maple" />
       </a>
       <nav class="hdr__util" aria-label="Studio">
         {UTIL.map((l) => <a href={l.href}>{l.label}</a>)}
@@ -24,7 +25,7 @@ const { current = '' } = Astro.props;
       <nav class="hdr__nav" aria-label="Main">
         {NAV.map((n) => (
           <a href={n.href} class={current === n.href ? 'is-current' : ''} aria-current={current === n.href ? 'page' : undefined}>
-            <Icon name={n.icon} size={22} />
+            <img class="tile" src={`/icons/menu/${n.icon}.svg`} width="40" height="40" alt="" />
             <span>{n.label}</span>
           </a>
         ))}
@@ -35,3 +36,26 @@ const { current = '' } = Astro.props;
     </div>
   </div>
 </header>
+
+<!-- Slim sticky bar: slides in once the page is scrolled past the top bar -->
+<div class="sticky" data-sticky aria-hidden="true">
+  <div class="sticky__inner">
+    <a class="sticky__brand" href="/" tabindex="-1" aria-label="Red Maple Gaming Studio, home">
+      <img src="/logo/red-maple-logo-on-light.svg" width="87" height="40" alt="Red Maple" />
+    </a>
+    <nav class="sticky__nav" aria-label="Main (sticky)">
+      {NAV.map((n) => (
+        <a href={n.href} tabindex="-1" class={current === n.href ? 'is-current' : ''}>
+          <img class="tile" src={`/icons/menu/${n.icon}.svg`} width="40" height="40" alt="" />
+          <span>{n.label}</span>
+        </a>
+      ))}
+    </nav>
+    <form class="sticky__search" role="search" onsubmit="return false">
+      <input type="search" placeholder="Search" aria-label="Search" tabindex="-1" />
+    </form>
+    <button class="sticky__burger" type="button" tabindex="-1" aria-label="Open menu" aria-controls="menu" data-menu-open>
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</div>

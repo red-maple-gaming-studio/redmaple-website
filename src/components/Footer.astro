@@ -3,18 +3,19 @@ import { FOOTER_LINKS, SOCIALS } from '../data/site';
 import SocialIcon from './SocialIcon.astro';
 ---
 
+<!-- Footer A: one compact row (logo, links), then the small print -->
 <footer class="footer">
   <div class="wrap">
-    <a href="/" class="footer__logo" aria-label="Red Maple Gaming Studio, home">
-      <img src="/logo/red-maple-logo-on-dark.svg" width="127" height="58" alt="Red Maple" loading="lazy" />
-    </a>
     <div class="footer__row">
+      <a href="/" class="footer__logo" aria-label="Red Maple Gaming Studio, home">
+        <img src="/logo/red-maple-logo-on-dark.svg" width="127" height="58" alt="Red Maple" loading="lazy" />
+      </a>
       <nav class="footer__links" aria-label="Footer">
         {FOOTER_LINKS.map((l) => <a href={l.href}>{l.label}</a>)}
       </nav>
-      <div class="footer__socials">
-        {SOCIALS.map((s) => <a href={s.href} aria-label={s.name}><SocialIcon name={s.key} size={20} /></a>)}
-      </div>
+    </div>
+    <div class="footer__socials show-phone">
+      {SOCIALS.map((s) => <a href={s.href} aria-label={s.name}><SocialIcon name={s.key} size={20} /></a>)}
     </div>
     <div class="footer__bottom">
       <span class="footer__by">Website by Red Maple Gaming Studio</span>

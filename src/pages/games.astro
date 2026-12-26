@@ -2,7 +2,6 @@
 import Base from '../layouts/Base.astro';
 import PageHero from '../components/PageHero.astro';
 import Placeholder from '../components/Placeholder.astro';
-import Dots from '../components/Dots.astro';
 import { KIT_URL } from '../data/site';
 ---
 
@@ -26,7 +25,7 @@ import { KIT_URL } from '../data/site';
             <span class="pill pill--amber pill--sm">In development</span>
             <h2 class="gcard__title">Creation Editor</h2>
             <p class="gcard__sub">Creator toolkit<br />Classes · Maps · Battles</p>
-            <span class="squares" aria-hidden="true"><i></i><i></i></span>
+            <p class="gcard__plat">PC · Steam</p>
             <div class="gcard__btns">
               <a class="btn btn--outline btn--sm" href={KIT_URL}>Learn more</a>
               <a class="btn btn--white btn--sm" href={KIT_URL}>Join beta</a>
@@ -39,7 +38,7 @@ import { KIT_URL } from '../data/site';
             <span class="pill pill--amber pill--sm">In development</span>
             <h2 class="gcard__title">Untitled game</h2>
             <p class="gcard__sub">New game<br />Name to be announced</p>
-            <span class="squares" aria-hidden="true"><i></i><i></i></span>
+            <p class="gcard__plat">PC · Steam</p>
             <div class="gcard__btns">
               <a class="btn btn--outline btn--sm" href="/devlog/">Read more</a>
               <a class="btn btn--white btn--sm" href="/#devlog">Follow</a>
@@ -53,7 +52,6 @@ import { KIT_URL } from '../data/site';
           <a class="btn btn--red btn--sm" href="/#devlog">Sign up</a>
         </article>
       </div>
-      <Dots class="games__dots" cols={14} rows={4} color="#E8D6D9" seed={17} />
     </div>
   </section>
 </Base>
