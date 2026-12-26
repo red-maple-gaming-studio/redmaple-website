@@ -1,5 +1,6 @@
 ---
 import { FOOTER_LINKS, SOCIALS } from '../data/site';
+import SocialIcon from './SocialIcon.astro';
 ---
 
 <footer class="footer">
@@ -12,7 +13,7 @@ import { FOOTER_LINKS, SOCIALS } from '../data/site';
         {FOOTER_LINKS.map((l) => <a href={l.href}>{l.label}</a>)}
       </nav>
       <div class="footer__socials">
-        {SOCIALS.map((s) => <a href={s.href} aria-label={s.name}>{s.key}</a>)}
+        {SOCIALS.map((s) => <a href={s.href} aria-label={s.name}><SocialIcon name={s.key} size={20} /></a>)}
       </div>
     </div>
     <div class="footer__bottom">

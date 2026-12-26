@@ -3,12 +3,12 @@ export const KIT_URL = 'https://neoprototype.ca/projects/details/rpg-kit';
 
 // Social accounts are not decided yet: every link stays "#" until they are.
 export const SOCIALS = [
-  { key: 'D', name: 'Discord', href: '#' },
-  { key: 'Y', name: 'YouTube', href: '#' },
-  { key: 'X', name: 'X', href: '#' },
-  { key: 'S', name: 'Steam', href: '#' },
-  { key: 'T', name: 'TikTok', href: '#' },
-  { key: 'B', name: 'Bluesky', href: '#' },
+  { key: 'discord', name: 'Discord', href: '#' },
+  { key: 'youtube', name: 'YouTube', href: '#' },
+  { key: 'x', name: 'X', href: '#' },
+  { key: 'steam', name: 'Steam', href: '#' },
+  { key: 'tiktok', name: 'TikTok', href: '#' },
+  { key: 'bluesky', name: 'Bluesky', href: '#' },
 ];
 export const DISCORD_URL = '#';
 

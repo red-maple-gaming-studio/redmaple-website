@@ -1,5 +1,6 @@
 ---
 import Icon from './Icon.astro';
+import SocialIcon from './SocialIcon.astro';
 import { NAV, UTIL, SOCIALS, DISCORD_URL } from '../data/site';
 interface Props {
   current?: string;
@@ -30,6 +31,6 @@ const { current = '' } = Astro.props;
   </nav>
   <a class="btn btn--red menu__discord" href={DISCORD_URL}>Join our Discord</a>
   <div class="menu__socials">
-    {SOCIALS.map((s) => <a href={s.href} aria-label={s.name}>{s.key}</a>)}
+    {SOCIALS.map((s) => <a href={s.href} aria-label={s.name}><SocialIcon name={s.key} size={22} /></a>)}
   </div>
 </div>

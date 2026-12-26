@@ -1,5 +1,6 @@
 ---
 import Dots from './Dots.astro';
+import SocialIcon from './SocialIcon.astro';
 import { SOCIALS } from '../data/site';
 interface Props {
   class?: string;
@@ -12,6 +13,6 @@ const { class: cls = '' } = Astro.props;
   <Dots class="socials__dots" cols={4} rows={8} gap={22} seed={11} />
   <h2 class="socials__title">Follow us on socials</h2>
   <div class="socials__row">
-    {SOCIALS.map((s) => <a class="socials__btn" href={s.href} aria-label={s.name}>{s.key}</a>)}
+    {SOCIALS.map((s) => <a class="socials__btn" href={s.href} aria-label={s.name}><SocialIcon name={s.key} size={28} /></a>)}
   </div>
 </section>
