@@ -16,7 +16,8 @@ export const GAME_MENU_ART = GAME_LOGO;
 export const ext = (href: string) => (href.startsWith('http') ? { target: '_blank', rel: 'noopener' } : {});
 
 export const DISCORD_URL = KIT_DISCORD_URL;
-export const CONTACT_MAILTO = 'mailto:info@neoprototype.ca?subject=Red%20Maple%20Gaming%20Studio';
+export const CONTACT_EMAIL = 'info@neoprototype.ca';
+export const CONTACT_MAILTO = `mailto:${CONTACT_EMAIL}?subject=Red%20Maple%20Gaming%20Studio`;
 // The other accounts are not decided yet: their links stay "#" until they are.
 export const SOCIALS = [
   { key: 'discord', name: 'Discord', href: DISCORD_URL },

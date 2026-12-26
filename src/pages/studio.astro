@@ -2,8 +2,9 @@
 import Base from '../layouts/Base.astro';
 import PageHero from '../components/PageHero.astro';
 import Icon from '../components/Icon.astro';
+import ContactButtons from '../components/ContactButtons.astro';
 import DragonArt from '../components/DragonArt.astro';
-import { KIT_URL, GAME_URL, GAME_NAME, GAME_LINE, DISCORD_URL, ext } from '../data/site';
+import { KIT_URL, GAME_URL, GAME_NAME, GAME_LINE, CONTACT_EMAIL, CONTACT_MAILTO } from '../data/site';
 
 const values = [
   { icon: 'quest', title: 'Plans that matter', text: 'Every choice on the map should change the outcome.' },
@@ -60,9 +61,9 @@ const values = [
       <div class="cta" id="contact">
         <div>
           <h2 class="cta__big">Say hello</h2>
-          <p>Press, partners, artists and players are all welcome.<br />Email address to come.</p>
+          <p>Press, partners, artists and players are all welcome.<br /><a class="cta__mail" href={CONTACT_MAILTO}>{CONTACT_EMAIL}</a></p>
         </div>
-        <a class="btn btn--red btn--lg" href={DISCORD_URL} {...ext(DISCORD_URL)}>Join our Discord</a>
+        <ContactButtons />
       </div>
     </div>
   </section>

@@ -1421,7 +1421,8 @@ html.menu-open {
 .contact-btns .btn {
   gap: 10px;
 }
-.strip .contact-btns {
+.strip .contact-btns,
+.cta .contact-btns {
   flex-shrink: 0;
 }
 .btn-row {
@@ -1501,6 +1502,14 @@ html.menu-open {
   font-size: 15px;
   line-height: 22px;
   color: var(--mute);
+}
+
+.cta__mail {
+  color: var(--red-dark);
+  font-weight: 700;
+}
+.cta__mail:hover {
+  text-decoration: underline;
 }
 
 /* Studio */
