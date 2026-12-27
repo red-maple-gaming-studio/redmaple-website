@@ -437,7 +437,7 @@ a.gwish:hover {
   inset: 0 0 auto;
   z-index: 6;
   height: min(100%, calc(100svh - 64px));
-  background: var(--ink);
+  background: #1d0c0d; /* the film's own dark red, for the space around the square cut */
   opacity: 1;
   transition: opacity 0.4s;
 }
@@ -449,6 +449,18 @@ a.gwish:hover {
   width: 100%;
   height: 100%;
   object-fit: cover;
+}
+/* The square cut (scripts/game-intro.ts): full width, in the middle, its top and bottom edges melting into the box */
+.gintro.is-square {
+  display: grid;
+  place-items: center;
+}
+.gintro.is-square video {
+  width: min(100%, calc(100svh - 64px)); /* a phone turned sideways: still whole */
+  height: auto;
+  aspect-ratio: 1 / 1;
+  -webkit-mask: linear-gradient(transparent, #000 4%, #000 96%, transparent);
+  mask: linear-gradient(transparent, #000 4%, #000 96%, transparent);
 }
 .gintro__skip {
   position: absolute;

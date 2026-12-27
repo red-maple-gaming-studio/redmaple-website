@@ -24,13 +24,14 @@ import Silhouette from '../../components/Silhouette.astro';
 import StudioSheet from '../../components/StudioSheet.astro';
 import WishlistButton from '../../components/WishlistButton.astro';
 import LangSelect from '../../components/kit/LangSelect.astro';
-import { GAME_NAME, GAME_LINE, GAME_LOGO, GAME_LOGO_LARGE, GAME_INTRO, GAME_POSTER, GAME_MENU_ART, DISCORD_URL, ext } from '../../data/site';
+import { GAME_NAME, GAME_LINE, GAME_LOGO, GAME_LOGO_LARGE, GAME_INTRO, GAME_POSTER, GAME_INTRO_SQUARE, GAME_POSTER_SQUARE, GAME_MENU_ART, DISCORD_URL, ext } from '../../data/site';
 import { CAST, CAST_JOIN, CAST_LEAD, GAME_NAV, GAME_I18N, INFO, ROWS, TRAILERS } from '../../data/game';
 import { hasFile } from '../../lib/public-file';
 
 const art = hasFile(GAME_LOGO_LARGE);
 const intro = hasFile(GAME_INTRO);
 const poster = hasFile(GAME_POSTER);
+const square = hasFile(GAME_INTRO_SQUARE) && hasFile(GAME_POSTER_SQUARE);
 const menuArt = hasFile(GAME_MENU_ART) ? GAME_MENU_ART : '/logo/red-maple-mark-on-dark.svg';
 const TBR = 'To be revealed';
 const PIC = 'Picture to come';
@@ -77,7 +78,14 @@ const FEATURES = [true, false, false]; // the first row shows the Front / Middle
       {
         intro && (
           <div class="gintro" data-gintro>
-            <video src={GAME_INTRO} poster={poster ? GAME_POSTER : undefined} muted playsinline preload="auto" tabindex="-1" aria-hidden="true"></video>
+            {/* No src here: scripts/game-intro.ts picks the wide or the square film, so only one is ever downloaded */}
+            <video
+              data-src={GAME_INTRO}
+              data-poster={poster ? GAME_POSTER : undefined}
+              data-square-src={square ? GAME_INTRO_SQUARE : undefined}
+              data-square-poster={square ? GAME_POSTER_SQUARE : undefined}
+              muted autoplay playsinline preload="auto" tabindex="-1" aria-hidden="true"
+            ></video>
             <button type="button" class="gintro__skip" data-gintro-skip aria-label="Skip intro"><span class="gintro__long">Skip intro</span><span class="gintro__short">Skip</span></button>
           </div>
         )

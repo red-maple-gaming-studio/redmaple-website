@@ -13,6 +13,9 @@ export const GAME_LOGO_LARGE = '/games/project-dragon/s7/logo-large.webp';
 export const GAME_STEAM_URL = '';
 export const GAME_INTRO = '/games/project-dragon/intro.mp4';
 export const GAME_POSTER = '/games/project-dragon/intro-poster.jpg';
+// The same film cut square (the middle of the frame), for phones and other tall screens.
+export const GAME_INTRO_SQUARE = '/games/project-dragon/intro-square.mp4';
+export const GAME_POSTER_SQUARE = '/games/project-dragon/intro-square-poster.jpg';
 // The art on the game page's menu button. Swap this one path to change it.
 export const GAME_MENU_ART = GAME_LOGO;
 
