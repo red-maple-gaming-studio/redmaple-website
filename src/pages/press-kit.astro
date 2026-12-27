@@ -22,6 +22,30 @@ const keyArt = [
   { name: 'Maple tree banner', file: 'red-maple-banner-tree', alt: 'Red Maple logo beside a great red maple tree sheltering a sword and shield' },
 ];
 const shots = ['class', 'home', 'map', 'battle'];
+/* The same text is in USAGE.txt inside both ZIPs in public/press: change them together. */
+const usage = {
+  intro:
+    'You are welcome to use the logos, key art and screenshots on this page when you write about, review, stream or make videos about Red Maple Gaming Studio and our projects.',
+  lists: [
+    {
+      title: 'Please',
+      items: [
+        'Credit "Red Maple Gaming Studio".',
+        'Use the logos as they are, with no changes to their colours, shape or proportions.',
+        'Crop or resize key art and screenshots to fit your layout.',
+      ],
+    },
+    {
+      title: "Please don't",
+      items: [
+        'Use them commercially, for example on merchandise, in ads, or in products or services you sell.',
+        'Sell or license them, or put them in other games, asset packs or templates.',
+        'Use them to train AI models or to make AI versions of our art or logos.',
+        'Suggest that we sponsor, endorse or partner with you.',
+      ],
+    },
+  ],
+};
 ---
 
 <Base title="Press kit · Red Maple Gaming Studio" description="Logos, screenshots and facts for press and creators. Free to use when you write about us." current="/press-kit/">
@@ -80,6 +104,23 @@ const shots = ['class', 'home', 'map', 'battle'];
         {[1, 2, 3].map(() => <Placeholder tone="light" />)}
       </div>
       <a class="btn btn--red shots-dl" href="/press/red-maple-screenshots.zip" download>Download screenshots</a>
+      <h2 class="h-xl usage__title">Using these assets</h2>
+      <p class="usage__intro">{usage.intro}</p>
+      <div class="usage">
+        {
+          usage.lists.map((l) => (
+            <div>
+              <h3>{l.title}</h3>
+              <ul>
+                {l.items.map((i) => (<li>{i}</li>))}
+              </ul>
+            </div>
+          ))
+        }
+      </div>
+      <p class="usage__note">
+        For any other use, ask us first at <a href="mailto:info@neoprototype.ca">info@neoprototype.ca</a>. Unity and the Made with Unity logo belong to Unity Technologies and are not part of this kit. All assets © Red Maple Gaming Studio.
+      </p>
     </div>
   </section>
 </Base>
