@@ -1,0 +1,27 @@
+---
+// Neo Prototype's logo beside the copyright line in every footer. The file is made for dark backgrounds.
+---
+
+<a class="neo" href="https://neoprototype.ca" target="_blank" rel="noopener" aria-label="Neo Prototype, opens neoprototype.ca"><img src="/logo/neo-prototype-logo.png" width="570" height="96" alt="Neo Prototype" loading="lazy" /></a>
+
+<style>
+  .neo {
+    flex: none;
+    display: block;
+    width: fit-content;
+    border-radius: 2px;
+    transition: opacity 0.15s;
+  }
+  .neo:hover {
+    opacity: 0.85;
+  }
+  .neo:focus-visible {
+    outline: 2px solid #ffc83d;
+    outline-offset: 4px;
+  }
+  img {
+    display: block;
+    width: auto;
+    height: var(--neo-h, 19px);
+  }
+</style>

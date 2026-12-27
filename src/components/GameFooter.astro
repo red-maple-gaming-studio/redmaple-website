@@ -2,6 +2,7 @@
 // The game page's own footer (Figma S7 "06"): gold bead line, PAGETOP, four square social links, the game's logo, one copyright line.
 import { GAME_LOGO, GAME_NAME, GAME_URL, SOCIALS, ext } from '../data/site';
 import { hasFile } from '../lib/public-file';
+import NeoLogo from './NeoLogo.astro';
 // Letters as in Figma.
 const LETTERS: Record<string, string> = { discord: 'D', facebook: 'F', instagram: 'I', linkedin: 'in' };
 ---
@@ -12,6 +13,7 @@ const LETTERS: Record<string, string> = { discord: 'D', facebook: 'F', instagram
     {SOCIALS.map((s) => <a class={`gfoot__${s.key}`} href={s.href} {...ext(s.href)} aria-label={s.name}><span aria-hidden="true">{LETTERS[s.key]}</span></a>)}
   </div>
   {hasFile(GAME_LOGO) && <a class="gfoot__logo" href={GAME_URL}><img src={GAME_LOGO} width="700" height="1250" alt={GAME_NAME} loading="lazy" /></a>}
-  <p>© Red Maple Gaming Studio. All rights reserved. Steam and the Steam logo are trademarks of Valve Corporation. Other names are trademarks of their owners.</p>
+  <p>© 2027 Red Maple Gaming Studio. All rights reserved. Steam and the Steam logo are trademarks of Valve Corporation. Other names are trademarks of their owners.</p>
   <p class="gfoot__cookies"><a href="/cookies/">Cookies</a> <button type="button" class="linkbtn" data-cc="settings">Cookie settings</button></p>
+  <div class="gfoot__neo"><NeoLogo /></div>
 </footer>

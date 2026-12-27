@@ -1305,6 +1305,12 @@ a.gwish:hover {
   height: 92px;
   margin-left: 6px; /* the sword, not the picture, sits in the middle */
 }
+.gfoot__neo {
+  --neo-h: 20px;
+  display: grid;
+  justify-items: center;
+  margin-top: 14px;
+}
 .gfoot p {
   max-width: 900px;
   margin: 0 auto;

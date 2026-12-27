@@ -1336,6 +1336,13 @@ html.menu-open {
   font-size: 13px;
   color: var(--pink-text);
 }
+/* Copyright, then Neo Prototype's logo, ending at the right edge (studio and kit footers) */
+.footer__copy {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 16px;
+}
 
 /* ---------- Inner page header ---------- */
 .phero {
@@ -2632,6 +2639,15 @@ html.intro-film.intro-leaving .footer {
   }
   .footer__bottom {
     text-align: center;
+  }
+  /* As wide as its line, so it is centred; when the logo has to wrap, both start at the left */
+  .footer__copy {
+    --neo-h: 16px;
+    flex-wrap: wrap;
+    justify-content: flex-start;
+    gap: 8px 12px;
+    width: fit-content;
+    margin-inline: auto;
   }
 
   /* Inner pages on phones */

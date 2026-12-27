@@ -2,6 +2,7 @@
 import { FOOTER_LINKS, SOCIALS, ext } from '../data/site';
 import { UNITY_NOTICE_SITE } from '../data/kit';
 import SocialIcon from './SocialIcon.astro';
+import NeoLogo from './NeoLogo.astro';
 interface Props {
   /** Unity's trademark notice, for pages that show its logo. */
   unity?: boolean;
@@ -25,6 +26,6 @@ const { unity = false } = Astro.props;
       </div>
     </div>
     {unity && <p class="footer__bottom">{UNITY_NOTICE_SITE}</p>}
-    <p class="footer__bottom">© Red Maple Gaming Studio</p>
+    <div class="footer__bottom footer__copy"><p>© 2027 Red Maple Gaming Studio</p><NeoLogo /></div>
   </div>
 </footer>

@@ -1,5 +1,6 @@
 ---
 import SocialIcon from '../SocialIcon.astro';
+import NeoLogo from '../NeoLogo.astro';
 import UnityBadge from './UnityBadge.astro';
 import { KIT_TABS, KIT_DISCORD_URL, UNITY_NOTICE } from '../../data/kit';
 import { SOCIALS, ext } from '../../data/site';
@@ -22,6 +23,6 @@ import { SOCIALS, ext } from '../../data/site';
       </div>
     </div>
     <div class="kfoot__unity"><UnityBadge /><p>{UNITY_NOTICE}</p></div>
-    <p class="kfoot__legal">© Red Maple Gaming Studio</p>
+    <div class="kfoot__legal footer__copy"><p>© 2027 Red Maple Gaming Studio</p><NeoLogo /></div>
   </div>
 </footer>
