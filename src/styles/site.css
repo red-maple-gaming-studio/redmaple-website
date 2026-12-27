@@ -555,7 +555,7 @@ html.menu-open {
   position: absolute;
   left: 60px;
   max-width: calc(100% - 100px);
-  bottom: 48px;
+  bottom: 76px; /* room for the Unity logo under the kit's buttons; both panels stay level */
   z-index: 1;
 }
 /* Hover, mouse only: the picture steps back and the shade closes in on the words. The words stay still. */
@@ -602,7 +602,7 @@ html.menu-open {
   }
   /* Reaches under the Unity logo too */
   .panel--kit:is(:hover, :focus-within) .panel__text::before {
-    bottom: -44px;
+    bottom: -56px;
   }
 }
 @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: reduce) {
@@ -654,7 +654,7 @@ html.menu-open {
 /* In the space under the buttons, so both panels keep their buttons level. Left: lines the letters up with the buttons. */
 .panel__unity {
   position: absolute;
-  top: 100%;
+  top: calc(100% + 10px);
   left: -10px;
 }
 
@@ -2067,7 +2067,7 @@ html.intro-leaving .intro__skip {
     bottom: 20px;
   }
   .panel--kit .panel__text {
-    bottom: 50px;
+    bottom: 58px;
   }
   .panel__eyebrow {
     display: none;
