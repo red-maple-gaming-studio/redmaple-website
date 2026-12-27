@@ -1363,8 +1363,9 @@ html.menu-open {
 }
 .phero__art {
   position: relative;
-  height: max(600px, 31.25vw); /* past 1920 px it grows, so the logo and the knight's head still fit */
-  margin-bottom: 40px;
+  max-width: 1440px; /* the picture is 1200 px wide: any wider and it gets soft and loses the moon */
+  height: 600px;
+  margin: 0 auto 40px;
 }
 .phero__art img {
   display: block;
@@ -1380,6 +1381,17 @@ html.menu-open {
   background:
     linear-gradient(180deg, var(--wine), rgba(58, 14, 28, 0) 60px),
     linear-gradient(0deg, var(--wine), rgba(58, 14, 28, 0) 120px);
+}
+/* Wider than the picture: its sides melt into the wine too. Eased over 240 px, so the logo, 100 px in, stays bright. */
+@media (min-width: 1441px) {
+  .phero__art::after {
+    --side: var(--wine), rgba(58, 14, 28, 0.62) 36px, rgba(58, 14, 28, 0.28) 76px, rgba(58, 14, 28, 0.08) 130px, rgba(58, 14, 28, 0) 240px;
+    background:
+      linear-gradient(180deg, var(--wine), rgba(58, 14, 28, 0) 60px),
+      linear-gradient(0deg, var(--wine), rgba(58, 14, 28, 0) 120px),
+      linear-gradient(90deg, var(--side)),
+      linear-gradient(270deg, var(--side));
+  }
 }
 .phero + .section {
   padding-top: 48px;
