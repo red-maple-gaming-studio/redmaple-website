@@ -3,9 +3,14 @@ import Base from '../layouts/Base.astro';
 import PageHero from '../components/PageHero.astro';
 import { CONTACT_EMAIL } from '../data/site';
 
+const US = 'Red Maple (this site)';
+const GA = { who: 'Google Analytics', why: 'Counts visits and which pages are read. Set only after you choose Accept.', kept: '2 years' };
 const rows = [
-  { names: ['rm_consent'], who: 'This site', why: 'Remembers your cookie choice. It stays in your browser and is never sent to anyone.', kept: 'Until you clear it. We ask again after 12 months.' },
-  { names: ['_ga', '_ga_5J1KWCFVLM'], who: 'Google Analytics', why: 'Count visits and which pages are read. Set only after you choose Accept.', kept: '2 years' },
+  { name: 'rm_consent', who: US, why: 'Remembers your cookie choice. It stays in your browser and is never sent to anyone.', kept: 'Until you clear it. We ask again after 12 months.' },
+  { name: '_ga', ...GA },
+  { name: '_ga_5J1KWCFVLM', ...GA },
+  { name: 'rm-skip-intro-studio', who: US, why: 'Remembers that you skipped the home intro, so it does not play again. Stays in your browser.', kept: 'Until you clear it' },
+  { name: 'kit-lang', who: US, why: 'Remembers the language you picked in the kit docs. Stays in your browser.', kept: 'Until you clear it' },
 ];
 ---
 
@@ -23,7 +28,7 @@ const rows = [
           {
             rows.map((r) => (
               <tr>
-                <th scope="row">{r.names.map((n) => <code>{n}</code>)}</th>
+                <th scope="row"><code>{r.name}</code></th>
                 <td data-l="Who sets it">{r.who}</td>
                 <td data-l="Why">{r.why}</td>
                 <td data-l="Kept for">{r.kept}</td>
