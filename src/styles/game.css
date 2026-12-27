@@ -1,6 +1,6 @@
 @import './lang.css';
 /* The game's own page, Figma S7: warm brown-black, parchment and gold.
-   Cinzel title, Caladea section headings, Cormorant Garamond small headings, EB Garamond text. */
+   Caladea titles, Cinzel bar and buttons, Cormorant Garamond small headings, EB Garamond text. */
 .game,
 .gtop {
   --ink: #1a1410;
@@ -24,7 +24,6 @@
   line-height: 1.6;
 }
 .gnav,
-.game h1,
 .ghero__soon,
 .gbtn {
   font-family: 'Cinzel', 'EB Garamond', serif;
@@ -49,6 +48,27 @@
   max-width: 70%;
   margin: 14px auto;
   color: var(--gold);
+}
+
+/* The PROJECT DRAGON lettering from the logo and intro film, for the top title and every section title:
+   Caladea bold, wide, light gold to deep amber, hairline highlight, dark brown edge, soft shadow.
+   The gradient repeats on each line and runs from the top to the foot of the capitals. */
+.game h1,
+.gsec > h2 {
+  --edge: max(1px, 0.024em);
+  padding-left: 0.18em; /* balances the space after the last letter */
+  font-family: 'Caladea', 'Cambria', serif;
+  line-height: var(--lh);
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  background: linear-gradient(#e9ba66 calc(50% - 0.325em), #b5782a calc(50% + 0.315em)) 0 0 / 100% var(--lh);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  -webkit-text-stroke: 0.012em #f3cf8c;
+  filter: drop-shadow(var(--edge) 0 #351400) drop-shadow(calc(-1 * var(--edge)) 0 #351400) drop-shadow(0 var(--edge) #351400)
+    drop-shadow(0 calc(-1 * var(--edge)) #351400) drop-shadow(0 0.04em 0.07em rgb(20 8 0 / 0.5));
 }
 
 /* ---------- Hero ---------- */
@@ -81,6 +101,9 @@
   justify-self: start;
   text-align: left;
 }
+.ghero--art .ghero__text h1 {
+  padding-left: 0;
+}
 .ghero--art .ghero__text .gfil {
   margin-left: 0;
 }
@@ -100,15 +123,9 @@
   text-transform: uppercase;
 }
 .ghero h1 {
+  --lh: 1.15em;
   margin-top: 10px;
   font-size: clamp(42px, 6.4vw, 84px);
-  line-height: 1.05;
-  font-weight: 900;
-  text-transform: uppercase;
-  background: linear-gradient(#fff6dc, #e3c378 60%, #b98a36);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
 }
 .ghero .gfil,
 .gsec--dark .gfil {
@@ -319,24 +336,9 @@
   background: linear-gradient(var(--ink), var(--ink2) 50%, var(--ink));
   color: var(--cream);
 }
-/* The lettering of the PROJECT DRAGON title in the logo and intro film: Caladea bold, wide, gold from light to deep.
-   Parchment sections use a deeper run of the same gold, so the words stay readable. */
 .gsec > h2 {
-  padding-left: 0.18em; /* balances the space after the last letter */
-  font-family: 'Caladea', 'Cambria', serif;
+  --lh: 1.5em; /* room for stacked Vietnamese accents */
   font-size: clamp(24px, 4vw, 44px);
-  line-height: 1.3;
-  font-weight: 700;
-  letter-spacing: 0.18em;
-  text-transform: uppercase;
-  background: linear-gradient(#a8691c 20%, #74430f 80%);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-}
-.gsec--dark > h2 {
-  background-image: linear-gradient(#f0c36c 20%, #c38332 80%);
-  filter: drop-shadow(0 2px 3px rgba(0, 0, 0, 0.6));
 }
 .gsec h3 {
   margin-top: 16px;
