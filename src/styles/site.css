@@ -2153,18 +2153,24 @@ html.intro-on .intro {
   inset: 0;
   z-index: 150;
   cursor: default;
-  /* Failsafe without the script: hide everything after 9 s. */
-  animation: introFailsafe 0s linear 9s forwards;
+  /* Failsafe without the script: hide everything after 9 s (14 s for C and D). */
+  animation: introFailsafe 0s linear var(--failsafe) forwards;
 }
 html.intro-on {
+  --failsafe: 9s;
   overflow: hidden;
+}
+/* C and D may run to 12.6 s (late start, then stalled) */
+html.intro-on[data-film='c'],
+html.intro-on[data-film='d'] {
+  --failsafe: 14s;
 }
 html.intro-on body {
   background: var(--deep);
 }
 html.intro-on .site-header {
   transform: translateY(-110%);
-  animation: introFailsafeShow 0s linear 9s forwards;
+  animation: introFailsafeShow 0s linear var(--failsafe) forwards;
 }
 /* The bar arrives with RED MAPLE in place; the intro's emblem lands in the empty spot beside it. */
 html.intro-on .hdr__logo {
@@ -2174,7 +2180,7 @@ html.intro-on main,
 html.intro-on .socials,
 html.intro-on .footer {
   opacity: 0;
-  animation: introFailsafeShow 0s linear 9s forwards;
+  animation: introFailsafeShow 0s linear var(--failsafe) forwards;
 }
 html.intro-leaving .site-header {
   transform: none;
