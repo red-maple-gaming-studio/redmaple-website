@@ -14,8 +14,8 @@ import Filigree from '../../components/Filigree.astro';
 import Silhouette from '../../components/Silhouette.astro';
 import StudioSheet from '../../components/StudioSheet.astro';
 import LangSelect from '../../components/kit/LangSelect.astro';
-import { GAME_NAME, GAME_LINE, GAME_LOGO, GAME_INTRO, GAME_POSTER, GAME_MENU_ART } from '../../data/site';
-import { CAST, GAME_NAV, GAME_I18N, INFO, TRAILERS } from '../../data/game';
+import { GAME_NAME, GAME_LINE, GAME_LOGO, GAME_INTRO, GAME_POSTER, GAME_MENU_ART, DISCORD_URL, ext } from '../../data/site';
+import { CAST, CAST_JOIN, CAST_LEAD, GAME_NAV, GAME_I18N, INFO, TRAILERS } from '../../data/game';
 import { hasFile } from '../../lib/public-file';
 
 const art = hasFile(GAME_LOGO);
@@ -117,32 +117,38 @@ const TBR = 'To be revealed';
     <section class="gsec" id="characters">
       <h2 data-t="Characters">Characters</h2>
       <Filigree />
+      <p data-t={CAST_LEAD}>{CAST_LEAD}</p>
       <div class="gcast" data-cast>
-        {
-          CAST.map((c, i) => (
-            <div class="gcast__panel" id={`cast-${i + 1}`} role="tabpanel" aria-labelledby={`cast-tab-${i + 1}`} hidden={i > 0}>
-              <div class="gcast__art"><Silhouette /></div>
-              <div class="gcast__text">
-                <h3 class="gcast__name"><span aria-hidden="true">{c.label}</span><b data-t={c.name}>{c.name}</b></h3>
-                <blockquote data-t={c.quote}>{c.quote}</blockquote>
-                <p data-t={c.text}>{c.text}</p>
-              </div>
-            </div>
-          ))
-        }
-        <div class="gcast__bar">
-          <button type="button" class="gcast__arrow" data-cast-step="-1" aria-label="Previous character"><svg viewBox="0 0 12 20" aria-hidden="true"><path d="M10 2 2 10l8 8"></path></svg></button>
-          <div class="gcast__tabs" role="tablist" aria-label="Characters">
+        <div class="gcast__stage" id="cast-stage" role="tabpanel" aria-labelledby="cast-tab-1">
+          <div class="gcast__text">
             {
               CAST.map((c, i) => (
-                <button type="button" role="tab" id={`cast-tab-${i + 1}`} aria-controls={`cast-${i + 1}`} aria-selected={i === 0 ? 'true' : 'false'} tabindex={i === 0 ? 0 : -1} aria-label={`Character ${c.label}`}>
-                  <span class="gcast__face"><Silhouette /></span>
-                  <span class="gcast__label">{c.label}</span>
-                </button>
+                <div data-cast-item hidden={i > 0}>
+                  <p class="gcast__no" data-t={c.eyebrow}>{c.eyebrow}</p>
+                  <h3 class="gcast__name"><span data-t={c.name}>{c.name}</span></h3>
+                  <p class="gcast__class" data-t={c.role}>{c.role}</p>
+                  <blockquote><p data-t={c.quote}>{c.quote}</p></blockquote>
+                  <p><span data-t={c.text}>{c.text}</span> <a href={DISCORD_URL} {...ext(DISCORD_URL)} data-t={CAST_JOIN}>{CAST_JOIN}</a></p>
+                </div>
               ))
             }
+            <div class="gcast__nav">
+              <button type="button" data-cast-step="-1" aria-label="Previous character"><svg viewBox="0 0 12 20" aria-hidden="true"><path d="M10 2 2 10l8 8"></path></svg></button>
+              <button type="button" data-cast-step="1" aria-label="Next character"><svg viewBox="0 0 12 20" aria-hidden="true"><path d="m2 2 8 8-8 8"></path></svg></button>
+              <p aria-live="polite"><span data-cast-at>{CAST[0].no}</span> / {CAST.at(-1)!.no}</p>
+            </div>
           </div>
-          <button type="button" class="gcast__arrow" data-cast-step="1" aria-label="Next character"><svg viewBox="0 0 12 20" aria-hidden="true"><path d="m2 2 8 8-8 8"></path></svg></button>
+          <div class="gcast__arch"><Silhouette /><span data-t={TBR}>{TBR}</span></div>
+        </div>
+        <div class="gcast__tabs" role="tablist" aria-label="Characters">
+          {
+            CAST.map((c, i) => (
+              <button type="button" role="tab" id={`cast-tab-${i + 1}`} aria-controls="cast-stage" aria-selected={i === 0 ? 'true' : 'false'} tabindex={i === 0 ? 0 : -1}>
+                <span class="gcast__face"><Silhouette /></span>
+                <span>No. {c.no}</span>
+              </button>
+            ))
+          }
         </div>
       </div>
     </section>
