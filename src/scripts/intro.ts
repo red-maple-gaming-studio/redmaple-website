@@ -1,16 +1,16 @@
-// Studio intro (Figma S8). Base.astro picks Intro A or B at random; both end with the same emblem move.
+// Studio intro (Figma S8). Base.astro picks Intro A, B, C or D at random; all end with the same emblem move.
 // Intro A, times in seconds:
 // 0-4.2    black fades, sword, shield, leaf, sweep and glow, RED MAPLE, line, GAMING STUDIO (all CSS);
 // 4.2-4.45 the words and glow fade out, the top bar slides down with its RED MAPLE text, the page fades in;
 // 4.45-5.15 the same emblem moves and shrinks into the bar's empty emblem spot;
 // 5.15     rest: the cover is removed and the header logo is whole.
-// Intro B (html.intro-b), in the film's own time:
+// Intros B, C (tree) and D (knight) (html.intro-film, data-film), in the film's own time; B's times, C and D are 4.15 s later:
 // 0-3.05    the film plays, then pauses;
 // 3.05-3.2  the live emblem fades in exactly over the film's emblem;
 // 3.2-3.45  the film fades out, the top bar slides down;
 // 3.45-4.15 the emblem moves as in Intro A while the page fades in.
 // A film that has not started after 1.5 s, or fails, is dropped and Intro A plays.
-// Skip intro (button, Esc or Enter) jumps to 4.2 (A) or 3.2 (B) at once, and neither intro loads on later visits.
+// Skip intro (button, Esc or Enter) jumps to 4.2 (A), 3.2 (B) or 7.35 (C, D) at once, and no intro loads on later visits.
 import { rememberSkip } from './skip-intro';
 
 const html = document.documentElement;
@@ -28,19 +28,24 @@ const BOX = 440;
 const LOGO_H = 835;
 const DRAWN = 0.4103;
 const OFFSET = { x: 90.3, y: 48.5 };
-// Intro B: where the emblem's 440-unit box sits in the 1920 x 1080 film, fitted to its frame at 3.05 s.
-const FILM = { w: 1920, h: 1080, x: 386.37, y: 268.44, unit: 1.236 };
-const HANDOFF_AT = 3.05;
+// The films: size, where the emblem's 440-unit box sits in it (fitted to the frame at the handoff), and the handoff in seconds.
+const FILMS: Record<string, { w: number; h: number; x: number; y: number; unit: number; at: number }> = {
+  b: { w: 1920, h: 1080, x: 386.37, y: 268.44, unit: 1.236, at: 3.05 },
+  c: { w: 1440, h: 960, x: 16.66, y: 157.61, unit: 0.7841, at: 7.2 },
+  d: { w: 1440, h: 960, x: 21.65, y: 317.13, unit: 0.7838, at: 7.2 },
+};
+const FILM = FILMS[document.documentElement.dataset.film ?? 'b'];
 const HANDOFF_MS = 150;
 const START_MS = 1500;
-const STALL_MS = 6000;
+const STALL_MS = FILM.at * 1000 + 2950; // from its start
 
 if (intro && emblem && brand && html.classList.contains('intro-on')) {
   let leaving = false;
   let timer = 0;
-  let film = html.classList.contains('intro-b') ? intro.querySelector<HTMLVideoElement>('.intro__film') : null;
+  let film = html.classList.contains('intro-film') ? intro.querySelector<HTMLVideoElement>('.intro__film') : null;
   const done = () => {
-    html.classList.remove('intro-on', 'intro-b', 'intro-handoff', 'intro-leaving');
+    html.classList.remove('intro-on', 'intro-film', 'intro-handoff', 'intro-leaving');
+    delete html.dataset.film;
     intro.remove();
   };
 
@@ -63,7 +68,7 @@ if (intro && emblem && brand && html.classList.contains('intro-on')) {
     window.setTimeout(done, MOVE_MS + 400); // in case the animation never reports back
   };
 
-  // Intro B: the live emblem, exactly over the film's.
+  // The live emblem, exactly over the film's.
   const placeEmblem = () => {
     if (!film || html.classList.contains('intro-handoff')) return;
     const box = film.getBoundingClientRect();
@@ -102,7 +107,7 @@ if (intro && emblem && brand && html.classList.contains('intro-on')) {
     timer = window.setTimeout(leave, LEAVE_AT - played);
   };
 
-  const playB = (video: HTMLVideoElement) => {
+  const playFilm = (video: HTMLVideoElement) => {
     let started = false;
     const giveUp = () => {
       if (leaving || film !== video) return;
@@ -113,7 +118,8 @@ if (intro && emblem && brand && html.classList.contains('intro-on')) {
       video.removeAttribute('src');
       video.remove();
       intro.querySelector<HTMLImageElement>('.intro__leaf')!.src = '/intro/leaf.svg';
-      html.classList.remove('intro-b');
+      html.classList.remove('intro-film');
+      delete html.dataset.film;
       playA();
     };
     const watch = () => {
@@ -123,7 +129,7 @@ if (intro && emblem && brand && html.classList.contains('intro-on')) {
         clearTimeout(timer);
         timer = window.setTimeout(leave, STALL_MS);
       }
-      if (video.currentTime < HANDOFF_AT) return void requestAnimationFrame(watch);
+      if (video.currentTime < FILM.at) return void requestAnimationFrame(watch);
       video.pause();
       placeEmblem();
       clearTimeout(timer);
@@ -136,7 +142,7 @@ if (intro && emblem && brand && html.classList.contains('intro-on')) {
     watch();
   };
 
-  if (film) playB(film);
+  if (film) playFilm(film);
   else playA();
   const skip = () => {
     if (leaving) return;

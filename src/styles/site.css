@@ -2338,62 +2338,74 @@ html.intro-leaving .intro__skip {
   background: #000;
   animation: kiFade 0.6s ease-out both reverse;
 }
-/* Intro B: the film, then the live emblem over the film's own (--L, --bx and --by come from scripts/intro.ts) */
+/* Intros B, C and D: the film, then the live emblem over the film's own (--L, --bx and --by come from scripts/intro.ts) */
 .intro__film {
   position: absolute;
   inset: 0;
   width: 100%;
   height: 100%;
   object-fit: cover;
-  background: #160c0c; /* the empty edges fade together with the picture */
+  background: var(--film-bg); /* the empty edges fade together with the picture */
 }
-html.intro-b body,
-html.intro-b .intro__bg {
-  background: #160c0c;
+html.intro-film {
+  --film-bg: var(--night);
 }
-html.intro-b .intro__w9 {
+html[data-film='b'] {
+  --film-bg: #160c0c;
+}
+html.intro-film body,
+html.intro-film .intro__bg {
+  background: var(--film-bg);
+}
+html.intro-film .intro__w9 {
   display: none;
 }
-html.intro-b.intro-handoff .intro__w9 {
+html.intro-film.intro-handoff .intro__w9 {
   display: block;
 }
-html.intro-b .intro__logo ~ *,
-html.intro-b .intro__glow,
-html.intro-b .intro__sweep,
-html.intro-b .intro__black {
+html.intro-film .intro__logo ~ *,
+html.intro-film .intro__glow,
+html.intro-film .intro__sweep,
+html.intro-film .intro__black {
   display: none;
 }
-html.intro-b .intro__content {
+html.intro-film .intro__content {
   inset: 0;
   width: auto;
   height: auto;
   margin: 0;
 }
-html.intro-b .intro__logo {
+html.intro-film .intro__logo {
   top: var(--by);
   left: var(--bx);
   margin: 0;
   animation: kiFade 0.15s linear both;
 }
-html.intro-b .intro__piece {
+html.intro-film .intro__piece {
   animation: none;
 }
 /* The film fades while the bar slides in; the page follows with the emblem's move */
-html.intro-b.intro-leaving .intro__film {
+html.intro-film.intro-leaving .intro__film {
   opacity: 0;
   transition: opacity 0.25s linear;
 }
-html.intro-b.intro-leaving .intro__bg {
+html.intro-film.intro-leaving .intro__bg {
   transition: none;
 }
-html.intro-b.intro-leaving main,
-html.intro-b.intro-leaving .socials,
-html.intro-b.intro-leaving .footer {
+html.intro-film.intro-leaving main,
+html.intro-film.intro-leaving .socials,
+html.intro-film.intro-leaving .footer {
   transition: opacity 0.6s ease-out 0.25s;
 }
 /* Cover would cut the emblem off on phones and tall windows */
 @media (max-width: 900px), (max-aspect-ratio: 1/1) {
   .intro__film {
+    object-fit: contain;
+  }
+}
+/* C and D have the emblem nearer the edge */
+@media (max-aspect-ratio: 4/3) {
+  html:not([data-film='b']) .intro__film {
     object-fit: contain;
   }
 }

@@ -54,7 +54,7 @@ const share = typeof image === 'string' ? null : image;
       home && (
         <script is:inline>
           // Studio intro on the home page: decided before first paint, never with reduced motion or once Skip was pressed.
-          // Intro A (coded) or B (video), 50/50. For tests, ?intro=a or ?intro=b picks one and ignores a remembered Skip.
+          // Intro A (coded), B, C or D (videos), 25% each. For tests, ?intro=a or ?intro=b picks one and ignores a remembered Skip.
           const forced = (/[?&]intro=([ab])(&|$)/.exec(location.search) || [])[1];
           let skipped = false;
           try {
@@ -63,7 +63,11 @@ const share = typeof image === 'string' ? null : image;
           try {
             if ((forced || !skipped) && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
               document.documentElement.classList.add('intro-on');
-              if (forced ? forced === 'b' : Math.random() < 0.5) document.documentElement.classList.add('intro-b');
+              const pick = forced || 'abcd'[Math.floor(Math.random() * 4)];
+              if (pick !== 'a') {
+                document.documentElement.classList.add('intro-film');
+                document.documentElement.dataset.film = pick;
+              }
             }
           } catch (e) {}
         </script>
