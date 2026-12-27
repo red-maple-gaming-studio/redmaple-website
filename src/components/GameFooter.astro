@@ -3,19 +3,13 @@
 import { GAME_LOGO, GAME_NAME, GAME_URL, SOCIALS, ext } from '../data/site';
 import { hasFile } from '../lib/public-file';
 // Letters as in Figma.
-const LETTERS: [string, string][] = [
-  ['discord', 'D'],
-  ['x', 'X'],
-  ['youtube', '▶'],
-  ['steam', 'S'],
-];
-const links = LETTERS.map(([key, letter]) => ({ ...SOCIALS.find((s) => s.key === key)!, letter }));
+const LETTERS: Record<string, string> = { discord: 'D', facebook: 'F', instagram: 'I', linkedin: 'in' };
 ---
 
 <footer class="gfoot">
   <a class="gfoot__top" href="#top"><img src="/games/project-dragon/s7/page-top.png" width="80" height="77" alt="" /><span class="gcz" data-t="PageTop">PageTop</span></a>
   <div class="gfoot__socials">
-    {links.map((s) => <a class={`gfoot__${s.key}`} href={s.href} {...ext(s.href)} aria-label={s.name}><span aria-hidden="true">{s.letter}</span></a>)}
+    {SOCIALS.map((s) => <a class={`gfoot__${s.key}`} href={s.href} {...ext(s.href)} aria-label={s.name}><span aria-hidden="true">{LETTERS[s.key]}</span></a>)}
   </div>
   {hasFile(GAME_LOGO) && <a class="gfoot__logo" href={GAME_URL}><img src={GAME_LOGO} width="700" height="1250" alt={GAME_NAME} loading="lazy" /></a>}
   <p>© Red Maple Gaming Studio. All rights reserved. Steam and the Steam logo are trademarks of Valve Corporation. Other names are trademarks of their owners.</p>

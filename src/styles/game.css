@@ -1262,11 +1262,14 @@ a.gwish:hover {
 .gfoot .gfoot__discord {
   background: #5865f2;
 }
-.gfoot .gfoot__youtube {
-  background: #e02424;
+.gfoot .gfoot__facebook {
+  background: #1877f2;
 }
-.gfoot .gfoot__steam {
-  background: #1b2838;
+.gfoot .gfoot__instagram {
+  background: #e1306c;
+}
+.gfoot .gfoot__linkedin {
+  background: #0a66c2;
 }
 .gfoot__logo {
   display: grid;
