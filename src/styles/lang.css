@@ -19,6 +19,14 @@
 .lang__btn:hover {
   border-color: var(--gold);
 }
+/* Read out, not shown, when the button has fixed words */
+.lang__now {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
 .lang__caret {
   width: 10px;
   height: 6px;

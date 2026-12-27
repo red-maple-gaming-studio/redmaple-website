@@ -7,6 +7,10 @@ export const GAME_LINE = 'A tactics RPG. More soon.';
 export const GAME_URL = '/games/project-dragon/';
 // Drop the real files at these paths: pages pick them up at the next build, and leave the spot empty until then.
 export const GAME_LOGO = '/games/project-dragon/logo.png';
+// The same logo, larger, for the hero and the box art.
+export const GAME_LOGO_LARGE = '/games/project-dragon/s7/logo-large.webp';
+// Steam page of the game. Empty until it exists: the Wishlist buttons are not links until then.
+export const GAME_STEAM_URL = '';
 export const GAME_INTRO = '/games/project-dragon/intro.mp4';
 export const GAME_POSTER = '/games/project-dragon/intro-poster.jpg';
 // The art on the game page's menu button. Swap this one path to change it.

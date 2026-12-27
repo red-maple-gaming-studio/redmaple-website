@@ -1,30 +1,20 @@
 ---
-import { FOOTER_LINKS, SOCIALS, GAME_LOGO, GAME_NAME, GAME_URL, ext } from '../data/site';
+import { FOOTER_LINKS, SOCIALS, ext } from '../data/site';
 import { UNITY_NOTICE_SITE } from '../data/kit';
 import SocialIcon from './SocialIcon.astro';
 interface Props {
-  /** The game's own page: its logo in place of the studio's. */
-  game?: boolean;
   /** Unity's trademark notice, for pages that show its logo. */
   unity?: boolean;
 }
-const { game = false, unity = false } = Astro.props;
+const { unity = false } = Astro.props;
 ---
 
 <footer class="footer">
   <div class="wrap">
     <div class="footer__row">
-      {
-        game ? (
-          <a href={GAME_URL} class="footer__logo footer__logo--game">
-            <img src={GAME_LOGO} width="700" height="1250" alt={GAME_NAME} loading="lazy" />
-          </a>
-        ) : (
-          <a href="/" class="footer__logo" aria-label="Red Maple Gaming Studio, home">
-            <img src="/logo/red-maple-logo-on-dark.svg" width="96" height="44" alt="Red Maple" loading="lazy" />
-          </a>
-        )
-      }
+      <a href="/" class="footer__logo" aria-label="Red Maple Gaming Studio, home">
+        <img src="/logo/red-maple-logo-on-dark.svg" width="96" height="44" alt="Red Maple" loading="lazy" />
+      </a>
       <nav class="footer__links" aria-label="Footer">
         {FOOTER_LINKS.map((l) => <a href={l.href}>{l.label}</a>)}
       </nav>

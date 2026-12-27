@@ -5,9 +5,11 @@ interface Props {
   text: string;
   /** Leave the text as it is in every language (the game's name). */
   fixed?: boolean;
+  /** Keep upper and lower case: only the capitals get swashes. */
+  mixed?: boolean;
 }
-const { text, fixed = false } = Astro.props;
+const { text, fixed = false, mixed = false } = Astro.props;
 const t = fixed ? undefined : text;
 ---
 
-<span class="gtitle"><span class="gtitle__edge" aria-hidden="true" data-t={t}>{text}</span><span class="gtitle__fill" data-t={t}>{text}</span></span>
+<span class:list={['gtitle', mixed && 'gtitle--mixed']}><span class="gtitle__edge" aria-hidden="true" data-t={t}>{text}</span><span class="gtitle__fill" data-t={t}>{text}</span></span>

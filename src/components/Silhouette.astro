@@ -1,5 +1,21 @@
 ---
-// Stands in for a character who has not been announced.
+// Stands in for a character who has not been announced (Figma S7): the whole figure for the arch, a bust for the tabs.
+interface Props {
+  full?: boolean;
+}
+const { full = false } = Astro.props;
 ---
 
-<svg viewBox="0 0 120 150" aria-hidden="true"><path d="M60 22c-18 0-29 13-29 32 0 15 7 27 17 33v11C28 103 8 112 4 150h112c-4-38-24-47-44-52V87c10-6 17-18 17-33 0-19-11-32-29-32Z"></path></svg>
+{
+  full ? (
+    <svg viewBox="0 0 690 640" aria-hidden="true">
+      <ellipse cx="342.5" cy="171" rx="50.5" ry="54" />
+      <path d="M221 625 233 335 267 256Q342 200 418 256L445 318V113L439 112 449.5 80 460 112 454 113V380L464 625Z" />
+    </svg>
+  ) : (
+    <svg viewBox="0 0 112 112" aria-hidden="true">
+      <ellipse cx="56" cy="55" rx="19" ry="21" />
+      <ellipse cx="56" cy="111" rx="34" ry="32" />
+    </svg>
+  )
+}

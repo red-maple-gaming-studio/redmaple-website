@@ -1104,10 +1104,6 @@ html.menu-open {
   height: 44px;
   width: auto;
 }
-.footer__logo--game img {
-  display: block;
-  height: 112px;
-}
 .footer__row {
   display: flex;
   justify-content: space-between;

@@ -12,6 +12,10 @@ document.querySelector('[data-sheet-close]')?.addEventListener('click', () => se
 document.addEventListener('click', (e) => {
   if (sheet && !sheet.hidden && !sheet.contains(e.target as Node) && !leaf!.contains(e.target as Node)) setSheet(false);
 });
+// Links to a section of this page
+sheet?.addEventListener('click', (e) => {
+  if ((e.target as Element).closest('a[href^="#"]')) setSheet(false);
+});
 document.addEventListener('keydown', (e) => {
   if (e.key === 'Escape' && sheet && !sheet.hidden) setSheet(false, true);
 });

@@ -1,0 +1,12 @@
+---
+// The ornate Wishlist button (Figma S7). Not a link until GAME_STEAM_URL is set.
+import { GAME_STEAM_URL, ext } from '../data/site';
+interface Props {
+  class?: string;
+}
+const { class: cls = '' } = Astro.props;
+const Tag = GAME_STEAM_URL ? 'a' : 'button';
+const attrs = GAME_STEAM_URL ? { href: GAME_STEAM_URL, ...ext(GAME_STEAM_URL) } : { type: 'button', disabled: true };
+---
+
+<Tag class={`gwish gcz ${cls}`} {...attrs}><span class="gwish__long" data-t="Wishlist on Steam">Wishlist on Steam</span><span class="gwish__short" data-t="Wishlist">Wishlist</span></Tag>

@@ -1,33 +1,43 @@
 ---
-// The game's own page (Figma S7): warm brown-black, parchment and gold, after Unicorn Overlord.
+// The game's own page, built from the Figma S7 export of 2026-12-27: dark hero, parchment sections, torn paper bands, navy footer.
 // Text and translations: src/data/game.ts. Story, characters and systems stay "To be revealed" until the game is announced.
 import '@fontsource/caladea/700.css';
 import '@fontsource/cinzel-decorative/900.css';
 import '@fontsource/playfair-display/900.css';
+import '@fontsource/cinzel/400.css';
 import '@fontsource/cinzel/700.css';
+import '@fontsource/cinzel/900.css';
 import '@fontsource/cormorant-garamond/600.css';
-import '@fontsource/cormorant-garamond/600-italic.css';
+import '@fontsource/cormorant-garamond/700.css';
 import '@fontsource/eb-garamond/400.css';
+import '@fontsource/eb-garamond/400-italic.css';
+import '@fontsource/eb-garamond/500-italic.css';
 import '@fontsource/eb-garamond/600.css';
+import '@fontsource/inter/400.css';
+import '@fontsource/inter/500.css';
+import '@fontsource/inter/600.css';
 import '../../styles/game.css';
 import Base from '../../layouts/Base.astro';
-import Filigree from '../../components/Filigree.astro';
+import GameFooter from '../../components/GameFooter.astro';
 import GameTitle from '../../components/GameTitle.astro';
 import Silhouette from '../../components/Silhouette.astro';
 import StudioSheet from '../../components/StudioSheet.astro';
+import WishlistButton from '../../components/WishlistButton.astro';
 import LangSelect from '../../components/kit/LangSelect.astro';
-import { GAME_NAME, GAME_LINE, GAME_LOGO, GAME_INTRO, GAME_POSTER, GAME_MENU_ART, DISCORD_URL, ext } from '../../data/site';
-import { CAST, CAST_JOIN, CAST_LEAD, GAME_NAV, GAME_I18N, INFO, TRAILERS } from '../../data/game';
+import { GAME_NAME, GAME_LINE, GAME_LOGO, GAME_LOGO_LARGE, GAME_INTRO, GAME_POSTER, GAME_MENU_ART, DISCORD_URL, ext } from '../../data/site';
+import { CAST, CAST_JOIN, CAST_LEAD, GAME_NAV, GAME_I18N, INFO, ROWS, TRAILERS } from '../../data/game';
 import { hasFile } from '../../lib/public-file';
 
-const art = hasFile(GAME_LOGO);
+const art = hasFile(GAME_LOGO_LARGE);
 const intro = hasFile(GAME_INTRO);
 const poster = hasFile(GAME_POSTER);
 const menuArt = hasFile(GAME_MENU_ART) ? GAME_MENU_ART : '/logo/red-maple-mark-on-dark.svg';
 const TBR = 'To be revealed';
+const PIC = 'Picture to come';
+const FEATURES = [true, false, false]; // the first row shows the Front / Middle / Back squares
 ---
 
-<Base title={`${GAME_NAME} · Red Maple Gaming Studio`} description={`${GAME_NAME}: a tactics RPG from Red Maple Gaming Studio, in development.`} current="/games/" gameFooter={art} image={art ? GAME_LOGO : undefined}>
+<Base title={`${GAME_NAME} · Red Maple Gaming Studio`} description={`${GAME_NAME}: a tactics RPG from Red Maple Gaming Studio, in development.`} current="/games/" image={hasFile(GAME_LOGO) ? GAME_LOGO : undefined}>
   <div class="gtop" slot="header">
     <nav class="gnav" aria-label="Game page">
       <button type="button" class="gmenu" aria-expanded="false" aria-controls="studio-sheet" aria-label="Red Maple studio menu" data-leaf>
@@ -36,90 +46,80 @@ const TBR = 'To be revealed';
       </button>
       <div class="gnav__links">{GAME_NAV.map(([id, label]) => <a href={`#${id}`} data-t={label}>{label}</a>)}</div>
     </nav>
-    <StudioSheet />
+    <StudioSheet>
+      <nav class="gsheet" aria-label="On this page">{GAME_NAV.map(([id, label]) => <a href={`#${id}`} data-t={label}>{label}</a>)}</nav>
+    </StudioSheet>
   </div>
   <div class="game">
-    <section class:list={['ghero', art && 'ghero--art']}>
-      <LangSelect dict={GAME_I18N} />
-      <div class="ghero__main">
-        <div class="ghero__text">
-          <p class="ghero__soon" data-t="Coming soon">Coming soon</p>
-          <h1><GameTitle text={GAME_NAME.replace(' ', '\n')} fixed /></h1>
-          <Filigree />
-          <p class="ghero__line" data-t={GAME_LINE}>{GAME_LINE}</p>
-          <p class="ghero__plat">PC · Steam <i aria-hidden="true">◆</i> <span data-t="In development">In development</span></p>
-          <div class="ghero__cta">
-            <button type="button" class="gbtn gbtn--off" disabled><span data-t="Wishlist on Steam">Wishlist on Steam</span><small data-t="Coming soon">Coming soon</small></button>
-            <a class="gbtn" href="/devlog/" data-t="Follow the devlog">Follow the devlog</a>
-          </div>
-        </div>
-        {art && <img class="ghero__art" src={GAME_LOGO} alt="" />}
+    <section class="ghero">
+      <div class="ghero__in gdash">
+        <a class="ghero__back" href="/">← Red Maple<span> Gaming Studio</span></a>
+        <LangSelect dict={GAME_I18N} label="Language" />
+        {art && <img class="ghero__art" src={GAME_LOGO_LARGE} width="1054" height="1880" alt="" fetchpriority="high" />}
+        <p class="ghero__by gold" data-t="Red Maple Gaming Studio presents">Red Maple Gaming Studio presents</p>
+        <p class="ghero__line gold" data-t={GAME_LINE}>{GAME_LINE}</p>
+        <h1><GameTitle text={GAME_NAME.replace(' ', '\n')} fixed /></h1>
+        <p class="ghero__work" data-t="Project Dragon · working title">Project Dragon · working title</p>
+        <p class="ghero__plat gcz">PC&nbsp; · &nbsp;Steam</p>
+        <p class="ghero__soon gold gcz" data-t="Coming soon">Coming soon</p>
+        <WishlistButton />
+        <ul class="gtrail">
+          {
+            TRAILERS.map((t) => (
+              <li>
+                <div class="gtrail__frame gdash"><span class="gplay"></span></div>
+                <h2 class="gcz" data-t={t}>{t}</h2>
+              </li>
+            ))
+          }
+        </ul>
       </div>
-      <ul class="gtrail">
-        {
-          TRAILERS.map((t) => (
-            <li>
-              <div class="gframe">
-                <svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="22"></circle><path d="M20 16l13 8-13 8Z"></path></svg>
-                <span data-t="Coming soon">Coming soon</span>
-              </div>
-              <h2 data-t={t}>{t}</h2>
-            </li>
-          ))
-        }
-      </ul>
       {
         intro && (
-          <Fragment>
-            <template id="gintro-tpl">
-              <div class="gintro" data-gintro>
-                <video data-src={GAME_INTRO} poster={poster ? GAME_POSTER : undefined} muted playsinline preload="auto" tabindex="-1" aria-hidden="true"></video>
-                <button type="button" class="gintro__skip" data-gintro-skip aria-label="Skip intro"><span class="gintro__long">Skip intro</span><span class="gintro__short">Skip</span></button>
-              </div>
-            </template>
-            <script is:inline>
-              // Skip pressed on an earlier visit: the film stays in the template and is never requested.
-              (() => {
-                let skipped = false;
-                try {
-                  skipped = localStorage.getItem('rm-skip-intro-project-dragon') === '1';
-                } catch {}
-                const tpl = document.getElementById('gintro-tpl');
-                if (skipped) return;
-                tpl.replaceWith(tpl.content);
-                // Set here: browsers refuse a film address given inside a template.
-                const film = document.querySelector('[data-gintro] video');
-                film.src = film.dataset.src;
-              })();
-            </script>
-          </Fragment>
+          <div class="gintro" data-gintro>
+            <video src={GAME_INTRO} poster={poster ? GAME_POSTER : undefined} muted playsinline preload="auto" tabindex="-1" aria-hidden="true"></video>
+            <button type="button" class="gintro__skip" data-gintro-skip aria-label="Skip intro"><span class="gintro__long">Skip intro</span><span class="gintro__short">Skip</span></button>
+          </div>
         )
       }
     </section>
 
-    <section class="gsec" id="about">
-      <h2><GameTitle text="What is this game?" /></h2>
-      <Filigree />
-      <p class="glead" data-t="Project Dragon is a tactics RPG we are making at Red Maple.">Project Dragon is a tactics RPG we are making at Red Maple.</p>
-      <p data-t="We are keeping the rest quiet until it is ready to show.">We are keeping the rest quiet until it is ready to show.</p>
-    </section>
-
-    <section class="gsec gsec--dark" id="story">
-      <h2><GameTitle text="Story" /></h2>
-      <Filigree />
-      <div class="gstory">
-        <div>
-          <blockquote class="gquote" data-t="The first page is still sealed.">The first page is still sealed.</blockquote>
-          <p data-t="The story will be told here when we announce the game.">The story will be told here when we announce the game.</p>
-        </div>
-        <div class="gframe"><span data-t={TBR}>{TBR}</span></div>
+    <section class="gabout" id="about">
+      <p class="gabout__sub" data-t="Raise your banner, march for your homeland">Raise your banner, march for your homeland</p>
+      <h2><GameTitle text="What is this game?" mixed /></h2>
+      <span class="gorn gorn--mid"></span>
+      <div class="gabout__text">
+        <p data-t="Project Dragon is a tactics RPG we are making at Red Maple.">Project Dragon is a tactics RPG we are making at Red Maple.</p>
+        <p data-t="We are keeping the rest quiet until it is ready to show.">We are keeping the rest quiet until it is ready to show.</p>
+      </div>
+      <div class="gband gdash">
+        {[0, 1].map(() => <div class="gpic gdash"><span data-t={PIC}>{PIC}</span><i class="gzoom"></i></div>)}
       </div>
     </section>
 
-    <section class="gsec" id="characters">
+    <section class="gstory" id="story">
+      <div class="gstory__text">
+        <h2><GameTitle text="Story" /></h2>
+        <span class="gorn"></span>
+        <p class="gsub" data-t="The first page is still sealed.">The first page is still sealed.</p>
+        <div class="gparch">
+          <p data-t={TBR}>{TBR}</p>
+          <p data-t="The story will be told here when we announce the game.">The story will be told here when we announce the game.</p>
+        </div>
+      </div>
+      <div class="gstory__pic gdash">
+        <span class="gstory__note" data-t={PIC}>{PIC}</span>
+        <div class="gparch gstory__quote">
+          <b data-t="Commander">Commander</b>
+          <p>“<span data-t={TBR}>{TBR}</span>”</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="gchars" id="characters">
       <h2><GameTitle text="Characters" /></h2>
-      <Filigree />
-      <p data-t={CAST_LEAD}>{CAST_LEAD}</p>
+      <span class="gorn gorn--end"></span>
+      <p class="gchars__lead" data-t={CAST_LEAD}>{CAST_LEAD}</p>
       <div class="gcast" data-cast>
         <div class="gcast__stage" id="cast-stage" role="tabpanel" aria-labelledby="cast-tab-1">
           <div class="gcast__text">
@@ -140,7 +140,7 @@ const TBR = 'To be revealed';
               <p aria-live="polite"><span data-cast-at>{CAST[0].no}</span> / {CAST.at(-1)!.no}</p>
             </div>
           </div>
-          <div class="gcast__arch"><Silhouette /><span data-t={TBR}>{TBR}</span></div>
+          <div class="gcast__arch"><Silhouette full /><span data-t={TBR}>{TBR}</span></div>
         </div>
         <div class="gcast__tabs" role="tablist" aria-label="Characters">
           {
@@ -155,32 +155,50 @@ const TBR = 'To be revealed';
       </div>
     </section>
 
-    <section class="gsec gsec--dark" id="system">
-      <h2><GameTitle text="Game system" /></h2>
-      <Filigree />
-      <p data-t="How it plays, shown when it is ready.">How it plays, shown when it is ready.</p>
-      <ul class="gsys">
+    <section class="gsystem" id="system">
+      <div class="gsystem__head">
+        <h2><GameTitle text="Game system" /></h2>
+        <span class="gorn"></span>
+        <p class="gsub"><span data-t="How it plays,">How it plays,</span> <b data-t="shown when it is ready.">shown when it is ready.</b></p>
+      </div>
+      <div class="gband gdash">
+        <div class="gpic gdash"><span class="gplay gplay--60"></span><i class="gzoom"></i></div>
+        <div class="gsystem__cmd">
+          <h3 class="glabel" data-t={TBR}>{TBR}</h3>
+          <div class="gparch"><p data-t={TBR}>{TBR}</p></div>
+        </div>
+        <p class="gpoint"><b class="gcz" data-t="Point">Point</b><span data-t={TBR}>{TBR}</span></p>
+      </div>
+      <ol class="gpanel">
         {
-          Array.from({ length: 3 }, () => (
+          FEATURES.map((rows) => (
             <li>
-              <div class="gframe"><Filigree /></div>
-              <h3 data-t={TBR}>{TBR}</h3>
+              <h3 class="glabel gcz" data-t={TBR}>{TBR}</h3>
+              <div class="gpanel__text">
+                <p data-t={TBR}>{TBR}</p>
+                {rows && <ul class="grows">{ROWS.map(([name, colour]) => <li style={`--c:${colour}`}><b data-t={name}>{name}</b><i></i><i></i><i></i></li>)}</ul>}
+              </div>
+              <div class="gpic gdash"><span data-t={PIC}>{PIC}</span><i class="gzoom"></i></div>
             </li>
           ))
         }
-      </ul>
+      </ol>
     </section>
 
-    <section class="gsec" id="info">
-      <h2><GameTitle text="Product information" /></h2>
-      <Filigree />
-      <table class="ginfo">
-        <tbody>
-          {INFO.map(([k, v]) => <tr><th scope="row" data-t={k}>{k}</th><td data-t={v}>{v}</td></tr>)}
-        </tbody>
-      </table>
+    <section class="ginfo" id="info">
+      <h2><GameTitle text={'Product\ninformation'} /></h2>
+      <span class="gorn"></span>
+      <div class="ginfo__row">
+        <div class="ginfo__box gdash">{art && <img src={GAME_LOGO_LARGE} width="1054" height="1880" alt={GAME_NAME} loading="lazy" />}</div>
+        <dl>
+          {INFO.map(([k, v]) => <div><dt data-t={k}>{k}</dt><dd data-t={v}>{v}</dd></div>)}
+        </dl>
+      </div>
+      <WishlistButton class="gwish--big" />
+      <a class="ginfo__join" href={DISCORD_URL} {...ext(DISCORD_URL)} data-t="Join the Red Maple Discord">Join the Red Maple Discord</a>
     </section>
   </div>
+  <GameFooter slot="footer" />
 </Base>
 <script>
   import '../../scripts/game-intro';

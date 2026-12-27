@@ -3,13 +3,16 @@
 import { LANGS, I18N } from '../../data/kit';
 interface Props {
   dict?: Record<string, Record<string, string>>;
+  /** Fixed words on the button, in place of the chosen language's name. */
+  label?: string;
 }
-const { dict = I18N } = Astro.props;
+const { dict = I18N, label } = Astro.props;
 ---
 
 <div class="lang" data-lang>
   <button type="button" class="lang__btn" aria-haspopup="listbox" aria-expanded="false" aria-controls="lang-list" data-lang-btn>
-    <span data-lang-name>English</span>
+    {label && <span>{label}</span>}
+    <span class:list={[label && 'lang__now']} data-lang-name>English</span>
     <svg class="lang__caret" viewBox="0 0 10 6" aria-hidden="true"><path d="M1 1l4 4 4-4"></path></svg>
   </button>
   <ul class="lang__list" id="lang-list" role="listbox" aria-label="Language" hidden data-lang-list>

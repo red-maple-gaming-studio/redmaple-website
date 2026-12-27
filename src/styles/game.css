@@ -1,54 +1,71 @@
 @import './lang.css';
-/* The game's own page, Figma S7: warm brown-black, parchment and gold.
-   Cinzel Decorative titles, Cinzel bar and buttons, Caladea character labels, Cormorant Garamond small headings, EB Garamond text. */
+/* The game's own page, from the Figma S7 export (1440 and 390 frames).
+   Sizes are Figma pixels times --u, so the 1440 layout shrinks evenly down to 1100 px. Below that it stacks,
+   and the hero follows the 390 frame in --p. Art: public/games/project-dragon/s7/. */
 .game,
-.gtop {
-  --ink: #1a1410;
-  --ink2: #2a2018;
-  --parch: #f7efdc;
+.gtop,
+.gfoot {
+  --paper: #efe7d6;
   --parch2: #eadcbb;
+  --ink: #1a1410;
+  --cream: #fff5ea;
+  --text: #2b2116;
+  --brown: #3e2814;
   --gold: #a87a26;
-  --goldl: #e3c378;
-  --cream: #f8edd6;
-  --gink: #2b2417;
+  --goldg: linear-gradient(#f1d98a, #c99a34 45%, #6e4510);
+  --dash: #8a6a3a;
   /* Language dropdown */
   --gold2: #e3c378;
-  --kline: #6b532f;
-  --kpanel: #241b14;
+  --kline: #6b6b6b;
+  --kpanel: #1f1f1f;
   --kpanel2: #3a2c1f;
   --kdeep: #1a1410;
-  --ktext: #f8edd6;
-  color: var(--gink);
+  --ktext: #fff5ea;
+  color: var(--text);
   font-family: 'EB Garamond', Garamond, 'Times New Roman', serif;
   font-size: 19px;
-  line-height: 1.6;
-}
-.gnav,
-.ghero__soon,
-.gbtn {
-  font-family: 'Cinzel', 'EB Garamond', serif;
-}
-/* Cinzel has no Vietnamese letters */
-.game [lang='vi'],
-.gnav [lang='vi'] {
-  font-family: 'Cormorant Garamond', serif;
-}
-.game h3,
-.gtrail h2,
-.glead,
-.gquote {
-  font-family: 'Cormorant Garamond', 'EB Garamond', serif;
-  font-weight: 600;
+  line-height: 1.5;
 }
 .game {
-  overflow-x: clip; /* the titles' swash room can reach past the screen edge */
-  background: var(--parch);
+  container-type: inline-size;
+  overflow-x: clip; /* swashes and torn edges can reach past the screen edge */
+  background: var(--paper);
 }
-.gfil {
-  display: block;
-  max-width: 70%;
-  margin: 14px auto;
-  color: var(--gold);
+.game > section {
+  --u: calc(min(100cqw, 1440px) / 1440);
+  --p: min(100cqw / 390, 1.3px);
+  /* Left edge of the 1440 frame on wider screens */
+  --x: max(0px, (100cqw - 1440px) / 2);
+  position: relative;
+  scroll-margin-top: -32px; /* with the 96 px in site.css: stop right under the 64 px bar */
+}
+.game ul,
+.game ol,
+.game dl,
+.game dd,
+.game blockquote {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.gcz,
+.gnav {
+  font-family: 'Cinzel', 'EB Garamond', serif;
+}
+/* Cinzel and Caladea have no Vietnamese letters */
+.game .gcz[lang='vi'],
+.game .gcz [lang='vi'],
+.gfoot .gcz[lang='vi'],
+.gnav [lang='vi'],
+.gcast__name [lang='vi'] {
+  font-family: 'Cormorant Garamond', serif;
+}
+.gold {
+  background: var(--goldg);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  filter: drop-shadow(0 2px 4px rgb(0 0 0 / 0.6));
 }
 
 /* The PROJECT DRAGON lettering (Figma S7: Cinzel Decorative Black, 112/104 px, 3 px outside stroke, soft shadow).
@@ -75,7 +92,7 @@
   color: #2a1606;
   -webkit-text-stroke: max(2px, calc(6em / 112)) #2a1606; /* half of it shows, outside the letters */
   paint-order: stroke fill;
-  filter: drop-shadow(0 calc(2em / 112) calc(8em / 112) rgb(0 0 0 / 0.7));
+  filter: drop-shadow(0 calc(2em / 112) calc(4em / 112) rgb(0 0 0 / 0.7));
   user-select: none;
 }
 .gtitle__fill {
@@ -92,104 +109,327 @@
   font-family: 'Playfair Display', serif;
   line-height: 1.35;
 }
+/* "What is this game?": Figma leaves it in upper and lower case, on a taller line */
+.gtitle--mixed {
+  text-transform: none;
+  line-height: calc(97 / 72);
+}
+.gtitle--mixed > [lang='vi'] {
+  text-transform: uppercase;
+}
+
+/* ---------- Shared pieces ---------- */
+/* Dashed frame: 2 px, 8 on 6 off */
+.gdash::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background:
+    repeating-linear-gradient(90deg, var(--dash) 0 8px, transparent 0 14px) top / 100% 2px no-repeat,
+    repeating-linear-gradient(90deg, var(--dash) 0 8px, transparent 0 14px) bottom / 100% 2px no-repeat,
+    repeating-linear-gradient(var(--dash) 0 8px, transparent 0 14px) left / 2px 100% no-repeat,
+    repeating-linear-gradient(var(--dash) 0 8px, transparent 0 14px) right / 2px 100% no-repeat;
+}
+.gorn {
+  display: block;
+  height: calc(40 * var(--u));
+  background: url('/games/project-dragon/s7/ornament-520.png') left / auto 100% no-repeat;
+}
+.gorn--mid {
+  background-image: url('/games/project-dragon/s7/ornament-720.png');
+  background-position: center;
+}
+.gorn--end {
+  background-image: url('/games/project-dragon/s7/ornament-800.png');
+  background-position: right;
+}
+.gpic {
+  position: relative;
+  display: grid;
+  place-items: center;
+  background: var(--fill);
+  box-shadow:
+    inset 0 0 14px rgb(255 245 225 / 0.22),
+    0 4px 12px rgb(0 0 0 / 0.22);
+  color: #7a5e36;
+  font: 500 max(12px, 12 * var(--u)) / 1.25 'Inter', sans-serif;
+}
+.gzoom {
+  position: absolute;
+  z-index: 2;
+  right: calc(-20 * var(--u));
+  top: calc(-20 * var(--u));
+  width: calc(44 * var(--u));
+  height: calc(44 * var(--u));
+  background:
+    linear-gradient(var(--cream) 0 0) center / 45% 3px no-repeat,
+    linear-gradient(var(--cream) 0 0) center / 3px 45% no-repeat,
+    url('/games/project-dragon/s7/zoom.svg') center / 100% no-repeat;
+}
+.gplay {
+  width: 52px;
+  height: 52px;
+  background:
+    url('/games/project-dragon/s7/play-tri-18.svg') 21px 15px / 18px 22px no-repeat,
+    url('/games/project-dragon/s7/play-52.svg');
+}
+.gplay--60 {
+  width: 60px;
+  height: 60px;
+  background:
+    url('/games/project-dragon/s7/play-tri-20.svg') 24px 18px / 20px 24px no-repeat,
+    url('/games/project-dragon/s7/play-60.svg');
+}
+/* Parchment card: double line and a star in each corner */
+.gparch {
+  --star: url('/games/project-dragon/s7/star.svg') no-repeat;
+  position: relative;
+  padding: calc(30 * var(--u)) calc(32 * var(--u));
+  border: 2px solid var(--dash);
+  background: #f4ede0;
+  box-shadow: 0 4px 12px rgb(0 0 0 / 0.2);
+  font-size: calc(19 * var(--u));
+  line-height: calc(30 / 19);
+}
+.gparch::before {
+  content: '';
+  position: absolute;
+  inset: 8px;
+  border: 1px solid #b89a64;
+}
+.gparch::after {
+  content: '';
+  position: absolute;
+  inset: 4px;
+  pointer-events: none;
+  background:
+    var(--star) left top / 16px,
+    var(--star) right top / 16px,
+    var(--star) left bottom / 16px,
+    var(--star) right bottom / 16px;
+}
+.gparch p {
+  position: relative;
+}
+.glabel {
+  display: grid;
+  place-items: center;
+  min-height: calc(70 * var(--u));
+  padding: 4px 16px;
+  border: 2px solid #617082;
+  border-radius: calc(14 * var(--u));
+  background: linear-gradient(#47576b, #222c38);
+  color: var(--cream);
+  text-align: center;
+}
+.gsub {
+  color: #4a3018;
+  font-family: 'Cormorant Garamond', serif;
+  font-weight: 600;
+  text-wrap: balance;
+}
+/* Dark band between torn paper edges */
+.gband {
+  position: relative;
+  --dash: #978264;
+}
+.gband::before,
+.gstory__pic::before {
+  content: '';
+  position: absolute;
+  inset: calc(-30 * var(--u)) 0 auto;
+  height: 52px;
+  z-index: 2;
+  background: url('/games/project-dragon/s7/torn-top.svg') center / max(100%, 1440px) 100%;
+}
+.game .gabout::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 57px;
+  background: url('/games/project-dragon/s7/torn-bottom.svg') center / max(100%, 1440px) 100%;
+}
+.gwish {
+  position: relative;
+  display: inline-grid;
+  place-items: center;
+  box-sizing: border-box;
+  min-width: calc(462.5 * var(--b));
+  height: calc(73.5 * var(--b));
+  /* the art's visible part is 63 high, with 8 clear at its right */
+  padding: 0 calc(69 * var(--b)) calc(10.5 * var(--b)) calc(79 * var(--b));
+  border: 0 solid transparent;
+  border-image: url('/games/project-dragon/s7/wishlist-button.png') 0 185 0 200 fill / 0 calc(92.5 * var(--b)) 0 calc(100 * var(--b)) stretch;
+  background: none;
+  color: var(--cream);
+  font-weight: 700;
+  font-size: calc(24 * var(--b));
+  line-height: 1.1;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  text-shadow: 0 2px 8px rgb(0 0 0 / 0.4);
+  --b: var(--u);
+}
+.gwish > span {
+  grid-area: 1 / 1;
+  transform: translateY(calc(5 * var(--b)));
+}
+.gwish__short {
+  display: none;
+}
+a.gwish:hover {
+  filter: brightness(1.12);
+}
 
 /* ---------- Hero ---------- */
 .ghero {
-  position: relative;
-  padding: 28px max(24px, calc(50% - 600px)) 72px;
-  background: radial-gradient(60% 520px at 72% 300px, #3b2a1b, transparent), var(--ink);
+  background: var(--ink) linear-gradient(#130e0a, #17110d 38%, #17100c 62%, #0f0a07);
   color: var(--cream);
 }
-.ghero > .lang {
-  z-index: 5;
-  width: fit-content;
-  margin-left: auto;
-}
-.ghero .lang__btn {
-  font: 600 16px 'EB Garamond', serif;
-}
-.ghero__main {
-  display: grid;
-  place-items: center;
-  min-height: min(560px, calc(100vh - 220px));
-  padding: 24px 0 48px;
+.ghero__in {
+  --dash: #3a2d1d;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  box-sizing: border-box;
+  max-width: 1440px;
+  height: calc(940 * var(--u));
+  margin: 0 auto;
+  padding-top: calc(36 * var(--u));
   text-align: center;
 }
-.ghero--art .ghero__main {
-  grid-template-columns: 1fr 1.05fr;
-  gap: 40px;
+.ghero__in > * {
+  position: relative;
+  flex: none;
 }
-.ghero--art .ghero__text {
-  justify-self: start;
+/* Torn paper at the bottom */
+.ghero::after {
+  content: '';
+  position: absolute;
+  z-index: 3;
+  inset: auto 0 -1px;
+  height: 51px;
+  background: url('/games/project-dragon/s7/torn-hero.svg') center / max(100%, 1440px) 100%;
+}
+.ghero__in > .ghero__back {
+  position: absolute;
+  z-index: 4;
+  left: calc(48 * var(--u));
+  top: 24px;
+  padding: 8px 0;
+  font: 600 14px/17px 'Inter', sans-serif;
+}
+.ghero__back:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.ghero__in > .lang {
+  position: absolute;
+  z-index: 5;
+  right: calc(50 * var(--u));
+  top: 24px;
   text-align: left;
 }
-.ghero--art .ghero__text .gfil {
-  margin-left: 0;
+.ghero .lang__btn {
+  justify-content: center;
+  width: 150px;
+  height: 34px;
+  border: 2px solid #606060;
+  border-radius: 4px;
+  background: linear-gradient(#292929, #131313);
+  font: 600 14px/17px 'Inter', sans-serif;
 }
-.ghero--art .ghero__cta {
-  justify-content: flex-start;
+.ghero .lang__btn:hover {
+  border-color: #a0a0a0;
 }
-.ghero__art {
-  width: 100%;
-  max-height: 540px;
-  object-fit: contain;
+.ghero .lang__caret {
+  width: 8px;
+  color: var(--cream);
 }
-.ghero__soon {
-  color: var(--goldl);
-  font-weight: 700;
-  font-size: 20px;
-  letter-spacing: 0.22em;
-  text-transform: uppercase;
+.ghero__in > .ghero__art {
+  position: absolute;
+  left: calc(978 * var(--u));
+  top: calc(82 * var(--u));
+  width: calc(431 * var(--u));
+  height: auto;
+  /* Dimmed as in Figma, most at the pommel and the tip */
+  mask-image: linear-gradient(rgb(0 0 0 / 0.33), rgb(0 0 0 / 0.4) 12%, rgb(0 0 0 / 0.6) 34%, rgb(0 0 0 / 0.54) 55%, rgb(0 0 0 / 0.5) 80%, rgb(0 0 0 / 0.38));
 }
-.ghero h1 {
-  margin-top: 8px;
-  font-size: min(8.75vw, 112px);
-}
-.ghero .gfil,
-.gsec--dark .gfil {
-  color: var(--goldl);
+.ghero__by {
+  font: 600 calc(34 * var(--u)) / calc(41 / 34) 'Cormorant Garamond', serif;
 }
 .ghero__line {
-  font-size: 23px;
+  margin-top: calc(1 * var(--u));
+  font: 700 calc(44 * var(--u)) / calc(53 / 44) 'Cormorant Garamond', serif;
+  text-wrap: balance;
+}
+.ghero h1 {
+  margin-top: calc(199 * var(--u));
+  font-size: calc(112 * var(--u));
+  line-height: 0;
+}
+.ghero__work {
+  margin-top: calc(18 * var(--u));
+  font: 600 calc(22 * var(--u)) / calc(27 / 22) 'Cormorant Garamond', serif;
+  text-shadow: 0 2px 8px rgb(0 0 0 / 0.6);
 }
 .ghero__plat {
-  margin-top: 4px;
-  color: #d3c0a0;
-}
-.ghero__plat i {
-  margin: 0 6px;
-  color: var(--gold);
-  font-size: 11px;
-  font-style: normal;
-  vertical-align: 2px;
-}
-.ghero__cta {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 18px;
-  margin-top: 28px;
-}
-.gtrail {
   display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 32px;
-  margin: 0;
-  padding: 0;
-  list-style: none;
-  text-align: center;
+  place-items: center;
+  box-sizing: border-box;
+  width: calc(320 * var(--u));
+  height: calc(40 * var(--u));
+  margin-top: calc(17 * var(--u));
+  border: 2px solid #8c8c8c;
+  border-radius: calc(5 * var(--u));
+  background: linear-gradient(#373737, #171717);
+  font-weight: 700;
+  font-size: calc(18 * var(--u));
+  line-height: 1;
+  letter-spacing: 0.02em;
+}
+.ghero__soon {
+  margin-top: calc(10 * var(--u));
+  font-weight: 900;
+  font-size: calc(54 * var(--u));
+  line-height: calc(73 / 54);
+  text-transform: uppercase;
+}
+.ghero .gwish {
+  margin-top: calc(12 * var(--u));
+  left: calc(-1 * var(--u));
+}
+.ghero__in > .gtrail {
+  position: absolute;
+  left: calc(60 * var(--u));
+  right: calc(40 * var(--u));
+  top: calc(700 * var(--u));
+  display: flex;
+  justify-content: space-between;
+  pointer-events: none;
+}
+.gtrail li {
+  width: calc(250 * var(--u));
+}
+.gtrail__frame {
+  --dash: #7e5f33;
+  position: relative;
+  display: grid;
+  place-items: center;
+  height: calc(140 * var(--u));
+  background: rgb(10 6 4 / 0.45);
 }
 .gtrail h2 {
-  margin-top: 16px;
-  font-size: 24px;
-  line-height: 1.2;
-}
-.gtrail svg {
-  width: 56px;
-  height: 56px;
-  fill: none;
-  stroke: var(--goldl);
-  stroke-width: 1.5;
+  margin-top: calc(8 * var(--u));
+  font-weight: 700;
+  font-size: max(11px, 13 * var(--u));
+  line-height: calc(18 / 13);
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
 }
 /* Intro film: covers the hero, under the bar */
 .gintro {
@@ -235,39 +475,6 @@
   .gintro {
     display: none;
   }
-}
-.gbtn {
-  display: inline-flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  min-height: 54px;
-  padding: 6px 28px;
-  border: 1px solid var(--ink);
-  outline: 1px solid var(--gold);
-  outline-offset: 3px;
-  background: linear-gradient(#f3dc9f, #cf9f45);
-  color: #20180a;
-  font-weight: 700;
-  font-size: 17px;
-  line-height: 1.3;
-}
-.gbtn:hover {
-  background: linear-gradient(#fbe9b8, #dcae55);
-}
-.gbtn:focus-visible {
-  outline: 3px solid #fff;
-}
-.gbtn--off,
-.gbtn--off:hover {
-  border-color: #6b532f;
-  outline-color: #6b532f;
-  background: var(--ink2);
-  color: #cbb793;
-  cursor: not-allowed;
-}
-.gbtn--off small {
-  font: 400 15px 'EB Garamond', serif;
 }
 
 /* ---------- Bar ---------- */
@@ -341,321 +548,1098 @@
 .gmenu[aria-expanded='true'] svg {
   transform: rotate(180deg);
 }
+/* The page's own links in the menu, on phones only */
+.gsheet {
+  display: none;
+}
 
-/* ---------- Sections ---------- */
-.gsec {
-  scroll-margin-top: 64px;
-  padding: 84px max(24px, calc(50% - 540px));
+/* ---------- 01 What is this game? ---------- */
+.gabout {
+  padding-top: calc(70 * var(--u));
   text-align: center;
-  background: linear-gradient(var(--parch), #fffaf0 50%, var(--parch));
 }
-.gsec--dark {
-  border-block: 3px double var(--gold);
-  background: linear-gradient(var(--ink), var(--ink2) 50%, var(--ink));
-  color: var(--cream);
-}
-.gsec > h2 {
-  font-size: 72px;
-  line-height: 1;
-}
-.gsec h3 {
-  margin-top: 16px;
-  font-size: 23px;
-  line-height: 1.2;
-}
-.glead,
-.gquote,
-.gsec p,
-.ghero__line {
+.gabout__sub {
+  color: #a0602a;
+  font: 700 calc(44 * var(--u)) / calc(53 / 44) 'Cormorant Garamond', serif;
   text-wrap: balance;
 }
-.glead {
-  margin: 22px auto 8px;
-  max-width: 24em;
-  font-size: clamp(25px, 3vw, 34px);
-  line-height: 1.25;
+.gabout h2 {
+  margin-top: calc(5 * var(--u));
+  font-size: calc(72 * var(--u));
+  line-height: 0;
 }
+.gabout .gorn {
+  width: calc(720 * var(--u));
+  margin: calc(7 * var(--u)) auto 0;
+}
+.gabout__text {
+  display: grid;
+  gap: calc(30 * var(--u));
+  align-content: center;
+  min-height: calc(220 * var(--u));
+  margin-top: calc(24 * var(--u));
+  font-weight: 600;
+  font-size: calc(24 * var(--u));
+  line-height: calc(38 / 24);
+  text-wrap: balance;
+}
+.gabout .gband {
+  --fill: #564a3d;
+  display: flex;
+  justify-content: center;
+  gap: calc(80 * var(--u));
+  box-sizing: border-box;
+  height: calc(300 * var(--u));
+  margin-top: calc(44 * var(--u));
+  padding-top: calc(80 * var(--u));
+  background: #82715d;
+}
+.gabout .gband .gpic {
+  width: calc(300 * var(--u));
+  height: calc(170 * var(--u));
+  --dash: #7a5e36;
+}
+.game .gabout::after {
+  z-index: 2;
+  bottom: -17px;
+}
+
+/* ---------- 02 Story ---------- */
 .gstory {
+  height: calc(960 * var(--u));
+}
+.gstory__text {
+  position: absolute;
+  left: calc(var(--x) + 200 * var(--u));
+  top: calc(133 * var(--u));
+  width: calc(520 * var(--u));
+}
+.gstory h2,
+.gsystem h2,
+.gchars h2 {
+  font-size: calc(72 * var(--u));
+  line-height: 0;
+}
+.gstory h2 {
+  padding-left: calc(20 * var(--u));
+}
+.gstory .gorn {
+  margin-top: calc(60 * var(--u));
+}
+.gstory .gsub {
   display: grid;
-  grid-template-columns: 1fr 1.1fr;
-  align-items: center;
-  gap: 56px;
-  margin-top: 30px;
-  text-align: left;
+  align-content: center;
+  min-height: calc(96 * var(--u));
+  margin-top: calc(18 * var(--u));
+  padding-left: calc(40 * var(--u));
+  font-size: calc(40 * var(--u));
+  line-height: 1.2;
 }
-.gquote {
-  margin: 0 0 20px;
-  padding: 4px 0 4px 24px;
-  border-left: 3px solid var(--goldl);
-  color: var(--goldl);
-  font-size: clamp(25px, 3vw, 34px);
-  font-style: italic;
-  line-height: 1.25;
+.gstory__text .gparch {
+  box-sizing: border-box;
+  min-height: calc(340 * var(--u));
+  margin: calc(44 * var(--u)) calc(20 * var(--u)) 0;
 }
-/* Empty picture and film frames */
-.gframe {
-  display: grid;
-  place-content: center;
-  justify-items: center;
-  gap: 10px;
-  aspect-ratio: 16 / 9;
-  margin: 6px;
-  border: 1px solid var(--goldl);
-  outline: 2px solid var(--gold);
-  outline-offset: 4px;
-  background: radial-gradient(70% 80% at 50% 45%, #3f2f20, #211912);
-  color: #d9c7a6;
+.gstory__pic {
+  position: absolute;
+  left: calc(var(--x) + 780 * var(--u));
+  right: 0;
+  top: calc(250 * var(--u));
+  height: calc(600 * var(--u));
+  background: linear-gradient(90deg, var(--paper), #dcd3c3 calc(40 * var(--u)));
 }
-.gsys {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 28px;
-  margin: 34px 0 0;
-  padding: 0;
-  list-style: none;
+.gstory__pic::before {
+  inset: -20px 0 auto;
+  height: 41px;
+  background: url('/games/project-dragon/s7/torn-top-660.svg') center / 100% 100%;
 }
-/* Characters (Figma S7, option B): text left, arched art right on a 12-column grid, round portrait tabs below */
-#characters {
-  padding-inline: max(24px, calc(50% - 680px));
+/* The bottom edge covers the dashes, as in Figma */
+.gstory__pic::after {
+  bottom: -14px;
+  z-index: 0;
+  background:
+    url('/games/project-dragon/s7/torn-bottom-660.svg') bottom / 100% 54px no-repeat,
+    repeating-linear-gradient(90deg, var(--dash) 0 8px, transparent 0 14px) top / 100% 2px no-repeat,
+    repeating-linear-gradient(var(--dash) 0 8px, transparent 0 14px) right / 2px 100% no-repeat;
+}
+.gstory__note {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: calc(291 * var(--u));
+  color: #7a5e36;
+  font: 500 16px/19px 'Inter', sans-serif;
+  text-align: center;
+}
+.gstory__quote {
+  position: absolute;
+  z-index: 1;
+  left: calc(120 * var(--u));
+  top: calc(390 * var(--u));
+  box-sizing: border-box;
+  width: calc(420 * var(--u));
+  min-height: calc(110 * var(--u));
+  padding: calc(34 * var(--u)) calc(22 * var(--u)) calc(24 * var(--u));
+}
+.gstory__quote b {
+  position: absolute;
+  z-index: 1;
+  left: calc(18 * var(--u));
+  top: calc(-20 * var(--u));
+  box-sizing: border-box;
+  min-width: calc(170 * var(--u));
+  padding: 0 14px;
+  border: 2px solid #6d81ae;
+  border-radius: 4px;
+  background: linear-gradient(#2947a2, #162a65);
+  color: var(--cream);
+  font-weight: 600;
+  font-size: calc(18 * var(--u));
+  line-height: calc(30 * var(--u));
+  text-align: center;
+}
+
+/* ---------- 03 Characters (option B) ---------- */
+.gchars {
+  box-sizing: border-box;
+  min-height: calc(1260 * var(--u));
+  padding: calc(72 * var(--u)) calc(var(--x) + 120 * var(--u)) calc(60 * var(--u));
+  background: linear-gradient(#f7f1e4, #eae0cb);
+  text-align: center;
+}
+.gchars .gorn {
+  width: calc(820 * var(--u));
+  margin: calc(17 * var(--u)) auto 0 calc(200 * var(--u));
+}
+.gchars__lead {
+  color: var(--brown);
+  font: 600 calc(30 * var(--u)) / 1.2 'Cormorant Garamond', serif;
 }
 .gcast {
-  margin-top: 40px;
+  margin-top: calc(46 * var(--u));
 }
 .gcast__stage {
-  display: grid;
-  grid-template-columns: repeat(12, 1fr);
-  align-items: center;
-  column-gap: 24px;
+  display: flex;
+  justify-content: space-between;
 }
 .gcast__text {
-  grid-column: 1 / 6;
+  width: calc(486 * var(--u));
+  padding-top: calc(66 * var(--u));
   text-align: left;
 }
 .gcast__no {
-  color: #8a5412;
-  font: 700 18px/1.3 'Caladea', serif;
-  letter-spacing: 0.08em;
+  color: #7a1c1c;
+  font: 600 max(12px, 13 * var(--u)) / calc(16 / 13) 'Inter', sans-serif;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  white-space: pre-wrap;
 }
 .gcast__name {
-  max-width: 480px;
-  padding: 15px 56px 15px 24px;
-  background: linear-gradient(#b01828, #7f101d);
-  clip-path: polygon(0 0, 100% 0, calc(100% - 24px) 50%, 100% 100%, 0 100%);
+  display: grid;
+  align-items: center;
+  box-sizing: border-box;
+  min-height: calc(76 * var(--u));
+  margin-top: calc(14 * var(--u));
+  padding: 6px calc(40 * var(--u)) 6px calc(28 * var(--u));
+  background: url('/games/project-dragon/s7/name-ribbon.png') center / 100% 100%;
   color: var(--cream);
-}
-.game .gcast__name {
-  margin-top: 14px;
-  font: 700 30px/1.2 'Caladea', serif;
+  font: 700 calc(34 * var(--u)) / 1.15 'Caladea', serif;
   letter-spacing: 0.08em;
   text-transform: uppercase;
 }
 .gcast__class {
-  margin-top: 14px;
-  color: #6d5a3c;
-  font-size: 20px;
+  margin-top: calc(18 * var(--u));
+  color: #7a5e36;
+  font-size: calc(21 * var(--u));
   font-style: italic;
+  line-height: calc(27 / 21);
 }
 .gcast blockquote {
-  display: grid;
-  grid-template-columns: auto 1fr;
-  gap: 16px;
-  margin: 28px 0 20px;
-  font: italic 600 30px/1.25 'Cormorant Garamond', 'EB Garamond', serif;
+  position: relative;
+  min-height: calc(76 * var(--u));
+  margin: calc(39 * var(--u)) 0 calc(54 * var(--u));
+  padding-left: calc(40 * var(--u));
+  color: var(--brown);
+  font-style: italic;
+  font-weight: 500;
+  font-size: calc(28 * var(--u));
+  line-height: 1.35;
 }
 .gcast blockquote::before {
   content: '\201C';
-  height: 60px;
-  color: var(--gold);
-  font: 700 110px/0.95 'Caladea', serif;
+  position: absolute;
+  left: calc(-6 * var(--u));
+  top: calc(-36 * var(--u));
+  color: #db9e3d;
+  opacity: 0.7;
+  font: 700 calc(96 * var(--u)) / calc(110 / 96) 'Caladea', serif;
+}
+.gcast blockquote p::after {
+  content: '\201D';
+}
+.gcast [data-cast-item] > p:last-child {
+  min-height: calc(58 * var(--u));
+  color: #5a4430;
+  font-size: calc(19 * var(--u));
 }
 .gcast__text a {
-  color: #9c1424;
   text-decoration: underline;
+  text-decoration-color: #b89a64;
   text-underline-offset: 3px;
 }
 .gcast__text a:hover {
-  color: #6d0d18;
+  color: #7a1c1c;
 }
 .gcast__nav {
   display: flex;
   align-items: center;
-  gap: 14px;
-  margin-top: 32px;
+  gap: calc(17 * var(--u));
+  margin-top: calc(69 * var(--u));
 }
 .gcast__nav button {
-  position: relative;
   display: grid;
   place-items: center;
-  width: 60px;
-  height: 60px;
+  width: calc(59 * var(--u));
+  min-width: 48px;
+  aspect-ratio: 1;
   padding: 0;
   border: 0;
-  background: none;
+  background: url('/games/project-dragon/s7/diamond-button.svg') center / 100% no-repeat;
   cursor: pointer;
 }
-.gcast__nav button::before {
-  content: '';
-  position: absolute;
-  inset: 10px;
-  border: 1px solid var(--goldl);
-  outline: 1px solid var(--gold);
-  background: linear-gradient(135deg, #b01828, #7f101d);
-  transform: rotate(45deg);
-}
-.gcast__nav button:hover::before {
-  background: #c4142a;
+.gcast__nav button:hover {
+  filter: brightness(1.25);
 }
 .gcast__nav button:focus-visible {
-  outline: 0;
-}
-.gcast__nav button:focus-visible::before {
   outline: 3px solid #2f6bd8;
-  outline-offset: 2px;
 }
 .gcast__nav svg {
-  position: relative;
-  width: 11px;
-  height: 18px;
+  width: 9px;
+  height: 15px;
   fill: none;
   stroke: var(--cream);
-  stroke-width: 2.5;
+  stroke-width: 3;
 }
 .gcast__nav p {
-  margin-left: 8px;
-  color: #8a5412;
-  font: 700 20px/1 'Caladea', serif;
-  letter-spacing: 0.06em;
-}
-.gcast__arch,
-.gcast__face {
-  display: grid;
-  align-items: end;
-  justify-items: center;
-  overflow: hidden;
-  background: radial-gradient(70% 60% at 50% 42%, #8a6a3f, #3a2a1b);
-}
-.gcast__arch svg,
-.gcast__face svg {
-  display: block;
-  height: 84%;
-  fill: var(--ink);
+  margin-left: calc(4 * var(--u));
+  color: #7a1c1c;
+  font: 700 calc(20 * var(--u)) / 1.15 'Caladea', serif;
+  letter-spacing: 0.1em;
 }
 .gcast__arch {
   position: relative;
-  grid-column: 7 / 13;
+  box-sizing: border-box;
+  width: calc(690 * var(--u));
   aspect-ratio: 690 / 640;
-  border: 3px solid var(--gold);
-  border-radius: 999px 999px 0 0;
+  overflow: hidden;
+  border: 3px solid #db9e3d;
+  border-radius: 50% 50% 6px 6px / 53.9% 53.9% 6px 6px;
+  background: linear-gradient(#3a2a1e, #1a110d);
+}
+.gcast__arch svg {
+  position: absolute;
+  inset: -3px;
+  width: calc(100% + 6px);
+  height: calc(100% + 6px);
+  fill: #604a36;
 }
 .gcast__arch::after {
   content: '';
   position: absolute;
-  inset: 9px;
-  border: 1px solid var(--goldl);
-  border-radius: inherit;
-}
-.gcast__arch svg {
-  position: absolute;
-  bottom: 0;
+  inset: calc(11 * var(--u));
+  border: 1px solid rgb(219 158 61 / 0.45);
+  border-radius: 50% 50% 3px 3px / 54% 54% 3px 3px;
 }
 .gcast__arch span {
-  position: relative;
-  padding-bottom: 28px;
-  color: var(--cream);
+  position: absolute;
+  z-index: 1;
+  left: 0;
+  right: 0;
+  bottom: calc(24 * var(--u));
+  color: #dcc8a5;
+  font: 500 14px/17px 'Inter', sans-serif;
+  letter-spacing: 0.06em;
 }
 .gcast__tabs {
   position: relative;
   display: flex;
-  justify-content: safe center;
-  gap: 36px;
-  margin-top: 40px;
-  padding: 10px;
+  margin-top: calc(44 * var(--u));
+  padding: 16px 0 10px;
   overflow-x: auto;
   scrollbar-width: none;
 }
 .gcast__tabs button {
-  flex: none;
+  flex: 1 0 0;
   padding: 0;
   border: 0;
   background: none;
-  color: var(--gink);
-  font: 700 17px/1 'Caladea', serif;
+  color: var(--brown);
+  font: 700 calc(19 * var(--u)) / calc(22 / 19) 'Caladea', serif;
+  letter-spacing: 0.06em;
   cursor: pointer;
 }
 .gcast__tabs button:focus-visible {
   outline: 0;
 }
+.gcast__face {
+  position: relative;
+  display: block;
+  box-sizing: border-box;
+  width: calc(112 * var(--u));
+  aspect-ratio: 1;
+  margin: 0 auto calc(14 * var(--u));
+  border: 1.5px solid #a87a35;
+  border-radius: 50%;
+  background: linear-gradient(#3a2a1e, #1a110d);
+}
+.gcast__face svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  fill: #604a36;
+}
+.gcast__tabs button:hover .gcast__face {
+  border-color: #962420;
+}
 .gcast__tabs button:focus-visible .gcast__face {
   outline: 3px solid #2f6bd8;
   outline-offset: 4px;
 }
-.gcast__face {
-  width: 112px;
-  height: 112px;
-  margin-bottom: 14px;
-  border: 2px solid var(--gold);
-  border-radius: 50%;
-}
-.gcast__tabs button:hover .gcast__face {
-  border-color: #b01828;
-}
 .gcast__tabs [aria-selected='true'] {
-  color: #9c1424;
+  color: #7a1c1c;
 }
 .gcast__tabs [aria-selected='true'] .gcast__face {
-  border: 4px solid #b01828;
-  box-shadow: 0 0 0 3px var(--gold);
+  border: 4px solid #962420;
 }
+.gcast__tabs [aria-selected='true'] .gcast__face::after {
+  content: '';
+  position: absolute;
+  inset: -11px;
+  border: 1.5px solid #db9e3d;
+  border-radius: 50%;
+}
+.gcast__tabs [aria-selected='true'] svg {
+  fill: #987453;
+}
+
+/* ---------- 04 Game system ---------- */
+.gsystem {
+  padding: calc(111 * var(--u)) 0 calc(120 * var(--u));
+}
+.gsystem__head {
+  margin-left: calc(var(--x) + 200 * var(--u));
+  width: calc(1050 * var(--u));
+}
+.gsystem .gorn {
+  margin-top: calc(18 * var(--u));
+  background-image: url('/games/project-dragon/s7/ornament-1050.png');
+}
+.gsystem .gsub {
+  margin-top: calc(2 * var(--u));
+  padding-left: calc(40 * var(--u));
+  color: #8e7350;
+  font-size: calc(44 * var(--u));
+  line-height: calc(52.5 / 44);
+}
+.gsub > * {
+  display: block;
+}
+.gsub b {
+  color: var(--brown);
+}
+.gsystem .gband {
+  --fill: #423a2f;
+  --dash: #7d6c52;
+  box-sizing: border-box;
+  height: calc(560 * var(--u));
+  margin-top: calc(75 * var(--u));
+  background: #635747;
+}
+.gsystem .gband::before {
+  top: -20px;
+}
+.gsystem .gband > * {
+  position: absolute;
+}
+.gsystem .gband > .gpic {
+  --dash: #8a6a3a;
+  left: calc(var(--x) + 220 * var(--u));
+  top: calc(120 * var(--u));
+  width: calc(440 * var(--u));
+  height: calc(250 * var(--u));
+}
+.gsystem__cmd {
+  left: calc(var(--x) + 700 * var(--u));
+  top: calc(140 * var(--u));
+  width: calc(500 * var(--u));
+}
+.gsystem__cmd .glabel {
+  margin: 0 calc(20 * var(--u)) calc(10 * var(--u));
+  font: 700 calc(34 * var(--u)) / 1.2 'Cormorant Garamond', serif;
+}
+.gsystem__cmd .gparch {
+  box-sizing: border-box;
+  min-height: calc(190 * var(--u));
+  background: #ede7da;
+}
+.gpoint {
+  z-index: 3;
+  left: calc(var(--x) + 330 * var(--u));
+  top: calc(440 * var(--u));
+  display: flex;
+  align-items: center;
+  box-sizing: border-box;
+  width: calc(740 * var(--u));
+  min-height: calc(84 * var(--u));
+  padding: 6px calc(40 * var(--u)) 6px calc(70 * var(--u));
+  background: linear-gradient(#2f5acf, #13265c);
+  clip-path: polygon(0 0, 100% 0, calc(100% - 20 * var(--u)) 50%, 100% 100%, 0 100%, calc(20 * var(--u)) 50%);
+  color: var(--cream);
+  font-weight: 600;
+  font-size: calc(21 * var(--u));
+  line-height: calc(28 / 21);
+}
+.gpoint b {
+  flex: none;
+  min-width: calc(170 * var(--u));
+  padding-right: calc(20 * var(--u));
+  box-sizing: border-box;
+  font-weight: 400;
+  font-size: calc(40 * var(--u));
+  line-height: 1.2;
+  text-transform: uppercase;
+}
+/* Bottom edge of the band, over its last 40 px */
+.gpanel::before {
+  content: '';
+  position: absolute;
+  z-index: 2;
+  left: 50%;
+  top: calc(-82 * var(--u));
+  width: 100cqw;
+  height: 57px;
+  transform: translateX(-50%);
+  background: url('/games/project-dragon/s7/torn-bottom.svg') center / max(100%, 1440px) 100%;
+}
+.game .gpanel {
+  position: relative;
+  box-sizing: border-box;
+  width: calc(940 * var(--u));
+  height: calc(1140 * var(--u));
+  margin: calc(40 * var(--u)) auto 0;
+  padding: calc(58 * var(--u)) calc(48 * var(--u)) 0 calc(88 * var(--u));
+  border: 2px solid #b89a64;
+  border-radius: calc(14 * var(--u));
+  background: #f7f1e4;
+  box-shadow: 0 4px 16px rgb(0 0 0 / 0.14);
+}
+.gpanel > li {
+  position: relative;
+  display: grid;
+  grid-template: auto 1fr / calc(410 * var(--u)) calc(350 * var(--u));
+  column-gap: calc(40 * var(--u));
+  height: calc(370 * var(--u));
+}
+.gpanel .glabel {
+  box-sizing: border-box;
+  font-weight: 400;
+  font-size: calc(28 * var(--u));
+  line-height: 1.2;
+  letter-spacing: 0.01em;
+  text-transform: uppercase;
+}
+.gpanel__text {
+  padding: calc(26 * var(--u)) calc(14 * var(--u)) 0 calc(6 * var(--u));
+  font-size: calc(20 * var(--u));
+  line-height: calc(31 / 20);
+}
+.gpanel__text > p {
+  min-height: calc(93 * var(--u));
+}
+.gpanel .gpic {
+  --fill: #a09b92;
+  --dash: #82652f;
+  grid-area: 1 / 2 / 3 / 3;
+  height: calc(200 * var(--u));
+}
+/* Timeline down the left */
+.gpanel > li::before {
+  content: '';
+  position: absolute;
+  left: calc(-49 * var(--u));
+  top: -1px;
+  width: 24px;
+  height: calc(318 * var(--u));
+  background:
+    url('/games/project-dragon/s7/timeline-diamond.svg') top / 18px no-repeat,
+    url('/games/project-dragon/s7/timeline-arrow.svg') bottom / 24px 18px no-repeat,
+    linear-gradient(#9c8462 0 0) center / 2px calc(100% - 20px) no-repeat;
+}
+.game .grows {
+  display: flex;
+  gap: calc(34 * var(--u));
+  margin-top: calc(21 * var(--u));
+  padding-left: calc(14 * var(--u));
+}
+.grows li {
+  min-width: calc(96 * var(--u));
+  line-height: 0;
+}
+.grows b {
+  display: block;
+  margin-bottom: calc(9 * var(--u));
+  color: #c9a86a;
+  font: 700 calc(34 * var(--u)) / 1.2 'Cormorant Garamond', serif;
+}
+.grows i {
+  display: inline-block;
+  width: calc(28 * var(--u));
+  height: calc(28 * var(--u));
+  margin-right: calc(6 * var(--u));
+  border-radius: 4px;
+  background: var(--c);
+}
+.grows i:last-child {
+  margin-right: 0;
+}
+
+/* ---------- 05 Product information ---------- */
 .ginfo {
-  width: min(760px, 100%);
-  margin: 30px auto 0;
-  border-collapse: collapse;
-  border-top: 3px double var(--gold);
-  border-bottom: 3px double var(--gold);
-  text-align: left;
+  box-sizing: border-box;
+  min-height: calc(940 * var(--u));
+  padding: calc(114 * var(--u)) calc(var(--x) + 280 * var(--u)) calc(50 * var(--u)) calc(var(--x) + 300 * var(--u));
 }
-.ginfo th,
-.ginfo td {
-  padding: 13px 18px;
-  border-bottom: 1px solid #d9c593;
+.ginfo h2 {
+  font-size: calc(64 * var(--u));
+  line-height: 0;
 }
-.ginfo th {
-  width: 38%;
-  background: var(--parch2);
-  font: 600 21px/1.3 'Cormorant Garamond', serif;
+.ginfo .gtitle,
+.gstory .gtitle,
+.gsystem .gtitle,
+.gchars .gtitle {
+  line-height: 1.1;
 }
-@media (max-width: 900px) {
+.ginfo .gorn {
+  margin-top: calc(15 * var(--u));
+  background-image: url('/games/project-dragon/s7/ornament-860.png');
+}
+.ginfo__row {
+  display: flex;
+  gap: calc(50 * var(--u));
+  margin: calc(40 * var(--u)) 0 0 calc(20 * var(--u));
+}
+.ginfo__box {
+  --dash: #82652f;
+  position: relative;
+  flex: none;
+  box-sizing: border-box;
+  width: calc(230 * var(--u));
+  height: calc(340 * var(--u));
+  padding: calc(3 * var(--u)) 0 0 calc(34 * var(--u));
+  background: #9c9589;
+  box-shadow:
+    inset 0 0 14px rgb(255 245 225 / 0.4),
+    0 4px 12px rgb(0 0 0 / 0.22);
+}
+.ginfo__box img {
+  width: calc(185 * var(--u));
+  height: auto;
+}
+.ginfo dl {
+  display: grid;
+  gap: calc(20 * var(--u));
+  align-content: start;
+  padding-top: calc(10 * var(--u));
+}
+.ginfo dl > div {
+  display: grid;
+  grid-template-columns: calc(150 * var(--u)) 1fr;
+  gap: calc(22 * var(--u));
+  align-items: center;
+}
+.ginfo dt {
+  display: grid;
+  place-items: center;
+  box-sizing: border-box;
+  min-height: calc(38 * var(--u));
+  padding: 0 4px;
+  border: 2px solid #8f7a48;
+  border-radius: 6px;
+  background: linear-gradient(#475265, #28313d);
+  color: var(--cream);
+  font-weight: 600;
+  font-size: calc(19 * var(--u));
+  line-height: 1.2;
+  text-align: center;
+}
+.ginfo dd {
+  font-size: calc(22 * var(--u));
+  line-height: 1.3;
+}
+.ginfo .gwish,
+.ginfo__join {
+  display: grid;
+  width: fit-content;
+  margin-inline: auto;
+}
+.ginfo .gwish {
+  min-width: calc(502.5 * var(--b));
+  margin-top: calc(78 * var(--u));
+  font-size: calc(28 * var(--b));
+  left: calc(-10 * var(--u));
+}
+.ginfo__join {
+  position: relative;
+  left: calc(-10 * var(--u));
+  margin-top: calc(12 * var(--u));
+  color: #5a3b1e;
+  font: 700 calc(26 * var(--u)) / 1.2 'Cormorant Garamond', serif;
+}
+.ginfo__join:hover {
+  text-decoration: underline;
+  text-underline-offset: 5px;
+}
+
+/* ---------- 06 Footer ---------- */
+.gfoot {
+  position: relative;
+  box-sizing: border-box;
+  min-height: 380px;
+  padding: 60px 24px 40px;
+  background: #16222a;
+  color: #c9cfd4;
+  text-align: center;
+}
+/* Gold line with a bead every 150 px */
+.gfoot::before {
+  content: '';
+  position: absolute;
+  inset: 0 0 auto;
+  height: 14px;
+  background:
+    url('/games/project-dragon/s7/bead-150.svg') 0 0 / 150px 14px repeat-x,
+    linear-gradient(#f1d98a, #c99a34 45%, #6e4510) 0 5px / 100% 4px no-repeat,
+    #3a2e22;
+}
+.gfoot__top {
+  position: absolute;
+  right: max(30px, calc(50% - 690px));
+  top: -39px;
+  display: grid;
+  gap: 2px;
+  justify-items: center;
+  width: 80px;
+  color: var(--cream);
+  font-weight: 700;
+  font-size: 14px;
+  line-height: 19px;
+}
+.gfoot__top:hover img {
+  filter: brightness(1.2);
+}
+.gfoot__socials {
+  display: flex;
+  justify-content: center;
+  gap: 14px;
+}
+.gfoot__socials a {
+  display: grid;
+  place-items: center;
+  box-sizing: border-box;
+  width: 52px;
+  height: 52px;
+  border: 2px solid #fff;
+  border-radius: 8px;
+  background: #000;
+  color: #fff;
+  font: 600 22px/1 'Inter', sans-serif;
+}
+.gfoot__socials a:hover {
+  filter: brightness(1.25);
+}
+.gfoot .gfoot__discord {
+  background: #5865f2;
+}
+.gfoot .gfoot__youtube {
+  background: #e02424;
+}
+.gfoot .gfoot__steam {
+  background: #1b2838;
+}
+.gfoot__logo {
+  display: grid;
+  place-items: center;
+  width: 63px;
+  height: 112px;
+  margin: 16px auto 10px;
+}
+.gfoot__logo img {
+  width: auto;
+  height: 92px;
+  margin-left: 6px; /* the sword, not the picture, sits in the middle */
+}
+.gfoot p {
+  max-width: 900px;
+  margin: 0 auto;
+  font: 400 14px/22px 'Inter', sans-serif;
+}
+
+@media (min-width: 1441px) {
+  /* The frame is narrower than the screen here: no dashes in the middle of the hero */
+  .ghero__in::after {
+    display: none;
+  }
+}
+
+/* ---------- Under 1100 px: one column ---------- */
+@media (max-width: 1099px) {
+  .game > section {
+    --u: 0.86px;
+    --x: 0px;
+    --pad: max(20px, (100cqw - 640px) / 2);
+  }
+  /* Hero: the 390 frame, in --p */
+  .ghero__in {
+    height: auto;
+    padding: calc(70 * var(--p)) 0 calc(56px + 14 * var(--p));
+  }
+  .ghero__in > .ghero__back,
+  .ghero__in > .lang {
+    top: 13px;
+  }
+  .ghero__in > .ghero__back {
+    left: 20px;
+    font-size: 13px;
+  }
+  .ghero__in > .lang {
+    right: 20px;
+  }
+  .ghero .lang__btn {
+    width: 104px;
+    padding: 0;
+    font-size: 12px;
+  }
+  .ghero__in > .ghero__art {
+    left: calc(50% - 90 * var(--p));
+    top: calc(85 * var(--p));
+    width: calc(204 * var(--p));
+    mask-image: linear-gradient(rgb(0 0 0 / 0.5), rgb(0 0 0 / 0.66) 35%, rgb(0 0 0 / 0.62) 60%, rgb(0 0 0 / 0.55));
+  }
+  .ghero__by {
+    font-size: calc(20 * var(--p));
+  }
+  .ghero__line {
+    display: grid;
+    align-content: center;
+    max-width: calc(350 * var(--p));
+    min-height: calc(60 * var(--p));
+    margin-top: calc(4 * var(--p));
+    font-size: calc(26 * var(--p));
+    line-height: calc(30 / 26);
+  }
   .ghero h1 {
-    font-size: min(15vw, 112px);
+    margin-top: calc(142 * var(--p));
+    font-size: calc(52 * var(--p));
   }
-  .gsec > h2 {
-    font-size: min(9.8vw, 72px);
+  .ghero .gtitle {
+    line-height: calc(50 / 52);
   }
-  .ghero {
-    padding: 16px 20px 56px;
+  .ghero .gtitle__edge {
+    -webkit-text-stroke-width: 4px;
   }
-  .ghero__main {
-    min-height: 0;
-    padding: 28px 0 44px;
+  .ghero__work {
+    margin-top: calc(14 * var(--p));
+    font-size: calc(16 * var(--p));
+    line-height: 1.2;
   }
-  .ghero--art .ghero__main {
-    grid-template-columns: 1fr;
-    gap: 20px;
+  .ghero__plat {
+    width: calc(180 * var(--p));
+    height: calc(30 * var(--p));
+    margin-top: calc(17 * var(--p));
+    font-size: calc(14 * var(--p));
   }
-  .ghero--art .ghero__text {
-    justify-self: center;
-    text-align: center;
+  .ghero__soon {
+    margin-top: calc(14 * var(--p));
+    font-size: calc(30 * var(--p));
   }
-  .ghero--art .ghero__text .gfil {
-    margin-left: auto;
+  .ghero .gwish {
+    --b: var(--p);
+    left: 0;
+    min-width: calc(342.5 * var(--b));
+    margin-top: calc(12 * var(--p));
+    font-size: calc(22 * var(--b));
   }
-  .ghero--art .ghero__cta {
+  .ghero__in > .gtrail {
+    position: static;
     justify-content: center;
+    gap: calc(16 * var(--p));
+    margin-top: calc(20 * var(--p));
   }
-  .ghero__art {
+  .gtrail li {
+    width: calc(166 * var(--p));
+  }
+  .gtrail__frame {
+    height: calc(93 * var(--p));
+  }
+
+  .gabout__sub {
+    max-width: 14em;
+    margin: 0 auto;
+    font-size: calc(24 * var(--p));
+    line-height: calc(28 / 24);
+  }
+  .gabout {
+    padding-top: 30px;
+  }
+  .gabout h2 {
+    margin-top: 8px;
+    font-size: min(calc(30 * var(--p)), 60px);
+  }
+  .gabout .gorn {
+    width: calc(300 * var(--p));
+    height: 40px;
+    margin-top: 2px;
+    background-image: url('/games/project-dragon/s7/ornament-300.png');
+  }
+  .gabout__text {
+    gap: 14px;
+    min-height: 0;
+    margin: 24px auto 0;
+    padding: 0 25px;
+    max-width: 560px;
+    font-size: calc(18 * var(--p));
+    line-height: calc(28 / 18);
+  }
+
+  .gstory {
+    height: auto;
+    padding-top: 90px;
+  }
+  .gstory__text,
+  .gstory__pic {
+    position: relative;
+    inset: auto;
+    width: auto;
+  }
+  .gstory__text {
+    margin: 0 var(--pad);
+  }
+  .gstory h2 {
+    padding-left: 10px;
+  }
+  .gstory h2,
+  .gsystem h2,
+  .gchars h2,
+  .ginfo h2 {
+    font-size: min(calc(40 * var(--p)), 10.2cqw);
+  }
+  .gstory .gorn,
+  .gsystem .gorn,
+  .ginfo .gorn {
+    width: min(300px, 100%);
+    height: 40px;
+    margin-top: 8px;
+    background-image: url('/games/project-dragon/s7/ornament-520.png');
+  }
+  .gstory .gsub,
+  .gsystem .gsub {
+    min-height: 0;
+    margin-top: 20px;
+    padding-left: 10px;
+    font-size: calc(24 * var(--p));
+    line-height: 1.25;
+  }
+  .gstory__text .gparch {
+    min-height: 120px;
+    margin: 20px 4px 0;
+    padding: 18px 20px;
+  }
+  .gparch {
+    padding: 22px;
+    font-size: 17px;
+    line-height: 1.5;
+  }
+  .gstory__pic {
+    height: 400px;
+    margin: 64px 0 60px 20px;
+  }
+  .gstory__note {
+    top: 130px;
+  }
+  .gstory__quote {
+    left: 20px;
+    right: 40px;
+    top: 220px;
+    width: auto;
+    max-width: 420px;
+    margin: 0 auto;
+    padding: 30px 22px 22px;
+  }
+
+  .gchars {
+    padding: 64px 20px 48px;
+  }
+  .gchars .gorn {
+    width: min(480px, 100%);
+    height: 36px;
+    margin: 12px auto 6px;
+  }
+  .gchars__lead {
+    font-size: 24px;
+    text-wrap: balance;
+  }
+  /* Art first, then the text, then the portraits */
+  .gcast__stage {
+    flex-direction: column;
+    align-items: center;
+  }
+  .gcast__arch {
     order: -1;
-    max-height: 300px;
+    width: min(100%, 560px);
   }
+  .gcast__text {
+    width: min(100%, 560px);
+    padding-top: 32px;
+  }
+  .gcast blockquote {
+    margin-bottom: 20px;
+  }
+  .gcast__nav {
+    margin-top: 28px;
+  }
+  .gcast__tabs {
+    gap: 18px;
+    justify-content: safe center;
+    margin: 28px -20px 0;
+    padding-inline: 20px;
+  }
+  .gcast__tabs button {
+    flex: none;
+  }
+
+  .gsystem {
+    padding: 70px 0 64px;
+  }
+  .gsystem__head {
+    width: auto;
+    margin: 0 var(--pad);
+  }
+  .gsystem .gband {
+    display: grid;
+    gap: 28px;
+    height: auto;
+    margin-top: 50px;
+    padding: 72px var(--pad) 76px;
+  }
+  .gsystem .gband > * {
+    position: relative;
+    inset: auto;
+    width: auto;
+  }
+  .gsystem .gband > .gpic {
+    inset: auto;
+    width: auto;
+    height: auto;
+    aspect-ratio: 440 / 250;
+  }
+  .gsystem .gband::before {
+    position: absolute;
+    inset: -20px 0 auto;
+  }
+  .gsystem .gband::after {
+    position: absolute;
+    inset: 0;
+  }
+  .gsystem__cmd .glabel {
+    margin-inline: 14px;
+  }
+  .gsystem__cmd .gparch {
+    min-height: 110px;
+  }
+  .gpoint {
+    width: auto;
+    padding-left: 40px;
+  }
+  .gpoint b {
+    min-width: 0;
+    font-size: 28px;
+  }
+  .gpanel::before {
+    top: -80px;
+  }
+  .game .gpanel {
+    width: auto;
+    height: auto;
+    margin: 40px var(--pad) 0;
+    padding: 36px 24px 12px 52px;
+  }
+  .gpanel > li {
+    display: block;
+    height: auto;
+    padding-bottom: 36px;
+  }
+  .gpanel > li::before {
+    left: -38px;
+    height: calc(100% - 28px);
+  }
+  .gpanel .glabel {
+    min-height: 54px;
+    font-size: 20px;
+  }
+  .gpanel__text {
+    padding: 16px 4px 22px;
+  }
+  .gpanel__text > p {
+    min-height: 0;
+  }
+  .gpanel .gpic {
+    height: auto;
+    aspect-ratio: 350 / 200;
+  }
+  .game .grows {
+    gap: 12px;
+    justify-content: space-between;
+    max-width: 330px;
+    margin-top: 12px;
+    padding: 0;
+  }
+  .grows li {
+    min-width: 0;
+    white-space: nowrap;
+  }
+  .grows b {
+    font-size: 24px;
+  }
+  .grows i {
+    width: 22px;
+    height: 22px;
+    margin-right: 4px;
+  }
+
+  .ginfo {
+    padding: 0 var(--pad) 72px;
+  }
+  .ginfo__row {
+    gap: 36px;
+    margin: 28px 0 0;
+  }
+  .ginfo dl {
+    flex: 1;
+  }
+  .ginfo dd {
+    font-size: 20px;
+  }
+  .ginfo .gwish {
+    --b: min(100cqw / 540, 1px);
+    left: 0;
+    margin-top: 48px;
+  }
+  .ginfo__join {
+    left: 0;
+  }
+
   .gintro__skip {
     right: 20px;
     bottom: 20px;
@@ -668,68 +1652,70 @@
   .gintro__short {
     display: inline;
   }
-  .gnav {
-    gap: 8px;
-    padding: 0 0 0 12px;
-  }
   .gnav__links {
-    justify-content: safe center;
     padding-right: 0;
-    overflow-x: auto;
-    scrollbar-width: none;
   }
   .gnav a {
     padding: 12px clamp(4px, 1.4vw, 18px);
-    font-size: clamp(10.5px, 2.95vw, 15px);
+    font-size: 15px;
     white-space: nowrap;
   }
-  .gsec {
-    padding: 60px 20px;
-  }
-  .gstory {
-    grid-template-columns: 1fr;
-    gap: 32px;
-  }
-  #characters {
-    padding-inline: 20px;
-  }
-  /* Art first, then text, then the portraits */
-  .gcast__text,
-  .gcast__arch {
-    grid-column: 1 / -1;
-  }
-  .gcast__arch {
-    order: -1;
-    width: min(100%, 480px);
-    margin: 0 auto 32px;
-    aspect-ratio: 7 / 8;
-  }
-  .gcast__tabs {
-    gap: 16px;
-    margin-inline: -20px;
-    padding-inline: 20px;
-  }
 }
-@media (max-width: 600px) {
-  .gtrail,
-  .gsys {
-    grid-template-columns: 1fr;
+@media (max-width: 700px) {
+  /* The menu badge opens the page's links */
+  .gnav__links {
+    display: none;
   }
-  .gsec h3 {
-    font-size: 20px;
+  .gsheet {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px 24px;
+    margin-bottom: 20px;
+    padding-bottom: 18px;
+    border-bottom: 1px solid var(--line);
+    font-weight: 700;
+    font-size: 17px;
   }
-  .game .gcast__name {
-    font-size: 23px;
+  .ghero::after {
+    height: 48px;
+    background: url('/games/project-dragon/s7/torn-phone.svg') center / 100% 100%;
   }
-  .gcast blockquote {
-    font-size: 25px;
+  .ghero__back span,
+  .gwish__long {
+    display: none;
+  }
+  .ginfo .gwish__long,
+  .gwish__short {
+    display: block;
+  }
+  .ginfo .gwish__long:is([lang='vi'], [lang='ja']) {
+    font-size: 0.78em;
+  }
+  .ginfo .gwish__short {
+    display: none;
+  }
+  /* The 390 frame goes straight from the text to Story */
+  .gabout .gband,
+  .game .gabout::after {
+    display: none;
+  }
+  .gcast__name {
+    font-size: 24px;
   }
   .gcast__face {
-    width: 88px;
-    height: 88px;
+    width: 84px;
   }
-  .ginfo th,
-  .ginfo td {
-    padding: 11px 10px;
+  .ginfo__row {
+    flex-direction: column;
+    align-items: center;
+  }
+  .ginfo dl {
+    width: 100%;
+  }
+  .gfoot__top {
+    right: 12px;
+  }
+  .gfoot {
+    padding-top: 72px;
   }
 }
