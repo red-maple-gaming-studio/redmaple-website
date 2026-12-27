@@ -18,7 +18,7 @@ export const KIT_TABS = [
 ];
 
 export const UNITY_NOTICE =
-  'Built for Unity® 6 LTS. The Turn-Based RPG Kit is not sponsored by or affiliated with Unity Technologies or its affiliates. Unity is a trademark or registered trademark of Unity Technologies or its affiliates in the U.S. and elsewhere.';
+  'Built for Unity® 6 LTS. The Turn-Based RPG Kit is not sponsored by or affiliated with Unity Technologies or its affiliates. Unity and Made with Unity are trademarks or registered trademarks of Unity Technologies or its affiliates in the U.S. and elsewhere.';
 
 export interface Tutorial {
   slug: string;

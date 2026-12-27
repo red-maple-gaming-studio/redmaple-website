@@ -1,11 +1,6 @@
 ---
-// Unity's official "Made with Unity" badge, used as supplied: add the file at one of these paths. Nothing shows until then.
-import { hasFile } from '../../lib/public-file';
-interface Props {
-  width: number;
-  height: number;
-}
-const src = ['/kit/made-with-unity.svg', '/kit/made-with-unity.png'].find(hasFile);
+// Unity's official "Made with Unity" logo, exactly as supplied (Logo_T1_MadeWith_White_RGB.png): never crop, recolour or stretch it.
+// White, for dark backgrounds; a light background needs Unity's black file. The clear space around it is part of the file.
 ---
 
-{src && <img src={src} {...Astro.props} alt="Made with Unity" />}
+<a class="unity-badge" href="https://unity.com/" target="_blank" rel="noopener"><img src="/kit/made-with-unity.png" width="2123" height="775" alt="Made with Unity" /></a>

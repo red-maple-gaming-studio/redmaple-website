@@ -1173,10 +1173,14 @@
 .kunity span {
   opacity: 0.8;
 }
-.kunity img {
-  width: 96px;
-  height: 28px;
-  object-fit: contain;
+/* Smaller than our own logo; the file's own margin is its clear space */
+.unity-badge {
+  flex: none;
+}
+.unity-badge img {
+  display: block;
+  width: 112px;
+  height: auto;
 }
 .kfoot__unity {
   display: flex;
@@ -1184,12 +1188,6 @@
   gap: 16px;
   margin-top: 20px;
   font-size: 12px;
-}
-.kfoot__unity img {
-  flex: none;
-  width: 100px;
-  height: 32px;
-  object-fit: contain;
 }
 .kfoot__unity p {
   opacity: 0.75;
