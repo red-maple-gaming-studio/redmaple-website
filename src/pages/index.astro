@@ -7,7 +7,7 @@ import DragonArt from '../components/DragonArt.astro';
 import ContactButtons from '../components/ContactButtons.astro';
 import UnityBadge from '../components/kit/UnityBadge.astro';
 import GetKit from '../components/GetKit.astro';
-import { KIT_URL, GAME_URL, GAME_NAME, GAME_LINE } from '../data/site';
+import { KIT_URL, GAME_URL, GAME_NAME, GAME_LINE, GAME_LOGO } from '../data/site';
 
 const posts = [
   { img: '/shots/map-sm.webp', tag: 'Devlog #1', phoneTag: 'Tools', title: 'Building the class editor', cat: 'Tools' },
@@ -23,34 +23,63 @@ const posts = [
 >
   <Intro slot="intro" />
 
-  <!-- Two project panels with the top bar floating over them -->
-  <section class="panels" aria-label="Our projects">
-    <article class="panel panel--kit">
-      <div class="panel__pic"><img class="panel__bg" src="/shots/class.webp" width="1440" height="900" alt="" /></div>
-      <div class="panel__text">
+  <!-- Project slider (Figma S10) with the top bar floating over it. How it moves: scripts/slider.ts -->
+  <section class="slider" data-slider data-at="0" aria-roledescription="carousel" aria-label="Our projects">
+    <article class="slide slide--kit is-on" data-slide role="group" aria-roledescription="slide" aria-label="1 of 2">
+      <div class="slide__pic"><img class="slide__bg" src="/shots/class.webp" width="1440" height="900" alt="" /></div>
+      <div class="slide__text">
         <span class="pill pill--white">In development</span>
-        <p class="panel__eyebrow">Creator toolkit</p>
-        <h2 class="panel__title"><a href={KIT_URL}>Creation Editor</a></h2>
-        <p class="panel__sub">Build your own tactics RPG: classes, maps and battles</p>
-        <div class="panel__btns">
+        <p class="slide__eyebrow">Creator toolkit</p>
+        <h2 class="slide__title"><a href={KIT_URL}>Creation Editor</a></h2>
+        <p class="slide__sub">Build your own tactics RPG: classes, maps and battles</p>
+        <div class="slide__btns">
           <GetKit />
         </div>
-        <div class="panel__unity"><UnityBadge /></div>
+        <div class="slide__unity"><UnityBadge /></div>
       </div>
     </article>
-    <article class="panel panel--game">
-      <div class="panel__pic"><DragonArt class="panel__ph" /></div>
-      <div class="panel__text">
+    <article class="slide slide--game" data-slide inert role="group" aria-roledescription="slide" aria-label="2 of 2">
+      <div class="slide__pic"><DragonArt class="slide__art" /></div>
+      <div class="slide__text">
         <span class="pill pill--red">In development</span>
-        <p class="panel__eyebrow">Tactics RPG</p>
-        <h2 class="panel__title">{GAME_NAME}</h2>
-        <p class="panel__sub">{GAME_LINE}</p>
-        <div class="panel__btns">
+        <p class="slide__eyebrow">Tactics RPG</p>
+        <h2 class="slide__title">{GAME_NAME}</h2>
+        <p class="slide__sub">{GAME_LINE}</p>
+        <div class="slide__btns">
           <a class="btn btn--outline" href={GAME_URL}>Read more</a>
           <a class="btn btn--white" href="#devlog">Follow</a>
         </div>
       </div>
     </article>
+
+    <button type="button" class="slider__arrow slider__arrow--prev" data-step="-1" aria-label="Previous project">
+      <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M15 5l-7 7 7 7" /></svg>
+    </button>
+    <button type="button" class="slider__arrow slider__arrow--next" data-step="1" aria-label="Next project">
+      <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M9 5l7 7-7 7" /></svg>
+    </button>
+    <div class="slider__foot">
+      <div class="slider__time" aria-hidden="true">
+        <span class="slider__bar"><span data-bar></span></span>
+        <span class="slider__count"><span data-now>01</span> / 02</span>
+        <span class="slider__paused">Paused</span>
+      </div>
+      <div class="slider__dots">
+        <button type="button" data-dot aria-label="Show Creation Editor" aria-current="true"></button>
+        <button type="button" data-dot aria-label={`Show ${GAME_NAME}`}></button>
+      </div>
+      <p class="slider__swipe">Swipe for the next project</p>
+      <button type="button" class="slider__card" data-step="1">
+        <span class="slider__peek slider__peek--game">
+          <img src={GAME_LOGO} alt="" />
+          <span><small>Next</small><b>{GAME_NAME}</b></span>
+        </span>
+        <span class="slider__peek slider__peek--kit">
+          <img src="/shots/class-sm.webp" alt="" />
+          <span><small>Next</small><b>Creation Editor</b></span>
+        </span>
+      </button>
+    </div>
   </section>
 
   <!-- Studio line with a picture collage -->
@@ -189,3 +218,7 @@ const posts = [
     </div>
   </section>
 </Base>
+
+<script>
+  import '../scripts/slider';
+</script>

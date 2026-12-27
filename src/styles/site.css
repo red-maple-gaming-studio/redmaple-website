@@ -490,41 +490,386 @@ html.menu-open {
   margin-top: 36px;
 }
 
-/* ---------- Home: project panels ---------- */
-.panels {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  height: 760px;
-  background: var(--deep);
-}
-.panel {
+/* ---------- Home: project slider (Figma S10) ---------- */
+.slider {
   position: relative;
+  height: 760px;
   overflow: hidden;
+  background: var(--deep);
   color: #fff;
+  touch-action: pan-y pinch-zoom;
 }
-.panel--kit {
-  border-right: 1px solid rgba(255, 255, 255, 0.25);
-}
-.panel__bg {
+.slide {
   position: absolute;
   inset: 0;
+  overflow: hidden;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.6s linear, visibility 0s 0.6s;
+}
+.slide.is-on {
+  opacity: 1;
+  visibility: visible;
+  transition-delay: 0s;
+}
+.slide__pic {
+  position: absolute;
+  inset: 0;
+}
+/* Starts once the intro is over; .is-out keeps the drift where it was while the slide fades away */
+.slider.is-ready .slide:is(.is-on, .is-out) .slide__pic {
+  animation: slideDrift 7.6s linear both;
+}
+.slider.is-paused .slide .slide__pic {
+  animation-play-state: paused !important;
+}
+@keyframes slideDrift {
+  to { transform: scale(1.04); }
+}
+.slide__bg {
   width: 100%;
   height: 100%;
   object-fit: cover;
   object-position: left top;
-  opacity: 0.32;
 }
-.panel::after {
+.slide--kit::after {
   content: '';
   position: absolute;
   inset: 0;
-  background: linear-gradient(180deg, rgba(42, 10, 20, 0) 40%, rgba(42, 10, 20, 0.85) 100%);
+  background:
+    linear-gradient(180deg, rgba(42, 10, 20, 0) 50%, rgba(42, 10, 20, 0.9) 100%),
+    linear-gradient(90deg, rgba(42, 10, 20, 0.96), rgba(42, 10, 20, 0.75) 50%, rgba(42, 10, 20, 0.1));
   pointer-events: none;
 }
-.panel__pic {
+.slide--game .slide__pic {
+  background: radial-gradient(circle 460px at 74% 52%, rgba(244, 38, 59, 0.38), rgba(244, 38, 59, 0.14) 50%, rgba(244, 38, 59, 0) 100%);
+}
+/* .slide in front: beats .dragon's own blue card background */
+.slide .slide__art {
   position: absolute;
-  inset: 0;
+  inset: 118px 0 0 48%;
+  background: none;
+}
+.slide__text {
+  position: absolute;
+  top: 250px;
+  left: 80px;
+  max-width: calc(100% - 160px);
+  z-index: 1;
+}
+.slide__title a,
+.fcard__title a,
+.gcard__title a {
+  color: inherit;
+}
+.slide__eyebrow {
+  margin-top: 22px;
+  font-weight: 700;
+  font-size: 13px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+.slide__title {
+  margin-top: 2px;
+  font-weight: 900;
+  font-size: clamp(40px, 5vw, 72px);
+  line-height: 1.06;
+  text-transform: uppercase;
+}
+.slide__sub {
+  margin-top: 14px;
+  font-weight: 500;
+  font-size: 18px;
+}
+.slide__btns {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 26px;
+}
+/* Left: lines the letters up with the buttons */
+.slide__unity {
+  width: fit-content;
+  margin: 10px 0 0 -10px;
+}
+.slider__arrow {
+  position: absolute;
+  top: calc(50% - 24px);
+  z-index: 2;
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  padding: 0;
+  border: 1px solid rgba(255, 255, 255, 0.8);
+  border-radius: 50%;
+  background: none;
+  color: #fff;
+  cursor: pointer;
+  transition: background-color 0.15s, color 0.15s;
+}
+.slider__arrow--prev {
+  left: 16px;
+}
+.slider__arrow--next {
+  right: 16px;
+}
+.slider__arrow path {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.slider__foot {
+  position: absolute;
+  left: 80px;
+  right: 80px;
+  bottom: 40px;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  height: 104px;
+  pointer-events: none;
+}
+.slider__foot button {
+  pointer-events: auto;
+}
+.slider__time {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  font-weight: 700;
+  font-size: 13px;
+  white-space: nowrap;
+}
+.slider__bar {
+  width: 240px;
+  height: 3px;
   overflow: hidden;
+  background: rgba(255, 255, 255, 0.25);
+}
+.slider__bar span {
+  display: block;
+  height: 100%;
+  background: #ffc83d;
+  transform: scaleX(0);
+  transform-origin: 0 0;
+}
+/* The bar is the clock: scripts/slider.ts moves on when this animation ends */
+.slider.is-ready .slider__bar .is-run {
+  animation: slideTime 7s linear both;
+}
+.slider.is-paused .slider__bar span {
+  animation-play-state: paused !important;
+}
+@keyframes slideTime {
+  to { transform: scaleX(1); }
+}
+.slider__paused {
+  visibility: hidden;
+}
+.slider.is-paused .slider__paused {
+  visibility: visible;
+}
+.slider__dots {
+  display: flex;
+  margin-left: 24px;
+}
+/* 10 px dots in a 28 px high target */
+.slider__dots button {
+  height: 28px;
+  padding: 0 5px;
+  border: 0;
+  background: none;
+  cursor: pointer;
+}
+.slider__dots button::before {
+  content: '';
+  display: block;
+  width: 10px;
+  height: 10px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.45);
+  transition: width 0.3s, background-color 0.3s;
+}
+.slider__dots button[aria-current]::before {
+  width: 34px;
+  background: #fff;
+}
+.slider__swipe {
+  display: none;
+}
+.slider__card {
+  width: 300px;
+  height: 104px;
+  margin-left: auto;
+  padding: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 12px;
+  background: rgba(23, 11, 13, 0.72);
+  color: #fff;
+  text-align: left;
+  cursor: pointer;
+  transition: transform 0.2s ease-out, border-color 0.2s, box-shadow 0.2s;
+}
+.slider__peek {
+  display: none;
+  align-items: center;
+  gap: 14px;
+}
+.slider[data-at='0'] .slider__peek--game,
+.slider[data-at='1'] .slider__peek--kit {
+  display: flex;
+}
+.slider__peek img {
+  flex: none;
+  width: 96px;
+  height: 78px;
+  border-radius: 6px;
+  background: var(--deep);
+  object-fit: cover;
+  object-position: left top;
+}
+.slider__peek--game img {
+  padding: 4px;
+  object-fit: contain;
+  object-position: center;
+}
+.slider__peek small,
+.slider__peek b {
+  display: block;
+}
+.slider__peek small {
+  font-weight: 700;
+  font-size: 12px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #ffc83d;
+}
+.slider__peek b {
+  margin-top: 2px;
+  font-size: 16px;
+  line-height: 1.25;
+}
+.slider__arrow:focus-visible {
+  background: #fff;
+  color: var(--deep);
+}
+.slider__card:focus-visible {
+  border-color: #e3c378;
+}
+@media (hover: hover) and (pointer: fine) {
+  .slider__arrow:hover {
+    background: #fff;
+    color: var(--deep);
+  }
+  /* The 1 px shadow ring makes the edge 2 px without moving what is inside */
+  .slider__card:hover {
+    transform: translateY(-6px);
+    border-color: #e3c378;
+    box-shadow: 0 0 0 1px #e3c378, 0 14px 32px rgba(0, 0, 0, 0.4);
+  }
+}
+@media (max-width: 1023px) {
+  .slider__bar {
+    width: 90px;
+  }
+  .slider__time {
+    gap: 12px;
+  }
+  .slider__dots {
+    margin-left: 8px;
+  }
+  .slider__card {
+    width: 240px;
+  }
+  .slider__peek img {
+    width: 72px;
+  }
+}
+/* Phone: picture on top, words under it, swipe instead of arrows */
+@media (max-width: 767px) {
+  .slider {
+    height: 660px;
+  }
+  .slide {
+    top: 64px;
+  }
+  .slide--kit::after {
+    background: linear-gradient(180deg, rgba(42, 10, 20, 0.1), rgba(42, 10, 20, 0.75) 45%, rgba(42, 10, 20, 0.96) 80%);
+  }
+  .slide--game .slide__pic {
+    background: radial-gradient(circle 230px at 50% 30%, rgba(244, 38, 59, 0.38), rgba(244, 38, 59, 0.14) 50%, rgba(244, 38, 59, 0) 100%);
+  }
+  .slide .slide__art {
+    inset: 0 0 250px;
+  }
+  .slide__text {
+    top: auto;
+    bottom: 76px;
+    left: 20px;
+    max-width: calc(100% - 40px);
+  }
+  .slide__eyebrow {
+    margin-top: 14px;
+    font-size: 12px;
+  }
+  .slide__title {
+    font-size: 34px;
+  }
+  .slide__sub {
+    margin-top: 8px;
+    font-size: 14px;
+    line-height: 21px;
+  }
+  .slide__btns {
+    margin-top: 16px;
+  }
+  .slide__btns .btn {
+    height: 40px;
+    padding: 0 14px;
+    font-size: 11px;
+  }
+  .slider__arrow,
+  .slider__card {
+    display: none;
+  }
+  .slider__foot {
+    left: 15px;
+    right: 20px;
+    bottom: 24px;
+    height: 28px;
+  }
+  /* Still there, unseen: it is the autoplay clock */
+  .slider__time {
+    position: absolute;
+    opacity: 0;
+  }
+  .slider__dots {
+    margin: 0;
+  }
+  .slider__swipe {
+    display: block;
+    margin-left: auto;
+    font-weight: 500;
+    font-size: 13px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .slide,
+  .slider__dots button::before,
+  .slider__card {
+    transition: none;
+  }
+  .slider .slide .slide__pic,
+  .slider .slider__bar span {
+    animation: none !important;
+  }
+  .slider__bar,
+  .slider__paused {
+    display: none;
+  }
 }
 .dragon {
   display: grid;
@@ -542,120 +887,6 @@ html.menu-open {
 .shots .dragon {
   aspect-ratio: 16 / 10;
   border-radius: 12px;
-}
-.panel__ph {
-  position: absolute;
-  inset: 0;
-  background: #2f0c18;
-}
-.panel__ph .ph__icon {
-  margin-top: -40px;
-}
-.panel__text {
-  position: absolute;
-  left: 60px;
-  max-width: calc(100% - 100px);
-  bottom: 76px; /* room for the Unity logo under the kit's buttons; both panels stay level */
-  z-index: 1;
-}
-/* Hover, mouse only: the picture steps back and the shade closes in on the words. The words stay still. */
-@media (hover: hover) and (pointer: fine) {
-  .panel__pic {
-    transition:
-      transform 0.3s cubic-bezier(0.2, 0.8, 0.2, 1),
-      border-radius 0.3s cubic-bezier(0.2, 0.8, 0.2, 1),
-      box-shadow 0.3s cubic-bezier(0.2, 0.8, 0.2, 1);
-  }
-  .panel__bg {
-    transition: opacity 0.3s cubic-bezier(0.2, 0.8, 0.2, 1);
-  }
-  .panel::after {
-    transition: opacity 0.3s cubic-bezier(0.2, 0.8, 0.2, 1);
-  }
-  .panel__text::before {
-    content: '';
-    position: absolute;
-    z-index: -1;
-    inset: -560px -200px -60px;
-    border-radius: 14px;
-    background: rgba(23, 11, 15, 0.82);
-    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
-    opacity: 0;
-    transition:
-      inset 0.3s cubic-bezier(0.2, 0.8, 0.2, 1),
-      opacity 0.3s cubic-bezier(0.2, 0.8, 0.2, 1);
-  }
-  .panel:is(:hover, :focus-within) .panel__pic {
-    transform: scale(0.86);
-    border-radius: 16px;
-    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
-  }
-  .panel:is(:hover, :focus-within) .panel__bg {
-    opacity: 1;
-  }
-  .panel:is(:hover, :focus-within)::after {
-    opacity: 0;
-  }
-  .panel:is(:hover, :focus-within) .panel__text::before {
-    inset: -24px;
-    opacity: 1;
-  }
-  /* Reaches under the Unity logo too */
-  .panel--kit:is(:hover, :focus-within) .panel__text::before {
-    bottom: -56px;
-  }
-}
-@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: reduce) {
-  .panel .panel__pic {
-    transition: none;
-    transform: none !important;
-    border-radius: 0 !important;
-    box-shadow: none !important;
-  }
-  .panel__bg,
-  .panel::after {
-    transition: opacity 0.15s;
-  }
-  .panel__text::before {
-    inset: -24px;
-    transition: opacity 0.15s;
-  }
-}
-.panel__title a,
-.fcard__title a,
-.gcard__title a {
-  color: inherit;
-}
-.panel__eyebrow {
-  margin-top: 22px;
-  font-weight: 700;
-  font-size: 13px;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-}
-.panel__title {
-  margin-top: 2px;
-  font-weight: 900;
-  font-size: 56px;
-  line-height: 1.06;
-  text-transform: uppercase;
-}
-.panel__sub {
-  margin-top: 14px;
-  font-weight: 500;
-  font-size: 18px;
-}
-.panel__btns {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 12px;
-  margin-top: 26px;
-}
-/* In the space under the buttons, so both panels keep their buttons level. Left: lines the letters up with the buttons. */
-.panel__unity {
-  position: absolute;
-  top: calc(100% + 10px);
-  left: -10px;
 }
 
 /* ---------- Bands and waves ---------- */
@@ -2103,49 +2334,6 @@ html.intro-b.intro-leaving .footer {
     height: 2.5px;
     border-radius: 2px;
     background: #fff;
-  }
-
-  .panels {
-    display: block;
-    height: auto;
-    padding-top: 64px;
-  }
-  .panel {
-    height: 420px;
-  }
-  .panel--kit {
-    border-right: 0;
-  }
-  .panel__text {
-    left: 20px;
-    max-width: calc(100% - 40px);
-    bottom: 20px;
-  }
-  .panel--kit .panel__text {
-    bottom: 58px;
-  }
-  .panel__eyebrow {
-    display: none;
-  }
-  .panel__title {
-    margin-top: 12px;
-    font-size: 32px;
-  }
-  .panel__sub {
-    margin-top: 10px;
-    font-size: 14px;
-    line-height: 21px;
-  }
-  .panel__btns {
-    margin-top: 16px;
-  }
-  .panel__btns .btn {
-    height: 38px;
-    padding: 0 14px;
-    font-size: 11px;
-  }
-  .panel__ph .ph__icon {
-    margin-top: -170px;
   }
 
   .studio-line {
