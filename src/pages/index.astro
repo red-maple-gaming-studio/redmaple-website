@@ -52,34 +52,32 @@ const posts = [
       </div>
     </article>
 
+    <div class="slider__time" aria-hidden="true">
+      <span class="slider__bar"><span data-bar></span></span>
+      <span class="slider__count"><span data-now>01</span> / 02</span>
+      <span class="slider__paused">Paused</span>
+    </div>
+    <div class="slider__dots">
+      <button type="button" data-dot aria-label="Show Creation Editor" aria-current="true"></button>
+      <button type="button" data-dot aria-label={`Show ${GAME_NAME}`}></button>
+    </div>
+    <p class="slider__swipe">Swipe for the next project</p>
     <button type="button" class="slider__arrow slider__arrow--prev" data-step="-1" aria-label="Previous project">
       <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M15 5l-7 7 7 7" /></svg>
+    </button>
+    <button type="button" class="slider__card" data-step="1">
+      <span class="slider__peek slider__peek--game">
+        <img src={GAME_LOGO} alt="" />
+        <span><small>Next</small><b>{GAME_NAME}</b></span>
+      </span>
+      <span class="slider__peek slider__peek--kit">
+        <img src="/shots/class-sm.webp" alt="" />
+        <span><small>Next</small><b>Creation Editor</b></span>
+      </span>
     </button>
     <button type="button" class="slider__arrow slider__arrow--next" data-step="1" aria-label="Next project">
       <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M9 5l7 7-7 7" /></svg>
     </button>
-    <div class="slider__foot">
-      <div class="slider__time" aria-hidden="true">
-        <span class="slider__bar"><span data-bar></span></span>
-        <span class="slider__count"><span data-now>01</span> / 02</span>
-        <span class="slider__paused">Paused</span>
-      </div>
-      <div class="slider__dots">
-        <button type="button" data-dot aria-label="Show Creation Editor" aria-current="true"></button>
-        <button type="button" data-dot aria-label={`Show ${GAME_NAME}`}></button>
-      </div>
-      <p class="slider__swipe">Swipe for the next project</p>
-      <button type="button" class="slider__card" data-step="1">
-        <span class="slider__peek slider__peek--game">
-          <img src={GAME_LOGO} alt="" />
-          <span><small>Next</small><b>{GAME_NAME}</b></span>
-        </span>
-        <span class="slider__peek slider__peek--kit">
-          <img src="/shots/class-sm.webp" alt="" />
-          <span><small>Next</small><b>Creation Editor</b></span>
-        </span>
-      </button>
-    </div>
   </section>
 
   <!-- Studio line with a picture collage -->

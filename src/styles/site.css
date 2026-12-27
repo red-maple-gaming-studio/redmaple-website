@@ -542,13 +542,16 @@ html.menu-open {
   pointer-events: none;
 }
 .slide--game .slide__pic {
-  background: radial-gradient(circle 460px at 74% 52%, rgba(244, 38, 59, 0.38), rgba(244, 38, 59, 0.14) 50%, rgba(244, 38, 59, 0) 100%);
+  background: radial-gradient(circle 460px at 74% 48%, rgba(244, 38, 59, 0.38), rgba(244, 38, 59, 0.14) 50%, rgba(244, 38, 59, 0) 100%);
 }
 /* .slide in front: beats .dragon's own blue card background */
 .slide .slide__art {
   position: absolute;
-  inset: 118px 0 0 48%;
+  inset: 134px 0 166px 48%; /* ends above the Next card, also at the end of the drift */
   background: none;
+}
+.slide .slide__art img {
+  padding: 0;
 }
 .slide__text {
   position: absolute;
@@ -585,16 +588,15 @@ html.menu-open {
   display: flex;
   flex-wrap: wrap;
   gap: 12px;
-  margin-top: 26px;
+  margin-top: 23.4px;
 }
-/* Left: lines the letters up with the buttons */
 .slide__unity {
   width: fit-content;
-  margin: 10px 0 0 -10px;
+  margin: 6px 0 0 -4px;
 }
 .slider__arrow {
   position: absolute;
-  top: calc(50% - 24px);
+  top: 646px;
   z-index: 2;
   display: grid;
   place-items: center;
@@ -609,10 +611,10 @@ html.menu-open {
   transition: background-color 0.15s, color 0.15s;
 }
 .slider__arrow--prev {
-  left: 16px;
+  right: 412px;
 }
 .slider__arrow--next {
-  right: 16px;
+  right: 40px;
 }
 .slider__arrow path {
   fill: none;
@@ -621,26 +623,18 @@ html.menu-open {
   stroke-linecap: round;
   stroke-linejoin: round;
 }
-.slider__foot {
-  position: absolute;
-  left: 80px;
-  right: 80px;
-  bottom: 40px;
-  z-index: 2;
-  display: flex;
-  align-items: center;
-  height: 104px;
-  pointer-events: none;
-}
-.slider__foot button {
-  pointer-events: auto;
-}
+/* Controls: places from the 1440 x 760 drawing, kept from the left, the middle or the right edge */
 .slider__time {
+  position: absolute;
+  top: 690px;
+  left: 80px;
+  z-index: 2;
   display: flex;
   align-items: center;
   gap: 16px;
   font-weight: 700;
   font-size: 13px;
+  line-height: 23px;
   white-space: nowrap;
 }
 .slider__bar {
@@ -673,13 +667,16 @@ html.menu-open {
   visibility: visible;
 }
 .slider__dots {
+  position: absolute;
+  top: 688px;
+  left: calc(50% - 44px);
+  z-index: 2;
   display: flex;
-  margin-left: 24px;
 }
-/* 10 px dots in a 28 px high target */
+/* 10 px dots, 16 px apart, in a 28 px high target */
 .slider__dots button {
   height: 28px;
-  padding: 0 5px;
+  padding: 0 8px;
   border: 0;
   background: none;
   cursor: pointer;
@@ -701,9 +698,12 @@ html.menu-open {
   display: none;
 }
 .slider__card {
+  position: absolute;
+  top: 618px;
+  right: 100px;
+  z-index: 2;
   width: 300px;
   height: 104px;
-  margin-left: auto;
   padding: 12px;
   border: 1px solid rgba(255, 255, 255, 0.2);
   border-radius: 12px;
@@ -773,13 +773,16 @@ html.menu-open {
 }
 @media (max-width: 1023px) {
   .slider__bar {
-    width: 90px;
+    width: 80px;
   }
   .slider__time {
     gap: 12px;
   }
   .slider__dots {
-    margin-left: 8px;
+    left: 288px;
+  }
+  .slider__arrow--prev {
+    right: 352px;
   }
   .slider__card {
     width: 240px;
@@ -790,9 +793,6 @@ html.menu-open {
 }
 /* Phone: picture on top, words under it, swipe instead of arrows */
 @media (max-width: 767px) {
-  .slider {
-    height: 660px;
-  }
   .slide {
     top: 64px;
   }
@@ -803,7 +803,7 @@ html.menu-open {
     background: radial-gradient(circle 230px at 50% 30%, rgba(244, 38, 59, 0.38), rgba(244, 38, 59, 0.14) 50%, rgba(244, 38, 59, 0) 100%);
   }
   .slide .slide__art {
-    inset: 0 0 250px;
+    inset: 24px 0 276px;
   }
   .slide__text {
     top: auto;
@@ -835,23 +835,21 @@ html.menu-open {
   .slider__card {
     display: none;
   }
-  .slider__foot {
-    left: 15px;
-    right: 20px;
-    bottom: 24px;
-    height: 28px;
-  }
   /* Still there, unseen: it is the autoplay clock */
   .slider__time {
-    position: absolute;
     opacity: 0;
   }
   .slider__dots {
-    margin: 0;
+    top: 716px;
+    left: 12px;
   }
   .slider__swipe {
+    position: absolute;
+    top: 720px;
+    right: 20px;
+    z-index: 2;
     display: block;
-    margin-left: auto;
+    line-height: 20px;
     font-weight: 500;
     font-size: 13px;
   }
