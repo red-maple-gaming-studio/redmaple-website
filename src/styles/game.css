@@ -1283,6 +1283,16 @@ a.gwish:hover {
 .gfoot .gfoot__linkedin {
   background: #0a66c2;
 }
+.gfoot .gfoot__cookies {
+  display: flex;
+  justify-content: center;
+  gap: 24px;
+  margin-top: 14px;
+  text-decoration: underline;
+}
+.gfoot__cookies .linkbtn {
+  text-decoration: underline;
+}
 .gfoot__logo {
   display: grid;
   place-items: center;

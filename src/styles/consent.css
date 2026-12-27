@@ -1,0 +1,238 @@
+/* Cookie banner and Cookie settings panel. Used on the studio, kit and game pages, so nothing here leans on their styles. */
+.rmcc,
+.rmcp {
+  --cc-wine: #3a0e1c;
+  --cc-red: #f4263b;
+  box-sizing: border-box;
+  background: #fff1ef;
+  color: var(--cc-wine);
+  font: 400 14px/22px 'Poppins', system-ui, sans-serif;
+  text-align: left;
+}
+.rmcc[hidden] {
+  display: none;
+}
+.rmcc {
+  position: fixed;
+  z-index: 110; /* over the page and its bars, under the phone menu (120) and the intro (150) */
+  left: 50%;
+  bottom: 24px;
+  display: flex;
+  align-items: center;
+  gap: 32px;
+  width: min(1200px, calc(100% - 48px));
+  padding: 24px 32px;
+  border-radius: 18px;
+  box-shadow: 0 12px 40px rgba(23, 11, 13, 0.32);
+  transform: translateX(-50%);
+}
+.rmcc__text {
+  flex: 1;
+}
+.rmcc p,
+.rmcp p {
+  margin: 0;
+}
+.rmcc__title {
+  margin: 0;
+  font: 700 20px/28px 'Poppins', system-ui, sans-serif;
+  letter-spacing: 0;
+  text-transform: none;
+  color: var(--cc-wine);
+}
+.rmcc a {
+  color: inherit;
+  font-weight: 600;
+  text-decoration: underline;
+}
+.rmcc__btns {
+  display: flex;
+  flex: none;
+  gap: 12px;
+}
+.rmcc-btn {
+  box-sizing: border-box;
+  width: 136px;
+  height: 46px;
+  padding: 0;
+  border: 2px solid var(--cc-wine);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--cc-wine);
+  font: 700 14px/1 'Poppins', system-ui, sans-serif;
+  cursor: pointer;
+}
+.rmcc-btn:hover {
+  background: rgba(58, 14, 28, 0.08);
+}
+.rmcc-btn--red {
+  border-color: var(--cc-red);
+  background: var(--cc-red);
+  color: #fff;
+}
+.rmcc-btn--red:hover {
+  border-color: #c4142a;
+  background: #c4142a;
+}
+.rmcc :focus-visible,
+.rmcp :focus-visible {
+  outline: 3px solid var(--cc-wine);
+  outline-offset: 3px;
+}
+
+.rmcp {
+  width: min(560px, calc(100% - 32px));
+  max-height: calc(100dvh - 32px);
+  margin: auto;
+  padding: 0;
+  border: 0;
+  border-radius: 18px;
+  overflow: auto;
+  box-shadow: 0 20px 60px rgba(23, 11, 13, 0.45);
+}
+.rmcp::backdrop {
+  background: rgba(23, 11, 13, 0.6);
+}
+.rmcp__in {
+  padding: 28px 32px 32px;
+}
+.rmcp__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 12px;
+}
+.rmcp__x {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  margin-right: -10px;
+  padding: 0;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+}
+.rmcp__x:hover {
+  background: rgba(58, 14, 28, 0.08);
+}
+.rmcp__x svg {
+  width: 18px;
+  height: 18px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.5;
+  stroke-linecap: round;
+}
+.rmcp__row {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 24px;
+  padding: 18px 0;
+  border-top: 1px solid #e8d6d9;
+}
+.rmcp__row h3,
+.rmcp__row strong {
+  display: block;
+  margin: 0 0 4px;
+  font: 700 16px/24px 'Poppins', system-ui, sans-serif;
+  color: inherit;
+}
+.rmcp__p {
+  display: block;
+}
+.rmcp__on {
+  flex: none;
+  font-weight: 600;
+}
+label.rmcp__row {
+  cursor: pointer;
+}
+.rmcp input {
+  flex: none;
+  appearance: none;
+  position: relative;
+  width: 48px;
+  height: 28px;
+  margin: 0;
+  border-radius: 999px;
+  background: #8a6b70;
+  cursor: pointer;
+  transition: background-color 0.15s;
+}
+.rmcp input::after {
+  content: '';
+  position: absolute;
+  top: 4px;
+  left: 4px;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: #fff;
+  transition: transform 0.15s;
+}
+.rmcp input:checked {
+  background: var(--cc-red);
+}
+.rmcp input:checked::after {
+  transform: translateX(20px);
+}
+.rmcp__btns {
+  display: flex;
+  justify-content: flex-end;
+  gap: 12px;
+  padding-top: 6px;
+}
+
+/* Phones: a sheet along the bottom edge. */
+@media (max-width: 900px) {
+  .rmcc {
+    left: 0;
+    bottom: 0;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 18px;
+    width: 100%;
+    max-height: 100dvh;
+    overflow: auto;
+    padding: 22px 20px calc(20px + env(safe-area-inset-bottom));
+    border-radius: 18px 18px 0 0;
+    box-shadow: 0 -8px 32px rgba(23, 11, 13, 0.3);
+    transform: none;
+  }
+  .rmcc__text {
+    flex: none;
+  }
+  .rmcc__btns {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+  }
+  .rmcc__btns .rmcc-btn {
+    width: 100%;
+  }
+  .rmcc__btns .rmcc-btn--red {
+    grid-column: 1 / -1;
+    order: -1;
+  }
+}
+@media (max-width: 560px) {
+  .rmcp__in {
+    padding: 20px 20px 22px;
+  }
+  .rmcp__btns .rmcc-btn {
+    flex: 1;
+  }
+}
+
+/* The footers' "Cookie settings" is a button that looks like the links beside it. */
+.linkbtn {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}

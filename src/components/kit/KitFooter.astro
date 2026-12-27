@@ -14,6 +14,8 @@ import { SOCIALS, ext } from '../../data/site';
         <a href="/kit/docs/changelog/">Changelog</a>
         <a href={KIT_DISCORD_URL} {...ext(KIT_DISCORD_URL)}>Ask on Discord</a>
         <a href="/studio/#contact">Support</a>
+        <a href="/cookies/">Cookies</a>
+        <button type="button" class="linkbtn" data-cc="settings">Cookie settings</button>
       </nav>
       <div class="kfoot__soc">
         {SOCIALS.map((s) => <a href={s.href} {...ext(s.href)} aria-label={s.name}><SocialIcon name={s.key} size={20} /></a>)}

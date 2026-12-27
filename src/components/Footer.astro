@@ -17,6 +17,8 @@ const { unity = false } = Astro.props;
       </a>
       <nav class="footer__links" aria-label="Footer">
         {FOOTER_LINKS.map((l) => <a href={l.href}>{l.label}</a>)}
+        <a href="/cookies/">Cookies</a>
+        <button type="button" class="linkbtn" data-cc="settings">Cookie settings</button>
       </nav>
       <div class="footer__socials">
         {SOCIALS.map((s) => <a href={s.href} {...ext(s.href)} aria-label={s.name}><SocialIcon name={s.key} size={20} /></a>)}

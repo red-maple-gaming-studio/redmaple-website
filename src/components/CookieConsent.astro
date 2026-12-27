@@ -1,0 +1,52 @@
+---
+// The cookie banner and the Cookie settings panel, on every page (Base.astro and Kit.astro). Behaviour: scripts/consent.ts.
+import '@fontsource/poppins/400.css';
+import '@fontsource/poppins/600.css';
+import '@fontsource/poppins/700.css';
+import '../styles/consent.css';
+---
+
+<section class="rmcc" aria-label="Cookies" hidden data-cc-banner>
+  <div class="rmcc__text">
+    <h2 class="rmcc__title">We use cookies</h2>
+    <p>
+      We'd like to use Google Analytics to see how people find and use this site. It only starts if you choose Accept. You can change your choice any time under Cookie settings in the footer. <a href="/cookies/">Cookie details</a>
+    </p>
+  </div>
+  <div class="rmcc__btns">
+    <button type="button" class="rmcc-btn" data-cc="settings">Settings</button>
+    <button type="button" class="rmcc-btn" data-cc="reject">Reject all</button>
+    <button type="button" class="rmcc-btn rmcc-btn--red" data-cc="accept">Accept all</button>
+  </div>
+</section>
+<dialog class="rmcp" aria-labelledby="ccp-title" data-cc-panel>
+  <div class="rmcp__in">
+    <div class="rmcp__head">
+      <h2 class="rmcc__title" id="ccp-title">Cookie settings</h2>
+      <button type="button" class="rmcp__x" aria-label="Close cookie settings" data-cc="close">
+        <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 3L17 17M17 3L3 17"></path></svg>
+      </button>
+    </div>
+    <div class="rmcp__row">
+      <div>
+        <h3>Needed</h3>
+        <p>Remembers your cookie choice so we don't ask again. Stays in your browser and is never sent to anyone.</p>
+      </div>
+      <span class="rmcp__on">Always on</span>
+    </div>
+    <label class="rmcp__row">
+      <span>
+        <strong>Analytics, Google Analytics</strong>
+        <span class="rmcp__p" id="ccp-ga">Counts visits and which pages are read, so we know what to improve. Sets _ga and _ga_ cookies, kept up to 2 years.</span>
+      </span>
+      <input type="checkbox" role="switch" aria-label="Analytics, Google Analytics" aria-describedby="ccp-ga" data-cc-analytics />
+    </label>
+    <div class="rmcp__btns">
+      <button type="button" class="rmcc-btn" data-cc="save">Save choices</button>
+      <button type="button" class="rmcc-btn rmcc-btn--red" data-cc="accept">Accept all</button>
+    </div>
+  </div>
+</dialog>
+<script>
+  import '../scripts/consent';
+</script>

@@ -12,6 +12,7 @@ import '../styles/site.css';
 import '../styles/kit.css';
 import KitTop from '../components/kit/KitTop.astro';
 import KitFooter from '../components/kit/KitFooter.astro';
+import CookieConsent from '../components/CookieConsent.astro';
 interface Props {
   title: string;
   description: string;
@@ -39,6 +40,7 @@ const { title, description, tab, lang = false, noindex = false } = Astro.props;
   </head>
   <body class="kit">
     <a class="skip-link" href="#main">Skip to content</a>
+    <CookieConsent />
     <KitTop tab={tab} lang={lang} />
     <main id="main"><slot /></main>
     <KitFooter />

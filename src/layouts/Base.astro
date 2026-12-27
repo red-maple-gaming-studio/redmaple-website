@@ -9,6 +9,7 @@ import Header from '../components/Header.astro';
 import Menu from '../components/Menu.astro';
 import SocialsBand from '../components/SocialsBand.astro';
 import Footer from '../components/Footer.astro';
+import CookieConsent from '../components/CookieConsent.astro';
 
 interface Props {
   title: string;
@@ -71,6 +72,7 @@ const share = typeof image === 'string' ? null : image;
   </head>
   <body>
     <a class="skip-link" href="#main">Skip to content</a>
+    <CookieConsent />
     <slot name="header">
       <Header current={current} />
       <Menu current={current} />

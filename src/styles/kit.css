@@ -819,7 +819,8 @@
   color: var(--kmute);
   font-size: 12px;
 }
-.kfoot a:hover {
+.kfoot a:hover,
+.kfoot .linkbtn:hover {
   color: var(--gold2);
 }
 

@@ -269,7 +269,8 @@ input {
   color: #fff;
 }
 .hdr__util a:hover,
-.footer a:hover {
+.footer a:hover,
+.footer .linkbtn:hover {
   color: var(--amber);
 }
 .hdr__burger {
@@ -2032,6 +2033,63 @@ html.menu-open {
 }
 .shots .ph::before {
   border-radius: 6px;
+}
+/* ---------- Cookies page ---------- */
+.ckp p {
+  max-width: 720px;
+  margin: 16px 0 24px;
+  font-size: 16px;
+  line-height: 26px;
+  color: var(--mute);
+}
+.ckp p a {
+  text-decoration: underline;
+}
+.ckp h2:not(:first-child) {
+  margin-top: 56px;
+}
+.ckp table {
+  width: 100%;
+  margin-top: 20px;
+  border-collapse: collapse;
+  font-size: 15px;
+  line-height: 24px;
+  text-align: left;
+}
+.ckp th,
+.ckp td {
+  padding: 16px 20px 16px 0;
+  border-bottom: 1px solid var(--line);
+  vertical-align: top;
+}
+.ckp td {
+  color: var(--mute);
+}
+.ckp code {
+  display: block;
+  font-family: ui-monospace, Consolas, monospace;
+  font-size: 14px;
+}
+@media (max-width: 767px) {
+  .ckp thead {
+    display: none;
+  }
+  .ckp tr {
+    display: block;
+    padding: 16px 0;
+    border-bottom: 1px solid var(--line);
+  }
+  .ckp th,
+  .ckp td {
+    display: block;
+    padding: 4px 0;
+    border: 0;
+  }
+  .ckp td::before {
+    content: attr(data-l) ': ';
+    font-weight: 700;
+    color: var(--wine);
+  }
 }
 .usage__title {
   margin-top: 70px;
