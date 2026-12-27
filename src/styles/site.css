@@ -1207,14 +1207,13 @@ html.menu-open {
 
 /* Work with Red Maple */
 .work {
-  position: relative;
   padding: 100px 0 88px;
 }
 .work__inner {
-  position: relative;
-  z-index: 1;
   display: flex;
+  align-items: center;
   justify-content: space-between;
+  gap: 30px;
 }
 .work__text {
   max-width: 470px;
@@ -1231,26 +1230,11 @@ html.menu-open {
   height: 42px;
 }
 .work__art {
-  display: flex;
-  align-items: center;
-  justify-content: center;
   flex: none;
-  align-self: flex-start;
-  width: 220px;
-  height: 220px;
-  margin: 20px -20px 0 0;
-  border: 8px solid var(--red);
-  border-radius: 50%;
-  background: var(--wine);
-}
-.work__blush {
-  position: absolute;
-  left: calc(50% + 160px);
-  right: 0;
-  bottom: 0;
-  height: 130px;
-  border-radius: 90px 0 0 0;
-  background: var(--blush);
+  width: 460px;
+  height: 380px;
+  border-radius: 18px;
+  object-fit: cover;
 }
 
 /* Two cards */
@@ -1371,6 +1355,31 @@ html.menu-open {
   font-weight: 500;
   font-size: 18px;
   line-height: 28px;
+}
+/* With a picture (the studio page): it starts under the top bar and fades into the wine above and below */
+.phero--art {
+  height: auto;
+  padding: 118px 0 110px;
+}
+.phero__art {
+  position: relative;
+  height: max(600px, 31.25vw); /* past 1920 px it grows, so the logo and the knight's head still fit */
+  margin-bottom: 40px;
+}
+.phero__art img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 60% 38%;
+}
+.phero__art::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(180deg, var(--wine), rgba(58, 14, 28, 0) 60px),
+    linear-gradient(0deg, var(--wine), rgba(58, 14, 28, 0) 120px);
 }
 .phero + .section {
   padding-top: 48px;
@@ -1923,6 +1932,30 @@ html.menu-open {
   font-size: 14px;
   line-height: 21px;
 }
+.keyart {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+  margin: 24px 0 56px;
+}
+.keyart img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 3 / 2;
+  border-radius: 18px;
+}
+.keyart__row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 14px;
+}
+.keyart h3 {
+  font-weight: 700;
+  font-size: 15px;
+}
 .logo-card {
   display: flex;
   flex-direction: column;
@@ -2461,6 +2494,32 @@ html.intro-b.intro-leaving .footer {
   .phero {
     height: auto;
     padding: 100px 0 90px;
+  }
+  .phero--art {
+    padding: 64px 0 90px;
+  }
+  .phero__art {
+    height: auto;
+    aspect-ratio: 3 / 2;
+  }
+  .phero__art::after {
+    background:
+      linear-gradient(180deg, var(--wine), rgba(58, 14, 28, 0) 16px),
+      linear-gradient(0deg, var(--wine), rgba(58, 14, 28, 0) 40px);
+  }
+  .work {
+    padding: 48px 0;
+  }
+  .work__inner {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .work__art {
+    width: 100%;
+    height: auto;
+  }
+  .keyart {
+    grid-template-columns: 1fr;
   }
   .phero__title {
     font-size: 40px;

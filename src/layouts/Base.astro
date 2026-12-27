@@ -15,10 +15,11 @@ interface Props {
   description: string;
   current?: string;
   home?: boolean;
-  /** Picture for shared links, from public/. */
-  image?: string;
+  /** Picture for shared links, from public/. With its size and alt text it is shared as a large card. */
+  image?: string | { src: string; width: number; height: number; alt: string };
 }
 const { title, description, current = '', home = false, image = '/shots/class.webp' } = Astro.props;
+const share = typeof image === 'string' ? null : image;
 ---
 
 <!doctype html>
@@ -31,7 +32,19 @@ const { title, description, current = '', home = false, image = '/shots/class.we
     <meta name="description" content={description} />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
-    <meta property="og:image" content={new URL(image, Astro.site)} />
+    <meta property="og:image" content={new URL(typeof image === 'string' ? image : image.src, Astro.site)} />
+    {
+      share && (
+        <>
+          <meta property="og:image:width" content={String(share.width)} />
+          <meta property="og:image:height" content={String(share.height)} />
+          <meta property="og:image:alt" content={share.alt} />
+          <meta name="twitter:card" content="summary_large_image" />
+          <meta name="twitter:image" content={new URL(share.src, Astro.site)} />
+          <meta name="twitter:image:alt" content={share.alt} />
+        </>
+      )
+    }
     <meta name="theme-color" content="#3A0E1C" />
     <title>{title}</title>
     {

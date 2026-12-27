@@ -4,11 +4,14 @@ import Wave from './Wave.astro';
 interface Props {
   title: string;
   text: string;
+  /** Full-width picture (1200 x 800) between the top bar and the title. */
+  art?: { src: string; alt: string };
 }
-const { title, text } = Astro.props;
+const { title, text, art } = Astro.props;
 ---
 
-<section class="phero">
+<section class={`phero${art ? ' phero--art' : ''}`}>
+  {art && <div class="phero__art"><img src={art.src} width="1200" height="800" alt={art.alt} fetchpriority="high" /></div>}
   <div class="wrap phero__inner">
     <h1 class="phero__title">{title}</h1>
     <p class="phero__text">{text}</p>

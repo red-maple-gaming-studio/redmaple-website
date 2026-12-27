@@ -4,7 +4,7 @@ import PageHero from '../components/PageHero.astro';
 import Icon from '../components/Icon.astro';
 import ContactButtons from '../components/ContactButtons.astro';
 import DragonArt from '../components/DragonArt.astro';
-import { KIT_URL, GAME_URL, GAME_NAME, GAME_LINE, CONTACT_EMAIL, CONTACT_MAILTO } from '../data/site';
+import { KIT_URL, GAME_URL, GAME_NAME, GAME_LINE, CONTACT_EMAIL, CONTACT_MAILTO, SHARE_IMAGE } from '../data/site';
 
 const values = [
   { icon: 'quest', title: 'Plans that matter', text: 'Every choice on the map should change the outcome.' },
@@ -13,8 +13,12 @@ const values = [
 ];
 ---
 
-<Base title="The studio · Red Maple Gaming Studio" description="Red Maple Gaming Studio is a small independent team making tactics games and the tools to build them." current="/studio/">
-  <PageHero title="The studio" text="Red Maple Gaming Studio is a small independent team making tactics games and the tools to build them." />
+<Base title="The studio · Red Maple Gaming Studio" description="Red Maple Gaming Studio is a small independent team making tactics games and the tools to build them." current="/studio/" image={SHARE_IMAGE}>
+  <PageHero
+    title="The studio"
+    text="Red Maple Gaming Studio is a small independent team making tactics games and the tools to build them."
+    art={{ src: '/art/red-maple-banner-knight.webp', alt: 'Red Maple logo beside a knight in a red cape, standing on a hill in front of a full moon' }}
+  />
   <section class="section studio">
     <div class="wrap who">
       <div>

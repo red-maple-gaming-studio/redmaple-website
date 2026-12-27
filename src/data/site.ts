@@ -16,6 +16,14 @@ export const GAME_POSTER = '/games/project-dragon/intro-poster.jpg';
 // The art on the game page's menu button. Swap this one path to change it.
 export const GAME_MENU_ART = GAME_LOGO;
 
+// The picture shown when a page's link is shared (Base.astro's image prop).
+export const SHARE_IMAGE = {
+  src: '/art/red-maple-share.jpg',
+  width: 1200,
+  height: 630,
+  alt: 'Red Maple: a knight in a red cape stands on a hill in front of a full moon, red maple leaves in the wind',
+};
+
 /** Links to other sites open in a new tab. */
 export const ext = (href: string) => (href.startsWith('http') ? { target: '_blank', rel: 'noopener' } : {});
 

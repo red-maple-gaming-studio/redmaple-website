@@ -7,7 +7,7 @@ import DragonArt from '../components/DragonArt.astro';
 import ContactButtons from '../components/ContactButtons.astro';
 import UnityBadge from '../components/kit/UnityBadge.astro';
 import GetKit from '../components/GetKit.astro';
-import { KIT_URL, GAME_URL, GAME_NAME, GAME_LINE, GAME_LOGO } from '../data/site';
+import { KIT_URL, GAME_URL, GAME_NAME, GAME_LINE, GAME_LOGO, SHARE_IMAGE } from '../data/site';
 
 const posts = [
   { img: '/shots/map-sm.webp', tag: 'Devlog #1', phoneTag: 'Tools', title: 'Building the class editor', cat: 'Tools' },
@@ -20,6 +20,7 @@ const posts = [
   title="Red Maple Gaming Studio"
   description="Red Maple is a small independent studio making tactics games and the tools to build them: the Creation Editor kit and Project Dragon, a tactics RPG."
   home
+  image={SHARE_IMAGE}
 >
   <Intro slot="intro" />
 
@@ -181,7 +182,7 @@ const posts = [
   </section>
 
   <!-- Work with Red Maple -->
-  <section class="work hide-phone">
+  <section class="work">
     <div class="wrap work__inner">
       <div class="work__text">
         <h2 class="h-md">Work with Red Maple</h2>
@@ -189,9 +190,8 @@ const posts = [
         <p>Sound like you? Say hello.</p>
         <a class="btn btn--red" href="/studio/#contact">Get in touch</a>
       </div>
-      <span class="work__art" aria-hidden="true"><img src="/icons/fighter.svg" width="132" height="132" alt="" loading="lazy" /></span>
+      <img class="work__art" src="/art/red-maple-banner-tree-crop.webp" width="640" height="529" alt="A traveller with a lantern walks up to a sword and shield under a great red maple tree" loading="lazy" />
     </div>
-    <div class="work__blush" aria-hidden="true"></div>
   </section>
 
   <!-- Our games, Tools for creators -->
