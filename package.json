@@ -12,11 +12,13 @@
   "dependencies": {
     "@fontsource/caladea": "^6.0.0",
     "@fontsource/cinzel": "^6.0.0",
+    "@fontsource/cinzel-decorative": "^6.0.0",
     "@fontsource/cormorant-garamond": "^6.0.0",
     "@fontsource/eb-garamond": "^6.0.0",
     "@fontsource/inter": "^6.0.0",
     "@fontsource/jetbrains-mono": "^6.0.0",
     "@fontsource/lato": "^6.0.0",
+    "@fontsource/playfair-display": "^6.0.0",
     "@fontsource/poppins": "^6.0.0",
     "@fontsource/space-grotesk": "^6.0.0",
     "astro": "^7.5.3"

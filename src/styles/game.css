@@ -1,6 +1,6 @@
 @import './lang.css';
 /* The game's own page, Figma S7: warm brown-black, parchment and gold.
-   Caladea titles, Cinzel bar and buttons, Cormorant Garamond small headings, EB Garamond text. */
+   Cinzel Decorative titles, Cinzel bar and buttons, Caladea character labels, Cormorant Garamond small headings, EB Garamond text. */
 .game,
 .gtop {
   --ink: #1a1410;
@@ -41,6 +41,7 @@
   font-weight: 600;
 }
 .game {
+  overflow-x: clip; /* the titles' swash room can reach past the screen edge */
   background: var(--parch);
 }
 .gfil {
@@ -50,25 +51,46 @@
   color: var(--gold);
 }
 
-/* The PROJECT DRAGON lettering from the logo and intro film, for the top title and every section title:
-   Caladea bold, wide, light gold to deep amber, hairline highlight, dark brown edge, soft shadow.
-   The gradient repeats on each line and runs from the top to the foot of the capitals. */
-.game h1,
-.gsec > h2 {
-  --edge: max(1px, 0.024em);
-  padding-left: 0.18em; /* balances the space after the last letter */
-  font-family: 'Caladea', 'Cambria', serif;
-  line-height: var(--lh);
-  font-weight: 700;
-  letter-spacing: 0.18em;
+/* The PROJECT DRAGON lettering (Figma S7: Cinzel Decorative Black, 112/104 px, 3 px outside stroke, soft shadow).
+   Sizes are in em, so section titles are the same lettering scaled down. Markup: components/GameTitle.astro. */
+.gtitle {
+  display: inline-grid;
+  isolation: isolate;
+  max-width: 100%;
+  font-family: 'Cinzel Decorative', 'Cinzel', serif;
+  font-weight: 900;
+  line-height: calc(104 / 112);
+  letter-spacing: 0;
   text-transform: uppercase;
-  background: linear-gradient(#e9ba66 calc(50% - 0.325em), #b5782a calc(50% + 0.315em)) 0 0 / 100% var(--lh);
+  white-space: pre-line;
+  text-wrap: balance;
+}
+.gtitle > span {
+  --pad: 0.4em; /* room for swashes and accents outside the line */
+  grid-area: 1 / 1;
+  margin: calc(-1 * var(--pad));
+  padding: var(--pad);
+}
+.gtitle__edge {
+  color: #2a1606;
+  -webkit-text-stroke: max(2px, calc(6em / 112)) #2a1606; /* half of it shows, outside the letters */
+  paint-order: stroke fill;
+  filter: drop-shadow(0 calc(2em / 112) calc(8em / 112) rgb(0 0 0 / 0.7));
+  user-select: none;
+}
+.gtitle__fill {
+  position: relative; /* above the stroke, which its filter lifts */
+  z-index: 1;
+  /* Stops run over the text box, without the padding */
+  background: linear-gradient(#f1d98a var(--pad), #c99a34 calc(45% + 0.1 * var(--pad)), #6e4510 calc(100% - var(--pad)));
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
-  -webkit-text-stroke: 0.012em #f3cf8c;
-  filter: drop-shadow(var(--edge) 0 #351400) drop-shadow(calc(-1 * var(--edge)) 0 #351400) drop-shadow(0 var(--edge) #351400)
-    drop-shadow(0 calc(-1 * var(--edge)) #351400) drop-shadow(0 0.04em 0.07em rgb(20 8 0 / 0.5));
+}
+/* Cinzel Decorative has no Vietnamese accents */
+.gtitle > [lang='vi'] {
+  font-family: 'Playfair Display', serif;
+  line-height: 1.35;
 }
 
 /* ---------- Hero ---------- */
@@ -101,9 +123,6 @@
   justify-self: start;
   text-align: left;
 }
-.ghero--art .ghero__text h1 {
-  padding-left: 0;
-}
 .ghero--art .ghero__text .gfil {
   margin-left: 0;
 }
@@ -123,9 +142,8 @@
   text-transform: uppercase;
 }
 .ghero h1 {
-  --lh: 1.15em;
-  margin-top: 10px;
-  font-size: clamp(42px, 6.4vw, 84px);
+  margin-top: 8px;
+  font-size: min(8.75vw, 112px);
 }
 .ghero .gfil,
 .gsec--dark .gfil {
@@ -337,8 +355,8 @@
   color: var(--cream);
 }
 .gsec > h2 {
-  --lh: 1.5em; /* room for stacked Vietnamese accents */
-  font-size: clamp(24px, 4vw, 44px);
+  font-size: 72px;
+  line-height: 1;
 }
 .gsec h3 {
   margin-top: 16px;
@@ -607,6 +625,12 @@
   font: 600 21px/1.3 'Cormorant Garamond', serif;
 }
 @media (max-width: 900px) {
+  .ghero h1 {
+    font-size: min(15vw, 112px);
+  }
+  .gsec > h2 {
+    font-size: min(9.8vw, 72px);
+  }
   .ghero {
     padding: 16px 20px 56px;
   }

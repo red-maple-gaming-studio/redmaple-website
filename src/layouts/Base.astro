@@ -15,10 +15,12 @@ interface Props {
   description: string;
   current?: string;
   home?: boolean;
+  /** The game's logo in the footer, for its own page. */
+  gameFooter?: boolean;
   /** Picture for shared links, from public/. */
   image?: string;
 }
-const { title, description, current = '', home = false, image = '/shots/class.webp' } = Astro.props;
+const { title, description, current = '', home = false, gameFooter = false, image = '/shots/class.webp' } = Astro.props;
 ---
 
 <!doctype html>
@@ -60,7 +62,7 @@ const { title, description, current = '', home = false, image = '/shots/class.we
       <slot />
     </main>
     <SocialsBand class={home ? 'socials--home' : ''} />
-    <Footer />
+    <Footer game={gameFooter} />
     <script>
       import '../scripts/menu';
     </script>

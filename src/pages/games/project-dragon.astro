@@ -2,15 +2,17 @@
 // The game's own page (Figma S7): warm brown-black, parchment and gold, after Unicorn Overlord.
 // Text and translations: src/data/game.ts. Story, characters and systems stay "To be revealed" until the game is announced.
 import '@fontsource/caladea/700.css';
+import '@fontsource/cinzel-decorative/900.css';
+import '@fontsource/playfair-display/900.css';
 import '@fontsource/cinzel/700.css';
 import '@fontsource/cormorant-garamond/600.css';
 import '@fontsource/cormorant-garamond/600-italic.css';
-import '@fontsource/cormorant-garamond/700.css';
 import '@fontsource/eb-garamond/400.css';
 import '@fontsource/eb-garamond/600.css';
 import '../../styles/game.css';
 import Base from '../../layouts/Base.astro';
 import Filigree from '../../components/Filigree.astro';
+import GameTitle from '../../components/GameTitle.astro';
 import Silhouette from '../../components/Silhouette.astro';
 import StudioSheet from '../../components/StudioSheet.astro';
 import LangSelect from '../../components/kit/LangSelect.astro';
@@ -25,7 +27,7 @@ const menuArt = hasFile(GAME_MENU_ART) ? GAME_MENU_ART : '/logo/red-maple-mark-o
 const TBR = 'To be revealed';
 ---
 
-<Base title={`${GAME_NAME} · Red Maple Gaming Studio`} description={`${GAME_NAME}: a tactics RPG from Red Maple Gaming Studio, in development.`} current="/games/" image={art ? GAME_LOGO : undefined}>
+<Base title={`${GAME_NAME} · Red Maple Gaming Studio`} description={`${GAME_NAME}: a tactics RPG from Red Maple Gaming Studio, in development.`} current="/games/" gameFooter={art} image={art ? GAME_LOGO : undefined}>
   <div class="gtop" slot="header">
     <nav class="gnav" aria-label="Game page">
       <button type="button" class="gmenu" aria-expanded="false" aria-controls="studio-sheet" aria-label="Red Maple studio menu" data-leaf>
@@ -42,7 +44,7 @@ const TBR = 'To be revealed';
       <div class="ghero__main">
         <div class="ghero__text">
           <p class="ghero__soon" data-t="Coming soon">Coming soon</p>
-          <h1>{GAME_NAME}</h1>
+          <h1><GameTitle text={GAME_NAME.replace(' ', '\n')} fixed /></h1>
           <Filigree />
           <p class="ghero__line" data-t={GAME_LINE}>{GAME_LINE}</p>
           <p class="ghero__plat">PC · Steam <i aria-hidden="true">◆</i> <span data-t="In development">In development</span></p>
@@ -96,14 +98,14 @@ const TBR = 'To be revealed';
     </section>
 
     <section class="gsec" id="about">
-      <h2 data-t="What is this game?">What is this game?</h2>
+      <h2><GameTitle text="What is this game?" /></h2>
       <Filigree />
       <p class="glead" data-t="Project Dragon is a tactics RPG we are making at Red Maple.">Project Dragon is a tactics RPG we are making at Red Maple.</p>
       <p data-t="We are keeping the rest quiet until it is ready to show.">We are keeping the rest quiet until it is ready to show.</p>
     </section>
 
     <section class="gsec gsec--dark" id="story">
-      <h2 data-t="Story">Story</h2>
+      <h2><GameTitle text="Story" /></h2>
       <Filigree />
       <div class="gstory">
         <div>
@@ -115,7 +117,7 @@ const TBR = 'To be revealed';
     </section>
 
     <section class="gsec" id="characters">
-      <h2 data-t="Characters">Characters</h2>
+      <h2><GameTitle text="Characters" /></h2>
       <Filigree />
       <p data-t={CAST_LEAD}>{CAST_LEAD}</p>
       <div class="gcast" data-cast>
@@ -154,7 +156,7 @@ const TBR = 'To be revealed';
     </section>
 
     <section class="gsec gsec--dark" id="system">
-      <h2 data-t="Game system">Game system</h2>
+      <h2><GameTitle text="Game system" /></h2>
       <Filigree />
       <p data-t="How it plays, shown when it is ready.">How it plays, shown when it is ready.</p>
       <ul class="gsys">
@@ -170,7 +172,7 @@ const TBR = 'To be revealed';
     </section>
 
     <section class="gsec" id="info">
-      <h2 data-t="Product information">Product information</h2>
+      <h2><GameTitle text="Product information" /></h2>
       <Filigree />
       <table class="ginfo">
         <tbody>
