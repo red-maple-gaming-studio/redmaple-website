@@ -10,6 +10,7 @@
     "astro": "astro"
   },
   "dependencies": {
+    "@fontsource/caladea": "^6.0.0",
     "@fontsource/cinzel": "^6.0.0",
     "@fontsource/cormorant-garamond": "^6.0.0",
     "@fontsource/eb-garamond": "^6.0.0",

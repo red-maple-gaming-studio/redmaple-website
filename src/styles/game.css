@@ -1,6 +1,6 @@
 @import './lang.css';
 /* The game's own page, Figma S7: warm brown-black, parchment and gold.
-   Cinzel titles, Cormorant Garamond headings, EB Garamond text. */
+   Cinzel title, Caladea section headings, Cormorant Garamond small headings, EB Garamond text. */
 .game,
 .gtop {
   --ink: #1a1410;
@@ -25,7 +25,6 @@
 }
 .gnav,
 .game h1,
-.gsec > h2,
 .ghero__soon,
 .gbtn {
   font-family: 'Cinzel', 'EB Garamond', serif;
@@ -320,10 +319,24 @@
   background: linear-gradient(var(--ink), var(--ink2) 50%, var(--ink));
   color: var(--cream);
 }
+/* The lettering of the PROJECT DRAGON title in the logo and intro film: Caladea bold, wide, gold from light to deep.
+   Parchment sections use a deeper run of the same gold, so the words stay readable. */
 .gsec > h2 {
-  font-size: clamp(28px, 4vw, 44px);
-  line-height: 1.2;
+  padding-left: 0.18em; /* balances the space after the last letter */
+  font-family: 'Caladea', 'Cambria', serif;
+  font-size: clamp(24px, 4vw, 44px);
+  line-height: 1.3;
   font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  background: linear-gradient(#a8691c 20%, #74430f 80%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+.gsec--dark > h2 {
+  background-image: linear-gradient(#f0c36c 20%, #c38332 80%);
+  filter: drop-shadow(0 2px 3px rgba(0, 0, 0, 0.6));
 }
 .gsec h3 {
   margin-top: 16px;
@@ -373,31 +386,138 @@
   background: radial-gradient(70% 80% at 50% 45%, #3f2f20, #211912);
   color: #d9c7a6;
 }
-.gchars,
 .gsys {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
-  gap: 36px 28px;
+  gap: 28px;
   margin: 34px 0 0;
   padding: 0;
   list-style: none;
 }
-.gchar {
+/* Characters: one large frame, name and text beside it, a row of portrait tabs under both */
+.gcast {
+  margin-top: 34px;
+  border: 1px solid var(--gold);
+  outline: 1px solid var(--gold);
+  outline-offset: 4px;
+  background: #fffaf0;
+  text-align: left;
+}
+.gcast__panel {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+}
+.gcast__panel[hidden] {
+  display: none;
+}
+.gcast__art,
+.gcast__face {
   display: grid;
   align-items: end;
+  justify-items: center;
   overflow: hidden;
-  aspect-ratio: 1 / 1.1;
-  margin: 6px;
-  border: 1px solid var(--goldl);
-  outline: 2px solid var(--gold);
-  outline-offset: 4px;
   background: radial-gradient(70% 60% at 50% 42%, #8a6a3f, #3a2a1b);
 }
-.gchar svg {
+.gcast__art {
+  height: 500px;
+}
+.gcast svg {
   display: block;
-  width: 82%;
-  margin: 0 auto;
+}
+.gcast__art svg,
+.gcast__face svg {
   fill: var(--ink);
+}
+.gcast__art svg {
+  height: 440px;
+}
+.gcast__text {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 40px 48px;
+}
+.gcast .gcast__name {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin: 0 0 28px;
+  padding: 12px 20px;
+  border-block: 1px solid var(--goldl);
+  background: linear-gradient(90deg, var(--ink), #3a2c1f);
+  color: var(--cream);
+  font-size: 30px;
+}
+.gcast__name span {
+  min-width: 1.4em;
+  color: var(--goldl);
+  font-family: 'Caladea', serif;
+  text-align: center;
+}
+.gcast__name b {
+  font-weight: 600;
+}
+.gcast blockquote {
+  margin: 0 0 14px;
+  font: italic 600 28px/1.25 'Cormorant Garamond', 'EB Garamond', serif;
+  text-wrap: balance;
+}
+.gcast__bar {
+  display: grid;
+  grid-template-columns: 56px 1fr 56px;
+  gap: 12px;
+  padding: 16px;
+  border-top: 1px solid var(--gold);
+  background: var(--ink);
+}
+.gcast__tabs {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 12px;
+}
+.gcast__bar button {
+  padding: 0;
+  border: 1px solid #6b532f;
+  background: var(--ink2);
+  color: var(--cream);
+  cursor: pointer;
+}
+.gcast__bar button:hover {
+  border-color: var(--goldl);
+}
+.gcast__bar button:focus-visible {
+  outline: 3px solid #fff;
+  outline-offset: 2px;
+}
+.gcast__arrow {
+  display: grid;
+  place-items: center;
+}
+.gcast__arrow svg {
+  width: 12px;
+  height: 20px;
+  fill: none;
+  stroke: var(--goldl);
+  stroke-width: 2.5;
+}
+.gcast__face {
+  height: 96px;
+}
+.gcast__face svg {
+  height: 86px;
+}
+.gcast__label {
+  display: block;
+  font: 700 18px/34px 'Caladea', serif;
+  text-align: center;
+}
+.gcast__bar [aria-selected='true'] {
+  border-color: var(--goldl);
+  box-shadow: 0 0 0 1px var(--goldl);
+}
+.gcast__bar [aria-selected='true'] .gcast__label {
+  background: linear-gradient(#f3dc9f, #cf9f45);
+  color: #20180a;
 }
 .ginfo {
   width: min(760px, 100%);
@@ -477,15 +597,52 @@
     grid-template-columns: 1fr;
     gap: 32px;
   }
+  .gcast__panel {
+    grid-template-columns: 1fr;
+  }
+  .gcast__art {
+    height: 340px;
+  }
+  .gcast__art svg {
+    height: 300px;
+  }
+  .gcast__text {
+    padding: 24px 20px 28px;
+  }
+  .gcast .gcast__name {
+    gap: 10px;
+    margin-bottom: 20px;
+    padding: 10px 14px;
+    font-size: 25px;
+  }
+  .gcast blockquote {
+    font-size: 25px;
+  }
+  /* Tabs take the full width, arrows share the row under them */
+  .gcast__bar {
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    padding: 10px;
+  }
+  .gcast__tabs {
+    grid-row: 1;
+    grid-column: 1 / -1;
+    gap: 6px;
+  }
+  .gcast__arrow {
+    height: 44px;
+  }
+  .gcast__face {
+    height: 60px;
+  }
+  .gcast__face svg {
+    height: 54px;
+  }
 }
 @media (max-width: 600px) {
   .gtrail,
   .gsys {
     grid-template-columns: 1fr;
-  }
-  .gchars {
-    grid-template-columns: 1fr 1fr;
-    gap: 26px 16px;
   }
   .gsec h3 {
     font-size: 20px;

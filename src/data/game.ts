@@ -11,6 +11,13 @@ export const GAME_NAV = [
   ['info', 'Info'],
 ];
 export const TRAILERS = ['Announcement trailer', 'Gameplay trailer'];
+// One entry per portrait tab. Real names, quotes and text go here at the announcement.
+export const CAST = ['I', 'II', 'III', 'IV', 'V', 'VI'].map((label) => ({
+  label,
+  name: 'To be revealed',
+  quote: 'Six faces, still in the shadows.',
+  text: 'Each one will be introduced here when we announce the game.',
+}));
 export const INFO: [string, string][] = [
   ['Title', 'Project Dragon'],
   ['Genre', 'Tactics RPG'],
@@ -42,6 +49,7 @@ const T: Record<string, string[]> = {
   'The first page is still sealed.': ['Trang đầu tiên vẫn còn niêm phong.', '第一页尚未启封。', '第一頁尚未啟封。', '最初のページは、まだ封じられている。', '첫 장은 아직 봉인되어 있다.'],
   'The story will be told here when we announce the game.': ['Cốt truyện sẽ được kể tại đây khi game được công bố.', '游戏正式公布时，故事将在这里展开。', '遊戲正式公布時，故事將在這裡展開。', '物語は、ゲームの正式発表時にここで紹介します。', '스토리는 게임을 정식으로 공개할 때 이곳에서 소개합니다.'],
   'Six faces, still in the shadows.': ['Sáu gương mặt, vẫn còn trong bóng tối.', '六张面孔，仍在阴影之中。', '六張面孔，仍在陰影之中。', '六つの顔は、まだ影の中。', '여섯 얼굴은 아직 그림자 속에 있습니다.'],
+  'Each one will be introduced here when we announce the game.': ['Từng nhân vật sẽ được giới thiệu tại đây khi game được công bố.', '游戏正式公布时，将在这里逐一介绍他们。', '遊戲正式公布時，將在這裡逐一介紹他們。', 'ゲームの正式発表時に、ここで一人ずつ紹介します。', '게임을 정식으로 공개할 때 이곳에서 한 명씩 소개합니다.'],
   'Game system': ['Hệ thống game', '游戏系统', '遊戲系統', 'ゲームシステム', '게임 시스템'],
   'How it plays, shown when it is ready.': ['Cách chơi sẽ được giới thiệu khi sẵn sàng.', '玩法将在准备好后公布。', '玩法將在準備好後公布。', '遊び方は、準備ができ次第お見せします。', '플레이 방식은 준비가 되면 보여 드리겠습니다.'],
   'Product information': ['Thông tin sản phẩm', '产品信息', '產品資訊', '製品情報', '제품 정보'],

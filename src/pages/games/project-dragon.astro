@@ -1,6 +1,7 @@
 ---
 // The game's own page (Figma S7): warm brown-black, parchment and gold, after Unicorn Overlord.
 // Text and translations: src/data/game.ts. Story, characters and systems stay "To be revealed" until the game is announced.
+import '@fontsource/caladea/700.css';
 import '@fontsource/cinzel/700.css';
 import '@fontsource/cinzel/900.css';
 import '@fontsource/cormorant-garamond/600.css';
@@ -10,10 +11,11 @@ import '@fontsource/eb-garamond/600.css';
 import '../../styles/game.css';
 import Base from '../../layouts/Base.astro';
 import Filigree from '../../components/Filigree.astro';
+import Silhouette from '../../components/Silhouette.astro';
 import StudioSheet from '../../components/StudioSheet.astro';
 import LangSelect from '../../components/kit/LangSelect.astro';
 import { GAME_NAME, GAME_LINE, GAME_LOGO, GAME_INTRO, GAME_POSTER, GAME_MENU_ART } from '../../data/site';
-import { GAME_NAV, GAME_I18N, INFO, TRAILERS } from '../../data/game';
+import { CAST, GAME_NAV, GAME_I18N, INFO, TRAILERS } from '../../data/game';
 import { hasFile } from '../../lib/public-file';
 
 const art = hasFile(GAME_LOGO);
@@ -115,19 +117,34 @@ const TBR = 'To be revealed';
     <section class="gsec" id="characters">
       <h2 data-t="Characters">Characters</h2>
       <Filigree />
-      <p data-t="Six faces, still in the shadows.">Six faces, still in the shadows.</p>
-      <ul class="gchars">
+      <div class="gcast" data-cast>
         {
-          Array.from({ length: 6 }, () => (
-            <li>
-              <div class="gchar">
-                <svg viewBox="0 0 120 150" aria-hidden="true"><path d="M60 22c-18 0-29 13-29 32 0 15 7 27 17 33v11C28 103 8 112 4 150h112c-4-38-24-47-44-52V87c10-6 17-18 17-33 0-19-11-32-29-32Z"></path></svg>
+          CAST.map((c, i) => (
+            <div class="gcast__panel" id={`cast-${i + 1}`} role="tabpanel" aria-labelledby={`cast-tab-${i + 1}`} hidden={i > 0}>
+              <div class="gcast__art"><Silhouette /></div>
+              <div class="gcast__text">
+                <h3 class="gcast__name"><span aria-hidden="true">{c.label}</span><b data-t={c.name}>{c.name}</b></h3>
+                <blockquote data-t={c.quote}>{c.quote}</blockquote>
+                <p data-t={c.text}>{c.text}</p>
               </div>
-              <h3 data-t={TBR}>{TBR}</h3>
-            </li>
+            </div>
           ))
         }
-      </ul>
+        <div class="gcast__bar">
+          <button type="button" class="gcast__arrow" data-cast-step="-1" aria-label="Previous character"><svg viewBox="0 0 12 20" aria-hidden="true"><path d="M10 2 2 10l8 8"></path></svg></button>
+          <div class="gcast__tabs" role="tablist" aria-label="Characters">
+            {
+              CAST.map((c, i) => (
+                <button type="button" role="tab" id={`cast-tab-${i + 1}`} aria-controls={`cast-${i + 1}`} aria-selected={i === 0 ? 'true' : 'false'} tabindex={i === 0 ? 0 : -1} aria-label={`Character ${c.label}`}>
+                  <span class="gcast__face"><Silhouette /></span>
+                  <span class="gcast__label">{c.label}</span>
+                </button>
+              ))
+            }
+          </div>
+          <button type="button" class="gcast__arrow" data-cast-step="1" aria-label="Next character"><svg viewBox="0 0 12 20" aria-hidden="true"><path d="m2 2 8 8-8 8"></path></svg></button>
+        </div>
+      </div>
     </section>
 
     <section class="gsec gsec--dark" id="system">
@@ -159,5 +176,6 @@ const TBR = 'To be revealed';
 </Base>
 <script>
   import '../../scripts/game-intro';
+  import '../../scripts/game-cast';
   import '../../scripts/lang';
 </script>
