@@ -3,6 +3,7 @@
   --wine: #3a0e1c;
   --wine2: #5c1228;
   --deep: #2a0a14;
+  --night: #1a0508; /* the dark of the knight picture */
   --red: #f4263b;
   --red-dark: #c4142a;
   --red-mid: #b01828;
@@ -1356,15 +1357,23 @@ html.menu-open {
   font-size: 18px;
   line-height: 28px;
 }
-/* With a picture (the studio page): it starts under the top bar and fades into the wine above and below */
+/* With a picture (the studio page): the picture's own dark runs behind it and the top bar, so its edges
+   don't show. Below the picture the band blends into the wine, done just under the title. */
 .phero--art {
+  --top: 118px;
+  --art: clamp(600px, 48.6vw, 700px);
+  --blend: 160px;
   height: auto;
-  padding: 118px 0 110px;
+  padding: var(--top) 0 110px;
+  background: linear-gradient(180deg, var(--night) calc(var(--top) + var(--art)), var(--wine) calc(var(--top) + var(--art) + var(--blend)));
+}
+.dark-top .site-header:not(.is-slim) .hdr__top {
+  background: var(--night);
 }
 .phero__art {
   position: relative;
   max-width: 1440px; /* the picture is 1200 px wide: any wider and it gets soft and loses the moon */
-  height: clamp(600px, 48.6vw, 700px);
+  height: var(--art);
   margin: 0 auto 40px;
 }
 .phero__art img {
@@ -1379,16 +1388,16 @@ html.menu-open {
   position: absolute;
   inset: 0;
   background:
-    linear-gradient(180deg, var(--wine), rgba(58, 14, 28, 0) 60px),
-    linear-gradient(0deg, var(--wine), rgba(58, 14, 28, 0) 120px);
+    linear-gradient(180deg, var(--night), rgba(26, 5, 8, 0) 60px),
+    linear-gradient(0deg, var(--night), rgba(26, 5, 8, 0) 120px);
 }
-/* Wider than the picture: its sides melt into the wine too. Eased over 240 px, so the logo, 100 px in, stays bright. */
+/* Wider than the picture: its sides melt into the dark too. Eased over 240 px, so the logo, 100 px in, stays bright. */
 @media (min-width: 1441px) {
   .phero__art::after {
-    --side: var(--wine), rgba(58, 14, 28, 0.62) 36px, rgba(58, 14, 28, 0.28) 76px, rgba(58, 14, 28, 0.08) 130px, rgba(58, 14, 28, 0) 240px;
+    --side: var(--night), rgba(26, 5, 8, 0.62) 36px, rgba(26, 5, 8, 0.28) 76px, rgba(26, 5, 8, 0.08) 130px, rgba(26, 5, 8, 0) 240px;
     background:
-      linear-gradient(180deg, var(--wine), rgba(58, 14, 28, 0) 60px),
-      linear-gradient(0deg, var(--wine), rgba(58, 14, 28, 0) 120px),
+      linear-gradient(180deg, var(--night), rgba(26, 5, 8, 0) 60px),
+      linear-gradient(0deg, var(--night), rgba(26, 5, 8, 0) 120px),
       linear-gradient(90deg, var(--side)),
       linear-gradient(270deg, var(--side));
   }
@@ -2555,7 +2564,13 @@ html.intro-b.intro-leaving .footer {
     padding: 100px 0 90px;
   }
   .phero--art {
-    padding: 64px 0 90px;
+    --top: 64px;
+    --art: 66.667vw; /* the whole 3:2 picture */
+    --blend: 120px;
+    padding: var(--top) 0 90px;
+  }
+  .dark-top .hdr__top {
+    background: var(--night);
   }
   .phero__art {
     height: auto;
@@ -2563,8 +2578,8 @@ html.intro-b.intro-leaving .footer {
   }
   .phero__art::after {
     background:
-      linear-gradient(180deg, var(--wine), rgba(58, 14, 28, 0) 16px),
-      linear-gradient(0deg, var(--wine), rgba(58, 14, 28, 0) 40px);
+      linear-gradient(180deg, var(--night), rgba(26, 5, 8, 0) 16px),
+      linear-gradient(0deg, var(--night), rgba(26, 5, 8, 0) 40px);
   }
   .work {
     padding: 48px 0;
