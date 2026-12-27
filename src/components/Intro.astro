@@ -1,5 +1,6 @@
 ---
-// Red Maple studio intro , then its emblem shrinks into the top bar.
+// Red Maple studio intro, then its emblem shrinks into the top bar. Two versions, picked at random in Base.astro:
+// A, drawn in code, and B (html.intro-b), a video whose emblem is swapped for the same live emblem at the end.
 // Shown only when the inline script in Base.astro added html.intro-on (home page, no reduced motion, Skip never pressed).
 ---
 
@@ -28,7 +29,23 @@
 </template>
 <script is:inline>
   // Out of the template only when it plays, so its pictures do not load otherwise.
-  if (document.documentElement.classList.contains('intro-on')) document.getElementById('intro-tpl').replaceWith(document.getElementById('intro-tpl').content);
+  if (document.documentElement.classList.contains('intro-on')) {
+    document.getElementById('intro-tpl').replaceWith(document.getElementById('intro-tpl').content);
+    // Intro B's film is made here, so Intro A never loads it.
+    if (document.documentElement.classList.contains('intro-b')) {
+      const film = document.createElement('video');
+      film.className = 'intro__film';
+      film.muted = film.playsInline = film.autoplay = true;
+      film.setAttribute('muted', '');
+      film.preload = 'auto';
+      film.poster = '/intro/red-maple-intro-poster.jpg';
+      film.src = '/intro/red-maple-intro.mp4';
+      film.dataset.at = performance.now();
+      document.querySelector('.intro__bg').after(film);
+      // The film's leaf has no glow, so its live copy has none either.
+      document.querySelector('.intro__leaf').src = '/intro/leaf-flat.svg';
+    }
+  }
 </script>
 
 <script>

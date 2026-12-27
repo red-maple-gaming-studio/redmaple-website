@@ -38,12 +38,17 @@ const { title, description, current = '', home = false, image = '/shots/class.we
       home && (
         <script is:inline>
           // Studio intro on the home page: decided before first paint, never with reduced motion or once Skip was pressed.
+          // Intro A (coded) or B (video), 50/50. For tests, ?intro=a or ?intro=b picks one and ignores a remembered Skip.
+          const forced = (/[?&]intro=([ab])(&|$)/.exec(location.search) || [])[1];
           let skipped = false;
           try {
             skipped = localStorage.getItem('rm-skip-intro-studio') === '1';
           } catch (e) {}
           try {
-            if (!skipped && !matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.classList.add('intro-on');
+            if ((forced || !skipped) && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+              document.documentElement.classList.add('intro-on');
+              if (forced ? forced === 'b' : Math.random() < 0.5) document.documentElement.classList.add('intro-b');
+            }
           } catch (e) {}
         </script>
       )
