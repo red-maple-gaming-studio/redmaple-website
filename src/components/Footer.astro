@@ -1,11 +1,14 @@
 ---
 import { FOOTER_LINKS, SOCIALS, GAME_LOGO, GAME_NAME, GAME_URL, ext } from '../data/site';
+import { UNITY_NOTICE_SITE } from '../data/kit';
 import SocialIcon from './SocialIcon.astro';
 interface Props {
   /** The game's own page: its logo in place of the studio's. */
   game?: boolean;
+  /** Unity's trademark notice, for pages that show its logo. */
+  unity?: boolean;
 }
-const { game = false } = Astro.props;
+const { game = false, unity = false } = Astro.props;
 ---
 
 <footer class="footer">
@@ -29,6 +32,7 @@ const { game = false } = Astro.props;
         {SOCIALS.map((s) => <a href={s.href} {...ext(s.href)} aria-label={s.name}><SocialIcon name={s.key} size={20} /></a>)}
       </div>
     </div>
+    {unity && <p class="footer__bottom">{UNITY_NOTICE_SITE}</p>}
     <p class="footer__bottom">© Red Maple Gaming Studio</p>
   </div>
 </footer>

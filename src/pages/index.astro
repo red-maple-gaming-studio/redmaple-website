@@ -5,6 +5,7 @@ import Wave from '../components/Wave.astro';
 import Icon from '../components/Icon.astro';
 import DragonArt from '../components/DragonArt.astro';
 import ContactButtons from '../components/ContactButtons.astro';
+import UnityBadge from '../components/kit/UnityBadge.astro';
 import GetKit from '../components/GetKit.astro';
 import { KIT_URL, GAME_URL, GAME_NAME, GAME_LINE } from '../data/site';
 
@@ -34,6 +35,7 @@ const posts = [
         <div class="panel__btns">
           <GetKit />
         </div>
+        <div class="panel__unity"><UnityBadge /></div>
       </div>
     </article>
     <article class="panel panel--game">

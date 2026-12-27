@@ -62,7 +62,7 @@ const { title, description, current = '', home = false, gameFooter = false, imag
       <slot />
     </main>
     <SocialsBand class={home ? 'socials--home' : ''} />
-    <Footer game={gameFooter} />
+    <Footer game={gameFooter} unity={home} />
     <script>
       import '../scripts/menu';
     </script>
