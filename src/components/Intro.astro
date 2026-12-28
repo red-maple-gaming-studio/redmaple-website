@@ -34,15 +34,16 @@
     // The film is made here, so Intro A never loads one.
     if (document.documentElement.classList.contains('intro-film')) {
       const name = { b: 'red-maple-intro', c: 'red-maple-tree-intro', d: 'red-maple-knight-intro' }[document.documentElement.dataset.film];
-      // C and D have a smaller file for phones.
-      const small = document.documentElement.dataset.film !== 'b' && matchMedia('(max-width: 720px)').matches;
+      // C and D have a smaller file for phones and a sharper one for large screens; all are the same 3:2 picture.
+      const size =
+        document.documentElement.dataset.film === 'b' ? '' : matchMedia('(max-width: 720px)').matches ? '-720' : matchMedia('(min-width: 1501px)').matches ? '-1800' : '';
       const film = document.createElement('video');
       film.className = 'intro__film';
       film.muted = film.playsInline = film.autoplay = true;
       film.setAttribute('muted', '');
       film.preload = 'auto';
       film.poster = '/intro/' + name + '-poster.jpg';
-      film.src = '/intro/' + name + (small ? '-720' : '') + '.mp4';
+      film.src = '/intro/' + name + size + '.mp4';
       film.dataset.at = performance.now();
       document.querySelector('.intro__bg').append(film); // inside, so the two fade out as one
       // The films' leaf has no glow, so its live copy has none either.
