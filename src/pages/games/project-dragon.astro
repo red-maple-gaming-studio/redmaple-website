@@ -35,6 +35,8 @@ const square = hasFile(GAME_INTRO_SQUARE) && hasFile(GAME_POSTER_SQUARE);
 const menuArt = hasFile(GAME_MENU_ART) ? GAME_MENU_ART : '/logo/red-maple-mark-on-dark.svg';
 const TBR = 'To be revealed';
 const PIC = 'Picture to come';
+// Buttons with nothing to open yet: faded (.is-off), not clickable
+const OFF = { disabled: true, 'aria-disabled': 'true', title: 'Coming soon' } as const;
 const FEATURES = [true, false, false]; // the first row shows the Front / Middle / Back squares
 ---
 
@@ -54,7 +56,6 @@ const FEATURES = [true, false, false]; // the first row shows the Front / Middle
   <div class="game">
     <section class="ghero">
       <div class="ghero__in gdash">
-        <a class="ghero__back" href="/">← Red Maple<span> Gaming Studio</span></a>
         <LangSelect dict={GAME_I18N} label="Language" />
         {art && <img class="ghero__art" src={GAME_LOGO_LARGE} width="1054" height="1880" alt="" fetchpriority="high" />}
         <p class="ghero__by gold" data-t="Red Maple Gaming Studio presents">Red Maple Gaming Studio presents</p>
@@ -68,7 +69,7 @@ const FEATURES = [true, false, false]; // the first row shows the Front / Middle
           {
             TRAILERS.map((t) => (
               <li>
-                <div class="gtrail__frame gdash"><span class="gplay"></span></div>
+                <div class="gtrail__frame gdash"><button type="button" class="gplay is-off" {...OFF} aria-label={`Play: ${t}`}></button></div>
                 <h2 class="gcz" data-t={t}>{t}</h2>
               </li>
             ))
@@ -101,7 +102,7 @@ const FEATURES = [true, false, false]; // the first row shows the Front / Middle
         <p data-t="We are keeping the rest quiet until it is ready to show.">We are keeping the rest quiet until it is ready to show.</p>
       </div>
       <div class="gband gdash">
-        {[0, 1].map(() => <div class="gpic gdash"><span data-t={PIC}>{PIC}</span><i class="gzoom"></i></div>)}
+        {[0, 1].map(() => <div class="gpic gdash"><span data-t={PIC}>{PIC}</span><button type="button" class="gzoom is-off" {...OFF} aria-label="Enlarge picture"></button></div>)}
       </div>
     </section>
 
@@ -170,7 +171,7 @@ const FEATURES = [true, false, false]; // the first row shows the Front / Middle
         <p class="gsub"><span data-t="How it plays,">How it plays,</span> <b data-t="shown when it is ready.">shown when it is ready.</b></p>
       </div>
       <div class="gband gdash">
-        <div class="gpic gdash"><span class="gplay gplay--60"></span><i class="gzoom"></i></div>
+        <div class="gpic gdash"><button type="button" class="gplay gplay--60 is-off" {...OFF} aria-label="Play"></button><button type="button" class="gzoom is-off" {...OFF} aria-label="Enlarge picture"></button></div>
         <div class="gsystem__cmd">
           <h3 class="glabel" data-t={TBR}>{TBR}</h3>
           <div class="gparch"><p data-t={TBR}>{TBR}</p></div>
@@ -186,7 +187,7 @@ const FEATURES = [true, false, false]; // the first row shows the Front / Middle
                 <p data-t={TBR}>{TBR}</p>
                 {rows && <ul class="grows">{ROWS.map(([name, colour]) => <li style={`--c:${colour}`}><b data-t={name}>{name}</b><i></i><i></i><i></i></li>)}</ul>}
               </div>
-              <div class="gpic gdash"><span data-t={PIC}>{PIC}</span><i class="gzoom"></i></div>
+              <div class="gpic gdash"><span data-t={PIC}>{PIC}</span><button type="button" class="gzoom is-off" {...OFF} aria-label="Enlarge picture"></button></div>
             </li>
           ))
         }

@@ -6,7 +6,7 @@ interface Props {
 }
 const { class: cls = '' } = Astro.props;
 const Tag = GAME_STEAM_URL ? 'a' : 'button';
-const attrs = GAME_STEAM_URL ? { href: GAME_STEAM_URL, ...ext(GAME_STEAM_URL) } : { type: 'button', disabled: true };
+const attrs = GAME_STEAM_URL ? { href: GAME_STEAM_URL, ...ext(GAME_STEAM_URL) } : { type: 'button', disabled: true, 'aria-disabled': 'true', title: 'Coming soon' };
 ---
 
-<Tag class={`gwish gcz ${cls}`} {...attrs}><span class="gwish__long" data-t="Wishlist on Steam">Wishlist on Steam</span><span class="gwish__short" data-t="Wishlist">Wishlist</span></Tag>
+<Tag class:list={['gwish gcz', cls, !GAME_STEAM_URL && 'is-off']} {...attrs}><i class="gwish__tip"></i><i class="gwish__tip gwish__tip--end"></i><span class="gwish__long" data-t="Wishlist on Steam">Wishlist on Steam</span><span class="gwish__short" data-t="Wishlist">Wishlist</span></Tag>

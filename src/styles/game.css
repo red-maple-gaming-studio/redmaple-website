@@ -156,6 +156,11 @@
   color: #7a5e36;
   font: 500 max(12px, 12 * var(--u)) / 1.25 'Inter', sans-serif;
 }
+.gzoom,
+.gplay {
+  padding: 0;
+  border: 0;
+}
 .gzoom {
   position: absolute;
   z-index: 2;
@@ -169,6 +174,7 @@
     url('/games/project-dragon/s7/zoom.svg') center / 100% no-repeat;
 }
 .gplay {
+  pointer-events: auto; /* the trailers let clicks through, their play buttons do not */
   width: 52px;
   height: 52px;
   background:
@@ -252,33 +258,80 @@
   height: 57px;
   background: url('/games/project-dragon/s7/torn-bottom.svg') center / max(100%, 1440px) 100%;
 }
+/* Wishlist: at 60 px high a red hexagon with 40 px ends and a 3 px gold line, and a 44 px gold diamond on each tip.
+   --w is the body from tip to tip; everything scales with --b. */
 .gwish {
+  --b: var(--u);
+  --w: 460;
   position: relative;
+  isolation: isolate;
   display: inline-grid;
   place-items: center;
   box-sizing: border-box;
-  min-width: calc(462.5 * var(--b));
-  height: calc(73.5 * var(--b));
-  /* the art's visible part is 63 high, with 8 clear at its right */
-  padding: 0 calc(69 * var(--b)) calc(10.5 * var(--b)) calc(79 * var(--b));
-  border: 0 solid transparent;
-  border-image: url('/games/project-dragon/s7/wishlist-button.png') 0 185 0 200 fill / 0 calc(92.5 * var(--b)) 0 calc(100 * var(--b)) stretch;
+  min-width: calc(var(--w) * var(--b));
+  height: calc(60 * var(--b));
+  padding: 0 calc(34 * var(--b));
+  border: 0;
   background: none;
   color: var(--cream);
   font-weight: 700;
   font-size: calc(24 * var(--b));
-  line-height: 1.1;
+  line-height: 1;
   letter-spacing: 0.03em;
   text-transform: uppercase;
+  white-space: nowrap;
   text-shadow: 0 2px 8px rgb(0 0 0 / 0.4);
-  --b: var(--u);
+}
+/* The gold line is the hexagon grown by 1.5 px, the red body the same one shrunk by 1.5 px */
+.gwish::before,
+.gwish::after {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  inset: calc(-1.5 * var(--b)) calc(-2.5 * var(--b));
+  background: var(--goldg);
+  clip-path: polygon(0 50%, calc(42 * var(--b)) 0, calc(100% - 42 * var(--b)) 0, 100% 50%, calc(100% - 42 * var(--b)) 100%, calc(42 * var(--b)) 100%);
+}
+.gwish::after {
+  inset: calc(1.5 * var(--b)) calc(2.5 * var(--b));
+  background: linear-gradient(#de5f2a, #922012);
+  clip-path: polygon(0 50%, calc(38 * var(--b)) 0, calc(100% - 38 * var(--b)) 0, 100% 50%, calc(100% - 38 * var(--b)) 100%, calc(38 * var(--b)) 100%);
+}
+.gwish__tip {
+  position: absolute;
+  left: calc(-22 * var(--b));
+  top: calc(8 * var(--b));
+  width: calc(44 * var(--b));
+  height: calc(44 * var(--b));
+  background: var(--goldg);
+  clip-path: polygon(50% 0, 100% 50%, 50% 100%, 0 50%);
+}
+.gwish__tip--end {
+  left: auto;
+  right: calc(-22 * var(--b));
+}
+.gwish__tip::before {
+  content: '';
+  position: absolute;
+  inset: calc(12 * var(--b));
+  background: #7a1c1c;
+  clip-path: inherit;
 }
 .gwish > span {
   grid-area: 1 / 1;
-  transform: translateY(calc(5 * var(--b)));
+  margin-right: -0.03em; /* the last letter's spacing */
 }
 .gwish__short {
   display: none;
+}
+/* The longest translations, so the button keeps its width */
+.gwish__long[lang='ja'] {
+  font-size: 0.78em;
+}
+/* No target yet */
+.is-off {
+  opacity: 0.45;
+  cursor: not-allowed;
 }
 a.gwish:hover {
   filter: brightness(1.12);
@@ -314,18 +367,6 @@ a.gwish:hover {
   inset: auto 0 -1px;
   height: 51px;
   background: url('/games/project-dragon/s7/torn-hero.svg') center / max(100%, 1440px) 100%;
-}
-.ghero__in > .ghero__back {
-  position: absolute;
-  z-index: 4;
-  left: calc(48 * var(--u));
-  top: 24px;
-  padding: 8px 0;
-  font: 600 14px/17px 'Inter', sans-serif;
-}
-.ghero__back:hover {
-  text-decoration: underline;
-  text-underline-offset: 4px;
 }
 .ghero__in > .lang {
   position: absolute;
@@ -400,8 +441,7 @@ a.gwish:hover {
   text-transform: uppercase;
 }
 .ghero .gwish {
-  margin-top: calc(12 * var(--u));
-  left: calc(-1 * var(--u));
+  margin-top: calc(14 * var(--u));
 }
 .ghero__in > .gtrail {
   position: absolute;
@@ -437,7 +477,7 @@ a.gwish:hover {
   inset: 0 0 auto;
   z-index: 6;
   height: min(100%, calc(100svh - 64px));
-  background: #1d0c0d; /* the film's own dark red, for the space around the square cut */
+  background: #1d0c0d; /* the film's own dark red, for the space around it */
   opacity: 1;
   transition: opacity 0.4s;
 }
@@ -448,7 +488,7 @@ a.gwish:hover {
 .gintro video {
   width: 100%;
   height: 100%;
-  object-fit: cover;
+  object-fit: contain; /* never cropped */
 }
 /* The square cut (scripts/game-intro.ts): full width, in the middle, its top and bottom edges melting into the box */
 .gintro.is-square {
@@ -1197,10 +1237,9 @@ a.gwish:hover {
   margin-inline: auto;
 }
 .ginfo .gwish {
-  min-width: calc(502.5 * var(--b));
-  margin-top: calc(78 * var(--u));
+  --w: 500;
+  margin-top: calc(80 * var(--u));
   font-size: calc(28 * var(--b));
-  left: calc(-10 * var(--u));
 }
 .ginfo__join {
   position: relative;
@@ -1262,26 +1301,13 @@ a.gwish:hover {
   box-sizing: border-box;
   width: 52px;
   height: 52px;
-  border: 2px solid #fff;
-  border-radius: 8px;
-  background: #000;
-  color: #fff;
-  font: 600 22px/1 'Inter', sans-serif;
+  border: 1.5px solid #c9a45c;
+  border-radius: 4px;
+  background: #0e171d;
+  color: #e2c27a;
 }
 .gfoot__socials a:hover {
   filter: brightness(1.25);
-}
-.gfoot .gfoot__discord {
-  background: #5865f2;
-}
-.gfoot .gfoot__facebook {
-  background: #1877f2;
-}
-.gfoot .gfoot__instagram {
-  background: #e1306c;
-}
-.gfoot .gfoot__linkedin {
-  background: #0a66c2;
 }
 .gfoot .gfoot__cookies {
   display: flex;
@@ -1298,7 +1324,7 @@ a.gwish:hover {
   place-items: center;
   width: 63px;
   height: 112px;
-  margin: 16px auto 10px;
+  margin: 28px auto 10px;
 }
 .gfoot__logo img {
   width: auto;
@@ -1336,13 +1362,8 @@ a.gwish:hover {
     height: auto;
     padding: calc(70 * var(--p)) 0 calc(56px + 14 * var(--p));
   }
-  .ghero__in > .ghero__back,
   .ghero__in > .lang {
     top: 13px;
-  }
-  .ghero__in > .ghero__back {
-    left: 20px;
-    font-size: 13px;
   }
   .ghero__in > .lang {
     right: 20px;
@@ -1396,17 +1417,21 @@ a.gwish:hover {
     font-size: calc(30 * var(--p));
   }
   .ghero .gwish {
-    --b: var(--p);
-    left: 0;
-    min-width: calc(342.5 * var(--b));
-    margin-top: calc(12 * var(--p));
-    font-size: calc(22 * var(--b));
+    margin-top: calc(14 * var(--p));
+  }
+  .game .gwish {
+    --b: min(100cqw / 390, 1px);
+    --w: 340;
+    font-size: calc(20 * var(--b));
+  }
+  .gwish__long[lang='vi'] {
+    font-size: 0.8em;
   }
   .ghero__in > .gtrail {
     position: static;
     justify-content: center;
     gap: calc(16 * var(--p));
-    margin-top: calc(20 * var(--p));
+    margin-top: calc(30 * var(--p));
   }
   .gtrail li {
     width: calc(166 * var(--p));
@@ -1663,9 +1688,7 @@ a.gwish:hover {
     font-size: 20px;
   }
   .ginfo .gwish {
-    --b: min(100cqw / 540, 1px);
-    left: 0;
-    margin-top: 48px;
+    margin-top: 50px;
   }
   .ginfo__join {
     left: 0;
@@ -1711,16 +1734,12 @@ a.gwish:hover {
     height: 48px;
     background: url('/games/project-dragon/s7/torn-phone.svg') center / 100% 100%;
   }
-  .ghero__back span,
   .gwish__long {
     display: none;
   }
   .ginfo .gwish__long,
   .gwish__short {
     display: block;
-  }
-  .ginfo .gwish__long:is([lang='vi'], [lang='ja']) {
-    font-size: 0.78em;
   }
   .ginfo .gwish__short {
     display: none;
