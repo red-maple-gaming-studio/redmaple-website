@@ -54,8 +54,8 @@ const share = typeof image === 'string' ? null : image;
       home && (
         <script is:inline>
           // Studio intro on the home page: decided before first paint, never with reduced motion or once Skip was pressed.
-          // Intro A (coded), B, C or D (videos), 25% each. For tests, ?intro=a or ?intro=b picks one and ignores a remembered Skip.
-          const forced = (/[?&]intro=([ab])(&|$)/.exec(location.search) || [])[1];
+          // Intro A (coded), B, C or D (videos), 25% each. For tests, ?intro=a, b, c or d picks one and ignores a remembered Skip.
+          const forced = (/[?&]intro=([a-d])(&|$)/.exec(location.search) || [])[1];
           let skipped = false;
           try {
             skipped = localStorage.getItem('rm-skip-intro-studio') === '1';
