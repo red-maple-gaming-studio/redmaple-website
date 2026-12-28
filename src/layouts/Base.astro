@@ -53,6 +53,9 @@ const share = typeof image === 'string' ? null : image;
     {
       home && (
         <script is:inline>
+          // For tests: ?dtitle=edge, big or plain shows another look of the Project Dragon slide's title (components/DragonTitle.astro).
+          const look = (/[?&]dtitle=(edge|big|plain)(&|$)/.exec(location.search) || [])[1];
+          if (look) document.documentElement.dataset.dtitle = look;
           // Studio intro on the home page: decided before first paint, never with reduced motion or once Skip was pressed.
           // Intro A (coded), B, C or D (videos), 25% each. For tests, ?intro=a, b, c or d picks one and ignores a remembered Skip.
           const forced = (/[?&]intro=([a-d])(&|$)/.exec(location.search) || [])[1];
