@@ -2,6 +2,7 @@
 // Phones and other tall screens get the square cut, so the whole logo and title show; only the chosen file is downloaded.
 // A ring turns until the film can play through; a film that is not loaded after 5 s is dropped and the hero shows.
 // With reduced motion the film never runs or loads: its poster shows for a moment, then the hero.
+// The page cannot scroll until then: html.gintro-on, set beside the film in the page (components/ScrollLock.astro).
 const box = document.querySelector<HTMLElement>('[data-gintro]');
 const video = box?.querySelector('video');
 if (box && video) {
@@ -15,6 +16,7 @@ if (box && video) {
   const finish = () => {
     if (over) return;
     over = true;
+    document.documentElement.classList.remove('gintro-on');
     clearTimeout(timer);
     video.pause();
     if (!calm && !loaded) {

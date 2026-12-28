@@ -546,6 +546,21 @@ html.menu-open {
 .slide--game .slide__pic {
   background: radial-gradient(circle 460px at 74% 48%, rgba(244, 38, 59, 0.38), rgba(244, 38, 59, 0.14) 50%, rgba(244, 38, 59, 0) 100%);
 }
+/* The editor's screen, floating over its dimmed copy: 480 x 270 at 860, 150 in the 1440 drawing. Its right edge is the Next card's. */
+.slide__shot {
+  position: absolute;
+  z-index: 1;
+  top: 150px;
+  right: 100px;
+  box-sizing: border-box;
+  width: min(33.3333%, 480px);
+  height: auto;
+  aspect-ratio: 16 / 9;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  border-radius: 12px;
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.55);
+  object-fit: cover;
+}
 /* .slide in front: beats .dragon's own blue card background */
 .slide .slide__art {
   position: absolute;
@@ -800,6 +815,16 @@ html.menu-open {
   .slider__peek img {
     width: 72px;
   }
+  /* The title reaches further here: the picture ends at its top edge */
+  .slide__shot {
+    top: 138px;
+  }
+}
+@media (max-width: 900px) {
+  /* Under the low top bar */
+  .slide__shot {
+    top: 110px;
+  }
 }
 /* Phone: picture on top, words under it, swipe instead of arrows */
 @media (max-width: 767px) {
@@ -808,6 +833,13 @@ html.menu-open {
   }
   .slide--kit::after {
     background: linear-gradient(180deg, rgba(42, 10, 20, 0.1), rgba(42, 10, 20, 0.75) 45%, rgba(42, 10, 20, 0.96) 80%);
+  }
+  .slide__shot {
+    top: 28px;
+    right: auto;
+    left: 20px;
+    width: min(100% - 40px, 560px); /* on wide phones it would reach the words */
+    border-radius: 10px;
   }
   .slide--game .slide__pic {
     background: radial-gradient(circle 230px at 50% 30%, rgba(244, 38, 59, 0.38), rgba(244, 38, 59, 0.14) 50%, rgba(244, 38, 59, 0) 100%);
@@ -2177,7 +2209,7 @@ html.intro-on .intro {
 }
 html.intro-on {
   --failsafe: 9s;
-  overflow: hidden;
+  overflow: hidden; /* and components/ScrollLock.astro */
 }
 /* The films may run to 12.2 s (B) or 16.4 s (C, D): 5 s of loading, then stalled */
 html.intro-on[data-film='b'] {

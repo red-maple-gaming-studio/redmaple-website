@@ -22,6 +22,7 @@ import Loader from '../../components/Loader.astro';
 import GameFooter from '../../components/GameFooter.astro';
 import DragonTitle from '../../components/DragonTitle.astro';
 import GameTitle from '../../components/GameTitle.astro';
+import ScrollLock from '../../components/ScrollLock.astro';
 import Silhouette from '../../components/Silhouette.astro';
 import StudioSheet from '../../components/StudioSheet.astro';
 import WishlistButton from '../../components/WishlistButton.astro';
@@ -94,6 +95,8 @@ const FEATURES = [true, false, false]; // the first row shows the Front / Middle
           </div>
         )
       }
+      {intro && <script is:inline>document.documentElement.classList.add('gintro-on');</script>}
+      <ScrollLock />
       {/* On its own, so it is written into the page and does not wait for the other scripts, pictures and fonts */}
       <script>
         import '../../scripts/game-intro';

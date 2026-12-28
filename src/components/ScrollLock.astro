@@ -1,0 +1,43 @@
+---
+// Holds the page at its top while an intro covers it: html.intro-on (studio home) or html.gintro-on (Project Dragon), and lets go when that class goes.
+// The CSS on those classes does most of it (overflow: hidden: no wheel, scroll keys or scrollbar); this stops the rest.
+// Written into the page, so it works from the start and waits for no other file.
+---
+
+<script is:inline>
+  (() => {
+    const html = document.documentElement;
+    const locked = () => html.matches('.intro-on, .gintro-on');
+    if (!locked()) return;
+    // iPhones may still scroll with overflow hidden. Two fingers may zoom, and an open studio menu may scroll.
+    const swipe = (e) => {
+      if (e.touches.length > 1 || e.target.closest?.('[data-studio-sheet]')) return;
+      if (e.cancelable) e.preventDefault();
+    };
+    // A link to a section, in the bar above the film
+    const jump = (e) => {
+      if (e.target.closest?.('a[href^="#"]')) e.preventDefault();
+    };
+    // Tab and the browser's own "back to where you were" move the page without a scroll gesture.
+    const toTop = () => {
+      if (window.scrollY) window.scrollTo({ top: 0, behavior: 'instant' });
+    };
+    history.scrollRestoration = 'manual';
+    document.addEventListener('touchmove', swipe, { passive: false });
+    document.addEventListener('click', jump);
+    window.addEventListener('scroll', toTop);
+    const watch = new MutationObserver(() => {
+      if (locked()) return;
+      watch.disconnect();
+      toTop();
+      document.removeEventListener('touchmove', swipe);
+      document.removeEventListener('click', jump);
+      window.removeEventListener('scroll', toTop);
+      // Reloading later may go back to the same place again, but not this load.
+      const auto = () => setTimeout(() => (history.scrollRestoration = 'auto'));
+      if (document.readyState === 'complete') auto();
+      else window.addEventListener('load', auto, { once: true });
+    });
+    watch.observe(html, { attributeFilter: ['class'] });
+  })();
+</script>
