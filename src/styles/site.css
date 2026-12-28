@@ -2384,7 +2384,7 @@ html.intro-loading .intro__film {
 }
 .intro__loader {
   --ring: 96px;
-  --leaf: 56px;
+  --mark: 56px;
   display: none;
   position: absolute;
   inset: 0;
@@ -2402,7 +2402,7 @@ html.intro-loading .intro__loader {
   grid-area: 1 / 1;
 }
 .intro__loader svg {
-  height: var(--leaf);
+  height: var(--mark);
   width: auto;
 }
 /* A 145 degree arc on its track, cut to a 4 px ring */
@@ -2421,7 +2421,7 @@ html.intro-loading .intro__loader {
 @media (max-width: 720px) {
   .intro__loader {
     --ring: 64px;
-    --leaf: 38px;
+    --mark: 38px;
   }
 }
 html.intro-film .intro__w9 {
