@@ -367,7 +367,7 @@ a.gwish:hover {
   line-height: 0;
 }
 .ghero__work {
-  margin-top: calc(88 * var(--u)); /* 80 under the swashes of PROJECT */
+  margin-top: calc(171 * var(--u)); /* 548 from the top of the hero */
   font: 600 calc(22 * var(--u)) / calc(27 / 22) 'Cormorant Garamond', serif;
   text-shadow: 0 2px 8px rgb(0 0 0 / 0.6);
 }
