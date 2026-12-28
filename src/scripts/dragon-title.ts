@@ -67,9 +67,6 @@ if (box && slide && slider) {
   };
 
   const load = () => {
-    // Test look ?dtitle=plain: phones keep the plain letter and load nothing, until the window grows.
-    const phone = matchMedia('(max-width: 720px)');
-    if (document.documentElement.dataset.dtitle === 'plain' && phone.matches) return void phone.addEventListener('change', load, { once: true });
     const img = new Image();
     img.alt = '';
     img.fetchPriority = 'high';

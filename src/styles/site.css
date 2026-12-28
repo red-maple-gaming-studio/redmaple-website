@@ -830,7 +830,7 @@ html.menu-open {
   }
   .slide__title--d {
     padding-top: 0.177em;
-    font-size: 40px;
+    font-size: min(40px, calc((100vw - 20px) / 7.9)); /* under 336 px the whole name shrinks a little, so the fire ends on the screen */
   }
   .slide__sub {
     margin-top: 8px;
