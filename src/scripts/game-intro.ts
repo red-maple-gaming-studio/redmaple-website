@@ -1,5 +1,6 @@
 // Project Dragon's intro film over the hero, on every visit. Ends, is skipped (button or Esc) or fails: fades into the hero.
 // Phones and other tall screens get the square cut, so the whole logo and title show; only the chosen file is downloaded.
+// A ring turns until the film can play through; a film that is not loaded after 5 s is dropped and the hero shows.
 // With reduced motion the film never runs or loads: its poster shows for a moment, then the hero.
 const box = document.querySelector<HTMLElement>('[data-gintro]');
 const video = box?.querySelector('video');
@@ -8,18 +9,24 @@ if (box && video) {
   const { src, poster, squareSrc, squarePoster } = video.dataset;
   const square = !!squareSrc && matchMedia('(max-width: 700px), (max-aspect-ratio: 4/5)').matches;
   box.classList.toggle('is-square', square);
-  video.poster = (square ? squarePoster : poster) ?? '';
+  if (calm) video.poster = (square ? squarePoster : poster) ?? '';
   let over = false;
+  let loaded = false;
   const finish = () => {
     if (over) return;
     over = true;
     clearTimeout(timer);
     video.pause();
+    if (!calm && !loaded) {
+      // Without its src the browser stops downloading the film.
+      video.removeAttribute('src');
+      video.load();
+    }
     box.classList.add('is-out');
     setTimeout(() => box.remove(), calm ? 0 : 400);
   };
-  // Never leave a stuck picture: a still for reduced motion, or a film that has not started in time.
-  const timer = window.setTimeout(finish, calm ? 1800 : 8000);
+  // A still for reduced motion, or a film that is not loaded in time.
+  let timer = window.setTimeout(finish, calm ? 1800 : 5000);
   video.addEventListener('ended', finish);
   video.addEventListener('error', finish);
   box.querySelector('[data-gintro-skip]')?.addEventListener('click', finish);
@@ -29,8 +36,23 @@ if (box && video) {
   if (calm && !video.poster) finish();
   else if (!calm) {
     video.muted = true;
-    video.addEventListener('playing', () => clearTimeout(timer), { once: true });
+    const start = () => {
+      if (loaded || over) return;
+      loaded = true;
+      clearTimeout(timer);
+      if (video.currentTime > 0) {
+        video.pause();
+        video.currentTime = 0;
+      }
+      box.classList.add('is-ready');
+      timer = window.setTimeout(() => video.play().catch(finish), 250); // once the ring has faded
+    };
+    video.addEventListener('canplaythrough', start);
+    // A browser may stop after the first bytes until the film plays (phones): play it, still hidden, so it goes on loading.
+    const wake = () => {
+      if (!loaded && !over && video.readyState < 4) video.play().catch(finish);
+    };
+    video.addEventListener('suspend', wake, { once: true });
     video.src = (square ? squareSrc : src)!;
-    video.play().catch(finish);
   }
 }

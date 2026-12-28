@@ -85,12 +85,17 @@ const FEATURES = [true, false, false]; // the first row shows the Front / Middle
               data-poster={poster ? GAME_POSTER : undefined}
               data-square-src={square ? GAME_INTRO_SQUARE : undefined}
               data-square-poster={square ? GAME_POSTER_SQUARE : undefined}
-              muted autoplay playsinline preload="auto" tabindex="-1" aria-hidden="true"
+              muted playsinline preload="auto" tabindex="-1" aria-hidden="true"
             ></video>
+            <span class="gintro__ring"></span>
             <button type="button" class="gintro__skip" data-gintro-skip aria-label="Skip intro"><span class="gintro__long">Skip intro</span><span class="gintro__short">Skip</span></button>
           </div>
         )
       }
+      {/* On its own, so it is written into the page and does not wait for the other scripts, pictures and fonts */}
+      <script>
+        import '../../scripts/game-intro';
+      </script>
     </section>
 
     <section class="gabout" id="about">
@@ -210,7 +215,6 @@ const FEATURES = [true, false, false]; // the first row shows the Front / Middle
   <GameFooter slot="footer" />
 </Base>
 <script>
-  import '../../scripts/game-intro';
   import '../../scripts/game-cast';
   import '../../scripts/lang';
 </script>
