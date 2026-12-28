@@ -262,7 +262,7 @@
    --w is the body from tip to tip; everything scales with --b. */
 .gwish {
   --b: var(--u);
-  --w: 460;
+  --w: 440;
   position: relative;
   isolation: isolate;
   display: inline-grid;
@@ -478,6 +478,9 @@ a.gwish:hover {
   z-index: 6;
   height: min(100%, calc(100svh - 64px));
   background: #1d0c0d; /* the film's own dark red, for the space around it */
+  display: grid;
+  place-items: center;
+  container-type: size;
   opacity: 1;
   transition: opacity 0.4s;
 }
@@ -485,16 +488,25 @@ a.gwish:hover {
   opacity: 0;
   pointer-events: none;
 }
+/* The wide film: whole, never cropped. Where it leaves space at the sides or above and below, those edges melt into the box
+   (--fx, --fy: 0 when the film reaches the edge). */
 .gintro video {
-  width: 100%;
-  height: 100%;
-  object-fit: contain; /* never cropped */
+  --fw: min(100cqw, 100cqh * 16 / 9);
+  --fx: min(8%, (100cqw - var(--fw)) * 10);
+  --fy: min(4%, (100cqh - var(--fw) * 9 / 16) * 10);
+  width: var(--fw);
+  height: calc(var(--fw) * 9 / 16);
+  object-fit: contain;
+  -webkit-mask:
+    linear-gradient(90deg, transparent, #000 var(--fx), #000 calc(100% - var(--fx)), transparent),
+    linear-gradient(transparent, #000 var(--fy), #000 calc(100% - var(--fy)), transparent);
+  -webkit-mask-composite: source-in;
+  mask:
+    linear-gradient(90deg, transparent, #000 var(--fx), #000 calc(100% - var(--fx)), transparent),
+    linear-gradient(transparent, #000 var(--fy), #000 calc(100% - var(--fy)), transparent);
+  mask-composite: intersect;
 }
 /* The square cut (scripts/game-intro.ts): full width, in the middle, its top and bottom edges melting into the box */
-.gintro.is-square {
-  display: grid;
-  place-items: center;
-}
 .gintro.is-square video {
   width: min(100%, calc(100svh - 64px)); /* a phone turned sideways: still whole */
   height: auto;
@@ -1237,7 +1249,7 @@ a.gwish:hover {
   margin-inline: auto;
 }
 .ginfo .gwish {
-  --w: 500;
+  --w: 480;
   margin-top: calc(80 * var(--u));
   font-size: calc(28 * var(--b));
 }
@@ -1421,7 +1433,7 @@ a.gwish:hover {
   }
   .game .gwish {
     --b: min(100cqw / 390, 1px);
-    --w: 340;
+    --w: 320;
     font-size: calc(20 * var(--b));
   }
   .gwish__long[lang='vi'] {
