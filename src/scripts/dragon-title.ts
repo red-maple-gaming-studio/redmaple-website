@@ -1,11 +1,13 @@
-// The dragon on the D of the Project Dragon slide (components/DragonTitle.astro). Nothing loads before the studio intro is over.
+// The dragon on the D of PROJECT D (components/DragonTitle.astro): on the home slide and in the game page's hero.
+// Nothing loads before the studio intro is over, or before the game page's intro film has loaded.
 // The still comes first and stays with reduced motion, in Safari and every iPhone browser (no transparency in VP9 there, only a black box),
-// and when the loop fails. The loop plays only while its slide shows and is on screen.
+// and when the loop fails. The loop plays only while it can be seen.
 const box = document.querySelector<HTMLElement>('[data-dragon-d]');
 const slide = box?.closest<HTMLElement>('[data-slide]');
 const slider = box?.closest<HTMLElement>('[data-slider]');
+const film = document.querySelector<HTMLElement>('[data-gintro]'); // game page: covers the hero until it gets is-out
 
-if (box && slide && slider) {
+if (box) {
   const { still, loop } = box.dataset;
   // The golden letter is 111 px tall in the 1x files and 222 px in the 2x ones: the smallest that covers this screen's pixels stays sharpest.
   const size = box.getBoundingClientRect().height * devicePixelRatio <= 111 ? '1x' : '2x';
@@ -43,8 +45,9 @@ if (box && slide && slider) {
     };
     const update = () => {
       if (dead) return;
-      // is-out: the slide is still fading away
-      if (inView && (slide.classList.contains('is-on') || slide.classList.contains('is-out'))) {
+      // A slide with is-out is still fading away
+      const shown = slide ? slide.matches('.is-on, .is-out') : !film || film.matches('.is-out');
+      if (inView && shown) {
         if (video.paused) video.play().catch(() => {}); // refused, or paused again at once: the still or the last frame stays
       } else video.pause();
     };
@@ -62,8 +65,9 @@ if (box && slide && slider) {
     calm.addEventListener('change', drop);
     video.src = `${loop}${size}.webm`;
     box.append(video);
-    changes.observe(slide, { attributeFilter: ['class'] });
-    view.observe(slider);
+    const cover = slide ?? film;
+    if (cover) changes.observe(cover, { attributeFilter: ['class'] });
+    view.observe(slider ?? box);
   };
 
   const load = () => {
@@ -85,14 +89,16 @@ if (box && slide && slider) {
     img.src = `${still}${size}.png`;
     box.append(img);
   };
-  // scripts/slider.ts adds is-ready when the slider starts.
-  if (slider.classList.contains('is-ready')) load();
+  // is-ready: scripts/slider.ts adds it when the slider starts, scripts/game-intro.ts when its film has loaded (is-out when it is dropped).
+  const first = slider ?? film;
+  const isReady = () => !first || first.matches('.is-ready, .is-out') || (!slider && calm.matches);
+  if (isReady()) load();
   else {
     const ready = new MutationObserver(() => {
-      if (!slider.classList.contains('is-ready')) return;
+      if (!isReady()) return;
       ready.disconnect();
       load();
     });
-    ready.observe(slider, { attributeFilter: ['class'] });
+    ready.observe(first!, { attributeFilter: ['class'] });
   }
 }

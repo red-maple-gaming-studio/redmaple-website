@@ -20,6 +20,7 @@ import '../../styles/game.css';
 import Base from '../../layouts/Base.astro';
 import Loader from '../../components/Loader.astro';
 import GameFooter from '../../components/GameFooter.astro';
+import DragonTitle from '../../components/DragonTitle.astro';
 import GameTitle from '../../components/GameTitle.astro';
 import Silhouette from '../../components/Silhouette.astro';
 import StudioSheet from '../../components/StudioSheet.astro';
@@ -61,7 +62,7 @@ const FEATURES = [true, false, false]; // the first row shows the Front / Middle
         {art && <img class="ghero__art" src={GAME_LOGO_LARGE} width="1054" height="1880" alt="" fetchpriority="high" />}
         <p class="ghero__by gold" data-t="Red Maple Gaming Studio presents">Red Maple Gaming Studio presents</p>
         <p class="ghero__line gold" data-t={GAME_LINE}>{GAME_LINE}</p>
-        <h1><GameTitle text={GAME_NAME.replace(' ', '\n')} fixed /></h1>
+        <h1><DragonTitle /></h1>
         <p class="ghero__work" data-t="Project Dragon · working title">Project Dragon · working title</p>
         <p class="ghero__plat gcz">PC&nbsp; · &nbsp;Steam</p>
         <p class="ghero__soon gold gcz" data-t="Coming soon">Coming soon</p>
@@ -216,6 +217,7 @@ const FEATURES = [true, false, false]; // the first row shows the Front / Middle
   <GameFooter slot="footer" />
 </Base>
 <script>
+  import '../../scripts/dragon-title';
   import '../../scripts/game-cast';
   import '../../scripts/lang';
 </script>

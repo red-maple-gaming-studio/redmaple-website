@@ -1,15 +1,12 @@
 ---
-// Lettering of the PROJECT DRAGON title (Figma S7), for the top title and every section title of the game page.
+// The title lettering (Figma S7) for the section titles of the game page. The name at the top: DragonTitle.astro.
 // Two copies of the text: the dark stroke and shadow behind, the gold gradient on top. Styles: .gtitle in game.css.
 interface Props {
   text: string;
-  /** Leave the text as it is in every language (the game's name). */
-  fixed?: boolean;
   /** Keep upper and lower case: only the capitals get swashes. */
   mixed?: boolean;
 }
-const { text, fixed = false, mixed = false } = Astro.props;
-const t = fixed ? undefined : text;
+const { text, mixed = false } = Astro.props;
 ---
 
-<span class:list={['gtitle', mixed && 'gtitle--mixed']}><span class="gtitle__edge" aria-hidden="true" data-t={t}>{text}</span><span class="gtitle__fill" data-t={t}>{text}</span></span>
+<span class:list={['gtitle', mixed && 'gtitle--mixed']}><span class="gtitle__edge" aria-hidden="true" data-t={text}>{text}</span><span class="gtitle__fill" data-t={text}>{text}</span></span>

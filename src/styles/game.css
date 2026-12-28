@@ -359,13 +359,15 @@ a.gwish:hover {
   font: 700 calc(44 * var(--u)) / calc(53 / 44) 'Cormorant Garamond', serif;
   text-wrap: balance;
 }
+/* PROJECT and the dragon's D (components/DragonTitle.astro) on one line. The dragon stands 1.15em above the capitals, and his fire
+   reaches 1.7em past the D, over the key art; the letters alone are centred. */
 .ghero h1 {
-  margin-top: calc(199 * var(--u));
+  margin-top: calc(142 * var(--u)); /* the top of the dragon's picture is 150 from the top of the hero */
   font-size: calc(112 * var(--u));
   line-height: 0;
 }
 .ghero__work {
-  margin-top: calc(18 * var(--u));
+  margin-top: calc(88 * var(--u)); /* 80 under the swashes of PROJECT */
   font: 600 calc(22 * var(--u)) / calc(27 / 22) 'Cormorant Garamond', serif;
   text-shadow: 0 2px 8px rgb(0 0 0 / 0.6);
 }
@@ -1376,15 +1378,10 @@ a.gwish:hover {
     font-size: calc(26 * var(--p));
     line-height: calc(30 / 26);
   }
+  /* Under the shield, and never so big that the fire leaves the screen */
   .ghero h1 {
-    margin-top: calc(142 * var(--p));
-    font-size: calc(52 * var(--p));
-  }
-  .ghero .gtitle {
-    line-height: calc(50 / 52);
-  }
-  .ghero .gtitle__edge {
-    -webkit-text-stroke-width: 4px;
+    margin-top: calc(266 * var(--p));
+    font-size: min(calc(52 * var(--p)), 10.4cqw);
   }
   .ghero__work {
     margin-top: calc(14 * var(--p));
