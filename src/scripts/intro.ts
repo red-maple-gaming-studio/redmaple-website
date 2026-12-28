@@ -5,11 +5,13 @@
 // 4.45-5.15 the same emblem moves and shrinks into the bar's empty emblem spot;
 // 5.15     rest: the cover is removed and the header logo is whole.
 // Intros B, C (tree) and D (knight) (html.intro-film, data-film), in the film's own time; B's times, C and D are 4.15 s later:
+// before 0  the loader turns (html.intro-loading) until the film can play through, then fades out in 0.25 s;
 // 0-3.05    the film plays, then pauses;
 // 3.05-3.2  the live emblem fades in exactly over the film's emblem;
 // 3.2-3.45  the film fades out, the top bar slides down;
 // 3.45-4.15 the emblem moves as in Intro A while the page fades in.
-// A film that has not started after 1.5 s, or fails, is dropped and Intro A plays.
+// A film that is not loaded after 5 s is dropped and the page shows, as after Skip but not remembered.
+// A film that fails, or may not play by itself, is dropped and Intro A plays.
 // Skip intro (button, Esc or Enter) jumps to 4.2 (A), 3.2 (B) or 7.35 (C, D) at once, and no intro loads on later visits.
 import { rememberSkip } from './skip-intro';
 
@@ -36,7 +38,7 @@ const FILMS: Record<string, { w: number; h: number; x: number; y: number; unit: 
 };
 const FILM = FILMS[document.documentElement.dataset.film ?? 'b'];
 const HANDOFF_MS = 150;
-const START_MS = 1500;
+const LOAD_MS = 5000; // from the film's creation
 const STALL_MS = FILM.at * 1000 + 2950; // from its start
 
 if (intro && emblem && brand && html.classList.contains('intro-on')) {
@@ -44,9 +46,16 @@ if (intro && emblem && brand && html.classList.contains('intro-on')) {
   let timer = 0;
   let film = html.classList.contains('intro-film') ? intro.querySelector<HTMLVideoElement>('.intro__film') : null;
   const done = () => {
-    html.classList.remove('intro-on', 'intro-film', 'intro-handoff', 'intro-leaving');
+    html.classList.remove('intro-on', 'intro-film', 'intro-loading', 'intro-handoff', 'intro-leaving');
     delete html.dataset.film;
     intro.remove();
+  };
+
+  // Without its src the browser stops downloading the film.
+  const unload = (video: HTMLVideoElement) => {
+    video.pause();
+    video.removeAttribute('src');
+    video.load();
   };
 
   const move = () => {
@@ -85,8 +94,10 @@ if (intro && emblem && brand && html.classList.contains('intro-on')) {
     leaving = true;
     clearTimeout(timer);
     if (film) {
-      film.pause();
+      if (html.classList.contains('intro-loading')) unload(film);
+      else film.pause();
       placeEmblem();
+      html.classList.remove('intro-loading');
       emblem.getAnimations().forEach((a) => a.finish());
       html.classList.add('intro-leaving');
       window.setTimeout(move, FADE_MS);
@@ -108,38 +119,56 @@ if (intro && emblem && brand && html.classList.contains('intro-on')) {
   };
 
   const playFilm = (video: HTMLVideoElement) => {
+    let loaded = false;
     let started = false;
     const giveUp = () => {
       if (leaving || film !== video) return;
       if (started) return leave(); // broke or stalled halfway: end it instead of starting over
       film = null;
       clearTimeout(timer);
-      video.pause();
-      video.removeAttribute('src');
+      unload(video);
       video.remove();
       intro.querySelector<HTMLImageElement>('.intro__leaf')!.src = '/intro/leaf.svg';
-      html.classList.remove('intro-film');
+      html.style.setProperty('--failsafe', '18s'); // Intro A starts late here
+      html.classList.remove('intro-film', 'intro-loading');
       delete html.dataset.film;
       playA();
     };
     const watch = () => {
       if (leaving || film !== video) return;
-      if (!started && video.currentTime > 0) {
-        started = true;
-        clearTimeout(timer);
-        timer = window.setTimeout(leave, STALL_MS);
-      }
+      if (video.currentTime > 0) started = true;
       if (video.currentTime < FILM.at) return void requestAnimationFrame(watch);
       video.pause();
       placeEmblem();
       clearTimeout(timer);
       timer = window.setTimeout(leave, HANDOFF_MS);
     };
-    timer = window.setTimeout(giveUp, Math.max(0, START_MS - (performance.now() - Number(video.dataset.at))));
+    const start = () => {
+      if (loaded || leaving || film !== video) return;
+      loaded = true;
+      clearTimeout(timer);
+      if (video.currentTime > 0) {
+        video.pause();
+        video.currentTime = 0;
+      }
+      html.classList.remove('intro-loading');
+      timer = window.setTimeout(() => {
+        intro.querySelector('.intro__loader')?.remove();
+        timer = window.setTimeout(leave, STALL_MS);
+        video.play().catch(giveUp); // autoplay refused, for example in a phone's low power mode
+        watch();
+      }, FADE_MS);
+    };
     video.addEventListener('error', giveUp);
     if (video.error) return giveUp();
-    video.play().catch(giveUp); // autoplay refused, for example in a phone's low power mode
-    watch();
+    if (video.readyState === 4) return start();
+    video.addEventListener('canplaythrough', start);
+    timer = window.setTimeout(leave, Math.max(0, LOAD_MS - (performance.now() - Number(video.dataset.at))));
+    // A browser may stop after the first bytes until the film plays (phones): play it, still hidden, so it goes on loading.
+    const wake = () => {
+      if (!loaded && !leaving && film === video && video.readyState < 4) video.play().catch(giveUp);
+    };
+    video.addEventListener('suspend', wake, { once: true });
   };
 
   if (film) playFilm(film);

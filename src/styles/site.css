@@ -2160,17 +2160,20 @@ html.intro-on .intro {
   inset: 0;
   z-index: 150;
   cursor: default;
-  /* Failsafe without the script: hide everything after 9 s (14 s for C and D). */
+  /* Failsafe without the script: hide everything after 9 s (B 14 s, C and D 18 s). */
   animation: introFailsafe 0s linear var(--failsafe) forwards;
 }
 html.intro-on {
   --failsafe: 9s;
   overflow: hidden;
 }
-/* C and D may run to 12.6 s (late start, then stalled) */
+/* The films may run to 12.2 s (B) or 16.4 s (C, D): 5 s of loading, then stalled */
+html.intro-on[data-film='b'] {
+  --failsafe: 14s;
+}
 html.intro-on[data-film='c'],
 html.intro-on[data-film='d'] {
-  --failsafe: 14s;
+  --failsafe: 18s;
 }
 html.intro-on body {
   background: var(--deep);
@@ -2368,6 +2371,58 @@ html[data-film='b'] {
 html.intro-film body,
 html.intro-film .intro__bg {
   background: var(--film-bg);
+}
+/* While the film loads: only the cover and the loader (scripts/intro.ts drops intro-loading) */
+html.intro-film.intro-loading {
+  --film-bg: var(--night);
+}
+html.intro-film .intro__film {
+  transition: opacity 0.25s linear;
+}
+html.intro-loading .intro__film {
+  opacity: 0;
+}
+.intro__loader {
+  --ring: 96px;
+  --leaf: 56px;
+  display: none;
+  position: absolute;
+  inset: 0;
+  place-items: center;
+  opacity: 0;
+  transition: opacity 0.25s linear;
+}
+html.intro-film .intro__loader {
+  display: grid;
+}
+html.intro-loading .intro__loader {
+  opacity: 1;
+}
+.intro__loader > * {
+  grid-area: 1 / 1;
+}
+.intro__loader svg {
+  height: var(--leaf);
+  width: auto;
+}
+/* A 145 degree arc on its track, cut to a 4 px ring */
+.intro__ring {
+  width: var(--ring);
+  height: var(--ring);
+  border-radius: 50%;
+  background: conic-gradient(var(--amber) 144.5deg, rgba(255, 200, 61, 0.18) 145.5deg 359deg, var(--amber));
+  -webkit-mask: radial-gradient(closest-side, transparent calc(100% - 4.5px), #000 calc(100% - 3.5px));
+  mask: radial-gradient(closest-side, transparent calc(100% - 4.5px), #000 calc(100% - 3.5px));
+  animation: introTurn 1.2s linear infinite;
+}
+@keyframes introTurn {
+  to { transform: rotate(1turn); }
+}
+@media (max-width: 720px) {
+  .intro__loader {
+    --ring: 64px;
+    --leaf: 38px;
+  }
 }
 html.intro-film .intro__w9 {
   display: none;
