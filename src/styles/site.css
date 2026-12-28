@@ -2837,7 +2837,7 @@ html.intro-film.intro-leaving .footer {
     bottom: 80px;
   }
   .dfeat h2 {
-    font-size: 26px;
+    font-size: min(26px, 7.8vw); /* two lines at 320 too */
     line-height: 32px;
   }
   .dfeat__btn {
