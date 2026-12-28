@@ -3,6 +3,7 @@
 // A, drawn in code, and three videos (html.intro-film, data-film b, c or d) whose emblem is swapped for the same live emblem at the end.
 // Shown only when the inline script in Base.astro added html.intro-on (home page, no reduced motion, Skip never pressed).
 import Loader from './Loader.astro';
+import ScrollLock from './ScrollLock.astro';
 ---
 
 <template id="intro-tpl">
@@ -56,6 +57,7 @@ import Loader from './Loader.astro';
     }
   }
 </script>
+<ScrollLock />
 
 <script>
   import '../scripts/intro';

@@ -2177,7 +2177,7 @@ html.intro-on .intro {
 }
 html.intro-on {
   --failsafe: 9s;
-  overflow: hidden;
+  overflow: hidden; /* and components/ScrollLock.astro */
 }
 /* The films may run to 12.2 s (B) or 16.4 s (C, D): 5 s of loading, then stalled */
 html.intro-on[data-film='b'] {

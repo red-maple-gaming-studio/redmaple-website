@@ -424,6 +424,15 @@ a.gwish:hover {
   letter-spacing: 0.02em;
   text-transform: uppercase;
 }
+/* The page stays put under the intro film (with components/ScrollLock.astro). The scrollbar's room is kept, so nothing moves sideways;
+   it gets the film's colour. */
+html.gintro-on {
+  overflow: hidden;
+  scrollbar-gutter: stable;
+}
+html.gintro-on body {
+  background: #1d0c0d;
+}
 /* Intro film: covers the hero, under the bar */
 .gintro {
   position: absolute;
