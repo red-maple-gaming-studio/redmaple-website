@@ -581,6 +581,14 @@ html.menu-open {
   line-height: 1.06;
   text-transform: uppercase;
 }
+/* PROJECT and the dragon's D: 80 px at 1440; the line under it sits 10 px lower than under a Poppins title */
+.slide__title--d {
+  position: relative;
+  box-sizing: border-box;
+  height: 1.079em;
+  padding-top: 0.155em; /* its baseline as far above the next line as a Poppins title's */
+  font-size: clamp(40px, 5.5556vw, 80px);
+}
 .slide__sub {
   margin-top: 14px;
   font-weight: 500;
@@ -819,6 +827,10 @@ html.menu-open {
   }
   .slide__title {
     font-size: 34px;
+  }
+  .slide__title--d {
+    padding-top: 0.177em;
+    font-size: 40px;
   }
   .slide__sub {
     margin-top: 8px;

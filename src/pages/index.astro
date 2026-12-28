@@ -4,6 +4,7 @@ import Intro from '../components/Intro.astro';
 import Wave from '../components/Wave.astro';
 import Icon from '../components/Icon.astro';
 import DragonArt from '../components/DragonArt.astro';
+import DragonTitle from '../components/DragonTitle.astro';
 import ContactButtons from '../components/ContactButtons.astro';
 import UnityBadge from '../components/kit/UnityBadge.astro';
 import GetKit from '../components/GetKit.astro';
@@ -44,7 +45,7 @@ const posts = [
       <div class="slide__text">
         <span class="pill pill--red">In development</span>
         <p class="slide__eyebrow">Tactics RPG</p>
-        <h2 class="slide__title">{GAME_NAME}</h2>
+        <h2 class="slide__title slide__title--d"><DragonTitle /></h2>
         <p class="slide__sub">{GAME_LINE}</p>
         <div class="slide__btns">
           <a class="btn btn--outline" href={GAME_URL}>Read more</a>
@@ -219,4 +220,5 @@ const posts = [
 
 <script>
   import '../scripts/slider';
+  import '../scripts/dragon-title';
 </script>

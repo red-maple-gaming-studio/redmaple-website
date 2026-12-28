@@ -1,3 +1,4 @@
+@import './gtitle.css';
 @import './lang.css';
 /* The game's own page, from the Figma S7 export (1440 and 390 frames).
    Sizes are Figma pixels times --u, so the 1440 layout shrinks evenly down to 1100 px. Below that it stacks,
@@ -66,56 +67,6 @@
   background-clip: text;
   color: transparent;
   filter: drop-shadow(0 2px 4px rgb(0 0 0 / 0.6));
-}
-
-/* The PROJECT DRAGON lettering (Figma S7: Cinzel Decorative Black, 112/104 px, 3 px outside stroke, soft shadow).
-   Sizes are in em, so section titles are the same lettering scaled down. Markup: components/GameTitle.astro. */
-.gtitle {
-  display: inline-grid;
-  isolation: isolate;
-  max-width: 100%;
-  font-family: 'Cinzel Decorative', 'Cinzel', serif;
-  font-weight: 900;
-  line-height: calc(104 / 112);
-  letter-spacing: 0;
-  text-transform: uppercase;
-  white-space: pre-line;
-  text-wrap: balance;
-}
-.gtitle > span {
-  --pad: 0.4em; /* room for swashes and accents outside the line */
-  grid-area: 1 / 1;
-  margin: calc(-1 * var(--pad));
-  padding: var(--pad);
-}
-.gtitle__edge {
-  color: #2a1606;
-  -webkit-text-stroke: max(2px, calc(6em / 112)) #2a1606; /* half of it shows, outside the letters */
-  paint-order: stroke fill;
-  filter: drop-shadow(0 calc(2em / 112) calc(4em / 112) rgb(0 0 0 / 0.7));
-  user-select: none;
-}
-.gtitle__fill {
-  position: relative; /* above the stroke, which its filter lifts */
-  z-index: 1;
-  /* Stops run over the text box, without the padding */
-  background: linear-gradient(#f1d98a var(--pad), #c99a34 calc(45% + 0.1 * var(--pad)), #6e4510 calc(100% - var(--pad)));
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-}
-/* Cinzel Decorative has no Vietnamese accents */
-.gtitle > [lang='vi'] {
-  font-family: 'Playfair Display', serif;
-  line-height: 1.35;
-}
-/* "What is this game?": Figma leaves it in upper and lower case, on a taller line */
-.gtitle--mixed {
-  text-transform: none;
-  line-height: calc(97 / 72);
-}
-.gtitle--mixed > [lang='vi'] {
-  text-transform: uppercase;
 }
 
 /* ---------- Shared pieces ---------- */

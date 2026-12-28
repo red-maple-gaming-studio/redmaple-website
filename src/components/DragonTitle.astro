@@ -1,0 +1,88 @@
+---
+// PROJECT + the dragon on its golden D: the name on the Project Dragon slide (Figma S10). The name itself is real text for search and screen readers.
+// A plain gold D holds the place until the still is loaded; scripts/dragon-title.ts puts the loop over it where transparent VP9 works (not Safari), and never with reduced motion.
+// The page imports that script itself: from here Astro would write it into the heading.
+import '@fontsource/cinzel-decorative/900.css';
+import '../styles/gtitle.css';
+import { GAME_NAME } from '../data/site';
+const DIR = '/games/project-dragon/title-d/project-d-dragon-';
+---
+
+<span class="dtitle__name">{GAME_NAME}</span>
+<span class="dtitle" aria-hidden="true">
+  <span class="gtitle"><span class="gtitle__edge"></span><span class="gtitle__fill"></span></span>
+  <span class="dtitle__d" data-dragon-d data-still={`${DIR}still-small.png`} data-loop={`${DIR}loop-alpha.webm`} data-loop-small={`${DIR}loop-alpha-small.webm`}>
+    <span class="gtitle dtitle__letter"><span class="gtitle__edge"></span><span class="gtitle__fill"></span></span>
+  </span>
+</span>
+
+<style>
+  .dtitle__name {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+  .dtitle {
+    display: flex;
+    align-items: baseline;
+    white-space: nowrap;
+  }
+  .dtitle .gtitle {
+    flex: none;
+    max-width: none;
+  }
+  .dtitle .gtitle > span::before {
+    content: 'PROJECT';
+  }
+  /* 2 px outside the letters and 0 2px 8px of shadow at 80 px */
+  .dtitle .gtitle__edge {
+    -webkit-text-stroke-width: 0.05em;
+    text-shadow: 0 0.025em 0.1em rgba(0, 0, 0, 0.7);
+    filter: none;
+  }
+  /* The box is the golden letter alone: x 327-732, y 392-836 in the 1680 x 960 frame, as tall as the capitals (0.7em), on their baseline.
+     The dragon, smoke and fire hang outside it and take no room. */
+  .dtitle__d {
+    --px: calc(0.7em / 444);
+    position: relative;
+    flex: none;
+    width: calc(405 * var(--px));
+    height: 0.7em;
+    margin-left: 0.08em;
+    pointer-events: none;
+  }
+  /* A plain letter (the font's small d is a D without swashes) until a picture is there */
+  .dtitle__letter {
+    position: absolute;
+    top: -0.0617em;
+    left: -0.03em;
+    text-transform: none;
+  }
+  .dtitle .dtitle__letter > span::before {
+    content: 'd';
+  }
+  .dtitle__d:is(:global(.has-still), :global(.is-live)) .dtitle__letter {
+    visibility: hidden;
+  }
+  .dtitle__d > :global(img),
+  .dtitle__d > :global(video) {
+    position: absolute;
+    top: calc(-392 * var(--px));
+    left: calc(-327 * var(--px));
+    width: calc(1680 * var(--px));
+    height: calc(960 * var(--px));
+    max-width: none;
+  }
+  .dtitle__d > :global(video) {
+    visibility: hidden;
+  }
+  .dtitle__d:global(.is-live) > :global(video) {
+    visibility: inherit;
+  }
+  .dtitle__d:global(.is-live) > :global(img) {
+    visibility: hidden;
+  }
+</style>
