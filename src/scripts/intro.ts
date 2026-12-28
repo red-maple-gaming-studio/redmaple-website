@@ -75,8 +75,8 @@ if (intro && emblem && brand && html.classList.contains('intro-on')) {
     const fit = getComputedStyle(film).objectFit === 'contain' ? Math.min : Math.max;
     const scale = fit(box.width / FILM.w, box.height / FILM.h);
     intro.style.setProperty('--L', `${BOX * FILM.unit * scale}px`);
-    intro.style.setProperty('--bx', `${box.width / 2 + (FILM.x - FILM.w / 2) * scale}px`);
-    intro.style.setProperty('--by', `${box.height / 2 + (FILM.y - FILM.h / 2) * scale}px`);
+    intro.style.setProperty('--bx', `${box.left + box.width / 2 + (FILM.x - FILM.w / 2) * scale}px`);
+    intro.style.setProperty('--by', `${box.top + box.height / 2 + (FILM.y - FILM.h / 2) * scale}px`);
     html.classList.add('intro-handoff');
   };
 

@@ -44,7 +44,7 @@
       film.poster = '/intro/' + name + '-poster.jpg';
       film.src = '/intro/' + name + (small ? '-720' : '') + '.mp4';
       film.dataset.at = performance.now();
-      document.querySelector('.intro__bg').after(film);
+      document.querySelector('.intro__bg').append(film); // inside, so the two fade out as one
       // The films' leaf has no glow, so its live copy has none either.
       document.querySelector('.intro__leaf').src = '/intro/leaf-flat.svg';
     }
