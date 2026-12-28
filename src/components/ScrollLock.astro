@@ -1,7 +1,8 @@
 ---
 // Holds the page at its top while an intro covers it: html.intro-on (studio home) or html.gintro-on (Project Dragon), and lets go when that class goes.
 // The CSS on those classes does most of it (overflow: hidden: no wheel, scroll keys or scrollbar); this stops the rest.
-// Written into the page, so it works from the start and waits for no other file.
+// The rest of the page is inert as well, so Tab reaches the Skip button and nothing under the intro.
+// Goes right after the intro's box. Written into the page, so it works from the start and waits for no other file.
 ---
 
 <script is:inline>
@@ -9,6 +10,42 @@
     const html = document.documentElement;
     const locked = () => html.matches('.intro-on, .gintro-on');
     if (!locked()) return;
+    const box = document.querySelector('[data-intro], [data-gintro]');
+    // Everything beside the intro and beside each box around it. Most of the page is not read yet, so new parts follow as they come.
+    const held = [];
+    const hold = (el) => {
+      if (el.nodeType !== 1 || el === box || el.contains(box) || el.inert) return;
+      el.inert = true;
+      held.push(el);
+    };
+    const parts = new MutationObserver((list) => list.forEach((m) => m.addedNodes.forEach(hold)));
+    for (let up = box?.parentElement; up && up !== html; up = up.parentElement) {
+      [...up.children].forEach(hold);
+      parts.observe(up, { childList: true });
+    }
+    // The CSS failsafe shows the page when scripts/intro.ts never came: let go then too.
+    box?.addEventListener('animationend', (e) => {
+      if (e.animationName === 'introFailsafe') html.classList.remove('intro-on');
+    });
+    // Nor out to the browser's own bar and back: Tab stays on Skip, as in a dialog. Esc ends the intro.
+    const tab = (e) => {
+      if (e.key !== 'Tab' || e.ctrlKey || e.altKey || e.metaKey) return;
+      e.preventDefault();
+      box?.querySelector('button')?.focus();
+    };
+    document.addEventListener('keydown', tab);
+    const free = () => {
+      document.removeEventListener('keydown', tab);
+      parts.disconnect();
+      held.forEach((el) => (el.inert = false));
+      const at = document.activeElement;
+      if (box) box.inert = true; // it may still be fading
+      if (at && at !== document.body && !box?.contains(at)) return;
+      // The next Tab starts at the top of the page, not where the Skip button was.
+      document.body.tabIndex = -1;
+      document.body.focus({ preventScroll: true });
+      document.body.removeAttribute('tabindex');
+    };
     // iPhones may still scroll with overflow hidden. Two fingers may zoom, and an open studio menu may scroll.
     const swipe = (e) => {
       if (e.touches.length > 1 || e.target.closest?.('[data-studio-sheet]')) return;
@@ -29,6 +66,7 @@
     const watch = new MutationObserver(() => {
       if (locked()) return;
       watch.disconnect();
+      free();
       toTop();
       document.removeEventListener('touchmove', swipe);
       document.removeEventListener('click', jump);
