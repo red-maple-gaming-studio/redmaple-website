@@ -1,0 +1,136 @@
+---
+// TURN-BASED RPG KIT on the home page's first slide, in the kit pages' head font. A bowman on the B and a fighter on the K:
+// he shoots, the arrow flies over RPG and bounces off the shield. CSS only, one 3.2 s loop; it runs while the slide is showing.
+import '@fontsource/space-grotesk/700.css';
+const DIR = '/kit/sprites/units/';
+---
+
+<span class="ktitle">TURN-<span class="ktitle__on">B<span class="ktitle__unit ktitle__unit--bow" aria-hidden="true"><img src={`${DIR}bowman.png`} width="64" height="64" alt="" /></span><span class="ktitle__fly" aria-hidden="true"></span></span>ASED <span class="ktitle__gold">RPG <span class="ktitle__on">K<span class="ktitle__unit ktitle__unit--shield" aria-hidden="true"><img src={`${DIR}fighter.png`} width="64" height="64" alt="" /></span></span>IT</span></span>
+
+<style>
+  /* --u is one pixel of the 64 x 64 sprites. Sideways places are from the left of the letter the sprite stands on. */
+  .ktitle {
+    --u: 1px;
+    --bow: calc(0.62em - 32 * var(--u)); /* one foot on the B, one on the A */
+    --shield: calc(0.32em - 32 * var(--u)); /* on the middle of the K */
+    --feet: calc(0.992em - 4 * var(--u)); /* top of the capitals above the bottom of the letter's box; 4 empty rows under the feet */
+    font-family: 'Space Grotesk', system-ui, sans-serif;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    white-space: nowrap;
+  }
+  .ktitle__gold {
+    color: #ffcc33;
+  }
+  .ktitle__on {
+    position: relative;
+  }
+  .ktitle__unit,
+  .ktitle__fly {
+    position: absolute;
+    bottom: var(--feet);
+    pointer-events: none;
+  }
+  .ktitle__unit {
+    width: calc(64 * var(--u));
+    height: calc(64 * var(--u));
+  }
+  .ktitle__unit--bow {
+    left: var(--bow);
+    animation: ktBow 3.2s linear infinite;
+  }
+  /* Drawn with the shield on the left, towards the bowman, so not mirrored */
+  .ktitle__unit--shield {
+    left: var(--shield);
+    animation: ktKnock 3.2s linear infinite;
+  }
+  .ktitle img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    max-width: none;
+    image-rendering: pixelated;
+  }
+  /* The flash on the shield: x 13-31, y 21-42 of the sprite */
+  .ktitle__unit--shield::after {
+    content: '';
+    position: absolute;
+    top: calc(21 * var(--u));
+    left: calc(13 * var(--u));
+    width: calc(18 * var(--u));
+    height: calc(21 * var(--u));
+    border-radius: 50%;
+    background: #fff;
+    opacity: 0;
+    animation: ktFlash 3.2s linear infinite;
+  }
+  /* Arrow, 18 x 4: shaft, head and feathers. It starts on the one drawn in the bow and ends 3 px into the shield. */
+  .ktitle__fly {
+    --go: calc(var(--k) - var(--bow) + var(--shield) - 45 * var(--u));
+    --k: 5.331em; /* from the B to the K */
+    bottom: calc(var(--feet) + 35 * var(--u));
+    left: calc(var(--bow) + 43 * var(--u));
+    width: calc(18 * var(--u));
+    height: calc(4 * var(--u));
+    background:
+      linear-gradient(#f4e9d8, #f4e9d8) 0 50% / 100% 50% no-repeat,
+      linear-gradient(#f4e9d8, #f4e9d8) calc(100% - 2 * var(--u)) 0 / calc(4 * var(--u)) 100% no-repeat,
+      linear-gradient(#f4e9d8, #f4e9d8) 0 0 / calc(3 * var(--u)) 100% no-repeat;
+    opacity: 0;
+    animation: ktFly 3.2s linear infinite;
+  }
+  .ktitle__unit,
+  .ktitle__unit::after,
+  .ktitle__fly {
+    animation-play-state: paused;
+  }
+  /* Only once the intro is over and while this slide is showing */
+  :global(.slider.is-ready .slide.is-on) :is(.ktitle__unit, .ktitle__fly),
+  :global(.slider.is-ready .slide.is-on) .ktitle__unit::after {
+    animation-play-state: running;
+  }
+
+  /* 0.6 s = 18.75 %, 0.7 s = 21.875 %, 1.5 s = 46.875 %, 2.1 s = 65.625 % */
+  @keyframes ktBow {
+    0%, 34%, 100% { transform: none; }
+    18.75%, 21.8% { transform: translateX(calc(-2 * var(--u))); }
+    23.5% { transform: translateX(calc(-4 * var(--u))); }
+  }
+  @keyframes ktKnock {
+    0%, 46.8%, 60%, 100% { transform: none; }
+    48.5%, 51% { transform: translateX(calc(3 * var(--u))); }
+  }
+  @keyframes ktFlash {
+    0%, 46.8% { opacity: 0; }
+    46.875%, 49% { opacity: 0.95; }
+    50.625%, 100% { opacity: 0; }
+  }
+  /* A shallow arc (14 px at the top), then off the shield, spinning, down onto the letters */
+  @keyframes ktFly {
+    0%, 21.8% { opacity: 0; transform: none; }
+    21.875% { opacity: 1; transform: rotate(-7deg); }
+    26.875% { transform: translate(calc(0.2 * var(--go)), calc(-9 * var(--u))) rotate(-5deg); }
+    31.875% { transform: translate(calc(0.4 * var(--go)), calc(-13.4 * var(--u))) rotate(-2deg); }
+    36.875% { transform: translate(calc(0.6 * var(--go)), calc(-13.4 * var(--u))) rotate(2deg); }
+    41.875% { transform: translate(calc(0.8 * var(--go)), calc(-9 * var(--u))) rotate(5deg); }
+    46.875% { opacity: 1; transform: translate(var(--go), 0) rotate(7deg); }
+    51.5% { transform: translate(calc(var(--go) - 9 * var(--u)), calc(-9 * var(--u))) rotate(-170deg); }
+    56.25% { opacity: 1; transform: translate(calc(var(--go) - 17 * var(--u)), calc(-3 * var(--u))) rotate(-350deg); }
+    65.625%, 100% { opacity: 0; transform: translate(calc(var(--go) - 29 * var(--u)), calc(28 * var(--u))) rotate(-700deg); }
+  }
+
+  @media (max-width: 600px) {
+    .ktitle {
+      --u: 0.5px;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .ktitle__unit,
+    .ktitle__unit--shield::after {
+      animation: none;
+    }
+    .ktitle__fly {
+      display: none;
+    }
+  }
+</style>

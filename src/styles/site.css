@@ -546,14 +546,17 @@ html.menu-open {
 .slide--game .slide__pic {
   background: radial-gradient(circle 460px at 74% 48%, rgba(244, 38, 59, 0.38), rgba(244, 38, 59, 0.14) 50%, rgba(244, 38, 59, 0) 100%);
 }
-/* The editor's screen, floating over its dimmed copy: 480 x 270 at 860, 150 in the 1440 drawing. Its right edge is the Next card's. */
+/* The editor's screen, floating over its dimmed copy: 510 x 287 at 830, 258 in the 1440 drawing, 56 px after the title.
+   It grows to the Next card's right edge, up to 640 px wide. Its middle is the words' middle, but it ends 40 px or more above the card (at 578). */
 .slide__shot {
+  --left: calc(135.8px + 9.6419 * var(--kt)); /* the title is 9.6419em wide */
   position: absolute;
   z-index: 1;
-  top: 150px;
-  right: 100px;
+  top: calc(361.5px + 0.5556 * var(--kt));
+  left: var(--left);
   box-sizing: border-box;
-  width: min(33.3333%, 480px);
+  width: min(100% - 100px - var(--left), 640px);
+  transform: translateY(min(-50%, 176.5px - 100%));
   height: auto;
   aspect-ratio: 16 / 9;
   border: 1px solid rgba(255, 255, 255, 0.22);
@@ -595,6 +598,14 @@ html.menu-open {
   font-size: clamp(40px, 5vw, 72px);
   line-height: 1.06;
   text-transform: uppercase;
+}
+/* TURN-BASED RPG KIT: 34 px at 390 to 72 px at 1440, always one line */
+.slide--kit {
+  --kt: clamp(34px, calc(19.886px + 3.619vw), 72px);
+}
+.slide__title--kit {
+  font-size: var(--kt);
+  line-height: 1.1111;
 }
 /* PROJECT and the dragon's D: 80 px at 1440; the line under it sits 10 px lower than under a Poppins title */
 .slide__title--d {
@@ -796,6 +807,16 @@ html.menu-open {
     box-shadow: 0 0 0 1px #e3c378, 0 14px 32px rgba(0, 0, 0, 0.4);
   }
 }
+/* No room beside the title: the picture goes above its end, right of the fighter */
+@media (max-width: 1099px) {
+  .slide__shot {
+    top: 138px;
+    right: 100px;
+    left: auto;
+    width: min(100% - 221px - 8.545 * var(--kt), 300px);
+    transform: none;
+  }
+}
 @media (max-width: 1023px) {
   .slider__bar {
     width: 80px;
@@ -815,15 +836,12 @@ html.menu-open {
   .slider__peek img {
     width: 72px;
   }
-  /* The title reaches further here: the picture ends at its top edge */
-  .slide__shot {
-    top: 138px;
-  }
 }
 @media (max-width: 900px) {
-  /* Under the low top bar */
+  /* Under the low top bar, above the fighter */
   .slide__shot {
     top: 110px;
+    width: 264px;
   }
 }
 /* Phone: picture on top, words under it, swipe instead of arrows */
@@ -859,6 +877,13 @@ html.menu-open {
   }
   .slide__title {
     font-size: 34px;
+  }
+  .slide--kit {
+    --kt: min(max(34px, 19.886px + 3.619vw), (100vw - 40px) / 9.65); /* under 370 px it shrinks to stay on one line */
+  }
+  .slide__title--kit {
+    margin-top: 24px; /* the bowman stands between the small line and the title */
+    font-size: var(--kt);
   }
   .slide__title--d {
     padding-top: 0.177em;

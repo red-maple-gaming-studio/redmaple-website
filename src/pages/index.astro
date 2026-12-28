@@ -5,6 +5,7 @@ import Wave from '../components/Wave.astro';
 import Icon from '../components/Icon.astro';
 import DragonArt from '../components/DragonArt.astro';
 import DragonTitle from '../components/DragonTitle.astro';
+import KitTitle from '../components/KitTitle.astro';
 import ContactButtons from '../components/ContactButtons.astro';
 import UnityBadge from '../components/kit/UnityBadge.astro';
 import GetKit from '../components/GetKit.astro';
@@ -33,7 +34,7 @@ const posts = [
       <div class="slide__text">
         <span class="pill pill--white">In development</span>
         <p class="slide__eyebrow">Creator toolkit</p>
-        <h2 class="slide__title"><a href={KIT_URL}>Creation Editor</a></h2>
+        <h2 class="slide__title slide__title--kit"><a href={KIT_URL}><KitTitle /></a></h2>
         <p class="slide__sub">Build your own tactics RPG: classes, maps and battles</p>
         <div class="slide__btns">
           <GetKit />
