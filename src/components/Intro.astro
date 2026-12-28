@@ -2,19 +2,15 @@
 // Red Maple studio intro, then its emblem shrinks into the top bar. Four versions, picked at random in Base.astro:
 // A, drawn in code, and three videos (html.intro-film, data-film b, c or d) whose emblem is swapped for the same live emblem at the end.
 // Shown only when the inline script in Base.astro added html.intro-on (home page, no reduced motion, Skip never pressed).
+import Loader from './Loader.astro';
 ---
 
 <template id="intro-tpl">
   <div class="intro" id="intro" data-intro aria-hidden="true">
     <div class="intro__bg"></div>
-    <!-- While a film loads. The emblem is /logo/red-maple-mark-on-dark.svg, written here so it is there from the first paint. -->
+    <!-- While a film loads -->
     <div class="intro__loader">
-      <span class="intro__ring"></span>
-      <svg viewBox="0 0 582 787" aria-hidden="true">
-        <path fill="#FFF5EA" d="M228.5 178.5V742C50 640 0 520 0 415V212C0 193 15 178.5 34 178.5H228.5Z"></path>
-        <path fill="#FFF5EA" d="M266.5 0L297 31L282 46.5V120.5H349.5L360.5 153.5H286.5V739.5L266.5 786.5L246.5 739.5V153.5H172.5L183.5 120.5H251V46.5L236 31L266.5 0Z"></path>
-        <path fill="#F4263B" d="M304.5 180.5L356 281.5L410.5 263.5L381 415.5L446.5 338.5L469 381L570.5 346.5L543.5 441L582 479.5L489 547.5L556.5 589L496 622L500.5 679.5L370 657L304.5 663.5V180.5Z"></path>
-      </svg>
+      <Loader />
     </div>
     <div class="intro__w9">
       <div class="intro__content">

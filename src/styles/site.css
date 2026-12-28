@@ -2383,8 +2383,6 @@ html.intro-loading .intro__film {
   opacity: 0;
 }
 .intro__loader {
-  --ring: 96px;
-  --mark: 56px;
   display: none;
   position: absolute;
   inset: 0;
@@ -2397,32 +2395,6 @@ html.intro-film .intro__loader {
 }
 html.intro-loading .intro__loader {
   opacity: 1;
-}
-.intro__loader > * {
-  grid-area: 1 / 1;
-}
-.intro__loader svg {
-  height: var(--mark);
-  width: auto;
-}
-/* A 145 degree arc on its track, cut to a 4 px ring */
-.intro__ring {
-  width: var(--ring);
-  height: var(--ring);
-  border-radius: 50%;
-  background: conic-gradient(var(--amber) 144.5deg, rgba(255, 200, 61, 0.18) 145.5deg 359deg, var(--amber));
-  -webkit-mask: radial-gradient(closest-side, transparent calc(100% - 4.5px), #000 calc(100% - 3.5px));
-  mask: radial-gradient(closest-side, transparent calc(100% - 4.5px), #000 calc(100% - 3.5px));
-  animation: introTurn 1.2s linear infinite;
-}
-@keyframes introTurn {
-  to { transform: rotate(1turn); }
-}
-@media (max-width: 720px) {
-  .intro__loader {
-    --ring: 64px;
-    --mark: 38px;
-  }
 }
 html.intro-film .intro__w9 {
   display: none;

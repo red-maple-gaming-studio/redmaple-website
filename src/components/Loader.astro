@@ -1,0 +1,48 @@
+---
+// The turning ring with the Red Maple emblem, shown while an intro film loads: studio home (Intro.astro) and Project Dragon.
+// The page places it and fades it out. The emblem is /logo/red-maple-mark-on-dark.svg, written here so it is there from the first paint.
+---
+
+<div class="loader">
+  <span class="loader__ring"></span>
+  <svg viewBox="0 0 582 787" aria-hidden="true">
+    <path fill="#FFF5EA" d="M228.5 178.5V742C50 640 0 520 0 415V212C0 193 15 178.5 34 178.5H228.5Z"></path>
+    <path fill="#FFF5EA" d="M266.5 0L297 31L282 46.5V120.5H349.5L360.5 153.5H286.5V739.5L266.5 786.5L246.5 739.5V153.5H172.5L183.5 120.5H251V46.5L236 31L266.5 0Z"></path>
+    <path fill="#F4263B" d="M304.5 180.5L356 281.5L410.5 263.5L381 415.5L446.5 338.5L469 381L570.5 346.5L543.5 441L582 479.5L489 547.5L556.5 589L496 622L500.5 679.5L370 657L304.5 663.5V180.5Z"></path>
+  </svg>
+</div>
+
+<style>
+  .loader {
+    --ring: 96px;
+    --mark: 56px;
+    display: grid;
+    place-items: center;
+  }
+  .loader > * {
+    grid-area: 1 / 1;
+  }
+  .loader svg {
+    height: var(--mark);
+    width: auto;
+  }
+  /* A 145 degree arc on its track, cut to a 4 px ring */
+  .loader__ring {
+    width: var(--ring);
+    height: var(--ring);
+    border-radius: 50%;
+    background: conic-gradient(#ffc83d 144.5deg, rgba(255, 200, 61, 0.18) 145.5deg 359deg, #ffc83d);
+    -webkit-mask: radial-gradient(closest-side, transparent calc(100% - 4.5px), #000 calc(100% - 3.5px));
+    mask: radial-gradient(closest-side, transparent calc(100% - 4.5px), #000 calc(100% - 3.5px));
+    animation: loaderTurn 1.2s linear infinite;
+  }
+  @keyframes loaderTurn {
+    to { transform: rotate(1turn); }
+  }
+  @media (max-width: 720px) {
+    .loader {
+      --ring: 64px;
+      --mark: 38px;
+    }
+  }
+</style>

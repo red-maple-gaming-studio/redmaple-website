@@ -18,6 +18,7 @@ import '@fontsource/inter/500.css';
 import '@fontsource/inter/600.css';
 import '../../styles/game.css';
 import Base from '../../layouts/Base.astro';
+import Loader from '../../components/Loader.astro';
 import GameFooter from '../../components/GameFooter.astro';
 import GameTitle from '../../components/GameTitle.astro';
 import Silhouette from '../../components/Silhouette.astro';
@@ -87,7 +88,7 @@ const FEATURES = [true, false, false]; // the first row shows the Front / Middle
               data-square-poster={square ? GAME_POSTER_SQUARE : undefined}
               muted playsinline preload="auto" tabindex="-1" aria-hidden="true"
             ></video>
-            <span class="gintro__ring"></span>
+            <div class="gintro__loader" aria-hidden="true"><Loader /></div>
             <button type="button" class="gintro__skip" data-gintro-skip aria-label="Skip intro"><span class="gintro__long">Skip intro</span><span class="gintro__short">Skip</span></button>
           </div>
         )
