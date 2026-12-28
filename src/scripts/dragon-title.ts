@@ -6,7 +6,9 @@ const slide = box?.closest<HTMLElement>('[data-slide]');
 const slider = box?.closest<HTMLElement>('[data-slider]');
 
 if (box && slide && slider) {
-  const { still, loop, loopSmall } = box.dataset;
+  const { still, loop } = box.dataset;
+  // The golden letter is 111 px tall in the 1x files and 222 px in the 2x ones: the smallest that covers this screen's pixels stays sharpest.
+  const size = box.getBoundingClientRect().height * devicePixelRatio <= 111 ? '1x' : '2x';
   const calm = matchMedia('(prefers-reduced-motion: reduce)');
   const safari = navigator.vendor.startsWith('Apple');
 
@@ -58,7 +60,7 @@ if (box && slide && slider) {
     });
     video.addEventListener('error', () => !dead && drop());
     calm.addEventListener('change', drop);
-    video.src = (matchMedia('(max-width: 720px)').matches ? loopSmall : loop)!;
+    video.src = `${loop}${size}.webm`;
     box.append(video);
     changes.observe(slide, { attributeFilter: ['class'] });
     view.observe(slider);
@@ -80,7 +82,7 @@ if (box && slide && slider) {
       img.remove();
       next();
     });
-    img.src = still!;
+    img.src = `${still}${size}.png`;
     box.append(img);
   };
   // scripts/slider.ts adds is-ready when the slider starts.

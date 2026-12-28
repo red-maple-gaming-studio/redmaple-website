@@ -11,7 +11,7 @@ const DIR = '/games/project-dragon/title-d/project-d-dragon-';
 <span class="dtitle__name">{GAME_NAME}</span>
 <span class="dtitle" aria-hidden="true">
   <span class="gtitle"><span class="gtitle__edge"></span><span class="gtitle__fill"></span></span>
-  <span class="dtitle__d" data-dragon-d data-still={`${DIR}still-small.png`} data-loop={`${DIR}loop-alpha.webm`} data-loop-small={`${DIR}loop-alpha-small.webm`}>
+  <span class="dtitle__d" data-dragon-d data-still={`${DIR}still-`} data-loop={`${DIR}slow-`}>
     <span class="gtitle dtitle__letter"><span class="gtitle__edge"></span><span class="gtitle__fill"></span></span>
   </span>
 </span>
@@ -43,7 +43,8 @@ const DIR = '/games/project-dragon/title-d/project-d-dragon-';
     text-shadow: 0 0.025em 0.1em rgba(0, 0, 0, 0.7);
     filter: none;
   }
-  /* The box is the golden letter alone: x 327-732, y 392-836 in the 1680 x 960 frame, as tall as the capitals (0.7em), on their baseline.
+  /* The box is the golden letter alone: x 97-502, y 340-784 in a 1216 x 840 frame (the files are that frame at 1/2 and 1/4),
+     as tall as the capitals (0.7em), on their baseline.
      The dragon, smoke and fire hang outside it and take no room. */
   .dtitle__d {
     --px: calc(0.7em / 444);
@@ -67,14 +68,17 @@ const DIR = '/games/project-dragon/title-d/project-d-dragon-';
   .dtitle__d:is(:global(.has-still), :global(.is-live)) .dtitle__letter {
     visibility: hidden;
   }
+  /* 1 px of the letters' dark edge at 80 px, then their shadow: drop-shadow blurs twice as wide as text-shadow for the same number, so half of 0.1em */
   .dtitle__d > :global(img),
   .dtitle__d > :global(video) {
     position: absolute;
-    top: calc(-392 * var(--px));
-    left: calc(-327 * var(--px));
-    width: calc(1680 * var(--px));
-    height: calc(960 * var(--px));
+    top: calc(-340 * var(--px));
+    left: calc(-97 * var(--px));
+    width: calc(1216 * var(--px));
+    height: calc(840 * var(--px));
     max-width: none;
+    filter: drop-shadow(0.0125em 0 #2a1606) drop-shadow(-0.0125em 0 #2a1606) drop-shadow(0 0.0125em #2a1606)
+      drop-shadow(0 -0.0125em #2a1606) drop-shadow(0 0.025em 0.05em rgba(0, 0, 0, 0.7));
   }
   .dtitle__d > :global(video) {
     visibility: hidden;
