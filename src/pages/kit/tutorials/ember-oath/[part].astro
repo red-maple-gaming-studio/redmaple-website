@@ -1,0 +1,38 @@
+---
+import GuideShell from '../../../../components/kit/GuideShell.astro';
+import SeriesBlocks from '../../../../components/kit/SeriesBlocks.astro';
+import { MEDIA, PARTS, SERIES, SERIES_BASE, partHref } from '../../../../data/ember-oath';
+import { tutorialGroups } from '../../../../lib/tutorial-nav';
+export function getStaticPaths() {
+  return PARTS.map((p, i) => ({ params: { part: p.slug }, props: { i } }));
+}
+const { i } = Astro.props;
+const t = PARTS[i];
+const link = (n: number) => (PARTS[n] ? { href: partHref(PARTS[n].slug), label: `${n + 1}. ${PARTS[n].title}` } : { href: SERIES_BASE, label: SERIES.title });
+---
+
+<GuideShell
+  title={t.title}
+  description={t.intro}
+  tab="tutorials"
+  chip={`Part ${i + 1} of ${PARTS.length}`}
+  image={`${MEDIA}/${t.card}`}
+  parent={{ href: SERIES_BASE, label: SERIES.title }}
+  groups={tutorialGroups(partHref(t.slug))}
+  toc={t.steps.map((s, n) => ({ id: `step-${n + 1}`, label: s.title }))}
+  prev={link(i - 1)}
+  next={link(i + 1)}
+>
+  <p class="glead">{t.intro}</p>
+  <p class="gmeta">{t.edition} · {t.steps.length} steps</p>
+  <aside class="tip"><b>At the end you have</b><p>{t.result}</p></aside>
+  {
+    t.steps.map((s, n) => (
+      <section class="step estep" id={`step-${n + 1}`}>
+        <h2><span class="step__n"><span class="sr">Step </span>{n + 1}</span>{s.title}</h2>
+        <SeriesBlocks blocks={s.blocks} />
+      </section>
+    ))
+  }
+  <aside class="tip"><b>{PARTS[i + 1] ? 'Next' : 'Chapter complete'}</b><p>{t.end}</p></aside>
+</GuideShell>

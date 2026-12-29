@@ -1,6 +1,7 @@
 // What the docs search looks through: every guide and tutorial, one entry per section.
 import { DOCS_PAGES, docsHref } from '../../../lib/kit-docs';
 import { TUTORIALS, tutorialHref } from '../../../data/kit';
+import { PARTS, SERIES, SERIES_BASE, partHref, partSearchText } from '../../../data/ember-oath';
 export interface Entry {
   title: string;
   section: string;
@@ -26,6 +27,11 @@ export function GET() {
   for (const t of TUTORIALS) {
     out.push({ title: t.title, section: '', kind: 'Tutorial', href: tutorialHref(t.slug), text: `${t.intro} ${t.before}` });
     t.steps.forEach((s, i) => out.push({ title: t.title, section: s.title, kind: 'Tutorial', href: `${tutorialHref(t.slug)}#step-${i + 1}`, text: s.text }));
+  }
+  out.push({ title: SERIES.title, section: '', kind: 'Tutorial', href: SERIES_BASE, text: SERIES.intro });
+  for (const p of PARTS) {
+    out.push({ title: p.title, section: '', kind: 'Tutorial', href: partHref(p.slug), text: `${p.intro} ${p.result}` });
+    p.steps.forEach((s, i) => out.push({ title: p.title, section: s.title, kind: 'Tutorial', href: `${partHref(p.slug)}#step-${i + 1}`, text: partSearchText(p, i) }));
   }
   return new Response(JSON.stringify(out), { headers: { 'content-type': 'application/json' } });
 }

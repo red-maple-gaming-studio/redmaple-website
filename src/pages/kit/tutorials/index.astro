@@ -1,7 +1,8 @@
 ---
 import Kit from '../../../layouts/Kit.astro';
 import AskDiscord from '../../../components/kit/AskDiscord.astro';
-import { KIT_NAME, TUTORIALS, TUTORIAL_SHOTS, tutorialHref } from '../../../data/kit';
+import { KIT_NAME, TUTORIALS, TUTORIAL_CARDS, TUTORIAL_MEDIA, tutorialHref } from '../../../data/kit';
+import { MEDIA, PARTS, SERIES, SERIES_BASE } from '../../../data/ember-oath';
 ---
 
 <Kit title={`Tutorials · ${KIT_NAME}`} description="Step-by-step walkthroughs of whole jobs in the editor, using the Sample Kingdom game set." tab="tutorials" lang>
@@ -15,16 +16,22 @@ import { KIT_NAME, TUTORIALS, TUTORIAL_SHOTS, tutorialHref } from '../../../data
   </header>
   <div class="kwrap tuts">
     <p class="gnote" hidden data-lang-note data-t="This page is in English for now. Only the menus are translated.">This page is in English for now. Only the menus are translated.</p>
-    <p class="glead">Whole jobs from start to finish, using the Sample Kingdom game set. For one part of the editor at a time, see the <a href="/kit/docs/">docs</a>.</p>
+    <p class="glead">Build a whole game chapter step by step, or pick one short job in the Sample Kingdom game set. For one part of the editor at a time, see the <a href="/kit/docs/">docs</a>.</p>
+    <a class="efeat" href={SERIES_BASE}>
+      <img src={`${MEDIA}/art/cover.webp`} width="1536" height="864" alt="Ember Oath: four heroes raise their torches beside a beacon at dawn" />
+      <span class="efeat__body">
+        <span class="tcard__meta">Series · {PARTS.length} parts · with video</span>
+        <h2>{SERIES.title}</h2>
+        <span>From an empty game set to a finished tactics RPG chapter: weapon triangle, heroes, map, ambush and the game around the battle.</span>
+        <span class="tcard__go">Start the series →</span>
+      </span>
+    </a>
+    <h2 class="tuts__more" data-t="Short tutorials">Short tutorials</h2>
     <div class="tcards">
       {
         TUTORIALS.map((t, i) => (
           <a class="tcard" href={tutorialHref(t.slug)}>
-            {TUTORIAL_SHOTS[t.slug] ? (
-              <img src={TUTORIAL_SHOTS[t.slug]} width="1440" height="900" alt="" loading="lazy" />
-            ) : (
-              <div class="gshot__blank">Screenshot to come</div>
-            )}
+            <img src={`${TUTORIAL_MEDIA}/${TUTORIAL_CARDS[t.slug]}.webp`} width="960" height="600" alt="" loading="lazy" />
             <div class="tcard__body">
               <p class="tcard__meta">{t.meta.slice(0, 3).join(' · ')}</p>
               <h2>{i + 1}. {t.title}</h2>

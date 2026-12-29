@@ -14,27 +14,74 @@
    {
     "title": "Meet Sample Kingdom",
     "text": "On Home, press Start on the Start here card. The kit opens Sample Kingdom, a ready-made game set with classes, units and one battle, Bridge ambush.",
-    "shot": "Home with the Start here card on step 1 of 5"
+    "shots": [
+     {
+      "src": "1-1.webp",
+      "caption": "Home with the Start here card on step 1 of 5",
+      "w": 1920,
+      "h": 813
+     }
+    ]
    },
    {
     "title": "Change a class",
     "text": "The guide opens Classes › Rider on the Combat tab. Change Rider's STR from 9 to 13. The kit saves by itself, so there is no Save button.",
-    "shot": "Classes › Rider › Combat with the guide bubble on STR"
+    "shots": [
+     {
+      "src": "1-2.webp",
+      "caption": "Classes › Rider › Combat, with the guide bubble on STR",
+      "w": 1920,
+      "h": 1222
+     }
+    ]
    },
    {
     "title": "Open the battle",
     "text": "The guide opens Scenarios › Bridge ambush on its Summary. Press Play test to play the battle right in the editor.",
-    "shot": "Bridge ambush Summary with the guide on Play test"
+    "shots": [
+     {
+      "src": "1-3.webp",
+      "caption": "Bridge ambush › Summary, with the guide on Play test",
+      "w": 1920,
+      "h": 1137
+     }
+    ]
    },
    {
     "title": "See the change",
-    "text": "Pick the Rider, choose Attack and look at the attack preview. Damage now shows 10, up from 7, because Rider has STR 19. Press Attack and watch the hit play in the battle scene.",
-    "shot": "The Rider's attack preview with the gold ring on the Damage value"
+    "text": "On turn 1 no enemy is in reach, so move the Rider forward and press End turn. On turn 2 pick the Rider, move next to an enemy, choose Attack and pick the target. The attack preview shows the damage: against a Bowman it is 18, up from 14 with STR 9. Press Attack and watch the hit play in the battle scene.",
+    "shots": [
+     {
+      "src": "1-4.webp",
+      "caption": "The Rider’s attack preview on turn 2, with the gold ring on Damage",
+      "w": 1920,
+      "h": 1137
+     },
+     {
+      "src": "attack.mp4",
+      "caption": "The same attack, from the Rider’s move to the hit",
+      "w": 1280,
+      "h": 756
+     }
+    ]
    },
    {
     "title": "Play the demo scene",
-    "text": "Back on Home, press Open demo scene. Unity opens Samples/Scenes/Battle.unity. Press Play in Unity to play Bridge ambush the way a player sees it.",
-    "shot": "The demo scene playing in Unity's Game view"
+    "text": "Go back to Home and press Open demo scene. Unity opens Samples/Scenes/Battle.unity. Press Play in Unity to play Bridge ambush the way a player sees it.",
+    "shots": [
+     {
+      "src": "1-5.webp",
+      "caption": "Home with every step but the last one done",
+      "w": 1920,
+      "h": 813
+     },
+     {
+      "src": "g-demo.mp4",
+      "caption": "The demo scene playing in Unity’s Game view",
+      "w": 1280,
+      "h": 718
+     }
+    ]
    }
   ],
   "endTitle": "What's next",
@@ -55,32 +102,80 @@
    {
     "title": "Add the class",
     "text": "Open Classes from the side menu and press + New class. The class editor opens on its General tab.",
-    "shot": "Classes list with the + New class button"
+    "shots": [
+     {
+      "src": "2-1.webp",
+      "caption": "The class list with + New class",
+      "w": 1920,
+      "h": 1137
+     }
+    ]
    },
    {
     "title": "Name it and place it in the tree",
-    "text": "Type Lancer as the Class name and press Generate ID. Set Tier to 1, a Level cap and a Move type. Leave Promotes from empty, because tier 1 is where units start.",
-    "shot": "Class editor › General with Lancer filled in"
+    "text": "Type Lancer as the Class name and press the wand next to the ID (Generate ID): it becomes class_lancer. Keep Tier 1, Level cap 10 and Move type Land. Promotes from stays empty, because tier 1 is where units start. Then press Choose sprite… and pick units/cavalier.png, and set Sprite size to 2x2 to match it.",
+    "shots": [
+     {
+      "src": "2-2.webp",
+      "caption": "Class editor › General with Lancer filled in. The ring marks the wand",
+      "w": 1920,
+      "h": 1088
+     }
+    ]
    },
    {
     "title": "Set its Core stats",
-    "text": "Open the Combat tab. In CORE STATS, type the Base · Lv 1 value and the Growth per level range for HP, STR, MAG, SKL, DEF and MDF. The At Lv 10 column and the read-only BATTLE STATS change as you type.",
-    "shot": "Class editor › Combat with Core stats and Battle stats"
+    "text": "Open the Combat tab. In CORE STATS, type the Base · Lv 1 values: HP 26, STR 10, MAG 1, SKL 6, DEF 6 and MDF 2. The two boxes next to them are the growth per level. The At Lv 10 column and the read-only BATTLE STATS change as you type.",
+    "shots": [
+     {
+      "src": "2-3.webp",
+      "caption": "Class editor › Combat with Lancer’s Core stats and Battle stats",
+      "w": 1800,
+      "h": 1200
+     }
+    ]
    },
    {
     "title": "Give it class gear",
-    "text": "Under CLASS GEAR, add the gear this class fights with, for example the same weapon gear the Pikeman uses. Its bonuses show in Gear + traits and in SUMMARY · TRAITS + CLASS GEAR.",
-    "shot": "Class gear cards and the Summary on the Combat tab"
+    "text": "A new class starts with a gear of its own, New class’s Sword. Under CLASS GEAR press + Add class gear and pick Pike, the gear the Pikeman uses. Then remove New class’s Sword with its ×. SUMMARY · TRAITS + CLASS GEAR now shows what the Pike brings: +50% damage vs Cavalry and +25% vs Heavy armor.",
+    "shots": [
+     {
+      "src": "2-4menu.webp",
+      "caption": "+ Add class gear opens the list of class gear",
+      "w": 1920,
+      "h": 1187
+     },
+     {
+      "src": "2-4.webp",
+      "caption": "Lancer with the Pike as its ★ Default gear, and the Summary below it",
+      "w": 1920,
+      "h": 678
+     }
+    ]
    },
    {
     "title": "Compare it with Pikeman",
-    "text": "In the right panel, open Comparison and pick Pikeman. The stats sit side by side, so you can see whether Lancer hits harder or lasts longer.",
-    "shot": "Comparison of Lancer and Pikeman"
+    "text": "Open Comparison, next to In-game preview, and pick Pikeman. Lancer does 6 damage per hit to Pikeman and takes 5 back, so it hits a little harder but has less HP.",
+    "shots": [
+     {
+      "src": "2-5.webp",
+      "caption": "Comparison of Lancer and Pikeman, both at level 1 with the Pike",
+      "w": 1920,
+      "h": 761
+     }
+    ]
    },
    {
     "title": "Make a unit from it",
-    "text": "Open the Units tab next to Classes and press + New unit. Pick Lancer as its class and give it a name and a level. The unit is ready to join a battle.",
-    "shot": "Units tab with the new Lancer unit"
+    "text": "Open the Units tab next to Classes and press + New unit. Name it Rowan and press the wand for the ID, pick Lancer as its Class and set Level to 3. The unit is ready to join a battle.",
+    "shots": [
+     {
+      "src": "2-6.webp",
+      "caption": "The unit editor with Rowan, a level 3 Lancer",
+      "w": 1380,
+      "h": 1280
+     }
+    ]
    }
   ],
   "endTitle": "What's next",
@@ -100,28 +195,63 @@
   "steps": [
    {
     "title": "Add the trait",
-    "text": "Open Traits and press + New trait. Type Sharp Edge as the name and press Generate ID.",
-    "shot": "Traits list with the new trait open in the editor"
+    "text": "Open Traits and press + New trait. Type Sharp Edge as the name and press the wand next to the ID (Generate ID).",
+    "shots": [
+     {
+      "src": "3-1.webp",
+      "caption": "The new trait in the editor. The ring marks the wand",
+      "w": 1920,
+      "h": 950
+     }
+    ]
    },
    {
     "title": "Say where it is used",
     "text": "A new trait starts with Used on Any. Leave only Class gear ticked, so the trait can go on class gear and nowhere else.",
-    "shot": "Used on chips with only Class gear ticked"
+    "shots": [
+     {
+      "src": "3-2.webp",
+      "caption": "Used on with only Class gear picked",
+      "w": 1920,
+      "h": 950
+     }
+    ]
    },
    {
     "title": "Say what it does",
-    "text": "Set Trigger to Always, Chance to 100, Target to Self, Action to Change a stat, Stat to Crit (under Battle stats), Value to +5 and Duration to Always on.",
-    "shot": "Trait editor with every part filled in for Sharp Edge"
+    "text": "A new trait already says Always, 100%, Self, Change a stat and Always on, so three fields are left: set Stat to Crit (under Battle stats), Value to +5 and Group to Attack. Read the line Reads as to check the rule in words. Type +5 Crit as the Effect text, which players see in the tooltip.",
+    "shots": [
+     {
+      "src": "3-3.webp",
+      "caption": "Sharp Edge with every part filled in",
+      "w": 1920,
+      "h": 950
+     }
+    ]
    },
    {
     "title": "Put it on class gear",
-    "text": "Open Class gear, pick the Fighter's weapon gear and add Sharp Edge to its traits.",
-    "shot": "Class gear editor with Sharp Edge in its traits"
+    "text": "Open Class gear, pick Fighter’s Sword and add Sharp Edge under Traits. It stays next to Thorns, the trait the sword already has.",
+    "shots": [
+     {
+      "src": "3-4.webp",
+      "caption": "Fighter’s Sword with Thorns and Sharp Edge in its Traits",
+      "w": 1920,
+      "h": 761
+     }
+    ]
    },
    {
     "title": "See it on the class",
-    "text": "Open Classes › Fighter › Combat. Crit in BATTLE STATS is 5 higher, and SUMMARY · TRAITS + CLASS GEAR lists Sharp Edge.",
-    "shot": "Fighter's Combat tab with the higher Crit"
+    "text": "Open Classes › Fighter › Combat. In BATTLE STATS, Crit shows +5% under Gear + traits, so its total goes from 2–7% to 7–12%. SUMMARY · TRAITS + CLASS GEAR has a new CRT +5 row with the icons of the sword and the trait.",
+    "shots": [
+     {
+      "src": "3-5.webp",
+      "caption": "Fighter’s Combat tab with the higher Crit",
+      "w": 1920,
+      "h": 1153
+     }
+    ]
    }
   ],
   "endTitle": "What's next",
@@ -137,37 +267,97 @@
    "Sample Kingdom"
   ],
   "intro": "Make a new scenario on the default map, pick both teams, mark where they start and play it in Play test.",
-  "before": "A scenario is one battle on a map of 16 × 9 tiles. In Core Kit you can also paint terrain such as forest and water on it. In Lite Kit the map is open ground.",
+  "before": "A scenario is one battle on a map of 16 × 9 tiles. A new one starts with a copy of the default map. In Core Kit you can also paint its terrain. To use Rowan the Lancer, finish Make your first class first, or pick Militia instead.",
   "steps": [
    {
     "title": "Add the scenario",
-    "text": "Open Scenarios and press + New scenario. Name it Training field.",
-    "shot": "Scenario list with the + New scenario button"
+    "text": "Open Scenarios and press + New scenario. To name it, pick Rename from its row menu (⋮) or press F2, type Training field and press the wand for the ID. Then press Open.",
+    "shots": [
+     {
+      "src": "4-1.webp",
+      "caption": "The scenario list with + New scenario",
+      "w": 1920,
+      "h": 1137
+     },
+     {
+      "src": "4-1named.webp",
+      "caption": "Renaming the new scenario to Training field",
+      "w": 1224,
+      "h": 1120
+     }
+    ]
    },
    {
     "title": "Pick the units",
-    "text": "On Battle setup, fill up to 4 ally slots and 4 enemy slots. + Add unit picks a saved unit from Classes › Units, like your Lancer, or makes a quick unit for this scenario only.",
-    "shot": "Battle setup with allies and enemies picked"
+    "text": "On Battle setup, fill the 4 ally slots and the 4 enemy slots. + Add unit picks a saved unit from Classes › Units, or makes a quick unit for this scenario only. The allies here are Rowan, Rider, Captain Aldo and Medic, against Fighter, Hill raider, Bowman and Archer chief.",
+    "shots": [
+     {
+      "src": "4-2dialog.webp",
+      "caption": "+ Add unit with the saved units of your team",
+      "w": 1920,
+      "h": 1357
+     },
+     {
+      "src": "4-2.webp",
+      "caption": "Battle setup with both teams picked",
+      "w": 1920,
+      "h": 1137
+     }
+    ]
    },
    {
-    "title": "Mark the zones",
-    "text": "Open Map. With Select area, drag an Ally zone where your team starts and an Enemy zone that appears on turn 1, then drag each unit onto its zone. The counter shows Allies 4 / 4 and Enemies 4 / 4.",
-    "shot": "Map with an ally zone and an enemy zone"
+    "title": "Place the units",
+    "text": "Open Map. A new scenario already has an Ally zone on the left and an Enemy zone that appears on turn 1 on the right. With Select area you can drag a zone over other tiles. Pick a zone and use + Place a unit to put your units in it, until every unit under UNITS TO PLACE has a zone.",
+    "shots": [
+     {
+      "src": "4-3.webp",
+      "caption": "Both teams placed in their zones",
+      "w": 1920,
+      "h": 1137
+     }
+    ]
    },
    {
     "title": "Set the goal",
-    "text": "Open Goals. The goal is Defeat all: you win when every enemy falls.",
-    "shot": "Goals with Defeat all"
+    "text": "Open Goals. The goal is Defeat all enemies: you win when no enemy is left, and lose when all your units fall.",
+    "shots": [
+     {
+      "src": "4-4.webp",
+      "caption": "Goals with Defeat all enemies",
+      "w": 1920,
+      "h": 1137
+     }
+    ]
    },
    {
     "title": "Check that it is ready",
-    "text": "Open Summary. Ready to play? lists any problem with a link to fix it. When every check passes, the scenario is ready.",
-    "shot": "Summary with every check passed"
+    "text": "Open Summary. READY TO PLAY? lists what is missing, with a link to fix it. A red line stops the battle. A yellow one, like units with no armor here, is only a hint.",
+    "shots": [
+     {
+      "src": "4-5.webp",
+      "caption": "Summary with the scenario ready to play",
+      "w": 1424,
+      "h": 760
+     }
+    ]
    },
    {
     "title": "Play it",
-    "text": "Press Play test. Move a unit, pick a target and watch each attack play in the battle scene. Switch Speed to Fast if you want it quicker.",
-    "shot": "Play test with a unit moving on the map"
+    "text": "Press Play test. Pick a unit: blue tiles are where it can move, red ones what it can attack. The teams start far apart, so move forward and press End turn until an enemy is in reach. Switch Speed if you want it quicker.",
+    "shots": [
+     {
+      "src": "4-6.webp",
+      "caption": "Rowan’s reach on turn 1",
+      "w": 1920,
+      "h": 1137
+     },
+     {
+      "src": "play.mp4",
+      "caption": "Training field in Play test, up to the first attack",
+      "w": 1280,
+      "h": 756
+     }
+    ]
    }
   ],
   "endTitle": "What's next",
@@ -186,28 +376,69 @@
   "steps": [
    {
     "title": "Pick a ready scenario",
-    "text": "Open Scenarios. A scenario that passes its Summary checks has Export ▾ under Play. If Export is off, its tooltip says what to fix.",
-    "shot": "Scenario list with Export ▾ on a ready row"
+    "text": "Open Scenarios and pick the scenario you want to share, here Training field. When it passes its Summary checks, Export ▾ is on. If Export is off, its tooltip says what to fix.",
+    "shots": [
+     {
+      "src": "5-1.webp",
+      "caption": "The scenario list with Export ▾ on for Training field",
+      "w": 1920,
+      "h": 1137
+     }
+    ]
    },
    {
     "title": "Pick the platform",
     "text": "Open Export ▾ and pick Windows (.exe) or macOS (.app). A platform whose build module isn't installed shows a warning and can't be picked.",
-    "shot": "Export ▾ menu open on a scenario"
+    "shots": [
+     {
+      "src": "5-2.webp",
+      "caption": "The Export ▾ menu",
+      "w": 1224,
+      "h": 960
+     }
+    ]
    },
    {
     "title": "Check the Export dialog",
     "text": "The dialog shows the output folder, Builds/(platform)/(scenario id)/, the build name and the start scene, which is fixed for now. Three checks confirm the build module, that editor code stays out and that the scenario data goes into StreamingAssets.",
-    "shot": "Export dialog with its three checks"
+    "shots": [
+     {
+      "src": "5-3.webp",
+      "caption": "The Export dialog with its three checks",
+      "w": 1544,
+      "h": 1020
+     }
+    ]
    },
    {
     "title": "Build it",
-    "text": "Press Build. Unity shows its own build progress window, and Cancel there stops the build. The build holds only this game set.",
-    "shot": "Unity's build progress window"
+    "text": "Press Build. Unity shows its own progress window, and Cancel there stops the build. The editor waits until the build ends. The build holds only this game set.",
+    "shots": [
+     {
+      "src": "5-4.webp",
+      "caption": "Build, at the bottom of the dialog",
+      "w": 1544,
+      "h": 1020
+     }
+    ]
    },
    {
     "title": "Play your game",
     "text": "When the build ends, press Open folder and start the game. Every conversation plays, and the game has no editor or test tools in it.",
-    "shot": "Build finished with Open folder and Copy path"
+    "shots": [
+     {
+      "src": "5-5.webp",
+      "caption": "A finished build, with Open folder and Copy path",
+      "w": 1544,
+      "h": 1240
+     },
+     {
+      "src": "g-train.mp4",
+      "caption": "Training field in the scene the game is built from",
+      "w": 1280,
+      "h": 718
+     }
+    ]
    }
   ],
   "endTitle": "Share the data too",

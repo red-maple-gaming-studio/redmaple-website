@@ -13,17 +13,21 @@ interface Props {
   tab: 'docs' | 'tutorials';
   chip?: string | null;
   home?: boolean;
+  /** The page between the tab's root and this one (a tutorial series). */
+  parent?: Link;
+  /** The picture of a shared link. */
+  image?: string;
   groups: { label: string; items: (Link & { current: boolean })[] }[];
   toc?: { id: string; label: string }[];
   prev?: Link | null;
   next?: Link | null;
 }
-const { title, description, tab, chip, home, groups, toc = [], prev, next } = Astro.props;
+const { title, description, tab, chip, home, parent, image, groups, toc = [], prev, next } = Astro.props;
 const root = tab === 'docs' ? { href: '/kit/docs/', label: 'Docs' } : { href: '/kit/tutorials/', label: 'Tutorials' };
 const current = groups.flatMap((g) => g.items).find((i) => i.current);
 ---
 
-<Kit title={`${title} · ${KIT_NAME}`} description={description} tab={tab} lang>
+<Kit title={`${title} · ${KIT_NAME}`} description={description} tab={tab} image={image} lang>
   <header class="gband">
     <div class="kwrap gband__in">
       <div>
@@ -35,6 +39,7 @@ const current = groups.flatMap((g) => g.items).find((i) => i.current);
             ) : (
               <>
                 <a href={root.href} data-t={root.label}>{root.label}</a>
+                {parent && <><span aria-hidden="true">›</span><a href={parent.href}>{parent.label}</a></>}
                 <span aria-hidden="true">›</span>
                 <span aria-current="page">{title}</span>
               </>

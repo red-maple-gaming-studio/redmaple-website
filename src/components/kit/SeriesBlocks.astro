@@ -1,0 +1,73 @@
+---
+// The content of one step of a tutorial series (see src/data/ember-oath.ts).
+import { Code } from 'astro:components';
+import { MEDIA, type Block } from '../../data/ember-oath';
+const { blocks } = Astro.props as { blocks: Block[] };
+---
+
+{
+  blocks.map((b) =>
+    'p' in b ? (
+      <p set:html={b.p} />
+    ) : 'list' in b ? (
+      <ul>{b.list.map((l) => <li set:html={l} />)}</ul>
+    ) : 'shot' in b ? (
+      <figure class="gshot">
+        <a href={`${MEDIA}/${b.shot}`} target="_blank" rel="noopener">
+          <img src={`${MEDIA}/${b.shot}`} width={b.w ?? 1440} height={b.h ?? 895} alt={b.caption} loading="lazy" />
+        </a>
+        <figcaption>{b.caption}</figcaption>
+      </figure>
+    ) : 'clip' in b ? (
+      <figure class="gshot">
+        <video src={`${MEDIA}/video/${b.clip}.mp4`} poster={`${MEDIA}/video/${b.clip}-poster.webp`} width={b.w} height={b.h} aria-label={b.caption} muted loop playsinline controls preload="none" data-clip />
+        <figcaption>{b.caption}</figcaption>
+      </figure>
+    ) : 'compare' in b ? (
+      <figure class="gshot">
+        <div class="cmp" data-cmp>
+          <img src={`${MEDIA}/${b.compare.after}`} width={b.compare.w} height={b.compare.h} alt={`${b.caption}: ${b.compare.labels[1]}`} loading="lazy" />
+          <img class="cmp__top" src={`${MEDIA}/${b.compare.before}`} width={b.compare.w} height={b.compare.h} alt={`${b.caption}: ${b.compare.labels[0]}`} loading="lazy" />
+          <span class="cmp__tag">{b.compare.labels[0]}</span>
+          <span class="cmp__tag cmp__tag--end">{b.compare.labels[1]}</span>
+          <span class="cmp__bar" aria-hidden="true" />
+          <input type="range" min="0" max="100" value="50" aria-label={`Compare ${b.compare.labels[0]} and ${b.compare.labels[1]}`} />
+        </div>
+        <figcaption>{b.caption}</figcaption>
+      </figure>
+    ) : 'table' in b ? (
+      <div class="gtable" tabindex="0" role="region" aria-label="Table">
+        <table>
+          <thead><tr>{b.table.head.map((h) => <th scope="col">{h}</th>)}</tr></thead>
+          <tbody>{b.table.rows.map((r) => <tr>{r.map((c) => <td set:html={c} />)}</tr>)}</tbody>
+        </table>
+      </div>
+    ) : 'code' in b ? (
+      <div class="ecode">
+        <div class="ecode__bar"><span>{b.file}</span><button type="button" data-copy>Copy</button></div>
+        <Code code={b.code} lang={b.lang} theme="night-owl" />
+      </div>
+    ) : 'tip' in b ? (
+      <aside class="tip"><b>{b.tip}</b><p set:html={b.text} /></aside>
+    ) : b.figure === 'triangle' ? (
+      <figure class="gshot">
+        <div class="tri" role="img" aria-label="Sword beats axe, axe beats lance, lance beats sword">
+          <svg viewBox="0 0 520 320" aria-hidden="true">
+            <defs><marker id="tri-head" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" /></marker></defs>
+            <path d="M304 104L382 206" /><path d="M356 252H166" /><path d="M138 206L216 104" />
+            <text x="384" y="146">+25%</text><text x="261" y="282" text-anchor="middle">+25%</text><text x="136" y="146" text-anchor="end">+25%</text>
+            <image href={`${MEDIA}/art/oath_sword.png`} x="228" y="14" width="64" height="64" /><text class="tri__n" x="260" y="98" text-anchor="middle">Sword</text>
+            <image href={`${MEDIA}/art/axe.png`} x="376" y="214" width="64" height="64" /><text class="tri__n" x="408" y="300" text-anchor="middle">Axe</text>
+            <image href={`${MEDIA}/art/lance.png`} x="80" y="214" width="64" height="64" /><text class="tri__n" x="112" y="300" text-anchor="middle">Lance</text>
+          </svg>
+        </div>
+        <figcaption>{b.caption}</figcaption>
+      </figure>
+    ) : (
+      <figure class="gshot">
+        <div class="sheet" tabindex="0" role="region" aria-label="Animation sheet"><img src={`${MEDIA}/art/lysa-sheet.png`} width="1728" height="96" alt="Eighteen frames of Lysa: idle, attack and move" loading="lazy" /></div>
+        <figcaption>{b.caption}</figcaption>
+      </figure>
+    ),
+  )
+}

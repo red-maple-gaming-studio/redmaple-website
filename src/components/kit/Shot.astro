@@ -1,13 +1,15 @@
 ---
-// A real editor screenshot (opens the full picture) or a blank frame until there is one.
-const { image, caption } = Astro.props as { image?: string; caption: string };
+// A real editor screenshot (opens the full picture), a short silent clip (.mp4 with a -poster.webp beside it), or a blank frame until there is one.
+const { image, caption, w = 1440, h = 900 } = Astro.props as { image?: string; caption: string; w?: number; h?: number };
 ---
 
 <figure class="gshot">
   {
-    image ? (
+    image?.endsWith('.mp4') ? (
+      <video src={image} poster={image.replace('.mp4', '-poster.webp')} width={w} height={h} aria-label={caption} muted loop playsinline controls preload="none" data-clip />
+    ) : image ? (
       <a href={image} target="_blank" rel="noopener">
-        <img src={image} width="1440" height="900" alt={caption} loading="lazy" />
+        <img src={image} width={w} height={h} alt={caption} loading="lazy" />
       </a>
     ) : (
       <div class="gshot__blank">Screenshot to come</div>

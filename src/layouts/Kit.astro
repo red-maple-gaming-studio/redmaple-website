@@ -19,8 +19,10 @@ interface Props {
   tab: 'overview' | 'docs' | 'tutorials' | '';
   lang?: boolean;
   noindex?: boolean;
+  /** The picture shown when the page's link is shared. */
+  image?: string;
 }
-const { title, description, tab, lang = false, noindex = false } = Astro.props;
+const { title, description, tab, lang = false, noindex = false, image = '/kit/lite/classes.webp' } = Astro.props;
 ---
 
 <!doctype html>
@@ -33,7 +35,7 @@ const { title, description, tab, lang = false, noindex = false } = Astro.props;
     <meta name="description" content={description} />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
-    <meta property="og:image" content={new URL('/kit/lite/classes.webp', Astro.site)} />
+    <meta property="og:image" content={new URL(image, Astro.site)} />
     <meta name="theme-color" content="#1D1A2E" />
     {noindex && <meta name="robots" content="noindex" />}
     <title>{title}</title>

@@ -1251,3 +1251,335 @@
     text-align: center;
   }
 }
+
+/* ---------- Tutorial series (Build Ember Oath) ---------- */
+.estep > * + * {
+  margin-top: 18px;
+}
+.estep > p,
+.estep > ul:not([class]) {
+  max-width: 72ch;
+}
+.estep > ul:not([class]) {
+  padding-left: 22px;
+}
+.gbody .estep li + li {
+  margin-top: 8px;
+}
+.estep code,
+.tip code {
+  padding: 1px 6px;
+  border-radius: 5px;
+  background: var(--kpanel2);
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.86em;
+}
+.gshot video {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 1px solid var(--kline);
+  border-radius: 8px;
+  background: var(--kdeep);
+}
+.eo-ico {
+  display: inline-block;
+  width: 32px;
+  height: 32px;
+  margin-right: 6px;
+  vertical-align: middle;
+  object-fit: contain;
+  image-rendering: pixelated;
+}
+.estep .gtable {
+  overflow-wrap: normal;
+}
+.estep .gtable td {
+  vertical-align: middle;
+}
+.eo-cta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+.ecode {
+  overflow: hidden;
+  border: 1px solid var(--kline);
+  border-radius: 8px;
+  background: var(--kdeep);
+}
+.ecode__bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 8px 10px 8px 16px;
+  background: var(--kpanel);
+  color: var(--kmute);
+  font-size: 13px;
+}
+.ecode__bar button {
+  flex: none;
+  background: transparent;
+  min-height: 32px;
+  padding: 0 14px;
+  border: 1px solid var(--kline);
+  border-radius: 6px;
+  color: var(--gold2);
+  font-size: 13px;
+  font-weight: 600;
+}
+.ecode__bar button:hover {
+  border-color: var(--gold);
+}
+.ecode pre {
+  max-height: 620px;
+  margin: 0;
+  padding: 16px 18px;
+  overflow: auto;
+  background: var(--kdeep) !important;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 13.5px;
+  line-height: 1.6;
+  overflow-wrap: normal;
+}
+.ecode .estep code,
+.ecode pre code {
+  padding: 0;
+  background: none;
+  font-size: inherit;
+}
+.cmp {
+  --at: 50%;
+  position: relative;
+  overflow: hidden;
+  border: 1px solid var(--kline);
+  border-radius: 8px;
+}
+.gshot .cmp img {
+  display: block;
+  border: 0;
+  border-radius: 0;
+}
+.gshot .cmp__top {
+  position: absolute;
+  inset: 0;
+  height: 100%;
+  clip-path: inset(0 calc(100% - var(--at)) 0 0);
+}
+.cmp__bar {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: var(--at);
+  width: 3px;
+  margin-left: -1.5px;
+  background: var(--gold);
+  pointer-events: none;
+}
+.cmp__bar::after {
+  content: '↔';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: var(--gold);
+  color: #120f1f;
+  font-weight: 700;
+  transform: translate(-50%, -50%);
+}
+.cmp input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: ew-resize;
+  touch-action: pan-y;
+}
+.cmp:focus-within {
+  outline: 3px solid var(--gold);
+  outline-offset: 3px;
+}
+.cmp__tag {
+  position: absolute;
+  bottom: 12px;
+  left: 12px;
+  padding: 3px 10px;
+  border-radius: 6px;
+  background: rgba(18, 15, 31, 0.85);
+  font-size: 13px;
+  font-weight: 600;
+}
+.cmp__tag--end {
+  right: 12px;
+  left: auto;
+}
+.tri {
+  padding: 16px;
+  border: 1px solid var(--kline);
+  border-radius: 8px;
+  background: var(--kpanel);
+}
+.tri svg {
+  display: block;
+  width: 100%;
+  max-width: 460px;
+  margin: 0 auto;
+}
+.tri path {
+  fill: none;
+  stroke: var(--gold);
+  stroke-width: 3;
+  marker-end: url(#tri-head);
+}
+.tri marker path {
+  fill: var(--gold);
+  stroke: none;
+  marker-end: none;
+}
+.tri image {
+  image-rendering: pixelated;
+}
+.tri text {
+  fill: var(--gold2);
+  font-size: 17px;
+  font-weight: 700;
+}
+.tri .tri__n {
+  fill: var(--ktext);
+}
+.sheet {
+  overflow-x: auto;
+  border: 1px solid var(--kline);
+  border-radius: 8px;
+  background: var(--kdeep);
+}
+.gshot .sheet img {
+  width: 1728px;
+  max-width: none;
+  border: 0;
+  image-rendering: pixelated;
+}
+.eparts {
+  display: grid;
+  gap: 14px;
+  padding: 0;
+  list-style: none;
+}
+.gbody .eparts li + li,
+.gbody .ecast li + li {
+  margin-top: 0;
+}
+.eparts a {
+  display: grid;
+  grid-template-columns: 200px minmax(0, 1fr);
+  overflow: hidden;
+  border: 1px solid var(--kline);
+  border-radius: 12px;
+  background: var(--kpanel);
+}
+.eparts a:hover {
+  border-color: var(--gold);
+}
+.eparts img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.eparts__text {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 16px 20px;
+}
+.eparts b {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 18px;
+}
+.eparts small {
+  color: var(--kmute);
+  font-size: 13px;
+}
+.ecast {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  gap: 14px;
+  padding: 0;
+  list-style: none;
+}
+.ecast li {
+  display: flex;
+  flex-direction: column;
+  padding: 16px;
+  border: 1px solid var(--kline);
+  border-radius: 10px;
+  background: var(--kpanel);
+  font-size: 15px;
+}
+.ecast img {
+  width: 96px;
+  height: 96px;
+  margin-bottom: 8px;
+  image-rendering: pixelated;
+}
+.ecast small {
+  margin-bottom: 6px;
+  color: var(--gold2);
+}
+.efeat {
+  display: grid;
+  grid-template-columns: 1.25fr 1fr;
+  overflow: hidden;
+  margin-top: 30px;
+  border: 1px solid var(--gold);
+  border-radius: 14px;
+  background: var(--kpanel);
+}
+.efeat:hover {
+  background: var(--kpanel2);
+}
+.efeat img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.efeat__body {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 10px;
+  padding: 30px;
+}
+.efeat h2 {
+  color: var(--gold2);
+  font-size: clamp(24px, 2.6vw, 32px);
+  line-height: 1.2;
+}
+.tuts__more {
+  margin-top: 48px;
+  font-size: 22px;
+}
+@media (max-width: 760px) {
+  .efeat {
+    grid-template-columns: 1fr;
+  }
+  .efeat__body {
+    padding: 20px;
+  }
+}
+@media (max-width: 600px) {
+  .eparts a {
+    grid-template-columns: 1fr;
+  }
+  .eparts img {
+    aspect-ratio: 16 / 8;
+  }
+}

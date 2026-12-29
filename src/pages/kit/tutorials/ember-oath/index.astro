@@ -1,0 +1,80 @@
+---
+import GuideShell from '../../../../components/kit/GuideShell.astro';
+import { MEDIA, PARTS, REPO_URL, SERIES, SERIES_BASE, partHref } from '../../../../data/ember-oath';
+import { tutorialGroups } from '../../../../lib/tutorial-nav';
+const cast = [
+  { art: 'lysa', name: 'Lysa', job: 'Oathblade', text: 'Beats axes. Hits harder below half HP.' },
+  { art: 'bram', name: 'Bram', job: 'Lancer', text: 'Crosses the bridge in one turn and charges.' },
+  { art: 'wren', name: 'Wren', job: 'Ranger', text: 'Shoots from 2 tiles away, out of reach.' },
+  { art: 'tobin', name: 'Tobin', job: 'Lampbearer', text: 'Heals. Must never be left alone.' },
+];
+---
+
+<GuideShell
+  title={SERIES.title}
+  description={SERIES.intro}
+  tab="tutorials"
+  chip={`${PARTS.length} parts`}
+  image={`${MEDIA}/art/cover.webp`}
+  groups={tutorialGroups(SERIES_BASE)}
+  toc={[
+    { id: 'demo', label: 'The finished game' },
+    { id: 'parts', label: 'The seven parts' },
+    { id: 'cast', label: 'The heroes' },
+    { id: 'need', label: 'What you need' },
+  ]}
+  prev={null}
+  next={{ href: partHref(PARTS[0].slug), label: `1. ${PARTS[0].title}` }}
+>
+  <p class="glead">{SERIES.intro}</p>
+  <section class="estep" id="demo">
+    <h2>The finished game</h2>
+    <figure class="gshot">
+      <video src={`${MEDIA}/video/ember-oath-demo.mp4`} poster={`${MEDIA}/video/ember-oath-demo-poster.webp`} width="1280" height="720" aria-label="Ember Oath, chapter 1, played from the title to the end" controls playsinline preload="none"></video>
+      <figcaption>Chapter 1, The Border Bridge, in 65 seconds. With sound.</figcaption>
+    </figure>
+    <p class="eo-cta">
+      <a class="kbtn kbtn--gold" href={partHref(PARTS[0].slug)}>Start part 1</a>
+      <a class="kbtn" href={REPO_URL} target="_blank" rel="noopener">Project on GitHub</a>
+    </p>
+  </section>
+  <section class="estep" id="parts">
+    <h2>The seven parts</h2>
+    <p>Each part ends with something you can see working. Parts 1 to 5 need no code.</p>
+    <ol class="eparts">
+      {
+        PARTS.map((p, i) => (
+          <li>
+            <a href={partHref(p.slug)}>
+              <img src={`${MEDIA}/${p.card}`} alt="" width="1440" height="895" loading="lazy" />
+              <span class="eparts__text">
+                <b><span class="step__n">{i + 1}</span>{p.title}</b>
+                <span>{p.result}</span>
+                <small>{p.edition}</small>
+              </span>
+            </a>
+          </li>
+        ))
+      }
+    </ol>
+  </section>
+  <section class="estep" id="cast">
+    <h2>The heroes</h2>
+    <ul class="ecast">
+      {
+        cast.map((c) => (
+          <li>
+            <img src={`${MEDIA}/art/${c.art}.png`} alt="" width="64" height="64" loading="lazy" />
+            <b>{c.name}</b>
+            <small>{c.job}</small>
+            <span>{c.text}</span>
+          </li>
+        ))
+      }
+    </ul>
+  </section>
+  <section class="estep" id="need">
+    <h2>What you need</h2>
+    <ul>{SERIES.need.map((n) => <li>{n}</li>)}</ul>
+  </section>
+</GuideShell>

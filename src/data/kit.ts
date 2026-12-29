@@ -29,16 +29,19 @@ export interface Tutorial {
   meta: string[];
   intro: string;
   before: string;
-  steps: { title: string; text: string; shot: string }[];
+  steps: { title: string; text: string; shots: { src: string; caption: string; w: number; h: number }[] }[];
   endTitle: string;
   end: string;
 }
 export const TUTORIALS: Tutorial[] = tutorialsJson;
-// Real shots for the cards that have one; the others keep a blank frame.
-export const TUTORIAL_SHOTS: Record<string, string> = {
-  'start-here-your-first-battle': '/kit/shots/w3-17-battle-scene-dark.webp',
-  'make-your-first-class': '/kit/shots/w5-076-dark.webp',
-  'make-a-small-battle-and-play-test-it': '/kit/shots/w5-083-dark.webp',
+// The short tutorials' pictures and clips, and the picture on each card.
+export const TUTORIAL_MEDIA = '/kit/tutorials/short';
+export const TUTORIAL_CARDS: Record<string, string> = {
+  'start-here-your-first-battle': 'card-1',
+  'make-your-first-class': 'card-2',
+  'make-a-trait-for-class-gear': 'card-3',
+  'make-a-small-battle-and-play-test-it': 'card-4',
+  'build-your-battle-as-a-game': 'card-5',
 };
 export const tutorialHref = (slug: string) => `/kit/tutorials/${slug}/`;
 
@@ -122,6 +125,7 @@ export const LANGS = [
 const T: Record<string, [string, string, string, string, string]> = {
   Overview: ['Tổng quan', '概览', '概覽', '概要', '개요'],
   Docs: ['Tài liệu', '文档', '文件', 'ドキュメント', '문서'],
+  'Short tutorials': ['Hướng dẫn ngắn', '短教程', '短教學', '短いチュートリアル', '짧은 튜토리얼'],
   Tutorials: ['Hướng dẫn', '教程', '教學', 'チュートリアル', '튜토리얼'],
   START: ['BẮT ĐẦU', '入门', '入門', 'はじめに', '시작'],
   EDITORS: ['TRÌNH SOẠN', '编辑器', '編輯器', 'エディター', '에디터'],
