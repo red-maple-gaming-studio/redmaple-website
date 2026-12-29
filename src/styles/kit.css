@@ -812,6 +812,8 @@
   gap: 8px 22px;
 }
 .kfoot__soc {
+  flex: none; /* always one row: the links beside it wrap instead */
+  flex-wrap: nowrap;
   gap: 16px;
 }
 .kfoot__legal {

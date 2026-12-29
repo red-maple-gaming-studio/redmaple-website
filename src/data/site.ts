@@ -33,12 +33,14 @@ export const ext = (href: string) => (href.startsWith('http') ? { target: '_blan
 export const DISCORD_URL = KIT_DISCORD_URL;
 export const CONTACT_EMAIL = 'info@neoprototype.ca';
 export const CONTACT_MAILTO = `mailto:${CONTACT_EMAIL}?subject=Red%20Maple%20Gaming%20Studio`;
-// The same accounts as on the Turn-Based RPG Kit page of neoprototype.ca. Only networks with a real address belong here.
+// The studio's accounts, in the order every social row shows them: those on the Turn-Based RPG Kit page of neoprototype.ca,
+// plus the studio's YouTube channel. Only networks with a real address belong here.
 export const SOCIALS = [
   { key: 'discord', name: 'Discord', href: DISCORD_URL },
   { key: 'facebook', name: 'Facebook', href: 'https://www.facebook.com/profile.php?id=61569828615807' },
   { key: 'instagram', name: 'Instagram', href: 'https://www.instagram.com/noreplyneop/' },
   { key: 'linkedin', name: 'LinkedIn', href: 'https://www.linkedin.com/company/96636205/' },
+  { key: 'youtube', name: 'YouTube', href: 'https://www.youtube.com/channel/UCQdT1jyFalKTMjeDrqmLiWQ' },
 ];
 
 export const NAV = [
