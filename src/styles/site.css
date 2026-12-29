@@ -2341,6 +2341,10 @@ img.pcard__pic {
   border-radius: 50%;
   background: var(--blush2);
 }
+img.member__photo {
+  object-fit: cover;
+  image-rendering: pixelated;
+}
 .member strong {
   margin-top: 26px;
   font-weight: 700;

@@ -4,6 +4,7 @@ import PageHero from '../components/PageHero.astro';
 import Icon from '../components/Icon.astro';
 import ContactButtons from '../components/ContactButtons.astro';
 import DragonArt from '../components/DragonArt.astro';
+import namPhan from '../assets/team/nam-phan.png';
 import { KIT_URL, GAME_URL, GAME_NAME, GAME_LINE, CONTACT_EMAIL, CONTACT_MAILTO, SHARE_IMAGE } from '../data/site';
 
 const values = [
@@ -58,7 +59,8 @@ const values = [
       </div>
       <h2 class="h-xl">The team</h2>
       <div class="team">
-        {[1, 2, 3, 4].map(() => (
+        <div class="member"><img class="member__photo" src={namPhan.src} width={namPhan.width} height={namPhan.height} alt="Portrait of Nam Phan" loading="lazy" /><strong>Nam Phan (o0most0o)</strong><span>Director</span></div>
+        {[2, 3, 4].map(() => (
           <div class="member"><span class="member__photo" aria-hidden="true"></span><strong>Team member</strong><span>Role to come</span></div>
         ))}
       </div>
