@@ -3,8 +3,6 @@
 // Texts may hold simple HTML (<b>, <code>, <a>, <img>): they are ours, never a visitor's.
 import { codeGame, codeChapter, codeSetup, codeMapPicture, codeLook } from './ember-oath-code';
 
-// The demo's project. The page links to it, so visitors need access: a private repo shows them a 404.
-export const REPO_URL = 'https://github.com/red-maple-gaming-studio/ember-oath-demo';
 export const SERIES_BASE = '/kit/tutorials/ember-oath/';
 export const MEDIA = '/kit/tutorials/ember-oath';
 export const partHref = (slug: string) => `${SERIES_BASE}${slug}/`;
@@ -39,7 +37,7 @@ export const SERIES = {
     'Unity 6 LTS (6000.0) and Turn-Based RPG Kit 1.0.5. Parts 6 and 7 use the battle events of that version.',
     'Core Kit for the whole series. With Lite Kit you can follow parts 1, 2, 3, 6 and 7, but equipment, terrain, animations and conversations are view only.',
     'No code for parts 1 to 5. Parts 6 and 7 use about 160 lines of C#, all of them on the page.',
-    'Pictures of your own, or stand-ins from Sample Kingdom (see the table in part 1). Ember Oath’s art isn’t part of the kit; it is in the demo’s project.',
+    'Pictures of your own, or stand-ins from Sample Kingdom (see the table in part 1). Ember Oath’s art isn’t part of the kit.',
   ],
 };
 

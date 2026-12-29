@@ -1,6 +1,6 @@
 ---
 import GuideShell from '../../../../components/kit/GuideShell.astro';
-import { MEDIA, PARTS, REPO_URL, SERIES, SERIES_BASE, partHref } from '../../../../data/ember-oath';
+import { MEDIA, PARTS, SERIES, SERIES_BASE, partHref } from '../../../../data/ember-oath';
 import { tutorialGroups } from '../../../../lib/tutorial-nav';
 const cast = [
   { art: 'lysa', name: 'Lysa', job: 'Oathblade', text: 'Beats axes. Hits harder below half HP.' },
@@ -35,7 +35,6 @@ const cast = [
     </figure>
     <p class="eo-cta">
       <a class="kbtn kbtn--gold" href={partHref(PARTS[0].slug)}>Start part 1</a>
-      <a class="kbtn" href={REPO_URL} target="_blank" rel="noopener">Project on GitHub</a>
     </p>
   </section>
   <section class="estep" id="parts">
