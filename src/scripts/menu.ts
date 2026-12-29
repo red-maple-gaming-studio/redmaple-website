@@ -43,6 +43,8 @@ document.querySelectorAll<HTMLElement>('[data-filter]').forEach((bar) => {
       target?.querySelectorAll<HTMLElement>('[data-tags]').forEach((card) => {
         card.hidden = tag !== 'all' && !card.dataset.tags!.split(' ').includes(tag);
       });
+      const none = target?.querySelector<HTMLElement>('[data-none]');
+      if (none) none.hidden = !!target!.querySelector('[data-tags]:not([hidden])');
     }),
   );
 });

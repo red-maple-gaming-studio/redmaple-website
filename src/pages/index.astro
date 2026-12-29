@@ -1,6 +1,8 @@
 ---
 import Base from '../layouts/Base.astro';
 import Intro from '../components/Intro.astro';
+import PostPicture from '../components/PostPicture.astro';
+import { POSTS, postDate, postHref, postTag } from '../lib/devlog';
 import Wave from '../components/Wave.astro';
 import Icon from '../components/Icon.astro';
 import DragonArt from '../components/DragonArt.astro';
@@ -11,11 +13,6 @@ import UnityBadge from '../components/kit/UnityBadge.astro';
 import GetKit from '../components/GetKit.astro';
 import { KIT_URL, GAME_URL, GAME_NAME, GAME_LINE, GAME_LOGO, SHARE_IMAGE } from '../data/site';
 
-const posts = [
-  { img: '/shots/map-sm.webp', tag: 'Devlog #1', phoneTag: 'Tools', title: 'Building the class editor', cat: 'Tools' },
-  { img: '/shots/class-sm.webp', tag: 'Devlog #2', phoneTag: 'Tools', title: 'Maps you can paint', cat: 'Tools' },
-  { img: '/shots/home-sm.webp', tag: 'Studio', phoneTag: 'Studio', title: 'Hello from Red Maple', cat: 'Studio news' },
-];
 ---
 
 <Base
@@ -166,15 +163,15 @@ const posts = [
       </div>
       <div class="latest__row" id="latest-row">
         {
-          posts.map((p) => (
-            <article class="lcard">
-              <img src={p.img} alt="" loading="lazy" />
+          POSTS.slice(0, 3).map((p) => (
+            <a class="lcard" href={postHref(p)}>
+              <PostPicture post={p} class="lcard__pic" />
               <div class="lcard__text">
-                <span class="pill pill--amber pill--sm"><span class="hide-phone">{p.tag}</span><span class="show-phone">{p.phoneTag}</span></span>
-                <h3>{p.title}</h3>
-                <p>{p.cat}</p>
+                <span class="pill pill--amber pill--sm">{postTag(p)}</span>
+                <h3>{p.data.title}</h3>
+                {p.data.date && <p>{postDate(p)}</p>}
               </div>
-            </article>
+            </a>
           ))
         }
       </div>

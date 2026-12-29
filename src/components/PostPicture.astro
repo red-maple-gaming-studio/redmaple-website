@@ -1,0 +1,25 @@
+---
+// A devlog post's cover: Project Dragon's art on wine, a picture, or an empty "Picture to come" frame.
+import Placeholder from './Placeholder.astro';
+import DragonArt from './DragonArt.astro';
+import { GAME_LOGO } from '../data/site';
+import { smallCover, type Post } from '../lib/devlog';
+interface Props {
+  post: Post;
+  class?: string;
+  /** The full-size file, for the top of the post. */
+  large?: boolean;
+}
+const { post, class: cls = '', large = false } = Astro.props;
+const { cover } = post.data;
+---
+
+{
+  !cover ? (
+    <Placeholder class={cls} label="Picture to come" />
+  ) : cover === GAME_LOGO ? (
+    <DragonArt class={cls} />
+  ) : (
+    <img class={cls} src={large ? cover : smallCover(cover)} alt="" loading={large ? 'eager' : 'lazy'} />
+  )
+}

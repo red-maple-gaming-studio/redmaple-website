@@ -1,0 +1,91 @@
+---
+// A devlog post (Figma S13). The text comes from src/content/devlog/<slug>.md.
+import '@fontsource/poppins/500-italic.css';
+import { render } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import Wave from '../../components/Wave.astro';
+import PostCard from '../../components/PostCard.astro';
+import PostPicture from '../../components/PostPicture.astro';
+import DevlogContact from '../../components/DevlogContact.astro';
+import DragonArt from '../../components/DragonArt.astro';
+import { DISCORD_URL, GAME_NAME, GAME_STEAM_URL, ext } from '../../data/site';
+import { POSTS, TAGS, isDragon, morePosts, postDate, postHref, postTag } from '../../lib/devlog';
+
+export const getStaticPaths = () => POSTS.map((post) => ({ params: { slug: post.id }, props: { post } }));
+
+const { post } = Astro.props;
+const { title, tags, summary, minutes, cover, date } = post.data;
+const { Content } = await render(post);
+const at = POSTS.findIndex((p) => p.id === post.id);
+const [newer, older] = [POSTS[at - 1], POSTS[at + 1]];
+---
+
+<Base title={`${title} · Devlog · Red Maple Gaming Studio`} description={summary} current="/devlog/" image={cover}>
+  <section class="phero phero--post">
+    <div class="wrap phero__inner">
+      <nav class="crumbs" aria-label="Breadcrumb"><a href="/devlog/">Devlog</a><i aria-hidden="true">/</i><a href={`/devlog/?tag=${tags[0]}`}>{postTag(post)}</a></nav>
+      <h1 class="phero__title">{title}</h1>
+      <p class="phero__text">
+        {postTag(post)}{minutes && <><i aria-hidden="true">·</i>{minutes} min read</>}<i aria-hidden="true">·</i>{date ? <time datetime={date.toISOString().slice(0, 10)}>{postDate(post)}</time> : 'date to come'}
+      </p>
+    </div>
+    <Wave />
+  </section>
+  <section class="section post">
+    <div class="wrap">
+      <article class="post__article">
+        <PostPicture post={post} class="post__cover" large />
+        <div class="post__col">
+          <div class="post__body"><Content /></div>
+          {
+            isDragon(post) && (
+              <aside class="follow">
+                <DragonArt class="follow__art" />
+                <div>
+                  <h2>Follow {GAME_NAME}</h2>
+                  <p>Coming to PC on Steam. Join the Discord to hear news first.</p>
+                  <div class="btn-pair">
+                    {GAME_STEAM_URL ? (
+                      <a class="btn btn--white" href={GAME_STEAM_URL} {...ext(GAME_STEAM_URL)}>Wishlist on Steam</a>
+                    ) : (
+                      <button type="button" class="btn btn--white" disabled>Wishlist on Steam · Coming soon</button>
+                    )}
+                    <a class="btn btn--outline" href={DISCORD_URL} {...ext(DISCORD_URL)}>Join our Discord</a>
+                  </div>
+                </div>
+              </aside>
+            )
+          }
+          <div class="post__share">
+            <ul class="post__tags" aria-label="Tags">{tags.map((t) => <li><a href={`/devlog/?tag=${t}`}>{TAGS[t]}</a></li>)}</ul>
+            <span class="post__sharelabel hide-phone">Share</span>
+            <button type="button" class="btn btn--outline-wine" data-copy>Copy link</button>
+            <span class="sr-only" role="status" data-copied></span>
+          </div>
+          <nav class="post__nav" aria-label="More posts">
+            <div>
+              <span>← Previous</span>
+              {older ? <a href={postHref(older)}>{older.data.title}</a> : <b>This is the first post</b>}
+            </div>
+            <div>
+              <span>Next →</span>
+              {newer ? <a href={postHref(newer)}>{newer.data.title}</a> : <b>Newer posts show here</b>}
+            </div>
+          </nav>
+        </div>
+      </article>
+      <section class="more">
+        <div class="more__head">
+          <h2>More from the devlog</h2>
+          <a class="btn btn--outline-wine" href="/devlog/">All posts</a>
+        </div>
+        <div class="more__row">{morePosts(post).map((p) => <PostCard post={p} />)}</div>
+        <p class="latest__swipe show-phone">Swipe for more →</p>
+      </section>
+      <DevlogContact />
+    </div>
+  </section>
+</Base>
+<script>
+  import '../../scripts/devlog';
+</script>

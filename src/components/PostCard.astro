@@ -1,0 +1,18 @@
+---
+// A devlog card: on the list and under "More from the devlog". The whole card opens the post.
+import PostPicture from './PostPicture.astro';
+import { postHref, postTag, type Post } from '../lib/devlog';
+interface Props {
+  post: Post;
+}
+const { post } = Astro.props;
+---
+
+<article class="pcard" data-tags={post.data.tags.join(' ')}>
+  <PostPicture post={post} class="pcard__pic" />
+  <div class="pcard__text">
+    <span class="tag">{postTag(post)}</span>
+    <h3><a href={postHref(post)}>{post.data.title}</a></h3>
+    <p>{post.data.summary}</p>
+  </div>
+</article>

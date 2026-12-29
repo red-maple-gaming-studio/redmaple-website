@@ -30,6 +30,7 @@ import LangSelect from '../../components/kit/LangSelect.astro';
 import { GAME_NAME, GAME_LINE, GAME_LOGO, GAME_LOGO_LARGE, GAME_INTRO, GAME_POSTER, GAME_INTRO_SQUARE, GAME_POSTER_SQUARE, GAME_MENU_ART, DISCORD_URL, ext } from '../../data/site';
 import { CAST, CAST_JOIN, CAST_LEAD, GAME_NAV, GAME_I18N, INFO, ROWS, TRAILERS } from '../../data/game';
 import { hasFile } from '../../lib/public-file';
+import { DRAGON_POSTS, postHref } from '../../lib/devlog';
 
 const art = hasFile(GAME_LOGO_LARGE);
 const intro = hasFile(GAME_INTRO);
@@ -202,6 +203,27 @@ const FEATURES = [true, false, false]; // the first row shows the Front / Middle
           ))
         }
       </ol>
+    </section>
+
+    <section class="gdevlog" id="devlog">
+      <h2><GameTitle text="Devlog" /></h2>
+      <span class="gorn"></span>
+      <p class="gdevlog__lead" data-t="News from the studio as we build Project Dragon.">News from the studio as we build Project Dragon.</p>
+      <ul class="gdevlog__row">
+        {
+          DRAGON_POSTS.slice(0, 3).map((p) => (
+            <li class:list={['gpost', p.data.soon && 'is-soon']}>
+              <div class="gpost__pic">{p.data.cover ? <img src={p.data.cover} alt="" loading="lazy" /> : <span data-t={PIC}>{PIC}</span>}</div>
+              <span class="gpost__plate">{GAME_NAME}</span>
+              <h3>{p.data.soon ? p.data.title : <a href={postHref(p)}>{p.data.title}</a>}</h3>
+              <p>{p.data.strip ?? p.data.summary}</p>
+              <b data-t={p.data.soon ? 'Coming soon' : 'Read more →'}>{p.data.soon ? 'Coming soon' : 'Read more →'}</b>
+            </li>
+          ))
+        }
+      </ul>
+      <p class="gdevlog__swipe" data-t="Swipe for more →">Swipe for more →</p>
+      <a class="gwish gcz" href="/devlog/?tag=dragon"><i class="gwish__tip"></i><i class="gwish__tip gwish__tip--end"></i><span data-t="Read the devlog">Read the devlog</span></a>
     </section>
 
     <section class="ginfo" id="info">

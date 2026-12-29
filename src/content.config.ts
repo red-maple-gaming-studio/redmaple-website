@@ -1,0 +1,28 @@
+// Devlog posts: one Markdown file each in src/content/devlog/. The file name is the slug: /devlog/<file name>/.
+// The list, the post pages, "Latest devlog" on the home page, the strip on the Project Dragon page and the sitemap all read them.
+import { defineCollection } from 'astro:content';
+import { glob } from 'astro/loaders';
+import { z } from 'astro/zod';
+
+const devlog = defineCollection({
+  loader: glob({ pattern: '*.md', base: './src/content/devlog' }),
+  schema: z.object({
+    title: z.string(),
+    /** The first tag is the one shown on the cards. */
+    tags: z.array(z.enum(['dragon', 'design', 'tools', 'art', 'news'])).min(1),
+    /** Leave out until the day is known: the page says "date to come". */
+    date: z.coerce.date().optional(),
+    /** Order of the posts without a date: 1 is the newest. */
+    order: z.number().default(99),
+    /** A picture from public/. Leave out for "Picture to come". Cards use the -sm file next to it when there is one. */
+    cover: z.string().optional(),
+    summary: z.string(),
+    /** Shorter summary for the narrow cards on the Project Dragon page. */
+    strip: z.string().optional(),
+    minutes: z.number().optional(),
+    /** Not out yet: only on the Project Dragon page, faded, "Coming soon". No page of its own. */
+    soon: z.boolean().default(false),
+  }),
+});
+
+export const collections = { devlog };

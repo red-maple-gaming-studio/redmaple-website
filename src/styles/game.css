@@ -1153,6 +1153,126 @@ html.gintro-on body {
   margin-right: 0;
 }
 
+/* ---------- Devlog (Figma S13) ---------- */
+.gdevlog {
+  padding: calc(100 * var(--u)) calc(var(--x) + 280 * var(--u)) calc(100 * var(--u)) calc(var(--x) + 300 * var(--u));
+}
+.gdevlog h2 {
+  font-size: calc(64 * var(--u));
+  line-height: 0;
+}
+.gdevlog .gtitle {
+  line-height: 1.1;
+}
+.gdevlog .gorn {
+  margin-top: calc(10 * var(--u));
+  background-image: url('/games/project-dragon/s7/ornament-860.png');
+}
+.gdevlog__lead {
+  margin-top: calc(22 * var(--u));
+  font-size: max(16px, 22 * var(--u));
+  line-height: calc(29 / 22);
+}
+.gdevlog__row {
+  display: flex;
+  gap: calc(30 * var(--u));
+  margin-top: calc(40 * var(--u)) !important;
+}
+.gpost {
+  position: relative;
+  display: flex;
+  flex: none;
+  flex-direction: column;
+  box-sizing: border-box;
+  width: calc(260 * var(--u));
+  min-height: calc(400 * var(--u));
+  padding: calc(8.5 * var(--u)) calc(8.5 * var(--u)) calc(16 * var(--u));
+  border: 1.5px solid var(--dash);
+  border-radius: 4px;
+  background: #f8f3e8;
+}
+.gpost.is-soon {
+  opacity: 0.6;
+}
+.gpost > :not(.gpost__pic) {
+  margin-inline: calc(5 * var(--u));
+}
+.gpost__pic {
+  display: grid;
+  place-items: center;
+  box-sizing: border-box;
+  height: calc(170 * var(--u));
+  border: 1px dashed var(--dash);
+  background: #cdc1aa;
+  color: #7a5e36;
+  font: 500 12px / 1.25 'Inter', sans-serif;
+}
+.gpost__pic img {
+  width: calc(110 * var(--u));
+  height: calc(160 * var(--u));
+  object-fit: contain;
+}
+.gpost > .gpost__plate {
+  display: grid;
+  place-items: center;
+  box-sizing: border-box;
+  width: fit-content;
+  height: calc(30 * var(--u));
+  min-height: 26px;
+  margin: calc(16 * var(--u)) 0 0;
+  padding: 0 calc(12 * var(--u));
+  border: 2px solid #c9a23f;
+  border-radius: 6px;
+  background: linear-gradient(#47576b, #222c38);
+  color: var(--cream);
+  font-weight: 600;
+  font-size: max(12px, 13 * var(--u));
+  line-height: 1;
+  text-transform: uppercase;
+}
+.gpost h3 {
+  min-height: calc(56 * var(--u));
+  margin-block: calc(16 * var(--u)) 0;
+  font-weight: 600;
+  font-size: calc(24 * var(--u));
+  line-height: calc(28 / 24);
+}
+.gpost h3 a::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+}
+.gpost:hover h3 a {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.gpost p {
+  margin-block: calc(8 * var(--u)) calc(10 * var(--u));
+  color: #5a4630;
+  font-size: max(14px, 17 * var(--u));
+  line-height: calc(22 / 17);
+}
+.gpost > b,
+.gdevlog__swipe {
+  color: #8a6a3a;
+  font-weight: 600;
+  font-size: max(14px, 17 * var(--u));
+  line-height: calc(22 / 17);
+}
+.gpost > b {
+  margin-top: auto;
+}
+.gdevlog__swipe {
+  display: none;
+  margin-top: 14px;
+}
+.gdevlog .gwish {
+  display: grid;
+  width: fit-content;
+  margin: calc(56 * var(--u)) auto 0;
+  font-size: calc(28 * var(--b));
+}
+
 /* ---------- 05 Product information ---------- */
 .ginfo {
   box-sizing: border-box;
@@ -1665,6 +1785,27 @@ html.gintro-on body {
     margin-right: 4px;
   }
 
+  .game > .gdevlog {
+    --u: 1px;
+    --pad: max(20px, (100cqw - 840px) / 2);
+    padding: 48px var(--pad) 56px;
+  }
+  .gdevlog h2 {
+    font-size: clamp(40px, 6cqw, 56px);
+  }
+  .gdevlog__lead {
+    margin-top: 16px;
+    font-size: 18px;
+  }
+  .gdevlog__row {
+    margin-top: 24px !important;
+  }
+  .game .gdevlog .gwish {
+    --b: 0.86px;
+    --w: 440;
+    margin-top: 40px;
+    font-size: calc(28 * var(--b));
+  }
   .ginfo {
     padding: 0 var(--pad) 72px;
   }
@@ -1758,5 +1899,29 @@ html.gintro-on body {
   }
   .gfoot {
     padding-top: 72px;
+  }
+}
+/* The devlog cards no longer fit side by side: swipe */
+@media (max-width: 879px) {
+  .gdevlog__row {
+    gap: 16px;
+    margin-inline: -20px !important;
+    padding-inline: 20px !important;
+    overflow-x: auto;
+    scroll-snap-type: x proximity;
+    scroll-padding-left: 20px;
+    scrollbar-width: none;
+  }
+  .gpost {
+    scroll-snap-align: start;
+  }
+  .gdevlog__swipe {
+    display: block;
+  }
+}
+@media (max-width: 700px) {
+  .game .gdevlog .gwish {
+    --b: min(100cqw / 590, 0.66px);
+    margin-top: 28px;
   }
 }

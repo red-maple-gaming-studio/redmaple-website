@@ -1,0 +1,51 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHero from '../../components/PageHero.astro';
+import PostCard from '../../components/PostCard.astro';
+import PostPicture from '../../components/PostPicture.astro';
+import DevlogContact from '../../components/DevlogContact.astro';
+import { POSTS, TAGS, isDragon, postHref, postTag } from '../../lib/devlog';
+
+const featured = POSTS.find(isDragon) ?? POSTS[0];
+const posts = POSTS.filter((p) => p !== featured);
+---
+
+<Base title="Devlog · Red Maple Gaming Studio" description="Notes from the studio: how we design, build and test our games and tools." current="/devlog/">
+  <PageHero title="Devlog" text="Notes from the studio: how we design, build and test our games and tools." />
+  <section class="section devlog">
+    <div class="wrap">
+      <div class="filters filters--row" data-filter="#posts">
+        <div class="pills" role="group" aria-label="Show posts about">
+          <button type="button" class="fpill" data-tag="all" aria-pressed="true">All</button>
+          {Object.entries(TAGS).map(([tag, label]) => <button type="button" class="fpill" data-tag={tag} aria-pressed="false">{label}</button>)}
+        </div>
+      </div>
+      <div id="posts">
+        <article class="dfeat" data-tags={featured.data.tags.join(' ')}>
+          <PostPicture post={featured} class="dfeat__art" large />
+          <div class="dfeat__text">
+            <span class="pill pill--amber pill--sm">Latest · {postTag(featured)}</span>
+            <h2><a href={postHref(featured)}>{featured.data.title}</a></h2>
+            <p>{featured.data.summary}</p>
+            <span class="btn btn--white dfeat__btn" aria-hidden="true">Read post</span>
+          </div>
+        </article>
+        <div class="pgrid" data-short>
+          {posts.map((p) => <PostCard post={p} />)}
+        </div>
+        <p class="devlog__none" data-none role="status" hidden>No posts here yet.</p>
+      </div>
+      <button type="button" class="btn btn--outline-wine devlog__more" data-more hidden>Show more posts</button>
+      <nav class="pager hide-phone" aria-label="Pages">
+        <span class="is-current" aria-current="page">1</span>
+        <span aria-disabled="true">2</span>
+        <span aria-disabled="true">3</span>
+        <span aria-disabled="true" aria-label="Next page">→</span>
+      </nav>
+      <DevlogContact />
+    </div>
+  </section>
+</Base>
+<script>
+  import '../../scripts/devlog';
+</script>
