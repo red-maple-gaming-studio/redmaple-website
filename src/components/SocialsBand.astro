@@ -1,7 +1,7 @@
 ---
-// Short "Follow us" band. The social icons themselves are in the footer right under it.
+// "Follow us" band: every social network in a row, then the Discord button.
 import SocialIcon from './SocialIcon.astro';
-import { DISCORD_URL, ext } from '../data/site';
+import { DISCORD_URL, SOCIALS, ext } from '../data/site';
 interface Props {
   class?: string;
 }
@@ -11,6 +11,9 @@ const { class: cls = '' } = Astro.props;
 <section class={`socials ${cls}`}>
   <div class="wrap socials__in">
     <h2 class="socials__title">Follow us on socials</h2>
+    <div class="socials__row">
+      {SOCIALS.map((s) => <a href={s.href} {...ext(s.href)} aria-label={s.name}><SocialIcon name={s.key} size={26} /></a>)}
+    </div>
     <a class="btn btn--white btn--lg" href={DISCORD_URL} {...ext(DISCORD_URL)}><SocialIcon name="discord" size={20} />Join our Discord</a>
   </div>
 </section>
