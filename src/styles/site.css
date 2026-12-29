@@ -2341,9 +2341,15 @@ img.pcard__pic {
   border-radius: 50%;
   background: var(--blush2);
 }
-img.member__photo {
+picture.member__photo {
+  display: block;
+}
+.member__photo img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
   object-fit: cover;
-  image-rendering: pixelated;
 }
 .member strong {
   margin-top: 26px;
