@@ -33,7 +33,7 @@ if (box && video) {
   video.addEventListener('error', finish);
   box.querySelector('[data-gintro-skip]')?.addEventListener('click', finish);
   document.addEventListener('keydown', (e) => {
-    // An open studio menu takes the first Esc. Sprite Lab has no menu.
+    // An open studio menu takes the first Esc. On Sprite Lab the film covers the menu badge.
     if (e.key === 'Escape' && !document.querySelector('[data-studio-sheet]:not([hidden])')) finish();
   });
   if (calm && !video.poster) finish();

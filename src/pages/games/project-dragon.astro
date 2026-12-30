@@ -23,6 +23,7 @@ import GameFooter from '../../components/GameFooter.astro';
 import DragonTitle from '../../components/DragonTitle.astro';
 import GameTitle from '../../components/GameTitle.astro';
 import Silhouette from '../../components/Silhouette.astro';
+import MenuBadge from '../../components/MenuBadge.astro';
 import StudioSheet from '../../components/StudioSheet.astro';
 import WishlistButton from '../../components/WishlistButton.astro';
 import LangSelect from '../../components/kit/LangSelect.astro';
@@ -46,10 +47,7 @@ const FEATURES = [true, false, false]; // the first row shows the Front / Middle
 <Base title={`${GAME_NAME} · Red Maple Gaming Studio`} description={`${GAME_NAME}: a tactics RPG from Red Maple Gaming Studio, in development.`} current="/games/" image={hasFile(GAME_LOGO) ? GAME_LOGO : undefined}>
   <div class="gtop" slot="header">
     <nav class="gnav" aria-label="Game page">
-      <button type="button" class="gmenu" aria-expanded="false" aria-controls="studio-sheet" aria-label="Red Maple studio menu" data-leaf>
-        <img src={menuArt} width="38" height="31" alt="" />
-        <svg viewBox="0 0 10 6" aria-hidden="true"><path d="M1 1l4 4 4-4"></path></svg>
-      </button>
+      <MenuBadge art={menuArt} aria-controls="studio-sheet" data-leaf />
       <div class="gnav__links">{GAME_NAV.map(([id, label]) => <a href={`#${id}`} data-t={label}>{label}</a>)}</div>
     </nav>
     <StudioSheet>

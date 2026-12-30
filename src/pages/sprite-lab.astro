@@ -1,12 +1,15 @@
 ---
-// Sprite Lab (Figma S19): the 8-bit scenes of the site's headers, each with its own controls. No top bar or menu on this page.
+// Sprite Lab (Figma S19): the 8-bit scenes of the site's headers, each with its own controls. No top bar on this page: a badge that floats over it opens the studio menu.
 import '@fontsource/pixelify-sans/600.css';
 import '../styles/march.css';
 import '../styles/sprite-lab.css';
 import Base from '../layouts/Base.astro';
 import FilmIntro from '../components/FilmIntro.astro';
+import Menu from '../components/Menu.astro';
+import MenuBadge from '../components/MenuBadge.astro';
+import StudioSheet from '../components/StudioSheet.astro';
 import DevlogContact from '../components/DevlogContact.astro';
-import { LAB_HOW_URL } from '../data/site';
+import { LAB_EMBLEM, LAB_HOW_URL } from '../data/site';
 import { KIT_NAME } from '../data/kit';
 
 const TAGS = { march: 'Marches', camp: 'Campfire', battle: 'Battles' };
@@ -47,7 +50,13 @@ const MOMENTS = { walk: 'Walk in', fire: 'Fire breath', slash: 'Sword slash', wi
 ---
 
 <Base title="Sprite Lab · Red Maple Gaming Studio" description="Every 8-bit animation from Red Maple Gaming Studio in one place. Play each scene, change its speed and pixel size, or run it again.">
-  <Fragment slot="header" />
+  <div class="slab-top" slot="header">
+    {/* Two badges in one place, one of them shown: the menu sheet on wide screens, the full-screen menu where the home page has it (up to 900 px) */}
+    <MenuBadge art={LAB_EMBLEM} class="slab-top__wide" aria-controls="studio-sheet" data-leaf />
+    <MenuBadge art={LAB_EMBLEM} class="slab-top__small" aria-controls="menu" data-menu-open />
+    <StudioSheet />
+    <Menu />
+  </div>
   <FilmIntro slot="intro" src="/sprite-lab/intro.mp4" poster="/sprite-lab/intro-poster.jpg" class="slab-intro" />
   <section class="slab-hero">
     <div class="slab-hero__art" aria-hidden="true"><canvas data-lab-hero></canvas></div>

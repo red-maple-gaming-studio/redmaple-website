@@ -1,0 +1,14 @@
+---
+// The badge that opens the studio menu: a page's own emblem with a small arrow (Project Dragon's bar, Sprite Lab). Look: .gmenu in styles/sheet.css.
+// data-leaf opens components/StudioSheet.astro; data-menu-open opens the phone menu, components/Menu.astro.
+interface Props {
+  art: string;
+  [attr: string]: unknown;
+}
+const { art, class: cls, ...rest } = Astro.props;
+---
+
+<button type="button" class:list={['gmenu', cls as string]} aria-expanded="false" aria-label="Red Maple studio menu" {...rest}>
+  <img src={art} width="38" height="31" alt="" />
+  <svg viewBox="0 0 10 6" aria-hidden="true"><path d="M1 1l4 4 4-4"></path></svg>
+</button>

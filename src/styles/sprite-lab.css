@@ -2,6 +2,37 @@
 .slab-phone {
   display: none;
 }
+/* The studio menu's badge stays at the top left. Under the intro film (150), like the rest of the page. */
+.slab-top {
+  position: fixed;
+  inset: 0 0 auto;
+  z-index: 60;
+}
+.slab-top .gmenu {
+  position: absolute;
+  z-index: 1; /* over the open sheet, to close it again */
+  top: 16px;
+  left: 24px;
+}
+.slab-top .slab-top__small {
+  display: none;
+}
+.slab-top .ssheet {
+  inset: 0 0 auto;
+  max-height: 100vh;
+}
+.slab-top .ssheet__in {
+  width: min(1240px, calc(100% - 184px)); /* clear of the badge */
+}
+@media (max-width: 900px) {
+  .slab-top .slab-top__small {
+    display: grid;
+  }
+  .slab-top .slab-top__wide,
+  .slab-top .ssheet {
+    display: none;
+  }
+}
 /* The intro covers the whole window: this page has no bar. */
 .slab-intro {
   --film-top: 0px;
@@ -358,9 +389,10 @@ html.gintro-on .scene__run .army {
   .slab .wrap {
     width: calc(100% - 48px);
   }
+  /* 60 px of it is room for the menu badge */
   .slab-hero {
-    height: 640px;
-    padding-top: 50px;
+    height: 700px;
+    padding-top: 110px;
   }
   .slab-hero__lead {
     max-width: 440px;
@@ -371,13 +403,13 @@ html.gintro-on .scene__run .army {
   }
   .slab-hero__art {
     --line: 276px;
-    top: 154px;
+    top: 214px;
     width: 100%;
     height: 285px;
   }
   .slab-hero__go {
     position: absolute;
-    top: 462px;
+    top: 522px;
     left: 24px;
   }
   .slab-hero__btns {
