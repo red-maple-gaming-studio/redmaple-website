@@ -1294,6 +1294,15 @@
   border-radius: 8px;
   background: var(--kdeep);
 }
+.gshot iframe {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  border: 1px solid var(--kline);
+  border-radius: 8px;
+  background: var(--kdeep);
+}
 .eo-ico {
   display: inline-block;
   width: 32px;
