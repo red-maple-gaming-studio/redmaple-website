@@ -4,7 +4,8 @@
 import { P } from './scenes/dragon.js';
 import { create, ART_W, ART_H, LANDED, CHEER, SWORD, STORY } from './scenes/workshop.js';
 
-const PAUSE = 1.2; // seconds with nobody on the road
+const ARRIVE = 5.2; // seconds until the party stops under the desk. It sets the walking speed: about 100 px a second on a computer, 50 on a phone.
+const PAUSE = 1; // seconds with nobody on the road
 const newCanvas = (w, h) => Object.assign(document.createElement('canvas'), { width: w, height: h });
 const load = async (src) => {
   const img = new Image();
@@ -38,9 +39,9 @@ export function mountLabHero(canvas) {
   };
 
   const paint = () => {
-    const { dpr, k, left, px, slot, foot, stop, speed, arrive, total } = L;
+    const { dpr, k, left, px, slot, foot, stop, speed, total } = L;
     const t = time % total;
-    const s = calm ? STORY : t - arrive; // seconds after the party has stopped
+    const s = calm ? STORY : t - ARRIVE; // seconds after the party has stopped
     g.setTransform(1, 0, 0, 1, 0, 0);
     g.clearRect(0, 0, canvas.width, canvas.height);
     g.setTransform(k * dpr, 0, 0, k * dpr, left * dpr, 0);
@@ -101,10 +102,9 @@ export function mountLabHero(canvas) {
     const landX = Math.round(left + 1018 * k); // under the drawing: the knight's place, and the party stops to its left
     const stop = landX - 4 * slot;
     const army = 3 * slot + 16 * px;
-    const speed = (w + army) / 28; // the pace of the site's other marches: once across in 28 s
-    const arrive = (stop + army - 8 * px) / speed;
+    const speed = (stop + army - 8 * px) / ARRIVE;
     const leave = (w + 8 * px - stop) / speed;
-    L = { dpr, k, left, px, slot, foot, stop, speed, arrive, total: arrive + STORY + leave + PAUSE };
+    L = { dpr, k, left, px, slot, foot, stop, speed, total: ARRIVE + STORY + leave + PAUSE };
     scene = create({ ...assets, art: meltedArt() }, newCanvas, {
       land: { x: (landX - left) / k, y: foot / k },
       sprite: (sheet, f, x, y) => hero(sheet, f, left + x * k, y * k),

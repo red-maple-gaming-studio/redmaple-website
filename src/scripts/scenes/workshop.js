@@ -13,7 +13,7 @@ const ease = k => { k = clamp(k, 0, 1); return k < 0.5 ? 2 * k * k : 1 - Math.po
 const rnd = s => { const x = Math.sin(s * 127.1 + 311.7) * 43758.5453; return x - Math.floor(x); };
 
 /** The knight's story, in seconds: he is on the line at LANDED, and CHEER is the party's. */
-export const LANDED = 5.65, CHEER = 5.85, SWORD = [6.35, 7.45], STORY = 7.8;
+export const LANDED = 5.65, CHEER = 5.85, SWORD = [6.35, 7.45], STORY = 7.5;
 
 /** land: where his feet come down. sprite(sheet, frame, x, y): draws an 8-bit hero with his feet there. Both in art pixels. */
 export function create(assets, makeCanvas, { land, sprite }) {
