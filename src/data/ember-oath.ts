@@ -5,6 +5,8 @@ import { codeGame, codeChapter, codeSetup, codeMapPicture, codeLook } from './em
 
 export const SERIES_BASE = '/kit/tutorials/ember-oath/';
 export const MEDIA = '/kit/tutorials/ember-oath';
+/** The finished game on YouTube: played on the series page, linked from the kit's home page */
+export const VIDEO_ID = 'AgrjV_OphrU';
 export const partHref = (slug: string) => `${SERIES_BASE}${slug}/`;
 
 export type Block =

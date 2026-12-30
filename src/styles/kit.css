@@ -271,6 +271,70 @@
   margin-top: 8px;
   color: var(--kmute);
 }
+/* The Build Ember Oath card, over the features */
+.kseries {
+  display: grid;
+  grid-template-columns: 1.25fr 1fr;
+  overflow: hidden;
+  margin-top: 36px;
+  border: 1px solid var(--gold);
+  border-radius: 14px;
+  background: var(--kpanel);
+}
+.kseries img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.kseries__body {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 12px;
+  padding: 36px;
+}
+.kseries__label {
+  color: var(--gold);
+  font-weight: 700;
+  font-size: 13px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+.kseries h3 {
+  color: var(--gold2);
+  font-size: clamp(24px, 2.6vw, 34px);
+  line-height: 1.2;
+}
+.kseries__go {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 24px;
+  margin-top: 10px;
+}
+.kseries__watch {
+  padding: 10px 0;
+  color: var(--gold2);
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.kseries__watch:hover {
+  color: #fff;
+}
+@media (max-width: 760px) {
+  .kseries {
+    grid-template-columns: 1fr;
+  }
+  .kseries__body {
+    padding: 20px;
+  }
+  .kseries__go {
+    flex-direction: column;
+    align-items: stretch;
+    text-align: center;
+  }
+}
 .kfeat {
   display: grid;
   grid-template-columns: repeat(3, 1fr);

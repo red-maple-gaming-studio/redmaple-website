@@ -7,6 +7,7 @@ import Kit from '../../layouts/Kit.astro';
 import LiteDemo from '../../components/kit/LiteDemo.astro';
 import UnityBadge from '../../components/kit/UnityBadge.astro';
 import { KIT_NAME, CORE_URL, LITE_URL, WHY, FEATURES, COMPARE, GET, ACTION, FAQ, GET_CORE, GET_LITE, TUTORIALS, tutorialHref } from '../../data/kit';
+import { MEDIA, PARTS, SERIES, SERIES_BASE, VIDEO_ID } from '../../data/ember-oath';
 const guides = [
   ['getting-started', 'Getting started'],
   ['classes', 'Classes'],
@@ -40,6 +41,18 @@ const guides = [
   <section class="ksec ksec--panel" id="features">
     <div class="kwrap">
       <h2>What you can make</h2>
+      <article class="kseries">
+        <img src={`${MEDIA}/art/cover.webp`} width="1536" height="864" alt="Ember Oath: four heroes raise their torches beside a beacon at dawn" loading="lazy" />
+        <div class="kseries__body">
+          <p class="kseries__label">New tutorial series · {PARTS.length} parts · With video</p>
+          <h3>{SERIES.title}</h3>
+          <p>Go from an empty game set to a finished tactics RPG chapter, with heroes, a map, an ambush and the game around the battle.</p>
+          <div class="kseries__go">
+            <a class="kbtn kbtn--gold" href={SERIES_BASE}>Start the series</a>
+            <a class="kseries__watch" href={`https://www.youtube.com/watch?v=${VIDEO_ID}`} target="_blank" rel="noopener">Watch the finished game</a>
+          </div>
+        </div>
+      </article>
       <div class="kfeat">
         {
           FEATURES.map((f) => (

@@ -1,6 +1,6 @@
 ---
 import GuideShell from '../../../../components/kit/GuideShell.astro';
-import { MEDIA, PARTS, SERIES, SERIES_BASE, partHref } from '../../../../data/ember-oath';
+import { MEDIA, PARTS, SERIES, SERIES_BASE, partHref, VIDEO_ID } from '../../../../data/ember-oath';
 import { tutorialGroups } from '../../../../lib/tutorial-nav';
 const cast = [
   { art: 'lysa', name: 'Lysa', job: 'Oathblade', text: 'Beats axes. Hits harder below half HP.' },
@@ -31,7 +31,7 @@ const cast = [
     <h2>The finished game</h2>
     <figure class="gshot">
       <iframe
-        src="https://www.youtube-nocookie.com/embed/AgrjV_OphrU"
+        src={`https://www.youtube-nocookie.com/embed/${VIDEO_ID}`}
         title="Ember Oath, chapter 1, played from the title to the end"
         width="1280"
         height="720"
