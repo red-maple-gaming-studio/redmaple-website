@@ -271,14 +271,16 @@
   margin-top: 8px;
   color: var(--kmute);
 }
-/* The Build Ember Oath card, over the features */
+/* The Build Ember Oath card, over the features (Figma S20) */
 .kseries {
   display: grid;
-  grid-template-columns: 1.25fr 1fr;
+  grid-template-columns: 567px 1fr;
   overflow: hidden;
-  margin-top: 36px;
-  border: 1px solid var(--gold);
-  border-radius: 14px;
+  box-sizing: border-box;
+  min-height: 320px;
+  margin-top: 31px;
+  border: 2px solid var(--gold);
+  border-radius: 20px;
   background: var(--kpanel);
 }
 .kseries img {
@@ -290,49 +292,96 @@
   display: flex;
   flex-direction: column;
   justify-content: center;
-  gap: 12px;
-  padding: 36px;
+  padding: 40px 40px 24px;
+  line-height: 24px;
 }
 .kseries__label {
-  color: var(--gold);
-  font-weight: 700;
-  font-size: 13px;
-  letter-spacing: 0.06em;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  line-height: 16px;
+  letter-spacing: 0.055em;
   text-transform: uppercase;
+  color: var(--gold);
 }
 .kseries h3 {
+  margin: 10px 0 12px;
   color: var(--gold2);
-  font-size: clamp(24px, 2.6vw, 34px);
-  line-height: 1.2;
+  font-size: 34px;
+  line-height: 42px;
+}
+.kseries .kseries__note {
+  margin-top: 9px;
+  color: var(--kmute);
+  font-size: 14px;
 }
 .kseries__go {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 12px 24px;
-  margin-top: 10px;
+  gap: 8px 24px;
+  margin-top: 17px;
+}
+.kseries .kbtn {
+  gap: 4px;
+  min-width: 200px;
+  min-height: 46px;
+  font: 600 15px 'Inter', sans-serif;
+  letter-spacing: 0;
+  text-transform: none;
 }
 .kseries__watch {
   padding: 10px 0;
-  color: var(--gold2);
+  color: var(--kmute);
   font-weight: 600;
+  font-size: 14px;
+}
+.kseries__watch:hover {
+  color: var(--gold2);
   text-decoration: underline;
   text-underline-offset: 4px;
 }
-.kseries__watch:hover {
-  color: #fff;
+.kseries + .kfeat {
+  margin-top: 40px;
+}
+@media (max-width: 1100px) {
+  .kseries {
+    grid-template-columns: 1fr 1fr;
+  }
+  .kseries__body {
+    padding: 24px;
+  }
 }
 @media (max-width: 760px) {
   .kseries {
     grid-template-columns: 1fr;
+    margin-top: 27px;
   }
   .kseries__body {
-    padding: 20px;
+    padding: 20px 18px 11px;
+    font-size: 15px;
+    line-height: 22px;
+  }
+  .kseries__label {
+    font-size: min(11px, 2.9vw);
+    letter-spacing: 0.06em;
+  }
+  .kseries h3 {
+    margin: 9px 0;
+    font-size: 28px;
+    line-height: 36px;
+  }
+  .kseries__note {
+    line-height: 20px;
   }
   .kseries__go {
     flex-direction: column;
     align-items: stretch;
+    gap: 3px;
+    margin-top: 15px;
     text-align: center;
+  }
+  .kseries + .kfeat {
+    margin-top: 32px;
   }
 }
 .kfeat {
