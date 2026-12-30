@@ -50,6 +50,7 @@ const current = groups.flatMap((g) => g.items).find((i) => i.current);
       </div>
       {chip && <span class="chip">{chip}</span>}
     </div>
+    <slot name="band" />
   </header>
   <div class="kwrap guide">
     <aside class="side">

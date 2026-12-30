@@ -1,0 +1,20 @@
+---
+// The Tutorials header: a party of four fights a red dragon along the band's bottom edge.
+---
+
+<div class="gband__fx" aria-hidden="true">
+  <canvas id="stage"></canvas>
+</div>
+<script>
+  import '../../scripts/tutorials-dragon.js';
+</script>
+<style>
+  #stage {
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    width: 100%;
+    image-rendering: pixelated;
+    pointer-events: none;
+  }
+</style>

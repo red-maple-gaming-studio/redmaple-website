@@ -1,5 +1,6 @@
 ---
 import GuideShell from '../../../components/kit/GuideShell.astro';
+import DocsMarch from '../../../components/kit/DocsMarch.astro';
 import Shot from '../../../components/kit/Shot.astro';
 import { DOCS_PAGES, DOCS_GROUPS, docsHref } from '../../../lib/kit-docs';
 // The editor's own rail icon for each guide card.
@@ -21,6 +22,7 @@ const groups = DOCS_GROUPS.map((g) => ({
 ---
 
 <GuideShell title={page.title} description={page.description} tab="docs" home={!page.slug} chip={page.chip} groups={groups} toc={page.toc} prev={link(DOCS_PAGES[i - 1])} next={link(DOCS_PAGES[i + 1])}>
+  {!page.slug && <DocsMarch slot="band" />}
   {
     page.blocks.map((b) => {
       switch (b.type) {

@@ -461,6 +461,16 @@
   padding: 30px 0 34px;
   background: linear-gradient(100deg, #453a78, #2b2645 70%);
   border-bottom: 1px solid var(--kline);
+  position: relative;
+  isolation: isolate;
+}
+/* A pixel scene over the band's text: cut at the band's edges, and clicks go through it */
+.gband__fx {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  overflow: hidden;
+  pointer-events: none;
 }
 .gband__in {
   display: flex;
