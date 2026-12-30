@@ -77,4 +77,6 @@ C2.forEach(u=>u.src=sheet(u.fw,u.d));
 const el2=u=>{const s=`<div class="u${u.flip?' fl':''}" style="--fw:${u.fw};background-image:url(${u.src})"></div>`;
  if(!u.fire)return s;let sp='';for(let i=0;i<7;i++)sp+=`<span class="sp" style="--dx:${(i%2?1:-1)*(4+i*3)}px;animation-delay:${(i*0.37).toFixed(2)}s"></span>`;
  return `<div class="fire"><div class="glow"></div>${s}${sp}</div>`};
+/** The sprites of a scene side by side, standing still (.roster in styles/sprite-lab.css). */
+export function mountRoster(box,camp){box.innerHTML=(camp?C2:U).map(u=>el(u).replace('class="u"',`class="u${u.flip?' fl':''}"`)).join('')}
 export function mountCamp(box){box.innerHTML=C2.map(el2).join('')}

@@ -555,6 +555,26 @@ html.menu-open {
 .slide--game .slide__pic {
   background: radial-gradient(circle 460px at 74% 48%, rgba(244, 38, 59, 0.38), rgba(244, 38, 59, 0.14) 50%, rgba(244, 38, 59, 0) 100%);
 }
+/* Sprite Lab: the emblem's feather goes up behind the bar, its nib ends 632 px down */
+.slide--lab .slide__pic {
+  background: radial-gradient(circle 460px at 73.6% 48%, #541425, #44101d 40%, #330d18 72%, rgba(42, 10, 20, 0) 100%);
+}
+.slide__emblem {
+  position: absolute;
+  bottom: 128px;
+  left: 62.5%;
+  width: clamp(200px, 22.7vw, 327px);
+  height: auto;
+}
+/* The title's animation needs 48 px above the letters, where the party walks: the words over it sit that much higher */
+.slide--lab .slide__text {
+  top: 184px;
+}
+.slide--lab .slide__title--lab {
+  margin-top: 60px;
+  font-size: clamp(56px, 6.6667vw, 96px);
+  line-height: 1;
+}
 /* The editor's screen, floating over its dimmed copy: 510 x 287 at 830, 258 in the 1440 drawing, 56 px after the title.
    It grows to the Next card's right edge, up to 640 px wide. Its middle is the words' middle, but it ends 40 px or more above the card (at 578). */
 .slide__shot {
@@ -714,7 +734,7 @@ html.menu-open {
 .slider__dots {
   position: absolute;
   top: 688px;
-  left: calc(50% - 44px);
+  left: calc(50% - 57px);
   z-index: 2;
   display: flex;
 }
@@ -764,7 +784,8 @@ html.menu-open {
   gap: 14px;
 }
 .slider[data-at='0'] .slider__peek--game,
-.slider[data-at='1'] .slider__peek--kit {
+.slider[data-at='1'] .slider__peek--lab,
+.slider[data-at='2'] .slider__peek--kit {
   display: flex;
 }
 .slider__peek img {
@@ -776,7 +797,8 @@ html.menu-open {
   object-fit: cover;
   object-position: left top;
 }
-.slider__peek--game img {
+.slider__peek--game img,
+.slider__peek--lab img {
   padding: 4px;
   object-fit: contain;
   object-position: center;
@@ -846,6 +868,27 @@ html.menu-open {
     width: 72px;
   }
 }
+/* The words end before the emblem */
+@media (min-width: 768px) and (max-width: 1023px) {
+  .slide--lab .slide__sub {
+    max-width: calc(62.5vw - 96px);
+  }
+}
+/* Three dots between the count and the arrow */
+@media (max-width: 839px) {
+  .slider__arrow--prev {
+    right: 328px;
+  }
+  .slider__card {
+    width: 216px;
+  }
+  .slider__peek {
+    gap: 10px;
+  }
+  .slider__peek img {
+    width: 60px;
+  }
+}
 @media (max-width: 900px) {
   /* Under the low top bar, above the fighter */
   .slide__shot {
@@ -873,6 +916,23 @@ html.menu-open {
   }
   .slide .slide__art {
     inset: 24px 0 276px;
+  }
+  .slide--lab .slide__pic {
+    background: radial-gradient(circle 260px at 50% 30%, #541425, #44101d 40%, #330d18 72%, rgba(42, 10, 20, 0) 100%);
+  }
+  .slide__emblem {
+    top: 9px;
+    bottom: auto;
+    left: calc(50% - 77px);
+    width: 160px;
+  }
+  .slide--lab .slide__text {
+    top: auto;
+    bottom: 106px;
+  }
+  .slide--lab .slide__title--lab {
+    margin-top: 46px;
+    font-size: min(56px, calc((100vw - 40px) / 5.3));
   }
   .slide__text {
     top: auto;

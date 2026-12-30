@@ -1,0 +1,30 @@
+---
+// The intro film over a page, on every visit: Project Dragon's hero and the Sprite Lab page. The page behind it is held and inert (ScrollLock).
+// How it runs: scripts/game-intro.ts. Look: styles/film-intro.css.
+import '../styles/film-intro.css';
+import Loader from './Loader.astro';
+import ScrollLock from './ScrollLock.astro';
+interface Props {
+  src: string;
+  /** Still for reduced motion */
+  poster?: string;
+  /** The same film cut square, for phones and other tall screens */
+  squareSrc?: string;
+  squarePoster?: string;
+  class?: string;
+}
+const { src, poster, squareSrc, squarePoster, class: cls = '' } = Astro.props;
+---
+
+<div class={`gintro ${cls}`.trim()} data-gintro>
+  {/* No src here: scripts/game-intro.ts picks the wide or the square film, so only one is ever downloaded */}
+  <video data-src={src} data-poster={poster} data-square-src={squareSrc} data-square-poster={squarePoster} muted playsinline preload="auto" tabindex="-1" aria-hidden="true"></video>
+  <div class="gintro__loader" aria-hidden="true"><Loader /></div>
+  <button type="button" class="gintro__skip" data-gintro-skip aria-label="Skip intro"><span class="gintro__long">Skip intro</span><span class="gintro__short">Skip</span></button>
+</div>
+<script is:inline>document.documentElement.classList.add('gintro-on');</script>
+<ScrollLock />
+{/* On its own, so it is written into the page and does not wait for the other scripts, pictures and fonts */}
+<script>
+  import '../scripts/game-intro';
+</script>

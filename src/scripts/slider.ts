@@ -1,4 +1,4 @@
-// Home project slider. The yellow bar's 7 s CSS animation is the clock: when it ends, the next slide comes.
+// Home project slider. The yellow bar's CSS animation is the clock: when it ends, the next slide comes. 7 s, or the slide's own data-time.
 // So pausing is one class (.is-paused), and with reduced motion, where the bar does not run, nothing moves on its own.
 const slider = document.querySelector<HTMLElement>('[data-slider]');
 
@@ -14,6 +14,7 @@ if (slider) {
 
   const runBar = () => {
     bar.classList.remove('is-run');
+    bar.style.animationDuration = slides[at].dataset.time ?? '';
     void bar.offsetWidth; // from zero again
     bar.classList.add('is-run');
   };
@@ -38,7 +39,8 @@ if (slider) {
     runBar();
   };
 
-  bar.addEventListener('animationend', () => go(at + 1));
+  // Chrome sometimes ends the bar right after it starts, with 0 s elapsed, when a slide draws on a canvas: then the bar just starts again.
+  bar.addEventListener('animationend', (e) => (e.elapsedTime > 1 ? go(at + 1) : runBar()));
   slider.querySelectorAll<HTMLElement>('[data-step]').forEach((el) => el.addEventListener('click', () => go(at + Number(el.dataset.step))));
   dots.forEach((dot, i) => dot.addEventListener('click', () => go(i)));
   slider.addEventListener('keydown', (e) => {

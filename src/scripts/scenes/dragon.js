@@ -18,14 +18,14 @@ function man(p,f,o){
 }
 const helm=(p,y)=>{p(5,9-y,7,3,'hel');p(5,11-y,2,1,'hel2');p(11,11-y,1,1,'hel2')};
 const hood=col=>(p,y)=>{p(5,9-y,6,3,col);p(5,12-y,2,4,col)};
-const P=[
+export const P=[
  {k:'mage',dx:0,o:{tun:'blue',tun2:'blue2',pant:'blue2',pant2:'#1b3266',hat:(p,y)=>{p(5,10-y,7,2,'blue2');p(6,8-y,5,2,'blue2');p(7,6-y,3,2,'blue2');p(8,4-y,2,2,'blue2');p(6,10-y,5,1,'gold')},gear:(p,y,f)=>{p(12,7-y,1,21,'wood');p(11,5-y,3,3,f%2?'gold':'#fff3a0');p(12,6-y,1,1,'wht')}}},
  {k:'archer',dx:19,o:{tun:'grn',tun2:'#38652a',hat:hood('red'),gear:(p,y)=>{p(12,13-y,1,1,'wood');p(13,14-y,1,7,'wood');p(12,21-y,1,1,'wood');p(12,14-y,1,7,'wht');p(3,15-y,2,6,'brn');p(3,13-y,1,2,'wht');p(4,13-y,1,2,'red')}}},
  {k:'fighter',dx:38,o:{tun:'red',tun2:'red2',hat:helm,back:(p,y)=>{p(3,12-y,1,11,'steel');p(2,14-y,3,1,'gold');p(3,12-y,1,2,'brn2')},gear:(p,y)=>{p(12,10-y,1,10,'steel');p(11,20-y,3,1,'gold');p(12,21-y,1,2,'brn2')}}},
  {k:'tank',dx:57,o:{tun:'hel',tun2:'hel2',pant:'hel2',hat:(p,y)=>{p(5,9-y,7,4,'hel');p(8,11-y,3,1,'eye');p(7,8-y,3,1,'red')},gear:(p,y)=>{p(11,12-y,5,13,'blue2');p(12,13-y,3,11,'blue');p(13,15-y,1,6,'gold');p(12,17-y,3,1,'gold')}}},
 ];
 P.forEach(u=>u.s=sheet(16,30,4,(p,f)=>man(p,f,u.o)));
-const DRG=sheet(46,34,2,(p,f)=>{
+export const DRG=sheet(46,34,2,(p,f)=>{
  if(f==0){p(17,0,3,14,'red2');p(20,0,12,3,'red2');p(20,3,11,9,'red3');p(31,1,3,6,'red2');}
  p(32,17,8,3,'red');p(38,14,3,4,'red');p(41,11,3,4,'red2');p(43,9,2,2,'gold');
  p(14,14,19,9,'red');p(16,20,15,3,'gold');p(14,14,19,1,'red2');
@@ -37,8 +37,10 @@ const lerp=(a,b,k)=>a+(b-a)*Math.max(0,Math.min(1,k));
 const HITS=[0.95,1.45,3.5,4.15,4.7];
 /** The party of four as walking sprites, for an .army box (styles/march.css). The tank leads. */
 export function mountParty(box){box.innerHTML=P.map(u=>`<div class="u" style="--fw:16;background-image:url(${u.s.toDataURL()})"></div>`).join('')}
-/** Runs the fight on a canvas as wide as its parent. */
-export function mountDragon(cv){
+/** The party and the dragon side by side, standing still. */
+export function mountFighters(box){mountParty(box);box.insertAdjacentHTML('beforeend',`<div class="roster__dragon" style="background-image:url(${DRG.toDataURL()})"></div>`)}
+/** Runs the fight on a canvas as wide as its parent. With at, it draws one moment as a small still: at gets the timeline (TL) and gives the second. */
+export function mountDragon(cv,{at}={}){
 const g=cv.getContext('2d');
 let px=2,mul=1,W=0,H=46,TL={},t0=performance.now();
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -81,6 +83,11 @@ function draw(now){
   if(Math.floor(tf*12)%2==0){g.fillStyle='#fff3c0';g.fillRect(tx+16,base+12,1,12);}}
  // slash
  if(tf>=3.4&&tf<3.7){const sx=dStop+6,sy=dy+10;g.fillStyle=C.wht;for(let i=0;i<8;i++)g.fillRect(sx+i,sy+Math.round(Math.abs(i-4)*1.5),1,1);}
+}
+if(at){
+ const show=()=>{const w=cv.parentElement.clientWidth;if(!w)return;px=w/240;layout();draw(t0+at(TL)*1000)};
+ new ResizeObserver(show).observe(cv.parentElement);
+ return;
 }
 // Nothing is drawn while the band is scrolled away.
 let seen=true;

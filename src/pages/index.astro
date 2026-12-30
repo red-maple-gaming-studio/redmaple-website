@@ -8,10 +8,11 @@ import Icon from '../components/Icon.astro';
 import DragonArt from '../components/DragonArt.astro';
 import DragonTitle from '../components/DragonTitle.astro';
 import KitTitle from '../components/KitTitle.astro';
+import LabTitle from '../components/LabTitle.astro';
 import ContactButtons from '../components/ContactButtons.astro';
 import UnityBadge from '../components/kit/UnityBadge.astro';
 import GetKit from '../components/GetKit.astro';
-import { KIT_URL, GAME_URL, GAME_NAME, GAME_LINE, GAME_LOGO, SHARE_IMAGE } from '../data/site';
+import { KIT_URL, GAME_URL, GAME_NAME, GAME_LINE, GAME_LOGO, LAB_NAME, LAB_URL, LAB_EMBLEM, LAB_HOW_URL, SHARE_IMAGE } from '../data/site';
 
 ---
 
@@ -25,7 +26,7 @@ import { KIT_URL, GAME_URL, GAME_NAME, GAME_LINE, GAME_LOGO, SHARE_IMAGE } from 
 
   <!-- Project slider (Figma S10) with the top bar floating over it. How it moves: scripts/slider.ts -->
   <section class="slider" data-slider data-at="0" aria-roledescription="carousel" aria-label="Our projects">
-    <article class="slide slide--kit is-on" data-slide role="group" aria-roledescription="slide" aria-label="1 of 2">
+    <article class="slide slide--kit is-on" data-slide role="group" aria-roledescription="slide" aria-label="1 of 3">
       <div class="slide__pic"><img class="slide__bg" src="/shots/class.webp" width="1440" height="900" alt="" /></div>
       <img class="slide__shot" src="/shots/scenario.webp" width="1440" height="900" alt="The Turn-Based RPG Kit's map screen with the Bridge ambush scenario" />
       <div class="slide__text">
@@ -39,7 +40,7 @@ import { KIT_URL, GAME_URL, GAME_NAME, GAME_LINE, GAME_LOGO, SHARE_IMAGE } from 
         <div class="slide__unity"><UnityBadge /></div>
       </div>
     </article>
-    <article class="slide slide--game" data-slide inert role="group" aria-roledescription="slide" aria-label="2 of 2">
+    <article class="slide slide--game" data-slide inert role="group" aria-roledescription="slide" aria-label="2 of 3">
       <div class="slide__pic"><DragonArt class="slide__art" /></div>
       <div class="slide__text">
         <span class="pill pill--red">In development</span>
@@ -53,14 +54,29 @@ import { KIT_URL, GAME_URL, GAME_NAME, GAME_LINE, GAME_LOGO, SHARE_IMAGE } from 
       </div>
     </article>
 
+    <article class="slide slide--lab" data-slide inert role="group" aria-roledescription="slide" aria-label="3 of 3">
+      <div class="slide__pic"><img class="slide__emblem" src={LAB_EMBLEM} width="272" height="491" alt="" /></div>
+      <div class="slide__text">
+        <span class="pill pill--red">New</span>
+        <p class="slide__eyebrow">8-bit animations</p>
+        <h2 class="slide__title slide__title--lab"><a href={LAB_URL}><LabTitle /></a></h2>
+        <p class="slide__sub">Every 8-bit animation from the studio, in one place.</p>
+        <div class="slide__btns">
+          <a class="btn btn--outline" href={LAB_URL}>Open the lab</a>
+          <a class="btn btn--white" href={LAB_HOW_URL}>How we make them</a>
+        </div>
+      </div>
+    </article>
+
     <div class="slider__time" aria-hidden="true">
       <span class="slider__bar"><span data-bar></span></span>
-      <span class="slider__count"><span data-now>01</span> / 02</span>
+      <span class="slider__count"><span data-now>01</span> / 03</span>
       <span class="slider__paused">Paused</span>
     </div>
     <div class="slider__dots">
       <button type="button" data-dot aria-label="Show Turn-Based RPG Kit" aria-current="true"></button>
       <button type="button" data-dot aria-label={`Show ${GAME_NAME}`}></button>
+      <button type="button" data-dot aria-label={`Show ${LAB_NAME}`}></button>
     </div>
     <p class="slider__swipe">Swipe for the next project</p>
     <button type="button" class="slider__arrow slider__arrow--prev" data-step="-1" aria-label="Previous project">
@@ -70,6 +86,10 @@ import { KIT_URL, GAME_URL, GAME_NAME, GAME_LINE, GAME_LOGO, SHARE_IMAGE } from 
       <span class="slider__peek slider__peek--game">
         <img src={GAME_LOGO} alt="" />
         <span><small>Next</small><b>{GAME_NAME}</b></span>
+      </span>
+      <span class="slider__peek slider__peek--lab">
+        <img src={LAB_EMBLEM} alt="" />
+        <span><small>Next</small><b>{LAB_NAME}</b></span>
       </span>
       <span class="slider__peek slider__peek--kit">
         <img src="/shots/class-sm.webp" alt="" />
@@ -220,4 +240,5 @@ import { KIT_URL, GAME_URL, GAME_NAME, GAME_LINE, GAME_LOGO, SHARE_IMAGE } from 
 <script>
   import '../scripts/slider';
   import '../scripts/dragon-title';
+  import '../scripts/lab-title.js';
 </script>
