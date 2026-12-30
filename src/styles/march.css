@@ -1,0 +1,121 @@
+/* The 8-bit army and campfire (scripts/scenes/march.js), inside a .px8 box.
+   --px is the size of one sprite pixel, --spd the speed, --road how far the army walks. */
+.px8 .army {
+  --px: 2;
+  position: absolute;
+  z-index: 2;
+  bottom: 0;
+  left: 0;
+  display: flex;
+  align-items: flex-end;
+  gap: calc(4px * var(--px));
+  pointer-events: none;
+  animation: march calc(28s / var(--spd, 1)) linear infinite;
+  will-change: transform;
+}
+.px8 .u {
+  flex: none;
+  background-repeat: no-repeat;
+  image-rendering: pixelated;
+  background-size: calc(var(--fw) * 4px * var(--px)) calc(30px * var(--px));
+  width: calc(var(--fw) * var(--px) * 1px);
+  height: calc(30px * var(--px));
+  animation: walk calc(0.6s / var(--spd, 1)) steps(4) infinite;
+}
+@keyframes walk {
+  from {
+    background-position: 0 0;
+  }
+  to {
+    background-position: calc(var(--fw) * -4px * var(--px)) 0;
+  }
+}
+@keyframes march {
+  from {
+    transform: translateX(-100%);
+  }
+  to {
+    transform: translateX(var(--road, 100vw));
+  }
+}
+.px8 .camp {
+  --px: 2;
+  position: absolute;
+  z-index: 3;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: flex-end;
+  gap: calc(1px * var(--px));
+  pointer-events: none;
+}
+.px8 .camp .u {
+  animation-duration: 2.4s;
+}
+.px8 .camp .fire .u {
+  animation-duration: 0.5s;
+}
+.px8 .fl {
+  transform: scaleX(-1);
+}
+.px8 .fire {
+  position: relative;
+}
+.px8 .glow {
+  position: absolute;
+  left: 50%;
+  bottom: 0;
+  width: calc(90px * var(--px));
+  height: calc(50px * var(--px));
+  transform: translateX(-50%);
+  background: radial-gradient(ellipse at 50% 85%, rgba(255, 170, 70, 0.38), rgba(255, 120, 40, 0.12) 45%, transparent 70%);
+  animation: glow 1.3s ease-in-out infinite alternate;
+  z-index: -1;
+}
+@keyframes glow {
+  from {
+    opacity: 0.75;
+  }
+  to {
+    opacity: 1;
+  }
+}
+.px8 .sp {
+  position: absolute;
+  left: 50%;
+  bottom: calc(22px * var(--px));
+  width: calc(1px * var(--px));
+  height: calc(1px * var(--px));
+  background: #ffd27a;
+  opacity: 0;
+  animation: rise 2.6s linear infinite;
+}
+@keyframes rise {
+  0% {
+    opacity: 0;
+    transform: translate(0, 0);
+  }
+  10% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: translate(var(--dx), calc(-34px * var(--px)));
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .px8 .army {
+    animation: none;
+    transform: translateX(24px);
+  }
+  .px8 .u,
+  .px8 .camp .u,
+  .px8 .camp .fire .u,
+  .px8 .glow {
+    animation: none;
+  }
+  .px8 .sp {
+    display: none;
+  }
+}

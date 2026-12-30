@@ -1,7 +1,7 @@
-// Project Dragon's intro film over the hero, on every visit. Ends, is skipped (button or Esc) or fails: fades into the hero.
+// The intro film over a page (components/FilmIntro.astro: Project Dragon, Sprite Lab), on every visit. Ends, is skipped (button or Esc) or fails: fades into the page.
 // Phones and other tall screens get the square cut, so the whole logo and title show; only the chosen file is downloaded.
-// A ring turns until the film can play through; a film that is not loaded after 5 s is dropped and the hero shows.
-// With reduced motion the film never runs or loads: its poster shows for a moment, then the hero.
+// A ring turns until the film can play through; a film that is not loaded after 5 s is dropped and the page shows.
+// With reduced motion the film never runs or loads: its poster shows for a moment, then the page.
 // The page cannot scroll until then: html.gintro-on, set beside the film in the page (components/ScrollLock.astro).
 const box = document.querySelector<HTMLElement>('[data-gintro]');
 const video = box?.querySelector('video');
@@ -33,7 +33,8 @@ if (box && video) {
   video.addEventListener('error', finish);
   box.querySelector('[data-gintro-skip]')?.addEventListener('click', finish);
   document.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape' && document.querySelector('[data-studio-sheet]')?.hasAttribute('hidden')) finish();
+    // An open studio menu takes the first Esc. Sprite Lab has no menu.
+    if (e.key === 'Escape' && !document.querySelector('[data-studio-sheet]:not([hidden])')) finish();
   });
   if (calm && !video.poster) finish();
   else if (!calm) {

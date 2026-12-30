@@ -1,0 +1,132 @@
+---
+// Sprite Lab (Figma S19): the 8-bit scenes of the site's headers, each with its own controls. No top bar or menu on this page.
+import '@fontsource/pixelify-sans/600.css';
+import '../styles/march.css';
+import '../styles/sprite-lab.css';
+import Base from '../layouts/Base.astro';
+import FilmIntro from '../components/FilmIntro.astro';
+import DevlogContact from '../components/DevlogContact.astro';
+import { LAB_HOW_URL } from '../data/site';
+import { KIT_NAME } from '../data/kit';
+
+const TAGS = { march: 'Marches', camp: 'Campfire', battle: 'Battles' };
+// short, usedShort: the phone's words
+const scenes = [
+  {
+    id: 'march',
+    tags: ['march'],
+    status: 'First version',
+    title: 'Army march',
+    text: 'Seven units march across the header: the hero rider with the red banner, then a swordsman, pikeman, archer, axe militia, mage and medic.',
+    short: 'Seven units march across the header, led by the hero rider with the red banner.',
+    used: 'Docs header (first version)',
+    usedShort: 'Docs header (first version)',
+  },
+  {
+    id: 'camp',
+    tags: ['march', 'camp'],
+    status: 'Approved',
+    title: 'March + campfire',
+    text: 'The army marches past while an old mage tells a story at a campfire to three recruits. The fire flickers and sparks rise.',
+    short: 'The army marches past while an old mage tells a story at a campfire to three recruits.',
+    used: 'Docs header (approved Dec 30)',
+    usedShort: 'Docs header (approved)',
+  },
+  {
+    id: 'dragon',
+    tags: ['battle'],
+    status: 'Approved',
+    title: 'Dragon fight',
+    text: 'A party of four fights a red dragon, cheers with fireworks, confetti and VICTORY!, then walks off to the right. The fighter keeps his second sword on his back.',
+    short: 'A party of four fights a red dragon, cheers with fireworks and VICTORY!, then walks off.',
+    used: 'Tutorials header (approved Dec 30)',
+    usedShort: 'Tutorials header (approved)',
+  },
+];
+const MOMENTS = { walk: 'Walk in', fire: 'Fire breath', slash: 'Sword slash', win: 'Victory' };
+---
+
+<Base title="Sprite Lab · Red Maple Gaming Studio" description="Every 8-bit animation from Red Maple Gaming Studio in one place. Play each scene, change its speed and pixel size, or run it again.">
+  <Fragment slot="header" />
+  <FilmIntro slot="intro" src="/sprite-lab/intro.mp4" poster="/sprite-lab/intro-poster.jpg" class="slab-intro" />
+  <section class="slab-hero">
+    <img class="slab-hero__art" src="/sprite-lab/workshop.webp" width="1520" height="1216" alt="" fetchpriority="high" />
+    <div class="wrap slab-hero__text">
+      <h1 class="phero__title">Sprite Lab</h1>
+      <p class="slab-hero__lead">Every 8-bit animation from the studio in one place. Play each scene, change its speed and pixel size, or run it again<span class="slab-wide"> from the start</span>.</p>
+    </div>
+    <div class="slab-path px8" aria-hidden="true"><div class="army" id="party"></div></div>
+    <div class="wrap slab-hero__go">
+      <div class="slab-hero__btns">
+        <a class="slab-btn" href="#scenes">Open the lab</a>
+        <a class="slab-btn slab-btn--line slab-wide" href={LAB_HOW_URL}>How we make them</a>
+      </div>
+      <p class="slab-small slab-wide">{scenes.length} scenes · Change speed and pixel size · Plays in your browser</p>
+    </div>
+    <svg class="wave slab-wide" viewBox="0 0 1440 62" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0C200 0 250 62 420 62H1020C1190 62 1240 0 1440 0V62H0Z" fill="#fff"></path></svg>
+  </section>
+  <section class="slab" id="scenes">
+    <div class="wrap">
+      <h2 class="slab__title">All scenes</h2>
+      <p class="slab__lead slab-wide">Each scene runs the same code as the live page header. Use the controls under a scene to try it.</p>
+      <div class="slab__filters" data-filter="#scene-list">
+        <div class="pills" role="group" aria-label="Show scenes">
+          <button type="button" class="fpill" data-tag="all" aria-pressed="true">All {scenes.length}</button>
+          {Object.entries(TAGS).map(([tag, label]) => <button type="button" class="fpill" data-tag={tag} aria-pressed="false">{label}</button>)}
+        </div>
+      </div>
+      <div class="slab__list" id="scene-list">
+        {
+          scenes.map((s) => (
+            <article class="scene" data-tags={s.tags.join(' ')} data-scene={s.id}>
+              <div class="scene__stage">
+                <div class="scene__run px8" aria-hidden="true">
+                  {s.id === 'dragon' ? <canvas /> : <div class="army" />}
+                  {s.id === 'camp' && <div class="camp" />}
+                </div>
+                <span class={`scene__status${s.status === 'Approved' ? ' is-ok' : ''}`}>{s.status}</span>
+              </div>
+              <div class="scene__body">
+                <div class="scene__text">
+                  <h3>{s.title}</h3>
+                  <p><span class="slab-wide">{s.text}</span><span class="slab-phone">{s.short}</span></p>
+                  <p class="scene__used">Used on: <span class="slab-wide">{KIT_NAME} · {s.used}</span><span class="slab-phone">{s.usedShort}</span></p>
+                  <div class="slab-wide" aria-hidden="true">
+                    <p class="scene__label">Sprites in this scene</p>
+                    <div class="roster px8" data-roster />
+                  </div>
+                </div>
+                <div class="scene__side">
+                  <div class="scene__ctl" role="group" aria-label={`${s.title}: controls`}>
+                    <p class="slab-small" aria-hidden="true">Controls</p>
+                    <label class="scene__motion">
+                      <span>Speed <output data-speed-out>1x</output></span>
+                      <input type="range" data-speed min="0.5" max="2" step="0.1" value="1" />
+                    </label>
+                    <label>
+                      <span>Pixel size <output data-pixel-out>2x</output></span>
+                      <input type="range" data-pixel min="1" max="3" step="1" value="2" />
+                    </label>
+                    <button type="button" class="scene__replay scene__motion" data-replay aria-label={`Replay ${s.title}`}>Replay</button>
+                  </div>
+                  {s.id === 'dragon' && (
+                    <div class="slab-wide" aria-hidden="true">
+                      <p class="scene__label">Key moments</p>
+                      <ul class="moments">
+                        {Object.entries(MOMENTS).map(([k, label]) => <li><div><canvas data-moment={k} /></div>{label}</li>)}
+                      </ul>
+                    </div>
+                  )}
+                </div>
+              </div>
+            </article>
+          ))
+        }
+      </div>
+      <div class="slab-wide"><DevlogContact /></div>
+    </div>
+  </section>
+</Base>
+<script>
+  import '../scripts/sprite-lab.js';
+</script>

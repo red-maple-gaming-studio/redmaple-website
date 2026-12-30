@@ -424,107 +424,6 @@ a.gwish:hover {
   letter-spacing: 0.02em;
   text-transform: uppercase;
 }
-/* The page stays put under the intro film (with components/ScrollLock.astro). The scrollbar's room is kept, so nothing moves sideways;
-   it gets the film's colour. */
-html.gintro-on {
-  overflow: hidden;
-  scrollbar-gutter: stable;
-}
-html.gintro-on body {
-  background: #1d0c0d;
-}
-/* Intro film: covers the hero, under the bar */
-.gintro {
-  position: absolute;
-  inset: 0 0 auto;
-  z-index: 6;
-  height: min(100%, calc(100svh - 64px));
-  background: #1d0c0d; /* the film's own dark red, for the space around it */
-  display: grid;
-  place-items: center;
-  container-type: size;
-  opacity: 1;
-  transition: opacity 0.4s;
-}
-.gintro.is-out {
-  opacity: 0;
-  pointer-events: none;
-}
-/* The wide film: whole, never cropped. Where it leaves space at the sides or above and below, those edges melt into the box
-   (--fx, --fy: 0 when the film reaches the edge). */
-.gintro video {
-  --fw: min(100cqw, 100cqh * 16 / 9);
-  --fx: min(8%, (100cqw - var(--fw)) * 10);
-  --fy: min(4%, (100cqh - var(--fw) * 9 / 16) * 10);
-  width: var(--fw);
-  height: calc(var(--fw) * 9 / 16);
-  object-fit: contain;
-  -webkit-mask:
-    linear-gradient(90deg, transparent, #000 var(--fx), #000 calc(100% - var(--fx)), transparent),
-    linear-gradient(transparent, #000 var(--fy), #000 calc(100% - var(--fy)), transparent);
-  -webkit-mask-composite: source-in;
-  mask:
-    linear-gradient(90deg, transparent, #000 var(--fx), #000 calc(100% - var(--fx)), transparent),
-    linear-gradient(transparent, #000 var(--fy), #000 calc(100% - var(--fy)), transparent);
-  mask-composite: intersect;
-}
-/* The square cut (scripts/game-intro.ts): full width, in the middle, its top and bottom edges melting into the box */
-.gintro.is-square video {
-  width: min(100%, calc(100svh - 64px)); /* a phone turned sideways: still whole */
-  height: auto;
-  aspect-ratio: 1 / 1;
-  -webkit-mask: linear-gradient(transparent, #000 4%, #000 96%, transparent);
-  mask: linear-gradient(transparent, #000 4%, #000 96%, transparent);
-}
-/* While the film loads: components/Loader.astro in the middle (scripts/game-intro.ts adds is-ready) */
-.gintro > video,
-.gintro__loader {
-  grid-area: 1 / 1;
-}
-.gintro.is-ready > video,
-.gintro.is-ready > .gintro__loader {
-  transition: opacity 0.25s linear;
-}
-.gintro.is-ready .gintro__loader {
-  opacity: 0;
-}
-@media (prefers-reduced-motion: no-preference) {
-  .gintro:not(.is-ready) video {
-    opacity: 0;
-  }
-}
-@media (prefers-reduced-motion: reduce) {
-  .gintro__loader {
-    display: none;
-  }
-}
-.gintro__skip {
-  position: absolute;
-  right: 40px;
-  bottom: 32px;
-  height: 40px;
-  padding: 0 18px;
-  border: 2px solid #fff;
-  border-radius: 999px;
-  background: rgba(26, 20, 16, 0.45);
-  color: #fff;
-  font: 700 13px 'Poppins', sans-serif;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-  cursor: pointer;
-}
-.gintro__skip:hover {
-  background: rgba(26, 20, 16, 0.8);
-}
-.gintro__short {
-  display: none;
-}
-@media (scripting: none) {
-  .gintro {
-    display: none;
-  }
-}
-
 /* ---------- Bar ---------- */
 .gtop {
   position: sticky;
@@ -1826,18 +1725,6 @@ html.gintro-on body {
     left: 0;
   }
 
-  .gintro__skip {
-    right: 20px;
-    bottom: 20px;
-    height: 36px;
-    padding: 0 14px;
-  }
-  .gintro__long {
-    display: none;
-  }
-  .gintro__short {
-    display: inline;
-  }
   .gnav__links {
     padding-right: 0;
   }

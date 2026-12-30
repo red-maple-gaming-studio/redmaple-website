@@ -1,0 +1,485 @@
+/* The Sprite Lab page (Figma S19). Up to 767 px: the phone frame. */
+.slab-phone {
+  display: none;
+}
+/* The intro covers the whole window: this page has no bar. */
+.slab-intro {
+  --film-top: 0px;
+  --film-dark: #240b10;
+  position: fixed;
+  z-index: 150;
+}
+html.gintro-on:has(.slab-intro) body {
+  background: #240b10;
+}
+.slab-small,
+.scene__label {
+  font-family: 'Pixelify Sans', 'Poppins', sans-serif;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+/* ---------- Hero ---------- */
+.slab-hero {
+  position: relative;
+  box-sizing: border-box;
+  overflow: hidden;
+  height: 702px;
+  padding-top: 135px;
+  background: var(--wine);
+  color: #fff;
+}
+/* 800 x 640 at 1440. Its left and bottom edges melt into the wine. */
+.slab-hero__art {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: clamp(560px, 55.556vw, 800px);
+  height: auto;
+  -webkit-mask: linear-gradient(90deg, transparent 4%, #000 46%), linear-gradient(#000 58%, transparent 97%);
+  -webkit-mask-composite: source-in;
+  mask: linear-gradient(90deg, transparent 4%, #000 46%), linear-gradient(#000 58%, transparent 97%);
+  mask-composite: intersect;
+}
+.slab-hero__text,
+.slab-hero__go {
+  position: relative;
+}
+.slab-hero__lead {
+  max-width: 520px;
+  margin-top: 30px;
+  font-weight: 500;
+  font-size: 18px;
+  line-height: 28px;
+  color: var(--pink-text);
+}
+.slab-hero__btns {
+  display: flex;
+  gap: 16px;
+  margin-top: 26px;
+}
+.slab-btn {
+  box-sizing: border-box;
+  display: grid;
+  place-items: center;
+  height: 52px;
+  min-width: 200px;
+  padding: 0 14px;
+  border: 2px solid transparent;
+  border-radius: 999px;
+  background: #e8be4e;
+  color: var(--ink);
+  font-weight: 700;
+  font-size: 16px;
+  transition: background-color 0.15s;
+}
+.slab-btn:hover {
+  background: #f4cf66;
+}
+.slab-btn--line {
+  min-width: 190px;
+  border: 1.5px solid rgba(255, 255, 255, 0.6);
+  background: none;
+  color: #fff;
+  font-weight: 600;
+}
+.slab-btn--line:hover {
+  background: rgba(255, 255, 255, 0.12);
+}
+.slab-hero .slab-small {
+  margin-top: 23px;
+  font-size: 13px;
+  color: #e8be4e;
+}
+/* The party's road: a dashed line under the workshop */
+.slab-path {
+  container-type: inline-size;
+  position: absolute;
+  top: 500px;
+  right: 0;
+  width: clamp(560px, 55.556vw, 800px);
+  height: 133px;
+  overflow: hidden;
+  background: repeating-linear-gradient(90deg, rgba(232, 190, 78, 0.55) 0 6px, transparent 6px 11px) left 0 bottom 2px / 100% 2px no-repeat;
+}
+.slab-path.px8 .army {
+  --px: 4;
+  --road: 100cqw;
+  gap: 12px;
+}
+.slab-hero .wave {
+  z-index: 3;
+}
+
+/* ---------- All scenes ---------- */
+.slab {
+  padding: 60px 0 80px;
+  scroll-margin-top: 0;
+}
+.slab__title {
+  font-weight: 900;
+  font-size: 40px;
+  line-height: 1.4;
+  color: var(--ink);
+}
+.slab__lead {
+  max-width: 720px;
+  font-size: 17px;
+  line-height: 26px;
+  color: var(--mute);
+}
+.slab__filters {
+  margin: 20px 0 42px;
+}
+.slab__filters .fpill {
+  font-weight: 600;
+  font-size: 15px;
+  padding: 0 21px;
+}
+.slab__list {
+  display: grid;
+  gap: 42px;
+}
+.scene {
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  background: #fff;
+  box-shadow: 0 10px 28px rgba(58, 14, 28, 0.1);
+}
+.scene[hidden] {
+  display: none;
+}
+.scene__stage {
+  position: relative;
+  height: 220px;
+  /* Ground, six stars, night sky */
+  background:
+    linear-gradient(#2b1914, #2b1914) bottom / 100% 16px no-repeat,
+    linear-gradient(#fff3d0, #fff3d0) 22% 27% / 3px 3px no-repeat,
+    linear-gradient(#fff3d0, #fff3d0) 35.6% 10.5% / 3px 3px no-repeat,
+    linear-gradient(#e8be4e, #e8be4e) 54.4% 20.5% / 3px 3px no-repeat,
+    linear-gradient(#fff3d0, #fff3d0) 72% 13% / 3px 3px no-repeat,
+    linear-gradient(#e8be4e, #e8be4e) 86.7% 28.5% / 3px 3px no-repeat,
+    linear-gradient(#fff3d0, #fff3d0) 94% 8.5% / 3px 3px no-repeat,
+    linear-gradient(#150b24, #351321);
+}
+.scene__run {
+  container-type: inline-size;
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+}
+.scene__run .army {
+  --road: 100cqw;
+}
+.scene__run canvas {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 100%;
+  image-rendering: pixelated;
+}
+.scene__status {
+  position: absolute;
+  top: 19px;
+  left: 23px;
+  z-index: 4;
+  min-width: 94px;
+  padding: 4px 16px;
+  box-sizing: border-box;
+  border-radius: 999px;
+  background: #5d4a12;
+  color: #fff;
+  font-weight: 600;
+  font-size: 12px;
+  line-height: 18px;
+  text-align: center;
+}
+.scene__status.is-ok {
+  background: #31672d;
+}
+.scene__body {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 420px);
+  gap: 24px 20px;
+  padding: 20px 31px 26px;
+}
+.scene__text {
+  padding-top: 6px;
+  font-size: 15px;
+  line-height: 22px;
+  color: var(--mute);
+}
+.scene__text > p:not(.scene__used) {
+  max-width: 430px;
+}
+.scene__text h3 {
+  margin-bottom: 4px;
+  font-weight: 900;
+  font-size: 26px;
+  line-height: 36px;
+  color: var(--ink);
+}
+.scene__text .scene__used {
+  margin-top: 18px;
+  font-weight: 600;
+  font-size: 13px;
+  color: var(--wine);
+}
+.scene__label {
+  margin: 10px 0 8px;
+  font-size: 11px;
+  line-height: 16px;
+  color: var(--mute);
+}
+.roster {
+  display: flex;
+  align-items: flex-end;
+  gap: 14px;
+  min-height: 60px;
+}
+.roster .u {
+  --px: 2;
+  animation: none;
+}
+.roster__dragon {
+  width: 92px;
+  height: 68px;
+  margin-bottom: 12px;
+  background-size: 184px 68px;
+  image-rendering: pixelated;
+}
+.scene__ctl {
+  display: grid;
+  gap: 14px;
+  padding: 18px 24px 16px;
+  border-radius: 14px;
+  background: #1d2238;
+  color: #fff;
+}
+.scene__ctl .slab-small {
+  margin-bottom: -4px;
+  font-size: 13px;
+  line-height: 18px;
+  color: #e8be4e;
+}
+.scene__ctl label {
+  font-weight: 600;
+  font-size: 15px;
+  line-height: 22px;
+}
+.scene__ctl label span {
+  display: flex;
+  justify-content: space-between;
+}
+.scene__ctl output {
+  font-family: 'Pixelify Sans', 'Poppins', sans-serif;
+  color: #e8be4e;
+}
+/* A 5 px line, gold up to the knob (--at, 0 to 1), in a 22 px high target */
+.scene__ctl input {
+  --knob: 14px;
+  -webkit-appearance: none;
+  appearance: none;
+  display: block;
+  width: 100%;
+  height: 22px;
+  margin: 0;
+  background: linear-gradient(90deg, #e8be4e calc(var(--knob) / 2 + (100% - var(--knob)) * var(--at, 0.5)), #3b4461 0) center / 100% 5px no-repeat;
+  border-radius: 3px;
+  cursor: pointer;
+}
+.scene__ctl input::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: var(--knob);
+  height: var(--knob);
+  border-radius: 50%;
+  background: #e8be4e;
+  box-shadow: 0 0 0 3px #1d2238;
+}
+.scene__ctl input::-moz-range-thumb {
+  width: var(--knob);
+  height: var(--knob);
+  border: 0;
+  border-radius: 50%;
+  background: #e8be4e;
+  box-shadow: 0 0 0 3px #1d2238;
+}
+.scene__ctl input:focus-visible,
+.scene__replay:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 3px;
+}
+.scene__replay {
+  width: 150px;
+  height: 36px;
+  padding: 0;
+  border: 0;
+  border-radius: 8px;
+  background: #e8be4e;
+  color: var(--ink);
+  font: 700 15px 'Poppins', sans-serif;
+  cursor: pointer;
+}
+.scene__replay:hover {
+  background: #f4cf66;
+}
+.moments {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: 12px;
+  line-height: 24px;
+  text-align: center;
+  color: var(--mute);
+}
+.moments div {
+  position: relative;
+  height: 46px;
+  overflow: hidden;
+  border-radius: 6px;
+  background: linear-gradient(#150b24, #351321);
+}
+.moments canvas {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 100%;
+}
+.slab .strip {
+  margin-top: 80px;
+}
+
+@media (max-width: 767px) {
+  .slab-wide {
+    display: none !important;
+  }
+  .slab-phone {
+    display: inline;
+  }
+  .slab-hero .wrap,
+  .slab .wrap {
+    width: calc(100% - 48px);
+  }
+  .slab-hero {
+    height: 640px;
+    padding-top: 50px;
+  }
+  .slab-hero__lead {
+    max-width: 440px;
+    margin-top: 10px;
+    font-weight: 400;
+    font-size: 16px;
+    line-height: 22px;
+  }
+  .slab-hero__art {
+    top: 158px;
+    width: 356px;
+    -webkit-mask: linear-gradient(90deg, transparent 4%, #000 46%), linear-gradient(transparent, #000 16%, #000 70%, transparent 97%);
+    -webkit-mask-composite: source-in;
+    mask: linear-gradient(90deg, transparent 4%, #000 46%), linear-gradient(transparent, #000 16%, #000 70%, transparent 97%);
+    mask-composite: intersect;
+  }
+  .slab-path {
+    top: 354px;
+    width: 100%;
+    height: 80px;
+  }
+  .slab-path.px8 .army {
+    --px: 2;
+    gap: 8px;
+  }
+  .slab-hero__go {
+    position: absolute;
+    top: 462px;
+    left: 24px;
+  }
+  .slab-hero__btns {
+    margin: 0;
+  }
+  .slab-btn {
+    flex: 1;
+    height: 48px;
+    font-size: 17px;
+  }
+  .slab {
+    padding: 10px 0 40px;
+  }
+  .slab__title {
+    font-size: 29px;
+  }
+  .slab__filters {
+    margin: 10px 0 25px;
+  }
+  .slab__filters .pills {
+    gap: 8px;
+  }
+  .slab__filters .fpill {
+    height: 32px;
+    padding: 0 clamp(7px, calc(3.6vw - 1px), 14px);
+    border-width: 1.5px;
+    font-size: 13px;
+  }
+  .slab__list {
+    gap: 21px;
+  }
+  .scene {
+    box-shadow: none;
+  }
+  .scene__stage {
+    height: 120px;
+  }
+  .scene__status {
+    top: 11px;
+    left: 11px;
+    min-width: 80px;
+    padding: 2px 12px;
+  }
+  .scene__body {
+    display: block;
+    padding: 12px 15px 15px;
+  }
+  .scene__text {
+    font-size: 14px;
+    line-height: 19px;
+  }
+  .scene__text h3 {
+    margin-bottom: 0;
+    font-size: 22px;
+  }
+  .scene__text .scene__used {
+    margin: 7px 0 10px;
+  }
+  .scene__ctl {
+    gap: 6px;
+    padding: 12px 17px;
+  }
+  .scene__ctl .slab-small {
+    font-size: 12px;
+  }
+  .scene__ctl label {
+    font-size: 13px;
+  }
+  .scene__replay {
+    width: 111px;
+    font-size: 13px;
+  }
+  /* The phone frame goes from the scenes to the footer, which has the same social links */
+  main:has(.slab) ~ .socials {
+    display: none;
+  }
+}
+/* With reduced motion the scenes are still pictures: nothing to speed up or replay. */
+@media (prefers-reduced-motion: reduce) {
+  .scene__motion {
+    display: none !important;
+  }
+  .slab-path.px8 .army {
+    transform: translateX(25cqw) !important;
+  }
+}

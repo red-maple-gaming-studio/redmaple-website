@@ -1,0 +1,54 @@
+---
+// SPRITE LAB in gold letters, on the home slide. scripts/lab-title.js draws the quill animation over it.
+// The page imports that script itself: from here Astro would write it into the heading.
+import '@fontsource/grenze-gotisch/900.css';
+---
+
+<span class="ltitle" data-lab-title>
+  <span class="ltitle__text" data-lab-text><span class="ltitle__edge" aria-hidden="true">SPRITE LAB</span><span class="ltitle__fill">Sprite Lab</span></span><i class="ltitle__base" data-lab-base></i>
+</span>
+
+<style>
+  .ltitle {
+    position: relative;
+    display: block;
+    width: fit-content;
+    font-family: 'Grenze Gotisch', serif;
+    font-weight: 900;
+    line-height: 1;
+    white-space: nowrap;
+    text-transform: uppercase;
+  }
+  .ltitle__text {
+    display: inline-grid;
+  }
+  .ltitle__text > span {
+    grid-area: 1 / 1;
+  }
+  /* 3 px outside the letters */
+  .ltitle__edge {
+    color: #2a1606;
+    -webkit-text-stroke: 6px #2a1606;
+    stroke-linejoin: round;
+    paint-order: stroke;
+    text-shadow: 0 2px 8px rgba(0, 0, 0, 0.7);
+  }
+  .ltitle__fill {
+    background: linear-gradient(#f1d98a, #c99a34 45%, #6e4510);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+  /* No size: its bottom edge is the letters' baseline */
+  .ltitle__base {
+    display: inline-block;
+  }
+  .ltitle > :global(canvas) {
+    position: absolute;
+    max-width: none;
+    pointer-events: none;
+  }
+  .ltitle > :global(.ltitle__sprites) {
+    image-rendering: pixelated;
+  }
+</style>
