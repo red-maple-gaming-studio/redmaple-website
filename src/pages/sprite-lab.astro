@@ -1,0 +1,65 @@
+---
+// Sprite Lab: the 8-bit scenes of the site's headers, each with its own controls. No top bar or menu on this page.
+import '../styles/march.css';
+import '../styles/sprite-lab.css';
+import Base from '../layouts/Base.astro';
+
+const TAGS = { march: 'Marches', camp: 'Campfire', battle: 'Battles' };
+const scenes = [
+  { id: 'march', tags: ['march'], title: 'Army march', text: 'A hero on horseback leads six soldiers from one edge to the other.' },
+  { id: 'camp', tags: ['march', 'camp'], title: 'March and campfire', text: 'An old mage tells three recruits a story while the army passes behind the fire.' },
+  { id: 'dragon', tags: ['battle'], title: 'Dragon fight', text: 'A party of four meets a red dragon, wins and cheers.' },
+];
+---
+
+<Base title="Sprite Lab · Red Maple Gaming Studio" description="Small 8-bit scenes from Red Maple Gaming Studio, drawn in code. Change the speed and the pixel size, and play them again.">
+  <Fragment slot="header" />
+  <section class="slab-hero px8">
+    <div class="wrap">
+      <h1 class="phero__title">Sprite Lab</h1>
+      <p class="phero__text">Small 8-bit scenes, drawn in code. Change the speed and the pixel size, and play them again.</p>
+    </div>
+    <div class="army" id="party" aria-hidden="true"></div>
+  </section>
+  <section class="section slab">
+    <div class="wrap">
+      <h2 class="h-xl">All scenes</h2>
+      <div class="filters filters--row slab__filters" data-filter="#scenes">
+        <div class="pills" role="group" aria-label="Show scenes">
+          <button type="button" class="fpill" data-tag="all" aria-pressed="true">All</button>
+          {Object.entries(TAGS).map(([tag, label]) => <button type="button" class="fpill" data-tag={tag} aria-pressed="false">{label}</button>)}
+        </div>
+      </div>
+      <div class="slab__list" id="scenes">
+        {
+          scenes.map((s) => (
+            <article class="scene" data-tags={s.tags.join(' ')} data-scene={s.id}>
+              <div class="scene__stage px8" aria-hidden="true">
+                {s.id === 'dragon' ? <canvas /> : <div class="army" />}
+                {s.id === 'camp' && <div class="camp" />}
+              </div>
+              <div class="scene__text">
+                <h3>{s.title}</h3>
+                <p>{s.text}</p>
+              </div>
+              <div class="scene__ctl" role="group" aria-label={`${s.title}: controls`}>
+                <label class="scene__motion">
+                  <span>Speed <output data-speed-out>1x</output></span>
+                  <input type="range" data-speed min="0.5" max="2" step="0.1" value="1" />
+                </label>
+                <label>
+                  <span>Pixel size <output data-pixel-out>2x</output></span>
+                  <input type="range" data-pixel min="1" max="3" step="1" value="2" />
+                </label>
+                <button type="button" class="btn btn--wine scene__motion" data-replay aria-label={`Replay ${s.title}`}>Replay</button>
+              </div>
+            </article>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+</Base>
+<script>
+  import '../scripts/sprite-lab.js';
+</script>

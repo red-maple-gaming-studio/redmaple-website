@@ -1,0 +1,122 @@
+/* The Sprite Lab page */
+.slab-hero {
+  position: relative;
+  overflow: hidden;
+  height: 422px;
+  padding-top: 120px;
+  background: var(--wine);
+  color: #fff;
+}
+.px8 .army#party {
+  --px: 3;
+}
+.slab__filters {
+  margin-top: 24px;
+}
+.slab__list {
+  display: grid;
+  gap: 32px;
+}
+.scene {
+  overflow: hidden;
+  border: 1.5px solid var(--line);
+  border-radius: 12px;
+  background: #fff;
+}
+.scene[hidden] {
+  display: none;
+}
+/* The stage has the colours of the kit's header bands, where these scenes also run. */
+.scene__stage {
+  container-type: inline-size;
+  position: relative;
+  overflow: hidden;
+  height: 200px;
+  background: linear-gradient(100deg, #453a78, #2b2645 70%);
+}
+.scene__stage .army {
+  --road: 100cqw;
+}
+.scene__stage canvas {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 100%;
+  image-rendering: pixelated;
+}
+.scene__text {
+  padding: 20px 24px 0;
+}
+.scene__text h3 {
+  font-weight: 700;
+  font-size: 20px;
+  color: var(--wine);
+}
+.scene__text p {
+  margin-top: 4px;
+  color: var(--mute);
+}
+.scene__ctl {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 16px 32px;
+  padding: 18px 24px 24px;
+}
+.scene__ctl label {
+  flex: 0 1 220px;
+  font-weight: 600;
+  font-size: 14px;
+  color: var(--wine);
+}
+.scene__ctl label span {
+  display: flex;
+  justify-content: space-between;
+}
+.scene__ctl input {
+  display: block;
+  width: 100%;
+  height: 28px;
+  margin: 4px 0 0;
+  accent-color: var(--red);
+  cursor: pointer;
+}
+.scene__ctl .btn {
+  margin-left: auto;
+}
+@media (max-width: 900px) {
+  .slab .slab__filters {
+    margin-top: 16px;
+  }
+  .slab-hero {
+    height: 360px;
+    padding-top: 64px;
+  }
+  .px8 .army#party {
+    --px: 2;
+  }
+  .scene__stage {
+    height: 160px;
+  }
+  .scene__text {
+    padding: 16px 16px 0;
+  }
+  .scene__ctl {
+    padding: 14px 16px 18px;
+  }
+}
+@media (max-width: 640px) {
+  .scene__ctl label,
+  .scene__ctl .btn {
+    flex: 1 1 100%;
+    height: auto;
+    min-height: 44px;
+    margin-left: 0;
+  }
+}
+/* With reduced motion the scenes are still pictures: nothing to speed up or replay. */
+@media (prefers-reduced-motion: reduce) {
+  .scene__motion {
+    display: none !important;
+  }
+}
