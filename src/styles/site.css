@@ -2351,6 +2351,9 @@ picture.member__photo {
   border-radius: 50%;
   object-fit: cover;
 }
+.member__photo--pixel img {
+  image-rendering: pixelated;
+}
 .member strong {
   margin-top: 26px;
   font-weight: 700;
