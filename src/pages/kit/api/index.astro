@@ -1,5 +1,5 @@
 ---
-// API reference: the overview (Figma S21b, 02).
+// API reference: the overview (Figma S21b, 02; S21c, 02).
 import '../../../styles/kit-api.css';
 import GuideShell from '../../../components/kit/GuideShell.astro';
 import Code from '../../../components/kit/Code.astro';
@@ -15,7 +15,7 @@ GameDatabase.Load(GameDatabase.SampleGameSetId, db =>
 const toc = [{ id: 'overview', label: 'Overview' }, { id: 'quick-start', label: 'Quick start' }, { id: 'namespaces', label: 'Namespaces' }];
 ---
 
-<GuideShell title="API reference" description={`Every public class, struct, enum and interface of the kit: ${TYPES.length} types with their members, parameters, return values and example code.`} tab="api" tree={{}} chip={`${TYPES.length} public types`} toc={toc} menuLabel="API · Overview" path={[{ href: '/kit/api/', label: 'API' }, 'Overview']} next={{ href: nsHref(NAMESPACES[0]), label: `${NAMESPACES[0].label} namespace` }}>
+<GuideShell title="API reference" heading="Overview" description={`Every public class, struct, enum and interface of the kit: ${TYPES.length} types with their members, parameters, return values and example code.`} tab="api" tree={{}} chip={`${TYPES.length} public types`} toc={toc} menuLabel="API · Overview" path={[{ href: '/kit/api/', label: 'API' }, 'Overview']} next={{ href: nsHref(NAMESPACES[0]), label: `${NAMESPACES[0].label} namespace` }}>
   <p id="overview">Every public class, struct, enum and interface in the RedMapleGS namespaces, built from the kit’s own code comments. Pick a type in the sidebar to see its members, parameters, return values and example code. New to the code? Start with the <a href="/kit/docs/csharp-api/">C# API guide in Docs</a>.</p>
   <h2 id="quick-start">Quick start</h2>
   <Code code={quick} />

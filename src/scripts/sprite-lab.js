@@ -2,6 +2,7 @@
 // Nothing moves under the intro film: the hero waits on its first frame, and the scenes start when the film ends or is skipped.
 import { mountArmy, mountCamp, mountRoster } from './scenes/march.js';
 import { mountDragon, mountFighters } from './scenes/dragon.js';
+import { mountLibrary, mountLibrarySprites } from './scenes/library.js';
 import { mountLabHero } from './lab-hero.js';
 
 const walkOf = (army) => army.getAnimations().find((a) => a.animationName === 'march');
@@ -59,9 +60,11 @@ function mountCard(card) {
   const stage = card.querySelector('.scene__run');
   const canvas = stage.querySelector('canvas');
   const roster = card.querySelector('[data-roster]');
-  if (canvas) mountFighters(roster);
+  const library = card.dataset.scene === 'library';
+  if (library) mountLibrarySprites(roster);
+  else if (canvas) mountFighters(roster);
   else mountRoster(roster, card.dataset.scene === 'camp');
-  const scene = canvas ? mountDragon(canvas) : mountMarch(stage);
+  const scene = library ? mountLibrary(canvas) : canvas ? mountDragon(canvas) : mountMarch(stage);
   const speed = card.querySelector('[data-speed]');
   const pixel = card.querySelector('[data-pixel]');
   // The gold part of the slider's line
@@ -83,12 +86,14 @@ function mountCard(card) {
   pixel.addEventListener('input', setPixel);
   card.querySelector('[data-replay]').addEventListener('click', () => scene.replay());
 
-  // On narrow stages the biggest pixels leave the party and the dragon no room, so that slider stops at 2.
+  // On narrow stages the biggest pixels leave the party and the dragon, or the shelves, no room, so that slider stops at 2.
   const fit = () => {
     if (!stage.clientWidth || !canvas) return;
     pixel.max = stage.clientWidth < 480 ? 2 : 3;
     setPixel();
   };
+  // The five shelves are 180 pixels wide: on a phone they fit at 1x.
+  if (library && stage.clientWidth < 360) pixel.value = 1;
   setPixel();
   fit();
   fill(speed);

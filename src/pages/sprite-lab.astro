@@ -12,7 +12,7 @@ import DevlogContact from '../components/DevlogContact.astro';
 import { LAB_EMBLEM, LAB_HOW_URL } from '../data/site';
 import { KIT_NAME } from '../data/kit';
 
-const TAGS = { march: 'Marches', camp: 'Campfire', battle: 'Battles' };
+const TAGS = { march: 'Marches', camp: 'Campfire', battle: 'Battles', library: 'Library' };
 // short, usedShort: the phone's words
 const scenes = [
   {
@@ -44,6 +44,16 @@ const scenes = [
     short: 'A party of four fights a red dragon, cheers with fireworks and VICTORY!, then walks off.',
     used: 'Tutorials header (approved Dec 30)',
     usedShort: 'Tutorials header (approved)',
+  },
+  {
+    id: 'library',
+    tags: ['library'],
+    status: 'Approved',
+    title: 'Library',
+    text: 'A librarian on a rolling ladder slides along five shelves, climbs up, pulls out a book, reads it and puts it back. An owl flies across and dust drifts up.',
+    short: 'A librarian on a rolling ladder pulls out a book, reads it and puts it back while an owl flies by.',
+    used: 'API header (approved Dec 30)',
+    usedShort: 'API header (approved)',
   },
 ];
 const MOMENTS = { walk: 'Walk in', fire: 'Fire breath', slash: 'Sword slash', win: 'Victory' };
@@ -89,7 +99,7 @@ const MOMENTS = { walk: 'Walk in', fire: 'Fire breath', slash: 'Sword slash', wi
             <article class="scene" data-tags={s.tags.join(' ')} data-scene={s.id}>
               <div class="scene__stage">
                 <div class="scene__run px8" aria-hidden="true">
-                  {s.id === 'dragon' ? <canvas /> : <div class="army" />}
+                  {s.id === 'dragon' ? <canvas /> : s.id === 'library' ? <canvas width="180" height="70" /> : <div class="army" />}
                   {s.id === 'camp' && <div class="camp" />}
                 </div>
                 <span class={`scene__status${s.status === 'Approved' ? ' is-ok' : ''}`}>{s.status}</span>

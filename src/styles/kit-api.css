@@ -1,3 +1,48 @@
+/* The band over every API page (Figma S21c), with the library scene (scripts/scenes/library.js) */
+.gband--api {
+  box-sizing: border-box;
+  height: 146px;
+}
+.gband--api .gband__title {
+  font-family: var(--head);
+  font-weight: 700;
+}
+.alibrary {
+  position: absolute;
+  bottom: 0;
+  left: calc(50% - 180px);
+  width: 360px;
+  height: 140px;
+  image-rendering: pixelated;
+}
+/* No room between the title and the badge: the scene goes to the right corner, one screen pixel to each of its own */
+@media (max-width: 900px) {
+  .gband.gband--api {
+    height: 160px;
+    padding: 16px 0 14px;
+  }
+  .gband--api .gband__in {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    height: 100%;
+  }
+  .gband--api .gband__title {
+    font-size: 28px;
+  }
+  .gband--api .chip {
+    margin: 0;
+    padding: 3px 10px;
+    font-size: 12px;
+  }
+  .alibrary {
+    right: 20px;
+    left: auto;
+    width: 180px;
+    height: 70px;
+  }
+}
+
 /* The C# API section of the kit docs (Figma S21) */
 .guide--api {
   --kviolet: #c9b8ff;

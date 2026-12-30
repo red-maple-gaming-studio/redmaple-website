@@ -1,0 +1,9 @@
+---
+// The API header: a librarian on a rolling ladder works along five shelves, one per namespace, at the band's bottom edge (Figma S21c).
+---
+
+<div class="gband__fx" aria-hidden="true"><canvas class="alibrary" width="180" height="70" data-library></canvas></div>
+<script>
+  import { mountLibrary } from '../../scripts/scenes/library.js';
+  mountLibrary(document.querySelector('[data-library]'));
+</script>

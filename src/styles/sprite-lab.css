@@ -204,6 +204,13 @@ html.gintro-on .scene__run .army {
   width: 100%;
   image-rendering: pixelated;
 }
+[data-scene='library'] canvas {
+  --px: 2;
+  left: 50%;
+  width: calc(180px * var(--px));
+  height: calc(70px * var(--px));
+  transform: translateX(-50%);
+}
 .scene__status {
   position: absolute;
   top: 19px;
@@ -259,6 +266,7 @@ html.gintro-on .scene__run .army {
 }
 .roster {
   display: flex;
+  flex-wrap: wrap;
   align-items: flex-end;
   gap: 14px;
   min-height: 60px;
@@ -446,6 +454,9 @@ html.gintro-on .scene__run .army {
   }
   .scene__stage {
     height: 120px;
+  }
+  [data-scene='library'] .scene__stage {
+    height: 140px;
   }
   .scene__status {
     top: 11px;
