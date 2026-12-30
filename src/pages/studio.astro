@@ -8,6 +8,7 @@ import DragonArt from '../components/DragonArt.astro';
 import namPhan from '../assets/team/nam-phan.webp?url';
 import namPhanStill from '../assets/team/nam-phan-still.png?url';
 import alexLe from '../assets/team/alex-le.png?url';
+import ethan from '../assets/team/ethan.png?url';
 import { KIT_URL, GAME_URL, GAME_NAME, GAME_LINE, CONTACT_EMAIL, CONTACT_MAILTO, SHARE_IMAGE } from '../data/site';
 
 const values = [
@@ -64,9 +65,8 @@ const values = [
       <div class="team">
         <div class="member"><picture class="member__photo"><source media="(prefers-reduced-motion: reduce)" srcset={namPhanStill} /><img src={namPhan} width="150" height="150" alt="Portrait of Nam Phan" loading="lazy" decoding="async" /></picture><strong>Nam Phan (o0most0o)</strong><span>Director</span></div>
         <div class="member"><picture class="member__photo member__photo--pixel"><img src={alexLe} width="150" height="150" alt="Portrait of Alex Le" loading="lazy" decoding="async" /></picture><strong>Alex Le</strong><span>Lead Artist</span></div>
-        {[3, 4].map(() => (
-          <div class="member"><span class="member__photo" aria-hidden="true"></span><strong>Team member</strong><span>Role to come</span></div>
-        ))}
+        <div class="member"><picture class="member__photo member__photo--pixel"><img src={ethan} width="150" height="150" alt="Portrait of Ethan" loading="lazy" decoding="async" /></picture><strong>Ethan</strong><span>Lead Developer</span></div>
+        <div class="member"><span class="member__photo" aria-hidden="true"></span><strong>Team member</strong><span>Role to come</span></div>
       </div>
       <div class="cta" id="contact">
         <div>
