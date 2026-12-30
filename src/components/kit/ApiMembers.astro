@@ -1,0 +1,36 @@
+---
+// Values, fields, properties and events of a type: one table each, with every line of their comments.
+import { anchorOf, rich, typeHtml, esc, type ApiMember, type ApiType } from '../../lib/kit-api';
+interface Props { type: ApiType; members: ApiMember[]; head: string; second?: string; id?: boolean }
+const { type, members, head, second = 'Type', id = true } = Astro.props;
+const isEnum = head === 'Value';
+const json = isEnum && members.some((m) => m.json);
+// A constant's value, unless its comment already gives it or it is worked out from another one.
+const value = (m: ApiMember) => {
+  const v = m.decl.match(/^public const .*? = (.+)$/)?.[1];
+  return v && /^("[^"]*"|-?[\d.]+f?)$/.test(v) && !m.summary.join(' ').includes(v) ? v : undefined;
+};
+const access = (m: ApiMember) => (m.kind === 'property' && !/set;/.test(m.decl) ? 'Read only.' : '');
+---
+
+<div class="atable">
+  <table>
+    <thead><tr><th scope="col">{head}</th>{isEnum ? json && <th scope="col">JSON</th> : <th scope="col">{second}</th>}<th scope="col">Description</th></tr></thead>
+    <tbody>
+      {
+        members.map((m) => (
+          <tr id={id ? anchorOf(type, m) : undefined}>
+            <td class="aname">{m.name === 'this[]' ? `this[${(m.types ?? []).join(', ')}]` : m.name}</td>
+            {isEnum ? json && <td class="atype">{m.json}</td> : <td class="atype" set:html={typeHtml(m.returnType ?? '')} />}
+            <td>
+              {m.summary.map((s) => <p set:html={rich(s, type.name)} />)}
+              {m.remarks?.map((s) => <p class="anote" set:html={rich(s, type.name)} />)}
+              {value(m) && <p class="anote">Value: <code set:html={esc(value(m)!)} /></p>}
+              {access(m) && <p class="anote">{access(m)}</p>}
+            </td>
+          </tr>
+        ))
+      }
+    </tbody>
+  </table>
+</div>

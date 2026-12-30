@@ -6,6 +6,8 @@ import { KIT_NAME } from '../../data/kit';
 interface Link {
   href: string;
   label: string;
+  /** The small line above the label in Previous / Next. */
+  note?: string;
 }
 interface Props {
   title: string;
@@ -18,17 +20,22 @@ interface Props {
   /** The picture of a shared link. */
   image?: string;
   groups: { label: string; items: (Link & { current: boolean })[] }[];
-  toc?: { id: string; label: string }[];
+  /** sub: one step in, under the entry before it. No id: plain text. */
+  toc?: { id?: string; label: string; sub?: boolean }[];
+  /** C# API pages: the path above the title. The title then stands in the page, with no band. */
+  path?: (Link | string)[];
+  /** The label of the phone's side menu button; the current page's name when left out. */
+  menuLabel?: string;
   prev?: Link | null;
   next?: Link | null;
 }
-const { title, description, tab, chip, home, parent, image, groups, toc = [], prev, next } = Astro.props;
+const { title, description, tab, chip, home, parent, image, groups, toc = [], prev, next, path, menuLabel } = Astro.props;
 const root = tab === 'docs' ? { href: '/kit/docs/', label: 'Docs' } : { href: '/kit/tutorials/', label: 'Tutorials' };
 const current = groups.flatMap((g) => g.items).find((i) => i.current);
 ---
 
 <Kit title={`${title} · ${KIT_NAME}`} description={description} tab={tab} image={image} lang>
-  <header class="gband">
+  {!path && <header class="gband">
     <div class="kwrap gband__in">
       <div>
         <nav class="crumbs" aria-label="Breadcrumb">
@@ -51,12 +58,12 @@ const current = groups.flatMap((g) => g.items).find((i) => i.current);
       {chip && <span class="chip">{chip}</span>}
     </div>
     <slot name="band" />
-  </header>
-  <div class="kwrap guide">
+  </header>}
+  <div class:list={['kwrap guide', path && 'guide--api']}>
     <aside class="side">
       <DocsSearch />
       <button type="button" class="side__btn" aria-expanded="false" aria-controls="side-nav" data-side-btn>
-        <span><small data-t={tab === 'docs' ? 'Docs menu' : 'Tutorials'}>{tab === 'docs' ? 'Docs menu' : 'Tutorials'}</small><b>{current?.label}</b></span>
+        <span><small data-t={tab === 'docs' ? 'Docs menu' : 'Tutorials'}>{tab === 'docs' ? 'Docs menu' : 'Tutorials'}</small><b>{menuLabel ?? current?.label}</b></span>
         <svg viewBox="0 0 10 6" aria-hidden="true"><path d="M1 1l4 4 4-4"></path></svg>
       </button>
       <nav id="side-nav" class="side__nav" aria-label={root.label}>
@@ -77,10 +84,20 @@ const current = groups.flatMap((g) => g.items).find((i) => i.current);
     <article class="gbody">
       <p class="gnote" hidden data-lang-note data-t="This page is in English for now. Only the menus are translated.">This page is in English for now. Only the menus are translated.</p>
       {tab === 'tutorials' && <a class="gall" href="/kit/tutorials/">← <span data-t="All tutorials">All tutorials</span></a>}
+      {
+        path && (
+          <header class="ahead">
+            <nav class="ahead__path" aria-label="Breadcrumb">
+              {path.map((p, i) => <>{i > 0 && <span aria-hidden="true">·</span>}{typeof p === 'string' ? <span aria-current="page">{p}</span> : <a href={p.href}>{p.label}</a>}</>)}
+            </nav>
+            <div class="ahead__title"><h1>{title}</h1>{chip && <span class="akind">{chip}</span>}</div>
+          </header>
+        )
+      }
       <slot />
       <nav class="gpager" aria-label="Previous and next">
-        {prev ? <a href={prev.href}><small>← <span data-t="Previous">Previous</span></small><b>{prev.label}</b></a> : <span />}
-        {next && <a class="gpager__next" href={next.href}><small><span data-t="Next">Next</span> →</small><b>{next.label}</b></a>}
+        {prev ? <a href={prev.href}><small>← <span data-t="Previous">Previous</span>{prev.note && ` · ${prev.note}`}</small><b>{prev.label}</b></a> : <span />}
+        {next && <a class="gpager__next" href={next.href}><small><span data-t="Next">Next</span>{next.note && ` · ${next.note}`} →</small><b>{next.label}</b></a>}
       </nav>
     </article>
     <aside class="toc" aria-label="On this page">
@@ -88,7 +105,7 @@ const current = groups.flatMap((g) => g.items).find((i) => i.current);
         toc.length > 0 && (
           <>
             <p data-t="On this page">On this page</p>
-            <ul data-toc>{toc.map((t) => <li><a href={`#${t.id}`}>{t.label}</a></li>)}</ul>
+            <ul data-toc>{toc.map((t) => <li class:list={[t.sub && 'toc__sub']}>{t.id ? <a href={`#${t.id}`}>{t.label}</a> : <span>{t.label}</span>}</li>)}</ul>
           </>
         )
       }

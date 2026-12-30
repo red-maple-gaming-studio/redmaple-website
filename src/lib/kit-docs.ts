@@ -2,6 +2,9 @@
 // Only the Markdown the guides use is supported: #, ##, ###, ####, paragraphs, <small>, > tips,
 // [SCREENSHOT w5-008-dark: caption] (real shot) or [SCREENSHOT PLACEHOLDER 1440x900: caption] (blank box),
 // tables, ``` code, "•" bullet lines and "- **Title**: text" lists. Every line must fit: the build fails otherwise.
+import { GUIDE_PAGES } from './kit-api-guide';
+import { plain, TYPES } from './kit-api';
+
 export type DocsBlock =
   | { type: 'lead' | 'meta' | 'p' | 'h4'; text: string }
   | { type: 'tip'; title: string; body: string }
@@ -23,6 +26,8 @@ export interface DocsPage {
   toc: { label: string; id: string }[];
   description: string;
   blocks: DocsBlock[];
+  /** A C# API page: it has its own route and layout (src/pages/kit/docs/csharp-api/). */
+  api?: boolean;
 }
 
 interface NavEntry {
@@ -52,7 +57,6 @@ const NAV: NavEntry[] = [
   { file: '11-playtest.md', slug: 'playtest', nav: 'Playtest', group: 'TEST' },
   { file: '12-search-and-shortcuts.md', slug: 'search-and-shortcuts', nav: 'Search and shortcuts', group: 'MORE' },
   { file: '13-data-files.md', slug: 'data-files', nav: 'Data files', group: 'MORE' },
-  { file: '14-csharp-api.md', slug: 'csharp-api', nav: 'C# API', group: 'MORE' },
   { file: '14b-mcp-instructions.md', slug: 'mcp-instructions', nav: 'MCP instructions', group: 'MORE' },
   { file: '15-changelog.md', slug: 'changelog', nav: 'Changelog', group: 'MORE' },
 ];
@@ -250,7 +254,7 @@ function parse(md: string, meta: NavEntry): Omit<DocsPage, "slug" | "nav" | "gro
   for (const b of blocks) {
     if (b.type !== 'guides') continue;
     for (const item of b.items) {
-      const target = NAV.find((n) => n.titleFromFile === item.title);
+      const target = item.title === 'C# API' ? { slug: 'csharp-api' } : NAV.find((n) => n.titleFromFile === item.title);
       if (!target) throw new Error(`${meta.file}: no page for guide "${item.title}"`);
       item.slug = target.slug;
     }
@@ -276,6 +280,34 @@ function parse(md: string, meta: NavEntry): Omit<DocsPage, "slug" | "nav" | "gro
 // First pass: titles, so guide cards can find their pages.
 for (const n of NAV) n.titleFromFile = (read(n.file).match(/^# (.+)$/m) ?? [])[1]?.trim();
 
-export const DOCS_PAGES: DocsPage[] = NAV.map((n) => ({ slug: n.slug, nav: n.nav, group: n.group, ...parse(read(n.file), n) }));
-export const DOCS_GROUPS = ['START', 'EDITORS', 'TEST', 'MORE'];
+// The C# API group: the 4 Guide pages and the reference. Their blocks here are for the search.
+const API_PAGES: DocsPage[] = [
+  ...GUIDE_PAGES.map((g) => ({
+    slug: g.slug,
+    nav: g.title,
+    title: g.title,
+    description: g.lead,
+    toc: [],
+    blocks: [
+      { type: 'lead', text: g.lead },
+      ...g.sections.flatMap((s) => s.parts).flatMap((p) => [{ type: 'h2', text: p.title, id: p.id }, ...p.blocks.map((b) => (b.type === 'shot' ? { type: 'p', text: b.caption } : b))]),
+    ] as DocsBlock[],
+  })),
+  {
+    slug: 'csharp-api/reference',
+    nav: 'API reference',
+    title: 'API reference',
+    description: `Every public class, struct, enum and interface of the kit: ${TYPES.length} types with their members, parameters, return values and example code.`,
+    toc: [],
+    blocks: [{ type: 'lead', text: plain('Every public class, struct, enum and interface in the RedMapleGS namespaces, with its members, parameters, return values and example code.') }] as DocsBlock[],
+  },
+].map((p) => ({ ...p, group: 'C# API', chip: null, api: true }));
+
+const pages: DocsPage[] = NAV.map((n) => ({ slug: n.slug, nav: n.nav, group: n.group, ...parse(read(n.file), n) }));
+const more = pages.findIndex((p) => p.group === 'MORE');
+export const DOCS_PAGES: DocsPage[] = [...pages.slice(0, more), ...API_PAGES, ...pages.slice(more)];
+export const DOCS_GROUPS = ['START', 'EDITORS', 'TEST', 'C# API', 'MORE'];
+/** The side menu, with the page at this slug marked. */
+export const docsMenu = (slug: string) =>
+  DOCS_GROUPS.map((g) => ({ label: g, items: DOCS_PAGES.filter((p) => p.group === g).map((p) => ({ href: docsHref(p.slug), label: p.nav, current: p.slug === slug })) }));
 export const docsHref = (slug: string) => (slug ? `/kit/docs/${slug}/` : '/kit/docs/');

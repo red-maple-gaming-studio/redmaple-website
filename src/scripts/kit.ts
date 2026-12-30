@@ -9,6 +9,11 @@ sideBtn?.addEventListener('click', () => {
   document.getElementById('side-nav')?.classList.toggle('is-open', open);
 });
 
+// The side menu is longer than the window: show the current page in it.
+const side = document.querySelector<HTMLElement>('.side');
+const sideCur = side?.querySelector<HTMLElement>('.is-current');
+if (side && sideCur && sideCur.offsetTop > side.clientHeight - 80) side.scrollTop = sideCur.offsetTop - side.clientHeight / 2;
+
 // "On this page": the last heading above the fold line is the current one.
 const tocLinks = [...document.querySelectorAll<HTMLAnchorElement>('[data-toc] a')];
 if (tocLinks.length) {
@@ -71,3 +76,60 @@ document.querySelectorAll<HTMLButtonElement>('[data-copy]').forEach((b) =>
     setTimeout(() => (b.textContent = 'Copy'), 1600);
   }),
 );
+
+// ---------- C# API reference ----------
+// "Show all" under a long table.
+document.querySelectorAll<HTMLButtonElement>('[data-more]').forEach((b) =>
+  b.addEventListener('click', () => {
+    const folded = b.previousElementSibling!.classList.toggle('is-folded');
+    b.classList.toggle('is-open', !folded);
+    b.textContent = folded ? b.dataset.more! : 'Show fewer';
+  }),
+);
+// The filter and the kind pills of the index; on phones each namespace opens and shuts.
+const apiFilter = document.querySelector<HTMLElement>('[data-api-filter]');
+if (apiFilter) {
+  const spaces = [...document.querySelectorAll<HTMLElement>('[data-ns]')];
+  const shut = (s: HTMLElement, on: boolean) => {
+    s.classList.toggle('is-shut', on);
+    s.querySelector('.ans__btn')!.setAttribute('aria-expanded', String(!on));
+  };
+  spaces.forEach((s) => s.querySelector('.ans__btn')!.addEventListener('click', () => shut(s, !s.classList.contains('is-shut'))));
+  const openHash = () => {
+    const s = document.getElementById(location.hash.slice(1))?.closest<HTMLElement>('[data-ns]');
+    if (s) shut(s, false);
+  };
+  addEventListener('hashchange', openHash);
+  openHash();
+
+  const box = apiFilter.querySelector('input')!;
+  const pills = [...apiFilter.querySelectorAll('button')];
+  const none = document.querySelector<HTMLElement>('[data-api-none]')!;
+  const run = () => {
+    const q = box.value.trim().toLowerCase();
+    const kind = pills.find((p) => p.getAttribute('aria-pressed') === 'true')!.dataset.kind!;
+    const on = !!(q || kind);
+    let total = 0;
+    spaces.forEach((s) => {
+      let n = 0;
+      s.querySelectorAll<HTMLElement>('tr[data-type]').forEach((r) => {
+        const hit = r.dataset.type!.includes(q) && (!kind || r.dataset.kind === kind);
+        r.hidden = !hit;
+        if (hit) n++;
+      });
+      s.classList.toggle('is-filtered', on);
+      s.hidden = on && !n;
+      total += n;
+    });
+    none.hidden = total > 0;
+  };
+  box.addEventListener('input', run);
+  pills.forEach((p) =>
+    p.addEventListener('click', () => {
+      pills.forEach((x) => x.setAttribute('aria-pressed', String(x === p)));
+      run();
+    }),
+  );
+  apiFilter.hidden = false;
+  run();
+}

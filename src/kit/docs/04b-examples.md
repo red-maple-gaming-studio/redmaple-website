@@ -3,16 +3,23 @@
 
 Ten short examples of what you make in the editor and the C# your game uses to read it. Each one shows the editor steps first, then the code.
 
-<small>The C# names come from the draft API and may change before release</small>
+<small>Every type here has its own page in the API reference</small>
 
 > **Every example starts here**  
-> Load one game set once when your game starts. The examples below use db from these lines.
+> Load one game set once when your game starts and keep it. The examples below use db from these lines.
 
 ```
-using RedMapleGS.Creation;
-using RedMapleGS.Creation.Rules;
+using RedMapleGS.TurnBased2DRPGKit;
+using RedMapleGS.TurnBased2DRPGKit.Rules;
+using RedMapleGS.TurnBased2DRPGKit.Scenarios;
 
-var db = GameDatabase.Load("gs_sample_kingdom");   // once at start-up
+CreationDatabase db;
+
+void Start() => GameDatabase.Load("gs_sample_kingdom", loaded =>   // once at start-up
+{
+    db = loaded;
+    StartGame();   // your own code
+});
 ```
 
 ### Step 1: Example 1 · Add a new class and put a unit on the map
@@ -26,11 +33,11 @@ In the editor: Classes > + New class, name it Paladin (Generate ID gives class_p
 ```
 ClassData paladin = db.GetClass("class_paladin");
 StatBlock stats = paladin.baseStats;   // Lv 1 stats
-ClassGearData weapon = db.GetDefaultClassGear(paladin.id);   // ★ attack gear
-Debug.Log($"{paladin.name}: HP {stats.hp}, STR {stats.str}");
+WeaponData weapon = db.GetTraitWeaponOf(paladin.id);   // ★ attack gear
+Debug.Log($"{paladin.name}: HP {stats.Hp}, STR {stats["st_str"]}");
 ```
 
-The unit itself (position, current HP, owner) is your own code. The kit has no Unit type.
+The unit on the map (position, current HP, owner) is your own code. UnitData is a named unit from the Units tab, not a unit in play.
 
 ### Step 2: Example 2 · Level a unit up
 
@@ -41,15 +48,18 @@ In the editor: on Rules › Exp, set XP per level (100) and how units gain XP (d
 [SCREENSHOT w5-077-dark: Class editor Combat tab with growth min–max and odds]
 
 ```
-XpSettings xpRules = db.GameSet.xp;
-int earned = XpRules.XpFor(XpAction.Hit, level, enemyLevel, xpRules)
-           + XpRules.XpFor(XpAction.Defeat, level, enemyLevel, xpRules);
+// gameSetJson: the text of the game set's gameset.json
+XpRules xpRules = XpRules.FromGameSetJson(gameSetJson);
+int gap = enemyLevel - level;
+xp += xpRules.Award(xpRules.Way("hit"), gap) + xpRules.Award(xpRules.Way("defeat"), gap);
 // Lv 3 vs Lv 5: 12 + 36 = 48 XP
-XpResult r = XpRules.AddXp(level, xp, earned, paladin, xpRules);
 var rng = new System.Random();
-for (int i = 0; i < r.levelUps; i++)
-    stats = stats + StatRules.RollLevelUp(paladin, rng); // weighted roll
-level = r.level; xp = r.xp;
+while (xp >= xpRules.xpPerLevel && level < paladin.levelCap)
+{
+    xp -= xpRules.xpPerLevel;
+    level++;
+    stats = stats + StatRules.RollLevelUp(paladin, rng);   // weighted roll
+}
 // For a "Lv 5 preview" screen:
 StatBlock expected = StatRules.AverageAtLevel(paladin, 5);
 ```
@@ -64,12 +74,16 @@ In the editor: Classes > Cavalier, General tab: set Promotes from to Rider, then
 
 ```
 ClassData rider = db.GetClass("class_rider");
-if (PromotionRules.IsReady(rider, level))
-    foreach (ClassData next in PromotionRules.Options(rider, db))
+foreach (ClassData next in PromotionRules.Options(rider, db))
+    if (PromotionRules.CanPromote(rider, next, level, inventory))
         ShowPromotionButton(next);   // your own UI
+
+// When the player picks one:
+PromotionRules.Spend(rider, picked, inventory);   // takes the resources
+stats = PromotionRules.ApplyBonus(stats, picked);
 ```
 
-PromotionRules doesn’t check the resource cost, so pay it with CostRules.TryPay first (example 7). Then call XpRules.Promote(rider, next, stats, ref level, ref xp, db.GameSet.xp); it sets level and xp by the game set's On promotion setting (default back to Lv 1 keeping stats) and adds the new class's Promotion bonus once (no stat below 0).
+CanPromote checks the promotion tree, the minimum level and the resources. inventory is your own dictionary of amounts by resource ID, for example res_gold. ApplyBonus adds the new class’s Promotion bonus once (no stat below 0). Then set the unit’s level and XP yourself: xpRules.onPromotion holds the game set’s On promotion setting.
 
 ### Step 4: Example 4 · Equip gear and show the unit’s totals
 
@@ -85,8 +99,8 @@ var swords = db.GetGearFor("class_paladin", EquipSlot.Weapon);
 var worn = new List<EquipmentData> { swords[0] };
 // Gear adds to Core and Battle stats by stat ID:
 StatBlock withGear = StatRules.WithGear(stats, worn);
-// Same rows as the editor’s Summary:
-var summary = db.GetClassSummary("class_paladin");
+// Hit with that gear, from the formula in Rules › Battle stats:
+double hit = StatRules.Battle(db.Stats, withGear, "bs_hit");
 ```
 
 ### Step 5: Example 5 · Make a trait work in battle (Charge in round 1)
@@ -101,13 +115,13 @@ In the editor: Traits > Charge fires when attacking, with the condition Round 1 
 var ctx = new AttackContext {
     attacker = rider, defender = db.GetClass("class_bowman"),
     attackerStats = riderStats, defenderStats = bowmanStats,
-    classGear = db.GetDefaultClassGear("class_rider"),
-    defenderArmor = db.GetClassGear("cg_light_armor"),
+    traitWeapon = db.GetTraitWeaponOf("class_rider"),
     round = 1, distance = 1,
-    attackerTraits = new[] { db.GetTrait("trait_charge") }
+    database = db   // finds the traits of the class, class gear and items
 };
 // Charge shows up in the trait factor:
 DamageBreakdown b = DamageRules.Explain(ctx, db.Combat);
+foreach (var fired in b.Fired) Debug.Log(fired);
 ```
 
 Use TraitRules.IsActive when your own code needs to check a trait’s conditions, for example to light up an icon.
@@ -123,15 +137,14 @@ In the editor: on Damage, set minimum damage and crit damage (200%); Guard and M
 ```
 int dmg = 0;
 if (DamageRules.RollHit(ctx, db.Combat, rng)) {
-    dmg = DamageRules.Damage(ctx, db.Combat);
-    if (DamageRules.RollCrit(ctx, db.Combat, rng))
-        dmg = (int)(dmg * db.Combat.optional.crit.damage);   // 2.0 = 200%
+    ctx.critical = DamageRules.RollCrit(ctx, db.Combat, rng);
+    dmg = DamageRules.Damage(ctx, db.Combat);   // a crit deals 200%
 }
 // For an "x hits to kill" preview:
 int hits = DamageRules.HitsToKill(ctx, defenderHp, db.Combat);
 ```
 
-Turn order: TurnRules.Order(units, rules) walks the turn order rules top to bottom (default Highest SKL first, then Attacker first). Counter and doubling: BattleRules.CanCounter(distance, hitRange) is true only within the defender’s hit range, and BattleRules.RollDouble(attackerSkl, targetSkl, doubling, rng) rolls the SKL doubling chance.
+Turn order: TurnRules.Order(units, u => u.Speed) puts the fastest first, with ties in list order; Speed is your own unit’s Turn order stat. Second attacks: DamageRules.RollDouble(ctx, db.Combat, rng) rolls the doubling chance. Counterattacks are up to your own battle loop.
 
 ### Step 7: Example 7 · Buy and sell a unit or an item with resources
 
@@ -142,17 +155,18 @@ In the editor: Resources > add a resource with a sprite and name, and set Sell %
 [SCREENSHOT w5-082-dark: Rider's General tab with Buy for 300 Gold + 2 Horse and Sells for]
 
 ```
-IReadOnlyList<ResourceCost> price = rider.buyFor;   // 300 Gold, 2 Horse
-if (CostRules.TryPay(wallet, price))
-    AddToArmy(Unit.Create(rider, level: 1));   // your own code
-else
-    ShowMissing(CostRules.Missing(wallet, price));   // "needs 50 more Gold"
+ResourceAmount[] price = rider.unitBuyFor;   // 300 Gold, 2 Horse
+if (price.All(p => wallet.TryGetValue(p.id, out int have) && have >= p.amount))   // using System.Linq
+{
+    foreach (var p in price) wallet[p.id] -= p.amount;
+    AddToArmy(rider, level: 1);   // your own code
+}
+else ShowMissing(price);   // your own UI
 
-var refund = CostRules.SellFor(price, db);   // 150 Gold, 1 Horse at Sell % 50
-CostRules.Give(wallet, refund, db);
+ResourceAmount[] refund = PriceRules.SellsFor(db, price);   // 150 Gold, 1 Horse at Sell % 50
 ```
 
-The wallet (how much the player has) lives in your own save data and is passed in as an IWallet, since resources have no starting amount. Unit.Create, AddToArmy and ShowMissing stand for your own code.
+The wallet (how much the player has) lives in your own save data: a dictionary of amounts by resource ID, since resources have no starting amount. AddToArmy and ShowMissing stand for your own code.
 
 ### Step 8: Example 8 · Load a scenario and start the battle
 
@@ -168,10 +182,14 @@ foreach (UnitSetup u in s.UnitsOf(Side.Player))
     SpawnUnit(db.GetClass(u.classId), u.level, s.ZoneOf(u));   // your own spawn
 foreach (UnitSetup u in s.UnitsAppearingOn(turn))
     SpawnUnit(db.GetClass(u.classId), u.level, s.ZoneOf(u));
-BattleOutcome result = GoalRules.Check(s, battleState);   // win, lose or going
+
+// Or let the kit play the whole scenario on screen (using RedMapleGS.TurnBased2DRPGKit.Battles):
+battle.gameSetId = "gs_sample_kingdom";   // battle: a ScenarioBattle component
+battle.scenarioId = s.id;
+battle.Finished += won => ShowResult(won);   // your own code
 ```
 
-ConversationRules.For gives the conversation to play at a trigger.
+s.conversations.opening is the talk before the battle and s.conversations.afterVictory the one after a win. The goals are checked inside ScenarioBattle; there is no goal check to call from your own code yet.
 
 ### Step 9: Example 9 · Switch between game sets
 
@@ -184,7 +202,7 @@ In the editor: Game sets > + New game set (Classic), or duplicate one. Each game
 ```
 foreach (var gs in GameDatabase.ListGames())
     AddModeButton(gs);   // ids and names it finds
-var arena = GameDatabase.Load("gs_arena");
+GameDatabase.Load("gs_arena", arena => StartArena(arena));   // your own code
 ```
 
 IDs only need to be unique inside one game set, so class_rider can exist in both with different numbers.
@@ -203,9 +221,9 @@ foreach (ValidationIssue issue in db.Validate())
         Debug.LogError(issue);   // same checks as the editor
 ```
 
-Then build from File > Build. Unity copies Assets/StreamingAssets/ into the build, so the data files ship as they are. On Android and WebGL, StreamingAssets can’t be read with plain file reads, so the loader needs another way there (still to check).
+Then build from File > Build. Unity copies Assets/StreamingAssets/ into the build, so the data files ship as they are. GameDatabase.Load reads them on every platform, Android and WebGL included.
 
 > **Where the names come from**  
-> The C# names come from the C# API reference (draft) and may change before release. SpawnUnit, AddToArmy, ShowMissing, ShowPromotionButton and AddModeButton stand for your own game code.
+> Every kit type is in the API reference, with its members and parameters. StartGame, SpawnUnit, AddToArmy, ShowMissing, ShowResult, StartArena, ShowPromotionButton and AddModeButton stand for your own game code.
 
 <!-- On this page: New class | Level up | Promote | Equip gear | Trait in battle | One attack | Buy and sell | Scenario to battle | Switch game sets | Check and ship -->

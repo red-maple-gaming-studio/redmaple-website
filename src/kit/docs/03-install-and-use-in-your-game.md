@@ -34,7 +34,7 @@ Classes, traits, class gear, equipment, resources, tiers, rarities and scenarios
 
 ### Step 5: Read the data in your game
 
-Your game loads a game set with the kit’s C# code, for example GameDatabase.Load("gs_sample_kingdom"), then reads classes, gear, costs and rules from it. Change a number in the editor and the game uses it the next time it runs, with no code change. Names follow the C# API guide (draft).
+Your game loads a game set with the kit’s C# code, for example GameDatabase.Load("gs_sample_kingdom", db => { … }), then reads classes, gear, costs and rules from it. Change a number in the editor and the game uses it the next time it runs, with no code change. The C# API guide and reference list every call.
 
 [SCREENSHOT w5-073-dark: a script that loads a game set, with the Console showing a unit’s stats]
 

@@ -1,0 +1,670 @@
+/* The C# API section of the kit docs (Figma S21) */
+.guide--api {
+  --kviolet: #c9b8ff;
+  --kteal: #8fd9c4;
+  --korange: #f2a277;
+}
+.guide--api .gbody > .ahead {
+  margin-bottom: 24px;
+}
+.ahead__path {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 10px;
+  color: var(--gold);
+  font: 13px/1.5 'JetBrains Mono', monospace;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+.ahead__path a:hover {
+  text-decoration: underline;
+}
+.ahead__title {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 18px;
+  margin-top: 12px;
+}
+.ahead h1 {
+  font-size: clamp(32px, 3.6vw, 46px);
+  line-height: 1.15;
+}
+.akind {
+  display: inline-block;
+  padding: 3px 11px;
+  border-radius: 999px;
+  background: var(--kpanel2);
+  color: #d9ccff;
+  font: 13px/1.5 'JetBrains Mono', monospace;
+}
+.guide--api .gbody a:not([class]) {
+  color: var(--gold);
+}
+.guide--api .gbody p a:not([class]):hover,
+.guide--api .gbody td a:hover {
+  text-decoration: underline;
+}
+.guide--api .ahead__path a,
+.guide--api .gpager a {
+  color: inherit;
+}
+.alead {
+  color: var(--kmute);
+  font-size: 19px;
+  line-height: 1.6;
+}
+.asum {
+  font-size: 19px;
+  line-height: 1.6;
+}
+.guide--api code {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.92em;
+}
+.guide--api .gbody h2 {
+  margin-top: 44px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--kline);
+  font-size: 30px;
+}
+.guide--api .gbody h3 {
+  margin-top: 34px;
+  font-size: 21px;
+}
+.guide--api .gbody section > * + *,
+.aover > * + * {
+  margin-top: 16px;
+}
+.guide--api [id] {
+  scroll-margin-top: 20px;
+}
+
+/* Guide: the strip of pages */
+.asteps {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 8px;
+}
+.asteps a {
+  padding: 10px 12px;
+  border: 1px solid var(--kline);
+  border-radius: 10px;
+  background: var(--kdeep);
+  line-height: 1.35;
+}
+.asteps a:hover,
+.asteps a[aria-current] {
+  border-color: var(--gold);
+}
+.asteps a[aria-current] {
+  background: var(--kpanel);
+}
+.asteps small {
+  display: block;
+  margin-bottom: 4px;
+  color: var(--kmute);
+  font: 12px/1.5 'JetBrains Mono', monospace;
+  text-transform: uppercase;
+}
+.asteps a[aria-current] small {
+  color: var(--gold);
+}
+.guide--api .asteps b {
+  color: var(--ktext);
+  font-size: 14px;
+  font-weight: 600;
+}
+.asec {
+  margin-top: 40px !important;
+}
+.asec__n {
+  color: var(--gold);
+  font: 13px/1.5 'JetBrains Mono', monospace;
+  text-transform: uppercase;
+}
+.guide--api .gbody .asec h2 {
+  margin-top: 4px;
+}
+
+/* Facts */
+.afacts {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 8px 32px;
+  margin: 0;
+  padding: 16px 20px;
+  border-radius: 12px;
+  background: var(--kpanel);
+  font: 14px/1.6 'JetBrains Mono', monospace;
+}
+.afacts dt {
+  color: var(--kmute);
+  font-size: 12px;
+  line-height: 1.9;
+  text-transform: uppercase;
+}
+.afacts dd {
+  margin: 0;
+  min-width: 0;
+}
+.guide--api .gbody .afacts dd > a {
+  color: inherit;
+}
+.afacts dd > a:hover {
+  text-decoration: underline;
+}
+.afacts small {
+  color: var(--kmute);
+  font: 14px 'Inter', sans-serif;
+}
+
+/* Code */
+.ecode.acode {
+  border: 0;
+  border-radius: 12px;
+}
+.acode__top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 20px 0;
+  color: var(--kmute);
+  font: 12px/1.5 'JetBrains Mono', monospace;
+  text-transform: uppercase;
+}
+.acode__top button {
+  min-height: 30px;
+  padding: 0 14px;
+  border: 1px solid var(--kline);
+  border-radius: 8px;
+  background: transparent;
+  color: var(--ktext);
+  font: 13px 'JetBrains Mono', monospace;
+}
+.acode__top button:hover {
+  border-color: var(--gold);
+}
+.acode pre {
+  max-height: none;
+  padding: 8px 20px 18px;
+  font-size: 14px;
+  line-height: 1.75;
+}
+.acode b {
+  color: var(--kviolet);
+  font-weight: 400;
+}
+.acode u {
+  color: var(--kteal);
+  text-decoration: none;
+}
+.acode i {
+  color: #9486bd;
+  font-style: normal;
+}
+.acode s {
+  color: var(--korange);
+  text-decoration: none;
+}
+.aformula {
+  padding: 14px 18px;
+  border-left: 3px solid var(--gold);
+  border-radius: 8px;
+  background: var(--kdeep);
+}
+.aformula code {
+  color: var(--gold);
+}
+.aformula p {
+  margin-top: 6px;
+  color: var(--kmute);
+  font-size: 14px;
+}
+
+/* Tables */
+.atable {
+  overflow: hidden;
+  border-radius: 12px;
+  background: var(--kdeep);
+}
+.atable table {
+  width: 100%;
+  border-collapse: collapse;
+  table-layout: fixed;
+  font-size: 15px;
+  line-height: 1.6;
+}
+.atable th,
+.atable td {
+  padding: 13px 14px;
+  text-align: left;
+  vertical-align: top;
+}
+.atable th {
+  background: #25213a;
+  color: var(--kmute);
+  font: 12px/1.6 'JetBrains Mono', monospace;
+  text-transform: uppercase;
+}
+.atable th:first-child {
+  width: 32%;
+}
+.asec .atable th:first-child {
+  width: 39%;
+}
+.atable th:nth-child(2):not(:last-child) {
+  width: 24%;
+}
+.atable--exc th:first-child {
+  width: 38%;
+}
+.atable tr + tr td {
+  border-top: 1px solid #3a3358;
+}
+.atable td p + p {
+  margin-top: 6px;
+}
+.aname,
+.atype,
+.akindc {
+  font: 13.5px/1.75 'JetBrains Mono', monospace;
+}
+.aname,
+.guide--api .gbody .aname a {
+  color: var(--gold);
+}
+.atype,
+.akindc--class {
+  color: var(--kviolet);
+}
+.akindc--struct {
+  color: var(--gold);
+}
+.akindc--enum {
+  color: var(--korange);
+}
+.akindc--interface {
+  color: var(--kteal);
+}
+.guide--api .gbody .atype a,
+.guide--api .gbody .akind a {
+  color: inherit;
+  text-decoration: underline;
+  text-decoration-color: var(--kline);
+  text-underline-offset: 3px;
+}
+.anote {
+  color: var(--kmute);
+  font-size: 14px;
+}
+.amore {
+  margin-top: 14px;
+  padding: 6px 0;
+  border: 0;
+  background: none;
+  color: var(--gold);
+  font: 14px 'JetBrains Mono', monospace;
+}
+.amore::after {
+  content: ' ▾';
+}
+.amore.is-open::after {
+  content: ' ▴';
+}
+.amore:hover {
+  text-decoration: underline;
+}
+.amore--phone,
+.ans__btn,
+.ans__short {
+  display: none;
+}
+@media (scripting: none) {
+  .amore {
+    display: none;
+  }
+}
+@media (scripting: enabled) {
+  .is-folded .is-extra {
+    display: none;
+  }
+}
+.is-filtered .is-folded .is-extra:not([hidden]) {
+  display: table-row;
+}
+.is-filtered .amore {
+  display: none !important;
+}
+
+/* Link lines and chips */
+.alinks {
+  color: var(--kmute);
+}
+.alinks + .alinks {
+  margin-top: 12px !important;
+}
+.alinks a {
+  color: var(--gold) !important;
+  font: 15px 'JetBrains Mono', monospace;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.achips {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  color: var(--kmute);
+  font: 12px 'JetBrains Mono', monospace;
+}
+.achips span {
+  text-transform: uppercase;
+}
+.achips a {
+  padding: 5px 12px;
+  border: 1px solid var(--kline);
+  border-radius: 8px;
+  font-size: 13px;
+}
+.achips a:hover {
+  border-color: var(--gold);
+}
+
+/* Member details */
+.amember {
+  padding-top: 26px;
+}
+.amember + .amember {
+  margin-top: 34px !important;
+  border-top: 1px solid var(--kline);
+}
+.guide--api .gbody .amember h3 {
+  position: relative;
+  margin-top: 0;
+  padding-right: 32px;
+  color: var(--gold);
+  font: 700 21px/1.4 'JetBrains Mono', monospace;
+}
+.amember h3 small,
+.aover h4 small {
+  color: var(--kmute);
+  font: 400 16px/1.4 'JetBrains Mono', monospace;
+}
+.guide--api .gbody .ahash {
+  position: absolute;
+  right: 4px;
+  top: 0;
+  color: var(--kline);
+  font-weight: 400;
+}
+.guide--api .gbody .ahash:hover {
+  color: var(--gold);
+}
+.aover + .aover {
+  margin-top: 34px;
+}
+.aover h4 {
+  margin: 0;
+}
+.aover h5 {
+  margin-top: 22px;
+  color: var(--kmute);
+  font: 400 12px/1.5 'JetBrains Mono', monospace;
+  text-transform: uppercase;
+}
+.aover h5 + * {
+  margin-top: 8px;
+}
+.atext ul,
+.aover ul {
+  padding-left: 22px;
+}
+
+/* Index */
+.afilter {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.afilter[hidden] {
+  display: none;
+}
+.afilter input {
+  flex: 1 1 170px;
+  min-width: 0;
+  height: 42px;
+  padding: 0 16px;
+  border: 1px solid var(--kline);
+  border-radius: 10px;
+  background: var(--kdeep);
+  color: var(--ktext);
+  font: 15px 'Inter', sans-serif;
+}
+.afilter input::placeholder {
+  color: var(--kmute);
+}
+.afilter > div {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.afilter button {
+  min-height: 42px;
+  padding: 0 11px;
+  border: 1px solid var(--kline);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--ktext);
+  font: 12.5px 'JetBrains Mono', monospace;
+}
+.afilter button:hover {
+  border-color: var(--gold);
+}
+.afilter button[aria-pressed='true'] {
+  border-color: var(--gold);
+  background: var(--gold);
+  color: #120f1f;
+}
+.ans[hidden] {
+  display: none;
+}
+.guide--api .gbody .ans h2 {
+  font-size: 25px;
+}
+.ans__text {
+  color: var(--kmute);
+}
+
+/* On this page: a line at the left, one step in for the parts */
+.guide--api .toc ul {
+  border-left: 2px solid var(--kline);
+}
+.guide--api .toc li > * {
+  display: block;
+  margin-left: -2px;
+  padding: 5px 0 5px 14px;
+  border-left: 2px solid transparent;
+  font-size: 14px;
+}
+.guide--api .toc a.is-current {
+  border-color: var(--gold);
+}
+.guide--api .toc .toc__sub > * {
+  padding: 3px 0 3px 28px;
+  color: var(--kmute);
+  font-size: 13px;
+  overflow-wrap: anywhere;
+}
+.guide--api .toc .toc__sub a.is-current {
+  color: var(--gold2);
+}
+
+/* Editors pages: Use it from C# */
+.ause {
+  margin-top: 44px !important;
+  padding: 24px 26px;
+  border: 1px solid var(--gold);
+  border-radius: 12px;
+  background: var(--kdeep);
+}
+.ause__tag {
+  color: var(--gold);
+  font: 13px 'JetBrains Mono', monospace;
+}
+.gbody .ause h2 {
+  margin: 8px 0;
+  font-size: 22px;
+}
+.ause > p {
+  color: var(--kmute);
+}
+.ause > .ause__tag {
+  color: var(--gold);
+}
+.ause .alinks {
+  margin-top: 12px;
+}
+
+@media (max-width: 760px) {
+  .asteps {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+@media (max-width: 600px) {
+  .guide--api .gbody h2 {
+    font-size: 25px;
+  }
+  .alead,
+  .asum {
+    font-size: 18px;
+  }
+  .afacts {
+    grid-template-columns: 1fr;
+    gap: 0;
+    padding: 14px 16px;
+    font-size: 13px;
+  }
+  .afacts dt:not(:first-child) {
+    margin-top: 8px;
+  }
+  .acode__top {
+    padding-inline: 16px;
+  }
+  .acode pre {
+    padding-inline: 16px;
+    font-size: 13px;
+  }
+  /* Tables become lists */
+  .atable table,
+  .atable tbody,
+  .atable tr {
+    display: block;
+  }
+  .atable tr[hidden] {
+    display: none;
+  }
+  .atable thead {
+    position: absolute;
+    clip-path: inset(50%);
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+  }
+  .atable tr {
+    padding: 14px 16px;
+  }
+  .atable tr + tr {
+    border-top: 1px solid #3a3358;
+  }
+  .atable tr + tr td {
+    border: 0;
+  }
+  .atable td {
+    display: inline;
+    padding: 0;
+    vertical-align: baseline;
+  }
+  .atable td:first-child {
+    margin-right: 10px;
+    font-size: 15px;
+  }
+  .atable td.atype,
+  .atable td.akindc {
+    font-size: 13px;
+  }
+  .atable td.aret::before {
+    content: '→ ';
+  }
+  .atable td:last-child {
+    display: block;
+    margin-top: 4px;
+  }
+  .amore--phone {
+    display: block;
+  }
+  .is-filtered .is-folded .is-extra:not([hidden]) {
+    display: block;
+  }
+  .afilter {
+    flex-direction: column;
+  }
+  .afilter input {
+    flex: none;
+    height: 46px;
+  }
+  .ans {
+    margin-top: 16px !important;
+  }
+  .guide--api .gbody .ans h2 {
+    position: relative;
+    margin: 0;
+    padding: 13px 40px 13px 16px;
+    border: 0;
+    border-radius: 10px;
+    background: var(--kpanel);
+    font: 700 15px/1.5 'JetBrains Mono', monospace;
+  }
+  .ans__long {
+    position: absolute;
+    clip-path: inset(50%);
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+  }
+  .ans__short {
+    display: inline;
+  }
+}
+@media (max-width: 600px) and (scripting: enabled) {
+  .ans:not(.is-filtered) .is-folded .is-extra-phone,
+  .amember ~ .is-folded .is-extra-phone,
+  .gbody > .is-folded .is-extra-phone {
+    display: none;
+  }
+  .ans__btn {
+    display: block;
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    border: 0;
+    border-radius: 10px;
+    background: none;
+    color: var(--gold);
+  }
+  .ans__btn::after {
+    content: '▴';
+    position: absolute;
+    right: 16px;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 12px;
+  }
+  .is-shut:not(.is-filtered) .ans__btn::after {
+    content: '▾';
+  }
+  .is-shut:not(.is-filtered) > :not(h2) {
+    display: none;
+  }
+}

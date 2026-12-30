@@ -1,0 +1,27 @@
+---
+// Type, Kind, Summary. Rows after `show` wait behind "Show all"; phones show 6 first.
+import { kindLabel, typeHref, type ApiType } from '../../lib/kit-api';
+interface Props { types: ApiType[]; show?: number; fold?: boolean }
+const { types, show = Infinity, fold = false } = Astro.props;
+const PHONE = 6;
+---
+
+<div class:list={['atable', fold && types.length > Math.min(show, PHONE) && 'afold is-folded']}>
+  <table>
+    <thead><tr><th scope="col">Type</th><th scope="col">Kind</th><th scope="col">Summary</th></tr></thead>
+    <tbody>
+      {
+        types.map((t, i) => (
+          <tr class:list={[fold && i >= show && 'is-extra', fold && i >= PHONE && 'is-extra-phone']} data-type={t.name.toLowerCase()} data-kind={t.kind}>
+            <td class="aname"><a href={typeHref(t)}>{t.name}</a></td>
+            <td class:list={['akindc', `akindc--${t.kind}`]}>{kindLabel(t)}</td>
+            <td>{t.short}</td>
+          </tr>
+        ))
+      }
+    </tbody>
+  </table>
+</div>
+{fold && types.length > Math.min(show, PHONE) && (
+  <button type="button" class:list={['amore', types.length <= show && 'amore--phone']} data-more={`Show all ${types.length} types`}>Show all {types.length} types</button>
+)}

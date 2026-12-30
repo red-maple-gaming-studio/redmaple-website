@@ -1,0 +1,11 @@
+---
+// A C# code box: label, Copy button and coloured code.
+import { highlight } from '../../lib/kit-api';
+interface Props { code: string; label?: string }
+const { code, label = 'C#' } = Astro.props;
+---
+
+<div class="ecode acode">
+  <div class="acode__top"><span>{label}</span><button type="button" data-copy>Copy</button></div>
+  <pre tabindex="0"><code set:html={highlight(code)} /></pre>
+</div>

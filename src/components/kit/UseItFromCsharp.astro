@@ -1,0 +1,19 @@
+---
+// The box at the end of an Editors page: its types in the API reference and its Guide page.
+import '../../styles/kit-api.css';
+import { refHref } from '../../lib/kit-api';
+import { GUIDE_PAGES } from '../../lib/kit-api-guide';
+import { docsHref } from '../../lib/kit-docs';
+import type { UseIt } from '../../data/kit-csharp';
+interface Props { use: UseIt }
+const { use } = Astro.props;
+const guide = GUIDE_PAGES[use.guide - 1];
+---
+
+<section class="ause" id="use-it-from-csharp">
+  <p class="ause__tag">C# API</p>
+  <h2>Use it from C#</h2>
+  <p>{use.text}</p>
+  <p class="alinks">API reference: {use.types.map((t, i) => <>{i > 0 && <span aria-hidden="true"> · </span>}<a href={refHref(t)}>{t}</a></>)}</p>
+  <p class="alinks">Guide: <a href={docsHref(guide.slug)}>{guide.title}</a></p>
+</section>

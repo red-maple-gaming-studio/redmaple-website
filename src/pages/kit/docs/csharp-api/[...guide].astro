@@ -1,0 +1,58 @@
+---
+// The 4 Guide pages of the C# API (Figma S21).
+import '../../../../styles/kit-api.css';
+import GuideShell from '../../../../components/kit/GuideShell.astro';
+import Code from '../../../../components/kit/Code.astro';
+import Shot from '../../../../components/kit/Shot.astro';
+import { GUIDE_BASE, GUIDE_PAGES, cellHtml } from '../../../../lib/kit-api-guide';
+import { REF_BASE, refHref, rich } from '../../../../lib/kit-api';
+import { DOCS_PAGES, docsHref, docsMenu } from '../../../../lib/kit-docs';
+export function getStaticPaths() {
+  return GUIDE_PAGES.map((g) => ({ params: { guide: g.slug.slice(GUIDE_BASE.length + 1) || undefined }, props: { n: g.n } }));
+}
+const page = GUIDE_PAGES[Astro.props.n - 1];
+const at = DOCS_PAGES.findIndex((p) => p.slug === page.slug);
+const link = (p: (typeof DOCS_PAGES)[number]) => ({ href: docsHref(p.slug), label: p.title });
+const toc = page.sections.flatMap((s) => [{ id: s.id, label: s.title }, ...s.parts.map((p) => ({ id: p.id === s.id ? `${p.id}-part` : p.id, label: p.title, sub: true }))]);
+---
+
+<GuideShell title={page.title} description={page.lead} tab="docs" groups={docsMenu(page.slug)} toc={toc} menuLabel={`C# API · ${page.title}`} path={[{ href: '/kit/docs/', label: 'Docs' }, { href: docsHref(GUIDE_BASE), label: 'C# API' }, `Guide ${page.n} of ${GUIDE_PAGES.length}`]} prev={link(DOCS_PAGES[at - 1])} next={link(DOCS_PAGES[at + 1])}>
+  <p class="alead">{page.lead}</p>
+  <nav class="asteps" aria-label="C# API pages">
+    {GUIDE_PAGES.map((g) => <a href={docsHref(g.slug)} aria-current={g === page ? 'page' : undefined}><small>Page {g.n}</small><b>{g.title}</b></a>)}
+    <a href={REF_BASE}><small>Reference</small><b>API reference</b></a>
+  </nav>
+  {
+    page.sections.map((s, i) => (
+      <section class="asec">
+        <p class="asec__n">Section {i + 1}</p>
+        <h2 id={s.id}>{s.title}</h2>
+        {s.parts.map((p) => (
+          <>
+            <h3 id={p.id === s.id ? `${p.id}-part` : p.id}>{p.title}</h3>
+            {p.blocks.map((b) => {
+              switch (b.type) {
+                case 'p':
+                  return <p set:html={rich(b.text)} />;
+                case 'code':
+                  return <Code code={b.code} />;
+                case 'shot':
+                  return <Shot image={b.image} caption={b.caption} />;
+                case 'table':
+                  return (
+                    <div class="atable">
+                      <table>
+                        <thead><tr>{b.head.map((h) => <th scope="col">{h}</th>)}</tr></thead>
+                        <tbody>{b.rows.map((r) => <tr>{r.map((c, k) => <td class:list={[(k === 0 || b.head[k] === 'Lookups') && 'aname']} set:html={cellHtml(c, b.head[0] === 'List')} />)}</tr>)}</tbody>
+                      </table>
+                    </div>
+                  );
+              }
+            })}
+            {p.see.length > 0 && <p class="alinks">See in API reference: {p.see.map((n, k) => <>{k > 0 && <span aria-hidden="true"> · </span>}<a href={refHref(n)}>{n}</a></>)}</p>}
+          </>
+        ))}
+      </section>
+    ))
+  }
+</GuideShell>

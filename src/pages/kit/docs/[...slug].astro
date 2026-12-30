@@ -2,7 +2,9 @@
 import GuideShell from '../../../components/kit/GuideShell.astro';
 import DocsMarch from '../../../components/kit/DocsMarch.astro';
 import Shot from '../../../components/kit/Shot.astro';
-import { DOCS_PAGES, DOCS_GROUPS, docsHref } from '../../../lib/kit-docs';
+import UseItFromCsharp from '../../../components/kit/UseItFromCsharp.astro';
+import { USE_IT } from '../../../data/kit-csharp';
+import { DOCS_PAGES, docsHref, docsMenu } from '../../../lib/kit-docs';
 // The editor's own rail icon for each guide card.
 const ICONS: Record<string, string> = {
   'getting-started': 'home', 'install-and-use-in-your-game': 'game-sets', examples: 'rules', classes: 'classes', traits: 'traits', 'class-gear': 'trait-weapons',
@@ -10,18 +12,16 @@ const ICONS: Record<string, string> = {
   'scenario-builder': 'scenarios', playtest: 'scenarios', 'search-and-shortcuts': 'search', 'data-files': 'game-sets', 'csharp-api': 'rules', 'mcp-instructions': 'settings', changelog: 'rules',
 };
 export function getStaticPaths() {
-  return DOCS_PAGES.map((p, i) => ({ params: { slug: p.slug || undefined }, props: { i } }));
+  return DOCS_PAGES.map((p, i) => ({ params: { slug: p.slug || undefined }, props: { i } })).filter((_, i) => !DOCS_PAGES[i].api);
 }
 const { i } = Astro.props;
 const page = DOCS_PAGES[i];
 const link = (p?: (typeof DOCS_PAGES)[number]) => (p ? { href: docsHref(p.slug), label: p.title } : null);
-const groups = DOCS_GROUPS.map((g) => ({
-  label: g,
-  items: DOCS_PAGES.filter((p) => p.group === g).map((p) => ({ href: docsHref(p.slug), label: p.nav, current: p === page })),
-}));
+const useIt = USE_IT[page.slug];
+const toc = useIt ? [...page.toc, { id: 'use-it-from-csharp', label: 'Use it from C#' }] : page.toc;
 ---
 
-<GuideShell title={page.title} description={page.description} tab="docs" home={!page.slug} chip={page.chip} groups={groups} toc={page.toc} prev={link(DOCS_PAGES[i - 1])} next={link(DOCS_PAGES[i + 1])}>
+<GuideShell title={page.title} description={page.description} tab="docs" home={!page.slug} chip={page.chip} groups={docsMenu(page.slug)} toc={toc} prev={link(DOCS_PAGES[i - 1])} next={link(DOCS_PAGES[i + 1])}>
   {!page.slug && <DocsMarch slot="band" />}
   {
     page.blocks.map((b) => {
@@ -87,4 +87,5 @@ const groups = DOCS_GROUPS.map((g) => ({
       }
     })
   }
+  {useIt && <UseItFromCsharp use={useIt} />}
 </GuideShell>

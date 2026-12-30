@@ -1,0 +1,178 @@
+---
+// One public type: class, struct, enum or interface (Figma S21, 02, 04, 09, 10, 11).
+import '../../../../../../styles/kit-api.css';
+import GuideShell from '../../../../../../components/kit/GuideShell.astro';
+import Code from '../../../../../../components/kit/Code.astro';
+import ApiFacts from '../../../../../../components/kit/ApiFacts.astro';
+import ApiMembers from '../../../../../../components/kit/ApiMembers.astro';
+import { REF_BASE, TYPES, anchorOf, kindLabel, memberSee, memberShort, nsHref, nsOf, plain, refHref, rich, seeAlso, typeHref, typeHtml, usedBy, type ApiMember } from '../../../../../../lib/kit-api';
+import { DOCS_PAGES, docsHref, docsMenu } from '../../../../../../lib/kit-docs';
+import { editorsOf } from '../../../../../../data/kit-csharp';
+export function getStaticPaths() {
+  return TYPES.map((t) => ({ params: { ns: nsOf(t).slug, type: t.name.toLowerCase() }, props: { name: t.name } }));
+}
+const t = TYPES.find((x) => x.name === Astro.props.name)!;
+const n = nsOf(t);
+const members = t.members ?? [];
+const of = (...kinds: string[]) => members.filter((m) => kinds.includes(m.kind));
+const isInterface = t.kind === 'interface';
+const values = of('value');
+const fields = of('field');
+const props = of('property');
+const events = of('event');
+const calls = of('constructor', 'method', 'operator');
+// Overloads: one row in the table, one heading below, one block each.
+const named = new Map<string, ApiMember[]>();
+for (const m of [...of('constructor'), ...of('method'), ...of('operator')]) {
+  const k = anchorOf(t, m);
+  named.set(k, [...(named.get(k) ?? []), m]);
+}
+const methods = [...named];
+const onlyMethods = calls.every((m) => m.kind === 'method');
+const label = (m: ApiMember) => (m.kind === 'constructor' ? `new ${m.name}` : m.name);
+const callsTitle = isInterface ? 'Members to write' : onlyMethods ? 'Methods' : methods.every(([, l]) => l[0].kind !== 'method') ? 'Constructors and operators' : of('constructor').length ? 'Constructors and methods' : 'Methods and operators';
+const see = seeAlso(t).filter((x) => refHref(x));
+const uses = isInterface ? usedBy(t) : [];
+const editors = t.editors ?? editorsOf(t.name);
+const at = n.types.indexOf(t);
+const last = at === n.types.length - 1;
+const link = (x: (typeof TYPES)[number]) => ({ href: typeHref(x), label: x.name, note: n.label });
+const prev = at > 0 ? link(n.types[at - 1]) : { href: nsHref(n), label: `${n.label} namespace`, note: n.label };
+const next = last ? { href: REF_BASE, label: 'API reference' } : link(n.types[at + 1]);
+const TOC_MAX = 7;
+const toc = [
+  { id: 'overview', label: 'Overview' },
+  t.remarks?.length && { id: 'remarks', label: t.remarksTitle ?? 'Remarks' },
+  t.example && { id: 'example', label: 'Example' },
+  isInterface && { id: 'members', label: 'Members to write' },
+  values.length && { id: 'values', label: 'Values' },
+  fields.length && { id: 'fields', label: 'Fields' },
+  !isInterface && props.length && { id: 'properties', label: 'Properties' },
+  events.length && { id: 'events', label: 'Events' },
+  !isInterface && methods.length && { id: 'methods', label: callsTitle },
+  !isInterface && methods.length && { id: 'details', label: onlyMethods ? 'Method details' : 'Details' },
+  ...(isInterface ? [] : methods.slice(0, TOC_MAX).map(([id, l]) => ({ id, label: label(l[0]), sub: true }))),
+  !isInterface && methods.length > TOC_MAX && { label: `+ ${methods.length - TOC_MAX} more`, sub: true },
+  ...(t.nested ?? []).map((x) => ({ id: x.name.toLowerCase().replace('.', '-'), label: x.name })),
+  uses.length && { id: 'used-by', label: 'Used by' },
+  see.length && { id: 'see-also', label: 'See also' },
+].filter(Boolean) as { id?: string; label: string; sub?: boolean }[];
+const lists = (blocks: string[] = []) => blocks.reduce<(string | string[])[]>((o, b) => {
+  if (!b.startsWith('* ')) return [...o, b];
+  const l = o.at(-1);
+  if (Array.isArray(l)) l.push(b.slice(2));
+  else o.push([b.slice(2)]);
+  return o;
+}, []);
+const sig = (m: ApiMember) => `(${(m.types ?? []).join(', ')})`;
+---
+
+<GuideShell title={t.name} description={plain(t.short)} tab="docs" chip={kindLabel(t)} groups={docsMenu('csharp-api/reference')} toc={toc} menuLabel={`C# API · ${t.name}`} path={[{ href: '/kit/docs/', label: 'Docs' }, { href: '/kit/docs/csharp-api/', label: 'C# API' }, { href: REF_BASE, label: 'Reference' }, { href: nsHref(n), label: n.label }]} prev={prev} next={next}>
+  <ApiFacts ns={t.ns} link />
+  {t.summary.map((s) => <p class="asum" set:html={rich(s, t.name)} />)}
+  <Code code={t.decl} label="C# · Declaration" />
+  {t.remarks?.length && (
+    <section class="atext">
+      <h2 id="remarks">{t.remarksTitle ?? 'Remarks'}</h2>
+      {lists(t.remarks).map((b) => (Array.isArray(b) ? <ul>{b.map((x) => <li set:html={rich(x, t.name)} />)}</ul> : <p set:html={rich(b, t.name)} />))}
+      {t.formula && <div class="aformula"><code>{t.formula}</code><p>{t.formulaNote}</p></div>}
+    </section>
+  )}
+  {t.example && <><h2 id="example">Example</h2><Code code={t.example} label={t.example.startsWith('{') ? 'JSON' : 'C#'} /></>}
+  {isInterface && (
+    <>
+      <h2 id="members">Members to write</h2>
+      <div class="atable">
+        <table>
+          <thead><tr><th scope="col">Member</th><th scope="col">Returns</th><th scope="col">Description</th></tr></thead>
+          <tbody>
+            {members.map((m) => (
+              <tr id={anchorOf(t, m)}>
+                <td class="aname">{m.kind === 'method' ? m.decl.slice((m.returnType ?? '').length + 1) : m.name}</td>
+                <td class="atype" set:html={typeHtml(m.returnType ?? '')} />
+                <td>{[...m.summary, ...(m.returns ?? [])].map((s) => <p set:html={rich(s, t.name)} />)}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </>
+  )}
+  {values.length > 0 && <><h2 id="values">Values</h2><ApiMembers type={t} members={values} head="Value" /></>}
+  {fields.length > 0 && <><h2 id="fields">Fields</h2><ApiMembers type={t} members={fields} head="Field" /></>}
+  {!isInterface && props.length > 0 && <><h2 id="properties">Properties</h2><ApiMembers type={t} members={props} head="Property" /></>}
+  {events.length > 0 && <><h2 id="events">Events</h2><ApiMembers type={t} members={events} head="Event" /></>}
+  {!isInterface && methods.length > 0 && (
+    <>
+      <h2 id="methods">{callsTitle}</h2>
+      <div class:list={['atable', methods.length > 5 && 'afold is-folded']}>
+        <table>
+          <thead><tr><th scope="col">{onlyMethods ? 'Method' : 'Member'}</th><th scope="col">Returns</th><th scope="col">Description</th></tr></thead>
+          <tbody>
+            {methods.map(([id, l], i) => (
+              <tr class:list={[i >= 5 && 'is-extra-phone']}>
+                <td class="aname"><a href={`#${id}`}>{label(l[0])}</a></td>
+                <td class="atype aret" set:html={typeHtml(l[0].returnType ?? t.name)} />
+                <td>{plain(memberShort(l[0]))}{l.length > 1 && !l[0].short && ` ${l.length} overloads.`}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+      {methods.length > 5 && <button type="button" class="amore amore--phone" data-more={`Show all ${methods.length} ${onlyMethods ? 'methods' : 'members'}`}>Show all {methods.length} {onlyMethods ? 'methods' : 'members'}</button>}
+      <h2 id="details">{onlyMethods ? 'Method details' : 'Details'}</h2>
+      {methods.map(([id, l]) => (
+        <section class="amember">
+          <h3 id={id}><span>{label(l[0])}</span>{l.length > 1 ? <small> {l.length} overloads</small> : <small>{sig(l[0])}</small>}<a href={`#${id}`} class="ahash" aria-label={`Link to ${label(l[0])}`}>#</a></h3>
+          {l.map((m) => {
+            const also = memberSee(t, m).filter((x) => refHref(x));
+            return (
+              <div class="aover">
+                {l.length > 1 && <h4><small>{label(m)}{sig(m)}</small></h4>}
+                <Code code={m.decl} label="C# · Declaration" />
+                {m.summary.map((s) => <p set:html={rich(s, t.name)} />)}
+                {m.remarks?.length && <><h5>Remarks</h5>{lists(m.remarks).map((b) => (Array.isArray(b) ? <ul>{b.map((x) => <li set:html={rich(x, t.name)} />)}</ul> : <p set:html={rich(b, t.name)} />))}</>}
+                {m.params?.length && (
+                  <>
+                    <h5>Parameters</h5>
+                    <div class="atable atable--params">
+                      <table>
+                        <thead><tr><th scope="col">Name</th><th scope="col">Type</th><th scope="col">Description</th></tr></thead>
+                        <tbody>{m.params.map((p) => <tr><td class="aname">{p.name}</td><td class="atype" set:html={typeHtml(p.type)} /><td>{p.text?.map((s) => <p set:html={rich(s, t.name)} />)}</td></tr>)}</tbody>
+                      </table>
+                    </div>
+                  </>
+                )}
+                {m.returnType && m.returnType !== 'void' && <><h5>Returns</h5><p class="areturns"><span class="akind" set:html={typeHtml(m.returnType)} /> <span set:html={(m.returns ?? []).map((s) => rich(s, t.name)).join(' ')} /></p></>}
+                {m.exceptions?.length && (
+                  <>
+                    <h5>Exceptions</h5>
+                    <div class="atable atable--exc">
+                      <table>
+                        <thead><tr><th scope="col">Exception</th><th scope="col">When</th></tr></thead>
+                        <tbody>{m.exceptions.map((x) => <tr><td class="atype" set:html={rich(x.type.startsWith('[[') ? plain(x.type) : x.type)} /><td>{x.text?.map((s) => <p set:html={rich(s, t.name)} />)}</td></tr>)}</tbody>
+                      </table>
+                    </div>
+                  </>
+                )}
+                {m.example && <><h5>Example</h5><Code code={m.example} /></>}
+                {also.length > 0 && <p class="achips"><span>See also</span>{also.map((x) => <a href={refHref(x)}>{x.replace(`${t.name}.`, '')}</a>)}</p>}
+              </div>
+            );
+          })}
+        </section>
+      ))}
+    </>
+  )}
+  {t.nested?.map((x) => (
+    <section>
+      <h2 id={x.name.toLowerCase().replace('.', '-')}>{x.name}</h2>
+      {x.summary.map((s) => <p set:html={rich(s, t.name)} />)}
+      <Code code={x.decl} label="C# · Declaration" />
+      <ApiMembers type={x} members={x.members ?? []} head="Member" id={false} />
+    </section>
+  ))}
+  {uses.length > 0 && <p class="alinks" id="used-by">Used by: {uses.map((x, i) => <>{i > 0 && <span aria-hidden="true"> · </span>}<a href={refHref(x)}>{x}</a></>)}</p>}
+  {see.length > 0 && <p class="alinks" id="see-also">See also: {see.map((x, i) => <>{i > 0 && <span aria-hidden="true"> · </span>}<a href={refHref(x)}>{x}</a></>)}</p>}
+  {editors.length > 0 && <p class="alinks">Made in the editor: {editors.map((e, i) => <>{i > 0 && <span aria-hidden="true"> · </span>}<a href={docsHref(e)}>{DOCS_PAGES.find((p) => p.slug === e)!.nav}</a></>)}</p>}
+</GuideShell>

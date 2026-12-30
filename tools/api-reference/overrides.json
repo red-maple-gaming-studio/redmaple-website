@@ -1,0 +1,513 @@
+{
+ "build": "52",
+ "exampleFix": [
+  [
+   "v.stats.hp",
+   "v.stats.Hp"
+  ]
+ ],
+ "replace": [
+  [
+   "Not shown in the class editor since Dec 17.",
+   "Not shown in the class editor."
+  ],
+  [
+   "Since Dec 17 (proposal) this is a string; it was the enum [[T:RedMapleGS.TurnBased2DRPGKit.Tier|Tier]].",
+   ""
+  ],
+  [
+   "other page C lists",
+   "other consumables, teams, move types, rarities or terrain"
+  ],
+  [
+   "holds only the Data spec defaults",
+   "holds only the default numbers"
+  ],
+  [
+   "Shape is a proposal of the wiki.",
+   ""
+  ],
+  [
+   " Empty until the balance pass.",
+   ""
+  ],
+  [
+   "which give the wiki 175 table (2 to 4: Low",
+   "which give, for a range of 2 to 4: (Low"
+  ],
+  [
+   "; colours are placeholders",
+   ""
+  ],
+  [
+   "Levels need XP, which is still a proposal (wiki XP and levels).",
+   ""
+  ],
+  [
+   "Every field and sample number is a proposal.",
+   ""
+  ],
+  [
+   "(\"blue\", \"red\" …); placeholders.",
+   "(\"blue\", \"red\" …)."
+  ],
+  [
+   "The placeholder numbers of a new class",
+   "The starting numbers of a new class"
+  ],
+  [
+   "the three groups of the design wiki",
+   "one of three groups"
+  ],
+  [
+   "The groups removed on Dec 15 (morale_and_squad",
+   "Older groups (morale_and_squad"
+  ],
+  [
+   " growth_xp came back on Dec 18 for Studious (wiki 168).",
+   ""
+  ],
+  [
+   "Optional since Dec 17: any class gear, attack included, can be used by several classes (wiki 169, Nam: \"ok\").",
+   "Optional: any class gear, attack included, can be used by several classes."
+  ],
+  [
+   "signed since page C part 3: shown",
+   "signed: shown"
+  ],
+  [
+   "What a negative value does in battle is open (TODO); battle rules treat",
+   "Battle rules treat"
+  ],
+  [
+   "MOV is a Core stat since Dec 24: total",
+   "MOV is a Core stat: total"
+  ],
+  [
+   "Reads a page C file's text back",
+   "Reads a data file's text back"
+  ],
+  [
+   "4 since Dec 17 (growth as [min, max] per stat, growthOdds and the classGear list)",
+   "4 brought growth as [min, max] per stat, growthOdds and the classGear list"
+  ],
+  [
+   "3 since Dec 16 (promotionRequirements, proposal)",
+   "3 brought promotionRequirements"
+  ],
+  [
+   "resources.json: 2 since Dec 16 (sellPercentAll",
+   "resources.json: 2 (sellPercentAll"
+  ],
+  [
+   "4 since Dec 16 (effects, the extra Action and Value rows of \"+ Add effect\", and the stat turnOrder)",
+   "4 brought effects (the extra Action and Value rows of \"+ Add effect\") and the stat turnOrder"
+  ],
+  [
+   "Version 3 (Dec 15) brought",
+   "Version 3 brought"
+  ],
+  [
+   ", Nam: \"Yes, editable presets\"",
+   ""
+  ],
+  [
+   "(Dec 17, Nam: \"7 ok\")",
+   ""
+  ],
+  [
+   " (Data spec, \"Game sets and gameset.json\")",
+   ""
+  ],
+  [
+   "(wiki 175, growth)",
+   ""
+  ],
+  [
+   "(wiki 175, growthOdds, Dec 17)",
+   ""
+  ],
+  [
+   "(kit 1.2, wiki 244, Data)",
+   ""
+  ],
+  [
+   "(wiki 244, Variants)",
+   ""
+  ],
+  [
+   "(wiki 180, StatOdds)",
+   ""
+  ],
+  [
+   "(kit 1.2, wiki 244, Imported list)",
+   ""
+  ],
+  [
+   "(wiki 244, Data)",
+   ""
+  ],
+  [
+   "; battles still use two sides (Open)",
+   "; a battle has two sides"
+  ],
+  [
+   " (wiki 208, decided: more than yes or no)",
+   ""
+  ],
+  [
+   "(wiki 175, Growth odds, Dec 17; the presets are a proposal)",
+   ""
+  ],
+  [
+   "wiki 171, was terrainDefense",
+   "wiki 171"
+  ],
+  [
+   "proposal, Dec 16; replaces price",
+   "proposal, Dec 16"
+  ],
+  [
+   "(2; wiki 171 and page C part 11, was 3)",
+   "(2 by default)"
+  ],
+  [
+   " (Dec 17, Nam: \"a class can have many class gear\")",
+   ""
+  ],
+  [
+   "(the wiki's \"Own class gear\")",
+   ""
+  ],
+  [
+   "(the wiki's \"Physical only\")",
+   ""
+  ]
+ ],
+ "types": {
+  "DamageRules": {
+   "summary": [
+    "The battle math of the kit: hit, avoid, crit, damage and guard. Playtest, the Damage preview, Comparison and your exported game all call this class, so they always show the same numbers."
+   ],
+   "remarks": [
+    "The attack stat is multiplied by the Advantage vs factor, the damage changes of both sides and what the target's class gear lets through. The guard comes off, flat trait damage is added, and the result is rounded down once. It is never below minimumDamage, and a crit multiplies it last."
+   ],
+   "remarksTitle": "How damage is worked out",
+   "formula": "Final = max(minimumDamage, floor(stat × V × (1 + A / 100) × T × G − guard + flat))",
+   "formulaNote": "V Advantage vs · A attacker's damage changes · T target's damage changes · G class gear damage taken",
+   "example": "var rng = new System.Random();\nif (DamageRules.RollHit(ctx, db.Combat, rng))\n{\n    ctx.critical = DamageRules.RollCrit(ctx, db.Combat, rng);\n    DamageBreakdown hit = DamageRules.Explain(ctx, db.Combat);\n    target.Hp = Math.Max(0, target.Hp - hit.Dealt);   // target: your own unit\n}\nelse ShowMiss();   // your own UI",
+   "see": [
+    "AttackContext",
+    "DamageBreakdown",
+    "HealRules",
+    "CombatRules"
+   ],
+   "editors": [
+    "damage"
+   ],
+   "members": {
+    "Damage": {
+     "summary": [
+      "Works out the damage of one attack: the HP the target loses."
+     ],
+     "short": "The HP the target loses from one attack.",
+     "params": {
+      "ctx": [
+       "The attack: both classes, both units' stats and the attacker's class gear."
+      ],
+      "rules": [
+       "Numbers from combat.json. Pass db.Combat."
+      ]
+     },
+     "returns": [
+      "Damage dealt, the same as DamageBreakdown.Dealt. At least rules.minimumDamage, unless a before-death trait kept the target alive or the target's damage changes reach −100%."
+     ],
+     "exceptions": [
+      {
+       "type": "ArgumentNullException",
+       "text": [
+        "A class, the class gear or rules is null."
+       ]
+      },
+      {
+       "type": "NotSupportedException",
+       "text": [
+        "The class gear only heals. Use HealRules.Amount."
+       ]
+      }
+     ],
+     "example": "int dmg = DamageRules.Damage(ctx, db.Combat);   // sample Rider vs Bowman, Lv 1",
+     "see": [
+      "DamageRules.Explain",
+      "HealRules.Amount",
+      "AttackContext",
+      "CombatRules"
+     ]
+    },
+    "Explain": {
+     "summary": [
+      "Same as Damage, with every step and every trait that fired, for previews and battle logs."
+     ],
+     "short": "Same as Damage, with every step and every trait that fired.",
+     "remarks": [
+      "Explain fires the traits. With battle states in the context their uses are counted, so call it once per hit."
+     ],
+     "params": {
+      "ctx": [
+       "The attack: both classes, both units' stats and the attacker's class gear."
+      ],
+      "rules": [
+       "Numbers from combat.json. Pass db.Combat."
+      ]
+     },
+     "returns": [
+      "Each factor, the final damage and one line for each trait that fired."
+     ],
+     "exceptions": [
+      {
+       "type": "ArgumentNullException",
+       "text": [
+        "A class, the class gear or rules is null."
+       ]
+      },
+      {
+       "type": "NotSupportedException",
+       "text": [
+        "The class gear only heals. Use HealRules.Amount."
+       ]
+      }
+     ],
+     "example": "DamageBreakdown hit = DamageRules.Explain(ctx, db.Combat);\nDebug.Log(hit);\nforeach (var f in hit.Fired) Debug.Log(f);",
+     "see": [
+      "DamageRules.Damage",
+      "DamageBreakdown",
+      "TraitFiring"
+     ]
+    },
+    "HitChance": {
+     "short": "The chance the attack lands, 0 to 100.",
+     "params": {
+      "ctx": [
+       "The attack: both classes, both units' stats and the attacker's class gear."
+      ],
+      "rules": [
+       "Numbers from combat.json. Pass db.Combat."
+      ]
+     },
+     "returns": [
+      "0 to 100. 100 when hit chance is off in Rules › Battle, so every attack hits."
+     ],
+     "example": "int hit = DamageRules.HitChance(ctx, db.Combat);   // sample Rider vs Bowman: 76",
+     "see": [
+      "DamageRules.RollHit",
+      "DamageRules.AttackerHit",
+      "DamageRules.TargetAvoid",
+      "StatRules.WithGear"
+     ]
+    },
+    "AttackerHit": {
+     "short": "The attacker's Hit with its traits, before the target's Avoid."
+    },
+    "TargetAvoid": {
+     "short": "The target's Avoid with its traits."
+    },
+    "CritChance": {
+     "short": "The chance a landed hit is a crit, 0 to 100."
+    },
+    "RollHit": {
+     "short": "Rolls whether the attack lands.",
+     "params": {
+      "ctx": [
+       "The attack: both classes, both units' stats and the attacker's class gear."
+      ],
+      "rules": [
+       "Numbers from combat.json. Pass db.Combat."
+      ],
+      "rng": [
+       "The random source. Pass a seeded one for tests you can repeat."
+      ]
+     },
+     "example": "var rng = new System.Random(42);   // seeded: same rolls every run\nbool lands = DamageRules.RollHit(ctx, db.Combat, rng);",
+     "see": [
+      "DamageRules.HitChance",
+      "DamageRules.RollCrit",
+      "DamageRules.Explain"
+     ]
+    },
+    "RollCrit": {
+     "short": "Rolls whether a landed hit is a crit."
+    },
+    "DoubleChance": {
+     "short": "The chance the attacker attacks a second time in the round."
+    },
+    "RollDouble": {
+     "short": "Rolls whether the attacker attacks a second time."
+    },
+    "HitsToKill": {
+     "short": "How many landed hits bring the defender to 0 HP."
+    },
+    "AdvantageMultiplier": {
+     "short": "The attacker's Advantage vs factor against this target."
+    },
+    "ClassGearTaken": {
+     "short": "The share of the hit the target's class gear lets through. 2 overloads."
+    },
+    "Distance": {
+     "short": "Tiles between attacker and target for this hit."
+    }
+   },
+   "order": [
+    "Damage",
+    "Explain",
+    "HitChance",
+    "AttackerHit",
+    "TargetAvoid",
+    "CritChance",
+    "RollHit",
+    "RollCrit",
+    "DoubleChance",
+    "RollDouble",
+    "HitsToKill",
+    "AdvantageMultiplier",
+    "ClassGearTaken",
+    "Distance"
+   ]
+  },
+  "AttackContext": {
+   "summary": [
+    "The inputs of one attack, from the game's battle state. Fill it from your battle state and pass it to DamageRules. Only attacker, defender, the two stat blocks, traitWeapon and round are needed; the rest feeds the traits."
+   ],
+   "remarks": [
+    "Set database so the traits of the class, class gear and equipment are found. For one attack: call DamageRules.RollHit (a miss deals 0), then DamageRules.RollCrit into critical, then DamageRules.Explain."
+   ],
+   "see": [
+    "DamageRules",
+    "DamageBreakdown",
+    "StatBlock"
+   ],
+   "editors": [
+    "damage"
+   ]
+  },
+  "DamageType": {
+   "summary": [
+    "What a trait weapon does: deals damage, heals, or both. Physical uses STR and is reduced by ARM. Magic uses MAG and is reduced by Magic Guard. Heal uses MAG and restores HP (HealRules)."
+   ],
+   "remarks": [],
+   "example": "// How much a Physical hit is cut by the target's class gear\nfloat taken = DamageRules.ClassGearTaken(ctx, DamageType.Physical);\n\n// The knight's Damage taken factor for a ranged Magic hit\nfloat f = db.DamageTakenFactor(knight, DamageType.Magic, 2);",
+   "members": {
+    "Magic": {
+     "summary": [
+      "Magic damage from MAG, reduced by Magic Guard."
+     ]
+    }
+   },
+   "see": [
+    "WeaponData",
+    "DamagePart",
+    "HealRules",
+    "TraitDamageType"
+   ],
+   "editors": [
+    "class-gear"
+   ]
+  },
+  "ICustomTraitAction": {
+   "summary": [
+    "The code behind a trait with action custom: the way in for effects the 7 parts of a trait can't say. Register your own in CustomTraitActions.Default; its Id must match the trait's customId. DamageRules asks it for a damage change when the trait fires inside a hit."
+   ],
+   "remarks": [
+    "DamageRules calls it for the triggers always and onHit on the attacker, and whenHit on the target. For other moments, look the action up with CustomTraitActions.TryGet from your own game code."
+   ],
+   "example": "public sealed class GiantSlayer : ICustomTraitAction\n{\n    public string Id => \"custom_giant_slayer\";\n    public float DamagePercent(in CustomTraitContext c) =>\n        c.OnAttacker && c.Attack.defender.tier == TierData.BossId ? c.Trait.value : 0f;\n}\n\nCustomTraitActions.Default.Register(new GiantSlayer());",
+   "see": [
+    "CustomTraitActions",
+    "CustomTraitContext",
+    "TraitData",
+    "DamageRules"
+   ],
+   "editors": [
+    "traits"
+   ],
+   "usedBy": [
+    "CustomTraitActions",
+    "DamageRules"
+   ]
+  },
+  "DataWriter": {
+   "summary": [
+    "Writes the kit's JSON files in their canonical form, and keeps the keys it doesn't know."
+   ]
+  }
+ },
+ "short": {
+  "BattleStatData": "One Battle stat of stats.json, worked out from the Core stats, gear and traits by its formula.",
+  "DoublingRule": "Doubling: when a faster unit can attack a second time in the round.",
+  "Growth": "How a class grows on level-up: a min–max range per Core stat.",
+  "GrowthOddsPreset": "One growth odds preset: Low, Medium or High.",
+  "ProjectSprites": "Every sprite library of a project seen as one.",
+  "PromotionRequirement": "The level and resources a unit needs to promote into a class.",
+  "TerrainEffectsRule": "Whether a unit gets the traits of the tile it stands on.",
+  "TurnOrderRule": "The rules Turn order picks from.",
+  "XpRules": "The XP rules of a game set.",
+  "GameDatabase": "Loads one game set by its ID.",
+  "CreationDatabase": "The loaded data of one game set. Looks records up by ID.",
+  "ClassData": "A class from classes.json: stats, growth, tier, trait weapon and traits.",
+  "TraitData": "A trait from traits.json, built from 7 parts.",
+  "WeaponData": "A trait weapon (class gear) from class_gear.json.",
+  "EquipmentData": "A gear item from equipment.json.",
+  "UnitData": "A named unit from units.json, made from one class.",
+  "UnitValues": "What a unit has in battle, with its own changes.",
+  "StatBlock": "A unit's or a class's stats, keyed by stat ID.",
+  "CombatRules": "Combat numbers from combat.json.",
+  "IdPattern": "Makes and checks record IDs, such as cg_riders_lance.",
+  "ValidationIssue": "One problem found while loading the data.",
+  "SpriteLoader": "Loads a game set's pictures from its Sprites folder while the game runs.",
+  "AttackContext": "The inputs of one attack, filled from your battle state.",
+  "CustomTraitActions": "Finds the code for a custom trait action by its customId.",
+  "CustomTraitContext": "What a custom trait action gets when it fires inside a hit.",
+  "DamageBreakdown": "Every step of one damage result, for previews and logs.",
+  "DamagePart": "One damage kind of a hit: its share, its steps and its damage.",
+  "DamageRules": "Hit, avoid, crit, damage and guard: the battle math.",
+  "GrowthOddsRules": "The chance of each growth value of a stat.",
+  "HealRules": "Heal from class gear: heal power times the Heal %.",
+  "ICustomTraitAction": "Your code behind a trait whose action is custom.",
+  "PriceRules": "Buy for and Sells for: what selling something gives back.",
+  "PromotionRules": "Checks on the promotion tree and promotion requirements.",
+  "RoundCounter": "Counts the rounds of one battle between two units.",
+  "StatModifier": "A lasting stat change a trait left on a unit in a battle.",
+  "StatRules": "Level-up, expected stats, gear bonuses and Battle stats.",
+  "TraitBattleState": "One unit's trait uses and stat changes in one battle.",
+  "TraitFiring": "One trait that fired during a hit: a line of the Damage preview.",
+  "TraitRules": "Gathers a unit's traits in fire order and runs the trait checks.",
+  "TraitSource": "One trait a unit has, and where it comes from.",
+  "TraitState": "What a trait's condition needs to know about a unit right now.",
+  "TurnRules": "Turn order inside a round, highest Turn order stat first.",
+  "ScenarioData": "A test scenario: units, zones, goals and two talks on its own map.",
+  "MapData": "A scenario's map: a tile grid of terrains from terrain.json.",
+  "ZoneData": "A range of tiles where units start or appear.",
+  "UnitSetup": "One unit placed in a scenario: a quick unit or a saved unit.",
+  "GoalSet": "A scenario's victory and defeat goals.",
+  "GoalData": "One goal. Its fields depend on its type.",
+  "ConversationSet": "The opening talk and the after-victory talk of a scenario.",
+  "ConversationData": "A talk scene: a list of messages.",
+  "ConversationLine": "One message: a portrait, its side and its text.",
+  "AiBehaviour": "Enemy AI hint: charge, hold or guard.",
+  "BattleOutcome": "Result of a goal check. Code only.",
+  "GoalType": "Kinds of victory and defeat goals.",
+  "Side": "Which side a unit fights on: player or enemy.",
+  "TriggerType": "When a conversation plays.",
+  "VictoryMode": "Whether all victory goals or any one must be met.",
+  "ScenarioBattle": "Plays one scenario of a game set as a battle on screen.",
+  "BattleEvent": "Something that happens on screen, told the moment the player sees it.",
+  "BattleEventUnit": "A unit of a battle event.",
+  "BattleEventKind": "What a battle event tells.",
+  "BattleTimings": "The times of the battle screen's steps, in seconds.",
+  "DataWriter": "Writes the kit's JSON files in their canonical form.",
+  "ConsumableWriter": "Writes consumables.json.",
+  "EquipmentWriter": "Writes equipment.json.",
+  "PortraitWriter": "Writes portraits.json.",
+  "ResourceWriter": "Writes resources.json.",
+  "TerrainWriter": "Writes terrain.json."
+ }
+}
