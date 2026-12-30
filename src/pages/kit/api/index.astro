@@ -1,0 +1,30 @@
+---
+// API reference: the overview (Figma S21b, 02).
+import '../../../styles/kit-api.css';
+import GuideShell from '../../../components/kit/GuideShell.astro';
+import Code from '../../../components/kit/Code.astro';
+import { NAMESPACES, TYPES, nsHref } from '../../../lib/kit-api';
+const quick = `using RedMapleGS.TurnBased2DRPGKit;
+using RedMapleGS.TurnBased2DRPGKit.Rules;
+
+GameDatabase.Load(GameDatabase.SampleGameSetId, db =>
+{
+    ClassData rider = db.GetClass("class_rider");
+    StatBlock lv10 = StatRules.AverageAtLevel(rider, 10);   // Lv 10 stats
+});`;
+const toc = [{ id: 'overview', label: 'Overview' }, { id: 'quick-start', label: 'Quick start' }, { id: 'namespaces', label: 'Namespaces' }];
+---
+
+<GuideShell title="API reference" description={`Every public class, struct, enum and interface of the kit: ${TYPES.length} types with their members, parameters, return values and example code.`} tab="api" tree={{}} chip={`${TYPES.length} public types`} toc={toc} menuLabel="API · Overview" path={[{ href: '/kit/api/', label: 'API' }, 'Overview']} next={{ href: nsHref(NAMESPACES[0]), label: `${NAMESPACES[0].label} namespace` }}>
+  <p id="overview">Every public class, struct, enum and interface in the RedMapleGS namespaces, built from the kit’s own code comments. Pick a type in the sidebar to see its members, parameters, return values and example code. New to the code? Start with the <a href="/kit/docs/csharp-api/">C# API guide in Docs</a>.</p>
+  <h2 id="quick-start">Quick start</h2>
+  <Code code={quick} />
+  <h2 id="namespaces">Namespaces</h2>
+  <p class="anslead">The kit’s code is split into {NAMESPACES.length} namespaces. Open one in the sidebar to see its types, grouped by kind.</p>
+  <div class="atable atable--ns">
+    <table>
+      <thead><tr><th scope="col">Namespace</th><th scope="col">Types</th><th scope="col">What it is for</th></tr></thead>
+      <tbody>{NAMESPACES.map((n, i) => <tr><td class="aname"><a href={nsHref(n)}>{i ? `.${n.label}` : n.ns}</a></td><td class="atype">{n.types.length}<span class="ansn"> types</span></td><td>{n.use}</td></tr>)}</tbody>
+    </table>
+  </div>
+</GuideShell>

@@ -266,6 +266,15 @@
 .atable td p + p {
   margin-top: 6px;
 }
+.anslead {
+  color: var(--kmute);
+}
+.atable--ns th:first-child {
+  width: 40%;
+}
+.atable--ns th:nth-child(2):not(:last-child) {
+  width: 11%;
+}
 .aname,
 .atype,
 .akindc {
@@ -317,25 +326,13 @@
   text-decoration: underline;
 }
 .amore--phone,
-.ans__btn,
-.ans__short {
+.ansn {
   display: none;
 }
 @media (scripting: none) {
   .amore {
     display: none;
   }
-}
-@media (scripting: enabled) {
-  .is-folded .is-extra {
-    display: none;
-  }
-}
-.is-filtered .is-folded .is-extra:not([hidden]) {
-  display: table-row;
-}
-.is-filtered .amore {
-  display: none !important;
 }
 
 /* Link lines and chips */
@@ -420,61 +417,6 @@
 .atext ul,
 .aover ul {
   padding-left: 22px;
-}
-
-/* Index */
-.afilter {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 10px;
-}
-.afilter[hidden] {
-  display: none;
-}
-.afilter input {
-  flex: 1 1 170px;
-  min-width: 0;
-  height: 42px;
-  padding: 0 16px;
-  border: 1px solid var(--kline);
-  border-radius: 10px;
-  background: var(--kdeep);
-  color: var(--ktext);
-  font: 15px 'Inter', sans-serif;
-}
-.afilter input::placeholder {
-  color: var(--kmute);
-}
-.afilter > div {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 6px;
-}
-.afilter button {
-  min-height: 42px;
-  padding: 0 11px;
-  border: 1px solid var(--kline);
-  border-radius: 999px;
-  background: transparent;
-  color: var(--ktext);
-  font: 12.5px 'JetBrains Mono', monospace;
-}
-.afilter button:hover {
-  border-color: var(--gold);
-}
-.afilter button[aria-pressed='true'] {
-  border-color: var(--gold);
-  background: var(--gold);
-  color: #120f1f;
-}
-.ans[hidden] {
-  display: none;
-}
-.guide--api .gbody .ans h2 {
-  font-size: 25px;
-}
-.ans__text {
-  color: var(--kmute);
 }
 
 /* On this page: a line at the left, one step in for the parts */
@@ -562,9 +504,6 @@
   .atable tr {
     display: block;
   }
-  .atable tr[hidden] {
-    display: none;
-  }
   .atable thead {
     position: absolute;
     clip-path: inset(50%);
@@ -604,67 +543,178 @@
   .amore--phone {
     display: block;
   }
-  .is-filtered .is-folded .is-extra:not([hidden]) {
-    display: block;
-  }
-  .afilter {
-    flex-direction: column;
-  }
-  .afilter input {
-    flex: none;
-    height: 46px;
-  }
-  .ans {
-    margin-top: 16px !important;
-  }
-  .guide--api .gbody .ans h2 {
-    position: relative;
-    margin: 0;
-    padding: 13px 40px 13px 16px;
-    border: 0;
-    border-radius: 10px;
-    background: var(--kpanel);
-    font: 700 15px/1.5 'JetBrains Mono', monospace;
-  }
-  .ans__long {
-    position: absolute;
-    clip-path: inset(50%);
-    width: 1px;
-    height: 1px;
-    overflow: hidden;
-  }
-  .ans__short {
+  .ansn {
     display: inline;
   }
 }
 @media (max-width: 600px) and (scripting: enabled) {
-  .ans:not(.is-filtered) .is-folded .is-extra-phone,
   .amember ~ .is-folded .is-extra-phone,
   .gbody > .is-folded .is-extra-phone {
     display: none;
   }
-  .ans__btn {
-    display: block;
-    position: absolute;
-    inset: 0;
-    width: 100%;
-    border: 0;
-    border-radius: 10px;
+}
+
+/* The side menu of the API pages */
+.guide.guide--tree {
+  grid-template-columns: 256px minmax(0, 1fr) 190px;
+  gap: 40px;
+}
+.atree [hidden] {
+  display: none;
+}
+.atree__find {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  padding-bottom: 14px;
+  background: var(--kbg);
+}
+.atree__find input {
+  width: 100%;
+  height: 42px;
+  padding: 0 64px 0 14px;
+  border: 1px solid var(--kline);
+  border-radius: 8px;
+  background: var(--kdeep);
+  color: var(--ktext);
+  font: 15px 'Inter', sans-serif;
+}
+.atree__find input::placeholder {
+  color: var(--kmute);
+}
+.atree__find kbd {
+  position: absolute;
+  top: 12px;
+  right: 14px;
+  color: var(--kmute);
+  font: 12px/18px 'JetBrains Mono', monospace;
+  pointer-events: none;
+}
+.atree__find input:not(:placeholder-shown) + kbd {
+  display: none;
+}
+.atree__find input:not(:placeholder-shown) {
+  padding-right: 10px;
+}
+.atree__none {
+  color: var(--kmute);
+  font-size: 14px;
+}
+.atree__none:not(:empty) {
+  margin-bottom: 12px;
+}
+.atree [data-api-rest]:last-child .side__group {
+  margin-top: 20px;
+}
+.atree.is-filtered small,
+.atree.is-filtered .atree__types p span {
+  display: none;
+}
+.atree__row {
+  display: flex;
+  align-items: stretch;
+}
+.atree__row button {
+  flex: none;
+  width: 28px;
+  padding: 0;
+  border: 0;
+  border-radius: 6px;
+  background: none;
+  color: var(--kmute);
+  cursor: pointer;
+}
+.atree__row button:hover {
+  background: var(--kpanel);
+  color: var(--gold2);
+}
+.atree__row svg {
+  width: 6px;
+  height: 8px;
+  fill: currentColor;
+}
+.atree__row button[aria-expanded='true'] svg {
+  transform: rotate(90deg);
+}
+.side__nav .atree__row a {
+  display: flex;
+  flex: 1;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+  min-width: 0;
+  padding-left: 6px;
+  color: var(--ktext);
+  font: 14px/1.6 'JetBrains Mono', monospace;
+}
+.atree__row small {
+  color: var(--kmute);
+  font-size: 13px;
+}
+.atree__types {
+  padding: 2px 0 8px 22px;
+}
+.atree__types p {
+  margin: 10px 12px 4px;
+  color: var(--kmute);
+  font: 12px/1.5 'JetBrains Mono', monospace;
+  text-transform: uppercase;
+}
+.side__nav .atree__types a {
+  padding-block: 4px;
+  color: var(--ktext);
+  font: 13.5px/1.5 'JetBrains Mono', monospace;
+}
+.side__nav.atree a.is-current,
+.side__nav.atree .atree__guide {
+  color: var(--gold2);
+}
+@media (max-width: 1100px) {
+  .guide.guide--tree {
+    grid-template-columns: 240px minmax(0, 1fr);
+  }
+}
+@media (max-width: 900px) {
+  .guide--tree .side {
+    margin-bottom: 24px;
+  }
+  .guide--tree .side__btn {
+    min-height: 52px;
+    color: var(--gold2);
+  }
+  .guide--tree .side__btn b {
+    overflow-wrap: anywhere;
+  }
+  .guide--tree .side__btn[aria-expanded='true'] {
+    border-color: var(--gold);
+  }
+  .atree {
+    padding: 14px;
+    border: 1px solid var(--kline);
+    border-radius: 12px;
+    background: var(--kpanel);
+  }
+  .atree__find {
+    position: relative;
     background: none;
-    color: var(--gold);
   }
-  .ans__btn::after {
-    content: '▴';
-    position: absolute;
-    right: 16px;
-    top: 50%;
-    transform: translateY(-50%);
-    font-size: 12px;
+  .atree__find input {
+    padding-right: 14px;
+    font-size: 16px;
   }
-  .is-shut:not(.is-filtered) .ans__btn::after {
-    content: '▾';
-  }
-  .is-shut:not(.is-filtered) > :not(h2) {
+  .atree__find kbd {
     display: none;
+  }
+  .atree__row button {
+    width: 40px;
+    margin-left: -8px;
+  }
+  .side__nav .atree__row a {
+    padding-block: 11px;
+    font-size: 15px;
+  }
+  .side__nav .atree__types a {
+    padding-block: 9px;
+    font-size: 15px;
   }
 }

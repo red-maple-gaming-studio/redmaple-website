@@ -16,7 +16,7 @@ const link = (p: (typeof DOCS_PAGES)[number]) => ({ href: docsHref(p.slug), labe
 const toc = page.sections.flatMap((s) => [{ id: s.id, label: s.title }, ...s.parts.map((p) => ({ id: p.id === s.id ? `${p.id}-part` : p.id, label: p.title, sub: true }))]);
 ---
 
-<GuideShell title={page.title} description={page.lead} tab="docs" groups={docsMenu(page.slug)} toc={toc} menuLabel={`C# API · ${page.title}`} path={[{ href: '/kit/docs/', label: 'Docs' }, { href: docsHref(GUIDE_BASE), label: 'C# API' }, `Guide ${page.n} of ${GUIDE_PAGES.length}`]} prev={link(DOCS_PAGES[at - 1])} next={link(DOCS_PAGES[at + 1])}>
+<GuideShell title={page.title} description={page.lead} tab="docs" groups={docsMenu(page.slug)} toc={toc} menuLabel={`C# API · ${page.title}`} path={[{ href: '/kit/docs/', label: 'Docs' }, { href: docsHref(GUIDE_BASE), label: 'C# API' }, `Guide ${page.n} of ${GUIDE_PAGES.length}`]} prev={link(DOCS_PAGES[at - 1])} next={page.n < GUIDE_PAGES.length ? link(DOCS_PAGES[at + 1]) : { href: REF_BASE, label: 'API reference' }}>
   <p class="alead">{page.lead}</p>
   <nav class="asteps" aria-label="C# API pages">
     {GUIDE_PAGES.map((g) => <a href={docsHref(g.slug)} aria-current={g === page ? 'page' : undefined}><small>Page {g.n}</small><b>{g.title}</b></a>)}

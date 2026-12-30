@@ -1,6 +1,6 @@
 // What the docs search looks through: every guide and tutorial, one entry per section.
 import { DOCS_PAGES, docsHref } from '../../../lib/kit-docs';
-import { TYPES, plain, typeHref } from '../../../lib/kit-api';
+import { NAMESPACES, REF_BASE, TYPES, nsHref, plain, typeHref } from '../../../lib/kit-api';
 import { TUTORIALS, tutorialHref } from '../../../data/kit';
 import { PARTS, SERIES, SERIES_BASE, partHref, partSearchText } from '../../../data/ember-oath';
 export interface Entry {
@@ -25,7 +25,9 @@ export function GET() {
       } else cur.text = `${cur.text} ${words(b)}`.trim();
     }
   }
-  for (const t of TYPES) out.push({ title: t.name, section: '', kind: 'C# API', href: typeHref(t), text: `${plain(t.summary.join(' '))} ${[...new Set((t.members ?? []).map((m) => m.name))].join(' ')}` });
+  out.push({ title: 'API reference', section: '', kind: 'API', href: REF_BASE, text: 'Every public class, struct, enum and interface in the RedMapleGS namespaces, with its members, parameters, return values and example code.' });
+  for (const n of NAMESPACES) out.push({ title: n.ns, section: '', kind: 'API', href: nsHref(n), text: n.use });
+  for (const t of TYPES) out.push({ title: t.name, section: '', kind: 'API', href: typeHref(t), text: `${plain(t.summary.join(' '))} ${[...new Set((t.members ?? []).map((m) => m.name))].join(' ')}` });
   for (const t of TUTORIALS) {
     out.push({ title: t.title, section: '', kind: 'Tutorial', href: tutorialHref(t.slug), text: `${t.intro} ${t.before}` });
     t.steps.forEach((s, i) => out.push({ title: t.title, section: s.title, kind: 'Tutorial', href: `${tutorialHref(t.slug)}#step-${i + 1}`, text: s.text }));

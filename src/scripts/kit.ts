@@ -86,50 +86,65 @@ document.querySelectorAll<HTMLButtonElement>('[data-more]').forEach((b) =>
     b.textContent = folded ? b.dataset.more! : 'Show fewer';
   }),
 );
-// The filter and the kind pills of the index; on phones each namespace opens and shuts.
-const apiFilter = document.querySelector<HTMLElement>('[data-api-filter]');
-if (apiFilter) {
-  const spaces = [...document.querySelectorAll<HTMLElement>('[data-ns]')];
-  const shut = (s: HTMLElement, on: boolean) => {
-    s.classList.toggle('is-shut', on);
-    s.querySelector('.ans__btn')!.setAttribute('aria-expanded', String(!on));
+// The side menu of the API pages: namespaces open and shut, and the filter looks through every type.
+const tree = document.querySelector<HTMLElement>('[data-api-tree]');
+if (tree) {
+  const spaces = [...tree.querySelectorAll<HTMLElement>('[data-api-ns]')].map((el) => {
+    const btn = el.querySelector('button')!;
+    const list = el.querySelector<HTMLElement>('.atree__types')!;
+    const kinds = [...list.querySelectorAll<HTMLElement>('[data-api-kind]')].map((k) => ({ k, links: [...k.querySelectorAll('a')] }));
+    return { el, btn, list, kinds, open: !list.hidden };
+  });
+  const show = (s: (typeof spaces)[number], open: boolean) => {
+    s.list.hidden = !open;
+    s.btn.setAttribute('aria-expanded', String(open));
   };
-  spaces.forEach((s) => s.querySelector('.ans__btn')!.addEventListener('click', () => shut(s, !s.classList.contains('is-shut'))));
-  const openHash = () => {
-    const s = document.getElementById(location.hash.slice(1))?.closest<HTMLElement>('[data-ns]');
-    if (s) shut(s, false);
-  };
-  addEventListener('hashchange', openHash);
-  openHash();
-
-  const box = apiFilter.querySelector('input')!;
-  const pills = [...apiFilter.querySelectorAll('button')];
-  const none = document.querySelector<HTMLElement>('[data-api-none]')!;
-  const run = () => {
-    const q = box.value.trim().toLowerCase();
-    const kind = pills.find((p) => p.getAttribute('aria-pressed') === 'true')!.dataset.kind!;
-    const on = !!(q || kind);
-    let total = 0;
-    spaces.forEach((s) => {
-      let n = 0;
-      s.querySelectorAll<HTMLElement>('tr[data-type]').forEach((r) => {
-        const hit = r.dataset.type!.includes(q) && (!kind || r.dataset.kind === kind);
-        r.hidden = !hit;
-        if (hit) n++;
-      });
-      s.classList.toggle('is-filtered', on);
-      s.hidden = on && !n;
-      total += n;
-    });
-    none.hidden = total > 0;
-  };
-  box.addEventListener('input', run);
-  pills.forEach((p) =>
-    p.addEventListener('click', () => {
-      pills.forEach((x) => x.setAttribute('aria-pressed', String(x === p)));
-      run();
+  const box = tree.querySelector<HTMLInputElement>('[data-api-q]')!;
+  const none = tree.querySelector<HTMLElement>('[data-api-none]')!;
+  const rest = tree.querySelectorAll<HTMLElement>('[data-api-rest]');
+  spaces.forEach((s) =>
+    s.btn.addEventListener('click', () => {
+      const open = s.list.hidden;
+      show(s, open);
+      if (!box.value.trim()) s.open = open;
     }),
   );
-  apiFilter.hidden = false;
-  run();
+  const run = () => {
+    const q = box.value.trim().toLowerCase();
+    let total = 0;
+    for (const s of spaces) {
+      let n = 0;
+      for (const { k, links } of s.kinds) {
+        const hits = links.filter((a) => !(a.hidden = !a.textContent!.toLowerCase().includes(q))).length;
+        k.hidden = !hits;
+        n += hits;
+      }
+      s.el.hidden = !n;
+      show(s, q ? n > 0 : s.open);
+      total += n;
+    }
+    rest.forEach((r) => (r.hidden = !!q));
+    tree.classList.toggle('is-filtered', !!q);
+    none.textContent = !q ? '' : total ? `${total} type${total === 1 ? '' : 's'} found` : 'No types match.';
+  };
+  box.addEventListener('input', run);
+  box.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && box.value) {
+      e.preventDefault();
+      box.value = '';
+      run();
+    } else if (e.key === 'Enter' && box.value.trim()) {
+      // The type with this very name, else the first one shown.
+      const hits = spaces.flatMap((s) => s.kinds.flatMap((k) => k.links)).filter((a) => !a.hidden);
+      (hits.find((a) => a.textContent!.toLowerCase() === box.value.trim().toLowerCase()) ?? hits[0])?.click();
+    }
+  });
+  addEventListener('keydown', (e) => {
+    if (!(e.ctrlKey || e.metaKey) || e.shiftKey || e.altKey || e.key.toLowerCase() !== 'k') return;
+    e.preventDefault();
+    if (sideBtn?.getAttribute('aria-expanded') === 'false' && !tree.offsetParent) sideBtn.click();
+    box.focus();
+    box.select();
+  });
+  if (box.value) run(); // kept by the browser on Back
 }

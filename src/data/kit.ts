@@ -14,6 +14,7 @@ export const KIT_DISCORD_URL = 'https://discord.gg/zpW6JG34F';
 export const KIT_TABS = [
   { key: 'overview', href: '/kit/', label: 'Overview' },
   { key: 'docs', href: '/kit/docs/', label: 'Docs' },
+  { key: 'api', href: '/kit/api/', label: 'API' },
   { key: 'tutorials', href: '/kit/tutorials/', label: 'Tutorials' },
 ];
 

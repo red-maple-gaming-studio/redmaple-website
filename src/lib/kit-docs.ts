@@ -3,7 +3,7 @@
 // [SCREENSHOT w5-008-dark: caption] (real shot) or [SCREENSHOT PLACEHOLDER 1440x900: caption] (blank box),
 // tables, ``` code, "•" bullet lines and "- **Title**: text" lists. Every line must fit: the build fails otherwise.
 import { GUIDE_PAGES } from './kit-api-guide';
-import { plain, TYPES } from './kit-api';
+import { REF_BASE } from './kit-api';
 
 export type DocsBlock =
   | { type: 'lead' | 'meta' | 'p' | 'h4'; text: string }
@@ -280,7 +280,7 @@ function parse(md: string, meta: NavEntry): Omit<DocsPage, "slug" | "nav" | "gro
 // First pass: titles, so guide cards can find their pages.
 for (const n of NAV) n.titleFromFile = (read(n.file).match(/^# (.+)$/m) ?? [])[1]?.trim();
 
-// The C# API group: the 4 Guide pages and the reference. Their blocks here are for the search.
+// The C# API group: the 4 Guide pages. Their blocks here are for the search.
 const API_PAGES: DocsPage[] = [
   ...GUIDE_PAGES.map((g) => ({
     slug: g.slug,
@@ -293,14 +293,6 @@ const API_PAGES: DocsPage[] = [
       ...g.sections.flatMap((s) => s.parts).flatMap((p) => [{ type: 'h2', text: p.title, id: p.id }, ...p.blocks.map((b) => (b.type === 'shot' ? { type: 'p', text: b.caption } : b))]),
     ] as DocsBlock[],
   })),
-  {
-    slug: 'csharp-api/reference',
-    nav: 'API reference',
-    title: 'API reference',
-    description: `Every public class, struct, enum and interface of the kit: ${TYPES.length} types with their members, parameters, return values and example code.`,
-    toc: [],
-    blocks: [{ type: 'lead', text: plain('Every public class, struct, enum and interface in the RedMapleGS namespaces, with its members, parameters, return values and example code.') }] as DocsBlock[],
-  },
 ].map((p) => ({ ...p, group: 'C# API', chip: null, api: true }));
 
 const pages: DocsPage[] = NAV.map((n) => ({ slug: n.slug, nav: n.nav, group: n.group, ...parse(read(n.file), n) }));
@@ -309,5 +301,11 @@ export const DOCS_PAGES: DocsPage[] = [...pages.slice(0, more), ...API_PAGES, ..
 export const DOCS_GROUPS = ['START', 'EDITORS', 'TEST', 'C# API', 'MORE'];
 /** The side menu, with the page at this slug marked. */
 export const docsMenu = (slug: string) =>
-  DOCS_GROUPS.map((g) => ({ label: g, items: DOCS_PAGES.filter((p) => p.group === g).map((p) => ({ href: docsHref(p.slug), label: p.nav, current: p.slug === slug })) }));
+  DOCS_GROUPS.map((g) => ({
+    label: g,
+    items: [
+      ...DOCS_PAGES.filter((p) => p.group === g).map((p) => ({ href: docsHref(p.slug), label: p.nav, current: p.slug === slug })),
+      ...(g === 'C# API' ? [{ href: REF_BASE, label: 'API reference', current: false }] : []), // its own tab
+    ],
+  }));
 export const docsHref = (slug: string) => (slug ? `/kit/docs/${slug}/` : '/kit/docs/');

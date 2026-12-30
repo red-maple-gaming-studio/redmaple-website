@@ -14,34 +14,30 @@ export interface ApiType {
 export const API_BUILD = data.build;
 export const ASSEMBLY = data.assembly;
 export const TYPES = data.types as unknown as ApiType[];
-export const REF_BASE = '/kit/docs/csharp-api/reference/';
+export const REF_BASE = '/kit/api/';
 
 const ROOT = 'RedMapleGS.TurnBased2DRPGKit';
-export interface ApiNamespace { ns: string; label: string; slug: string; text: string; phone?: string; example: string; key?: string[]; types: ApiType[] }
+export interface ApiNamespace { ns: string; label: string; slug: string; text: string; use: string; example: string; types: ApiType[] }
 // Order, descriptions and examples of the namespace pages.
 export const NAMESPACES: ApiNamespace[] = [
   {
-    ns: ROOT, label: 'TurnBased2DRPGKit', slug: 'turnbased2drpgkit', text: 'loading a game set and its records.',
-    key: ['GameDatabase', 'CreationDatabase', 'ClassData', 'TraitData', 'WeaponData', 'EquipmentData', 'UnitData', 'UnitValues', 'StatBlock', 'CombatRules', 'IdPattern', 'ValidationIssue', 'SpriteLoader'],
+    ns: ROOT, label: 'TurnBased2DRPGKit', slug: 'turnbased2drpgkit', use: 'Load a game set and look up its records: classes, traits, gear, units and the checks.', text: 'loading a game set and its records.',
     example: `using ${ROOT};\n\nGameDatabase.Load(GameDatabase.SampleGameSetId, db =>\n{\n    ClassData rider = db.GetClass("class_rider");\n    Debug.Log(rider.name);\n});`,
   },
   {
-    ns: `${ROOT}.Rules`, label: 'Rules', slug: 'rules', text: 'the battle math, stats, traits, prices and promotion. The same rules run in Playtest, the Damage preview and your exported game.',
+    ns: `${ROOT}.Rules`, label: 'Rules', slug: 'rules', use: 'The battle math: stats, hits, damage, healing, traits, prices and promotion.', text: 'the battle math, stats, traits, prices and promotion. The same rules run in Playtest, the Damage preview and your exported game.',
     example: `using ${ROOT}.Rules;\n\nStatBlock lv10 = StatRules.AverageAtLevel(archer, 10);   // Lv 10 stats\nint hp = DamageRules.Damage(ctx, db.Combat);\nDamageBreakdown why = DamageRules.Explain(ctx, db.Combat);`,
   },
   {
-    ns: `${ROOT}.Scenarios`, label: 'Scenarios', slug: 'scenarios', text: 'the test scenarios of the Scenario Builder, their maps, goals and talks.',
-    key: ['ScenarioData', 'MapData', 'ZoneData', 'UnitSetup', 'GoalSet', 'GoalData', 'ConversationSet', 'ConversationData', 'ConversationLine'],
+    ns: `${ROOT}.Scenarios`, label: 'Scenarios', slug: 'scenarios', use: 'Test scenarios from the Scenario Builder: maps, zones, goals and talks.', text: 'the test scenarios of the Scenario Builder, their maps, goals and talks.',
     example: `using ${ROOT}.Scenarios;\n\nScenarioData scenario = db.GetScenario("scn_bridge_ambush");\nvar players = scenario.UnitsOf(Side.Player);\nvar arrivals = scenario.UnitsAppearingOn(2);   // enemies that join on turn 2`,
   },
   {
-    ns: `${ROOT}.Battles`, label: 'Battles', slug: 'battles', text: 'the battle screen that plays a scenario, and the events it tells your game.',
-    key: ['ScenarioBattle', 'BattleEvent', 'BattleEventUnit', 'BattleEventKind', 'BattleTimings'],
+    ns: `${ROOT}.Battles`, label: 'Battles', slug: 'battles', use: 'The battle screen that plays a scenario, and the events it tells your game.', text: 'the battle screen that plays a scenario, and the events it tells your game.',
     example: `using ${ROOT}.Battles;\n\nbattle.Happened += e =>\n{\n    if (e.Shown && e.Kind == BattleEventKind.Hit) audioSource.PlayOneShot(hitSound);\n};\nbattle.Finished += won => SceneManager.LoadScene(won ? "NextChapter" : "Title");`,
   },
   {
-    ns: `${ROOT}.Json`, label: 'Json', slug: 'json', text: "write the kit's data files in the same form as the editor.",
-    key: ['DataWriter'],
+    ns: `${ROOT}.Json`, label: 'Json', slug: 'json', use: 'Write the kit’s data files in the same form as the editor.', text: "write the kit's data files in the same form as the editor.",
     example: `using ${ROOT}.Json;\n\nstring json = DataWriter.WriteClasses(db.Classes, db.GetUnknownFields(db.Paths.classes));`,
   },
 ].map((n) => ({ ...n, types: TYPES.filter((t) => t.ns === n.ns).sort((a, b) => a.name.localeCompare(b.name, 'en')) }));
@@ -50,6 +46,11 @@ if (NAMESPACES.reduce((n, x) => n + x.types.length, 0) !== TYPES.length) throw n
 export const nsOf = (t: ApiType) => NAMESPACES.find((n) => n.ns === t.ns)!;
 export const nsHref = (n: ApiNamespace) => `${REF_BASE}${n.slug}/`;
 export const typeHref = (t: ApiType) => `${nsHref(nsOf(t))}${t.name.toLowerCase()}/`;
+const KINDS = [['class', 'Classes'], ['struct', 'Structs'], ['enum', 'Enums'], ['interface', 'Interfaces']] as const;
+/** A namespace's types by kind, A to Z; a kind with no types is left out. */
+export const byKind = (n: ApiNamespace) => KINDS.map(([k, label]) => ({ label, types: n.types.filter((t) => t.kind === k) })).filter((g) => g.types.length);
+/** Every type in the order of the side menu, for Previous / Next. */
+export const inOrder = (n: ApiNamespace) => byKind(n).flatMap((g) => g.types);
 export const kindLabel = (t: ApiType) => (t.isStatic ? 'static class' : t.kind);
 const BY_NAME = new Map(TYPES.map((t) => [t.name, t]));
 export const typeNamed = (name: string) => BY_NAME.get(name);

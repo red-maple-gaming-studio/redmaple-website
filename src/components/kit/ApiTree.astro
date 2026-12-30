@@ -1,0 +1,49 @@
+---
+// The side menu of the API pages: a filter over every type, then the namespaces with their types by kind.
+import { NAMESPACES, REF_BASE, TYPES, byKind, nsHref, typeHref } from '../../lib/kit-api';
+interface Props {
+  /** The page shown: a namespace's slug and a type's name; none on the overview. */
+  ns?: string;
+  type?: string;
+}
+const { ns, type } = Astro.props;
+---
+
+<nav id="side-nav" class="side__nav atree" aria-label="API" data-api-tree>
+  <div class="atree__find">
+    <input type="search" placeholder={`Filter ${TYPES.length} types`} aria-label={`Filter ${TYPES.length} types`} aria-keyshortcuts="Control+K" autocomplete="off" spellcheck="false" data-api-q />
+    <kbd aria-hidden="true">Ctrl K</kbd>
+  </div>
+  <p class="atree__none" role="status" data-api-none></p>
+  <div data-api-rest>
+    <p class="side__group">API REFERENCE</p>
+    <a href={REF_BASE} class:list={[!ns && 'is-current']} aria-current={ns ? undefined : 'page'} data-t="Overview">Overview</a>
+  </div>
+  <p class="side__group">NAMESPACES</p>
+  {
+    NAMESPACES.map((n, i) => (
+      <div class="atree__ns" data-api-ns>
+        <div class="atree__row">
+          <button type="button" aria-expanded={n.slug === ns ? 'true' : 'false'} aria-controls={`tree-${n.slug}`} aria-label={`${n.label} types`}>
+            <svg viewBox="0 0 6 8" aria-hidden="true"><path d="M0 0l6 4-6 4z" /></svg>
+          </button>
+          <a href={nsHref(n)} class:list={[n.slug === ns && !type && 'is-current']} aria-current={n.slug === ns && !type ? 'page' : undefined}>
+            <span>{i ? `.${n.label}` : n.label}</span><small>{n.types.length}</small>
+          </a>
+        </div>
+        <div class="atree__types" id={`tree-${n.slug}`} hidden={n.slug !== ns}>
+          {byKind(n).map((g) => (
+            <div data-api-kind>
+              <p>{g.label}<span> · {g.types.length}</span></p>
+              {g.types.map((t) => <a href={typeHref(t)} class:list={[t.name === type && 'is-current']} aria-current={t.name === type ? 'page' : undefined}>{t.name}</a>)}
+            </div>
+          ))}
+        </div>
+      </div>
+    ))
+  }
+  <div data-api-rest>
+    <p class="side__group">GUIDE</p>
+    <a class="atree__guide" href="/kit/docs/csharp-api/">C# API guide in Docs →</a>
+  </div>
+</nav>

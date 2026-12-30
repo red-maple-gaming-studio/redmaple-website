@@ -1,13 +1,13 @@
 ---
-// One public type: class, struct, enum or interface (Figma S21, 02, 04, 09, 10, 11).
-import '../../../../../../styles/kit-api.css';
-import GuideShell from '../../../../../../components/kit/GuideShell.astro';
-import Code from '../../../../../../components/kit/Code.astro';
-import ApiFacts from '../../../../../../components/kit/ApiFacts.astro';
-import ApiMembers from '../../../../../../components/kit/ApiMembers.astro';
-import { REF_BASE, TYPES, anchorOf, kindLabel, memberSee, memberShort, nsHref, nsOf, plain, refHref, rich, seeAlso, typeHref, typeHtml, usedBy, type ApiMember } from '../../../../../../lib/kit-api';
-import { DOCS_PAGES, docsHref, docsMenu } from '../../../../../../lib/kit-docs';
-import { editorsOf } from '../../../../../../data/kit-csharp';
+// One public type: class, struct, enum or interface (Figma S21b, 01 and 04).
+import '../../../../styles/kit-api.css';
+import GuideShell from '../../../../components/kit/GuideShell.astro';
+import Code from '../../../../components/kit/Code.astro';
+import ApiFacts from '../../../../components/kit/ApiFacts.astro';
+import ApiMembers from '../../../../components/kit/ApiMembers.astro';
+import { NAMESPACES, REF_BASE, TYPES, anchorOf, inOrder, kindLabel, memberSee, memberShort, nsHref, nsOf, plain, refHref, rich, seeAlso, typeHref, typeHtml, usedBy, type ApiMember } from '../../../../lib/kit-api';
+import { DOCS_PAGES, docsHref } from '../../../../lib/kit-docs';
+import { editorsOf } from '../../../../data/kit-csharp';
 export function getStaticPaths() {
   return TYPES.map((t) => ({ params: { ns: nsOf(t).slug, type: t.name.toLowerCase() }, props: { name: t.name } }));
 }
@@ -34,11 +34,12 @@ const callsTitle = isInterface ? 'Members to write' : onlyMethods ? 'Methods' : 
 const see = seeAlso(t).filter((x) => refHref(x));
 const uses = isInterface ? usedBy(t) : [];
 const editors = t.editors ?? editorsOf(t.name);
-const at = n.types.indexOf(t);
-const last = at === n.types.length - 1;
+const order = inOrder(n);
+const at = order.indexOf(t);
+const after = NAMESPACES[NAMESPACES.indexOf(n) + 1];
 const link = (x: (typeof TYPES)[number]) => ({ href: typeHref(x), label: x.name, note: n.label });
-const prev = at > 0 ? link(n.types[at - 1]) : { href: nsHref(n), label: `${n.label} namespace`, note: n.label };
-const next = last ? { href: REF_BASE, label: 'API reference' } : link(n.types[at + 1]);
+const prev = at > 0 ? link(order[at - 1]) : { href: nsHref(n), label: `${n.label} namespace`, note: n.label };
+const next = at < order.length - 1 ? link(order[at + 1]) : after ? { href: nsHref(after), label: `${after.label} namespace` } : { href: REF_BASE, label: 'API reference' };
 const TOC_MAX = 7;
 const toc = [
   { id: 'overview', label: 'Overview' },
@@ -67,7 +68,7 @@ const lists = (blocks: string[] = []) => blocks.reduce<(string | string[])[]>((o
 const sig = (m: ApiMember) => `(${(m.types ?? []).join(', ')})`;
 ---
 
-<GuideShell title={t.name} description={plain(t.short)} tab="docs" chip={kindLabel(t)} groups={docsMenu('csharp-api/reference')} toc={toc} menuLabel={`C# API · ${t.name}`} path={[{ href: '/kit/docs/', label: 'Docs' }, { href: '/kit/docs/csharp-api/', label: 'C# API' }, { href: REF_BASE, label: 'Reference' }, { href: nsHref(n), label: n.label }]} prev={prev} next={next}>
+<GuideShell title={t.name} description={plain(t.short)} tab="api" tree={{ ns: n.slug, type: t.name }} chip={kindLabel(t)} toc={toc} menuLabel={`API · ${n.label} · ${t.name}`} path={[{ href: REF_BASE, label: 'API' }, { href: nsHref(n), label: n.label }, t.name]} prev={prev} next={next}>
   <ApiFacts ns={t.ns} link />
   {t.summary.map((s) => <p class="asum" set:html={rich(s, t.name)} />)}
   <Code code={t.decl} label="C# · Declaration" />
