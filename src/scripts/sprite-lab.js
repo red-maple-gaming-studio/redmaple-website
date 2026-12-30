@@ -1,6 +1,8 @@
-// The Sprite Lab page: the party in the hero, and one player per scene card.
+// The Sprite Lab page: the drawing that comes alive in the hero, and one player per scene card.
+// Nothing moves under the intro film: the hero waits on its first frame, and the scenes start when the film ends or is skipped.
 import { mountArmy, mountCamp, mountRoster } from './scenes/march.js';
-import { mountDragon, mountFighters, mountParty } from './scenes/dragon.js';
+import { mountDragon, mountFighters } from './scenes/dragon.js';
+import { mountLabHero } from './lab-hero.js';
 
 const walkOf = (army) => army.getAnimations().find((a) => a.animationName === 'march');
 /** Already on its way when the page opens, not a wait for the first unit at the edge. */
@@ -9,9 +11,19 @@ const midway = (army, at) => {
   if (a) a.currentTime = at * a.effect.getComputedTiming().duration;
 };
 
-const party = document.getElementById('party');
-mountParty(party);
-midway(party, 0.45);
+/** Runs once html.gintro-on is gone (scripts/game-intro.ts): the film ended, was skipped or failed. */
+const afterIntro = (run) => {
+  const html = document.documentElement;
+  if (!html.classList.contains('gintro-on')) return run();
+  const watch = new MutationObserver(() => {
+    if (html.classList.contains('gintro-on')) return;
+    watch.disconnect();
+    run();
+  });
+  watch.observe(html, { attributeFilter: ['class'] });
+};
+
+const hero = mountLabHero(document.querySelector('[data-lab-hero]'));
 
 // Small stills of the fight, by its own timeline (TL in scenes/dragon.js)
 const MOMENTS = { walk: (t) => t.t1 - 1, fire: (t) => t.t1 + 2.2, slash: (t) => t.t1 + 3.55, win: (t) => t.tc + 1.4 };
@@ -43,7 +55,7 @@ function mountMarch(stage) {
   };
 }
 
-document.querySelectorAll('[data-scene]').forEach((card) => {
+function mountCard(card) {
   const stage = card.querySelector('.scene__run');
   const canvas = stage.querySelector('canvas');
   const roster = card.querySelector('[data-roster]');
@@ -83,4 +95,9 @@ document.querySelectorAll('[data-scene]').forEach((card) => {
   // Browsers bring slider values back after a reload.
   if (speed.value !== '1') setSpeed();
   new ResizeObserver(fit).observe(stage);
+}
+
+afterIntro(() => {
+  hero.play();
+  document.querySelectorAll('[data-scene]').forEach(mountCard);
 });

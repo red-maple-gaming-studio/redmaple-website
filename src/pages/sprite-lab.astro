@@ -50,12 +50,11 @@ const MOMENTS = { walk: 'Walk in', fire: 'Fire breath', slash: 'Sword slash', wi
   <Fragment slot="header" />
   <FilmIntro slot="intro" src="/sprite-lab/intro.mp4" poster="/sprite-lab/intro-poster.jpg" class="slab-intro" />
   <section class="slab-hero">
-    <img class="slab-hero__art" src="/sprite-lab/workshop.webp" width="1520" height="1216" alt="" fetchpriority="high" />
+    <div class="slab-hero__art" aria-hidden="true"><canvas data-lab-hero></canvas></div>
     <div class="wrap slab-hero__text">
       <h1 class="phero__title">Sprite Lab</h1>
       <p class="slab-hero__lead">Every 8-bit animation from the studio in one place. Play each scene, change its speed and pixel size, or run it again<span class="slab-wide"> from the start</span>.</p>
     </div>
-    <div class="slab-path px8" aria-hidden="true"><div class="army" id="party"></div></div>
     <div class="wrap slab-hero__go">
       <div class="slab-hero__btns">
         <a class="slab-btn" href="#scenes">Open the lab</a>
