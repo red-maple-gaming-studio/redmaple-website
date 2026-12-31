@@ -2551,6 +2551,44 @@ picture.member__photo {
 .shots .ph::before {
   border-radius: 6px;
 }
+/* The loops are on black, so the space around the wide ones does not show */
+.vids__title {
+  margin-top: 56px;
+}
+.vids {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 28px 24px;
+  margin-bottom: 56px;
+}
+.vids video {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 2;
+  object-fit: contain;
+  border-radius: 18px;
+  background: #000;
+}
+.vids article:last-child {
+  grid-column: 1 / -1;
+}
+.vids article:last-child video {
+  aspect-ratio: 3840 / 784;
+}
+.vids h4 {
+  margin: 0;
+  font-weight: 700;
+  font-size: 15px;
+}
+@media (max-width: 767px) {
+  .vids {
+    grid-template-columns: 1fr;
+  }
+  .vids article:last-child video {
+    aspect-ratio: 2;
+  }
+}
 /* ---------- Cookies page ---------- */
 .ckp p {
   max-width: 720px;

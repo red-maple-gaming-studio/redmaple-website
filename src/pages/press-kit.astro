@@ -22,6 +22,14 @@ const keyArt = [
   { name: 'Maple tree banner', file: 'red-maple-banner-tree', alt: 'Red Maple logo beside a great red maple tree sheltering a sword and shield' },
 ];
 const shots = ['class', 'home', 'map', 'battle'];
+/* Seamless 5 s loops in public/press/videos, also in videos/ inside red-maple-press-kit.zip */
+const dragons = [
+  { id: 'west', name: 'West dragon', w: 3200, h: 1020 },
+  { id: 'east', name: 'East dragon', w: 3200, h: 1020 },
+  { id: 'south', name: 'South dragon', w: 1400, h: 1080 },
+  { id: 'north', name: 'North dragon', w: 3200, h: 1020 },
+  { id: 'black', name: 'Black dragon', w: 3840, h: 784 },
+];
 /* The same text is in USAGE.txt inside both ZIPs in public/press: change them together. */
 const usage = {
   intro:
@@ -60,7 +68,7 @@ const usage = {
       </div>
       <aside class="dlcard">
         <h3>Everything in one file</h3>
-        <p>Key art, logos, screenshots and the fact sheet.</p>
+        <p>Key art, logos, screenshots, videos and the fact sheet.</p>
         <a class="btn btn--white btn--sm" href="/press/red-maple-press-kit.zip" download>Download all (ZIP)</a>
       </aside>
     </div>
@@ -104,6 +112,21 @@ const usage = {
         {[1, 2, 3].map(() => <Placeholder tone="light" />)}
       </div>
       <a class="btn btn--red shots-dl" href="/press/red-maple-screenshots.zip" download>Download screenshots</a>
+      <h2 class="h-xl vids__title">Videos</h2>
+      <h3 class="h-sub">Project Dragon</h3>
+      <div class="vids">
+        {
+          dragons.map((d) => (
+            <article>
+              <video src={`/press/videos/${d.id}-dragon-loop.mp4`} poster={`/press/videos/${d.id}-dragon-poster.webp`} width={d.w} height={d.h} muted loop playsinline preload="none" aria-label={`${d.name}, a short looping animation`} data-loop />
+              <div class="keyart__row">
+                <h4>{d.name} · {d.w} × {d.h}</h4>
+                <a class="btn btn--outline-wine btn--xs" href={`/press/videos/${d.id}-dragon-loop.mp4`} download aria-label={`${d.name}, MP4`}>MP4</a>
+              </div>
+            </article>
+          ))
+        }
+      </div>
       <h2 class="h-xl usage__title">Using these assets</h2>
       <p class="usage__intro">{usage.intro}</p>
       <div class="usage">
@@ -124,3 +147,18 @@ const usage = {
     </div>
   </section>
 </Base>
+<script>
+  // Each loop loads and plays only while it is on screen. With reduced motion it is a still with the player's own controls.
+  const loops = document.querySelectorAll<HTMLVideoElement>('[data-loop]');
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) loops.forEach((v) => (v.controls = true));
+  else {
+    const watch = new IntersectionObserver((entries) => {
+      for (const e of entries) {
+        const v = e.target as HTMLVideoElement;
+        if (e.isIntersecting) v.play().catch(() => (v.controls = true)); // blocked, as in a phone's low power mode
+        else v.pause();
+      }
+    });
+    loops.forEach((v) => watch.observe(v));
+  }
+</script>
