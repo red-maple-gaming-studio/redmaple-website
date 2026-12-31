@@ -2383,7 +2383,8 @@ img.pcard__pic {
 }
 .team {
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
+  grid-template-columns: repeat(5, 1fr);
+  justify-items: center;
   gap: 20px;
   margin: 24px 0 80px;
 }
@@ -3563,9 +3564,12 @@ html.intro-film.intro-leaving .footer {
   }
   .team {
     grid-template-columns: 1fr 1fr;
-    justify-items: center;
     gap: 30px 10px;
     margin-bottom: 50px;
+  }
+  /* An odd last card stands in the middle */
+  .member:last-child:nth-child(odd) {
+    grid-column: 1 / -1;
   }
   .member,
   .member__photo {
