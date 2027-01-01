@@ -64,8 +64,10 @@ export const UTIL = [
   { href: DISCORD_URL, label: 'Discord' },
 ];
 
-// The devlog admin (worker/SETUP.md): the address of the Worker. Empty until it is set up: no Sign in button until then.
-export const ADMIN_URL = import.meta.env.PUBLIC_ADMIN_URL ?? '';
+// The devlog admin (worker/SETUP.md, step 7) is at https://redmaple-devlog-admin.<name>.workers.dev/
+// Put only the <name> of the Cloudflare account here. Empty until it is set up: no Sign in link until then.
+const WORKERS_DEV_NAME: string = '';
+export const ADMIN_URL = WORKERS_DEV_NAME && `https://redmaple-devlog-admin.${WORKERS_DEV_NAME}.workers.dev/`;
 
 export const FOOTER_LINKS = [
   { href: '/studio/#contact', label: 'Contact us' },

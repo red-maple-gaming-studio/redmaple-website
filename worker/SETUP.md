@@ -6,14 +6,7 @@ You do these steps yourself, once. They take a Cloudflare account, a Google acco
 
 ## The address
 
-`neoprototype.ca` uses Google Cloud DNS, not Cloudflare. On Cloudflare's free plan, a Worker can only use an address whose domain has its DNS at Cloudflare. So there are two choices:
-
-| | Address | What it takes |
-|---|---|---|
-| **A. Start here** | `https://redmaple-devlog-admin.<your-name>.workers.dev` | Nothing more. Free, and the DNS stays as it is. |
-| **B. Later, if you want** | `https://admin.redmaple.neoprototype.ca` | Move the DNS of all of `neoprototype.ca` to Cloudflare. Every record has to be copied first, the email (MX) records above all, or email stops. |
-
-The steps below are for A. The last section has the changes for B.
+The admin is at `https://redmaple-devlog-admin.<name>.workers.dev`. `<name>` is the name of your Cloudflare account on workers.dev, which you choose in step 2. It is free, and the DNS of `neoprototype.ca` stays as it is.
 
 ## 1. Cloudflare
 
@@ -23,13 +16,15 @@ The steps below are for A. The last section has the changes for B.
 
 ## 2. Put the Worker online
 
-It lets nobody in until step 4 is done. You need [Node.js](https://nodejs.org) and a copy of this repository. In a terminal, in the `worker` folder:
+It lets nobody in until step 4 is done. You need [Node.js](https://nodejs.org) and a copy of this repository on the branch `devlog-admin` (on `main` once the trial is merged). In a terminal, in the `worker` folder:
 
 ```
 npm install
 npx wrangler login
 npx wrangler deploy
 ```
+
+The first time, it asks you to choose your `workers.dev` name, for example `redmaple`. The name is part of a public address. If you change it later, the admin address changes too, and steps 4 and 7 have to be updated.
 
 Write down the address it prints. Open it: it should say "You are not signed in."
 
@@ -45,7 +40,7 @@ Write down the address it prints. Open it: it should say "You are not signed in.
 ## 4. Who may come in
 
 1. In **Zero Trust > Access controls > Applications**, add a **Self-hosted** application.
-2. Name: `Devlog admin`. Public hostname: the address from step 2, without `https://` and with no path, so that it covers every page.
+2. Name: `Devlog admin`. Public hostname: `redmaple-devlog-admin.<name>.workers.dev`, the address from step 2 without `https://` and with no path, so that it covers every page.
 3. Add a policy: action **Allow**, rule **Include > Emails ending in** `@neoprototype.ca`.
 4. Login methods: turn on **Google** only.
 5. Save. Open the application again and copy its **Application Audience (AUD) Tag**, under Additional settings.
@@ -74,11 +69,21 @@ Write down the address it prints. Open it: it should say "You are not signed in.
 
 ## 6. Try it
 
+The site only follows a post's status once the branch `devlog-admin` is merged into `main`. Before that, a save is stored on GitHub but the site does not change.
+
 1. Reload the admin page. The posts show.
 2. Set one post to Hidden and save. A few minutes later it is gone from the Devlog list, and its link still works.
 3. Set it back to Published.
 
-Then tell the website session the address of the admin page, so that the **Sign in** button can be turned on (`ADMIN_URL` in `src/data/site.ts`). The address is not secret.
+## 7. Turn on Sign in on the site
+
+Send the website session your `workers.dev` name. It is not secret. The session puts it in `src/data/site.ts`:
+
+```
+const WORKERS_DEV_NAME: string = '<name>';
+```
+
+The **Sign in** link shows in the top bar and in the phone menu after the next push to `main`. While the name is empty, there is no link.
 
 ## Good to know
 
@@ -86,12 +91,3 @@ Then tell the website session the address of the admin page, so that the **Sign 
 - Saves show on GitHub under the name of the person who made the token. Who pressed Save is only in the Worker's log in Cloudflare.
 - Everyone with a neoprototype.ca account can use the admin. For fewer people, name their emails in the policy in step 4 instead.
 - To shut it all at once, revoke the token on GitHub.
-
-## Later: admin.redmaple.neoprototype.ca
-
-1. Move the DNS of `neoprototype.ca` to Cloudflare. Compare every record before you change the name servers.
-2. In `wrangler.toml`, remove the `#` before `routes` and set `workers_dev = false`. Deploy.
-3. In the Access application, change the hostname to `admin.redmaple.neoprototype.ca`.
-4. Change `ADMIN_URL`.
-
-With the DNS at Cloudflare, `redmaple.neoprototype.ca/admin/` would work too. The Worker already answers there.

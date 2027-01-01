@@ -3,11 +3,9 @@
 name = "redmaple-devlog-admin"
 main = "src/index.js"
 compatibility_date = "2026-12-01"
+# The address is https://redmaple-devlog-admin.<name>.workers.dev. The site's Sign in link uses this name too (src/data/site.ts).
 workers_dev = true
 preview_urls = false
-
-# Only when neoprototype.ca's DNS is on Cloudflare (SETUP.md, "The address"). Then also set workers_dev = false.
-# routes = [{ pattern = "admin.redmaple.neoprototype.ca", custom_domain = true }]
 
 [vars]
 # From Cloudflare Zero Trust (SETUP.md, step 4). While they are empty the Worker lets nobody in.
