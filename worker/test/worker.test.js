@@ -69,12 +69,13 @@ test('a save is one commit and changes only the status line', async () => {
   assert.equal(withStatus(A, 'published'), A);
 });
 
-test('a coming soon entry has no status to save', async () => {
-  const soon = '---\ntitle: Later\ntag: dragon\nsummary: x\nsoon: true\n---\n';
+test('a coming soon entry has a status like any post', async () => {
+  const soon = '---\ntitle: Later\ntag: dragon\nsummary: x\nsoon: true\nstatus: draft\n---\n';
   const gh = standIn({ 'first.md': A, 'later.md': soon });
-  const res = await save([{ id: 'first', sha: sha(A), status: 'draft' }, { id: 'later', sha: sha(soon), status: 'hidden' }]);
-  assert.equal(res.status, 422);
-  assert.equal(gh.commits.length, 0);
+  const later = (await (await ask('/api/posts')).json()).posts.find((p) => p.id === 'later');
+  assert.deepEqual([later.status, later.soon, later.date], ['draft', true, null]);
+  assert.equal((await save([{ id: 'later', sha: later.sha, status: 'published' }])).status, 200);
+  assert.equal(gh.files.get('later.md'), soon.replace('draft', 'published'));
 });
 
 test('409 on a stale sha, and nothing is saved', async () => {

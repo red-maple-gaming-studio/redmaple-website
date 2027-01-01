@@ -79,8 +79,6 @@ a.post__link:hover span { text-decoration: underline; }
 .post__was { margin: 4px 0 0 16px; color: var(--red-dark); font-size: 12px; }
 .post__was:empty { display: none; }
 .post__was.is-going { color: var(--mute); }
-.post__soon { color: var(--mute); font-size: 12px; line-height: 1.45; }
-.post__soon b { display: block; color: var(--wine); font-size: 14px; font-weight: 600; }
 
 /* Save bar */
 .bar { position: fixed; z-index: 3; inset: auto 0 0; background: var(--wine); color: #fff; box-shadow: 0 -6px 24px rgba(58, 14, 28, 0.25); }

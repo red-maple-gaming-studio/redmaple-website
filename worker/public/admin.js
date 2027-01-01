@@ -15,7 +15,7 @@ const el = (tag, props = {}, ...kids) => {
   return e;
 };
 const changes = (n) => `${n} ${n === 1 ? 'change' : 'changes'}`;
-const hasPage = (p, status = p.status) => status !== 'draft' && !p.soon;
+const hasPage = (p, status = p.status) => status !== 'draft';
 // Browsers keep the site's pages for 10 minutes. A new ?v= gets the page as it is now.
 const fresh = (path) => `${SITE}${path}?v=${Date.now().toString(36)}`;
 const href = (p) => fresh(`/devlog/${p.id}/`);
@@ -104,10 +104,7 @@ function row(p) {
   const path = `/devlog/${p.id}/`;
   const link = hasPage(p)
     ? el('a', { className: 'post__link', href: href(p), target: '_blank', rel: 'noopener', title: 'View post' }, el('span', { textContent: path }), el('b', { textContent: 'View post ↗' }))
-    : el('p', { className: 'post__link' }, el('span', { textContent: p.soon ? 'No page yet' : `${path} · no page while it is a draft` }));
-  // Not a post yet: a status would not put it on the Devlog, so there is none to pick.
-  const card = p.tag === 'dragon' && p.status === 'published';
-  const soon = el('p', { className: 'post__soon' }, el('b', { textContent: 'Coming soon' }), card ? 'Only a card on the Project Dragon page. To be a post, it needs its text and a date first.' : 'Not on the site. To be a post, it needs its text and a date first.');
+    : el('p', { className: 'post__link' }, el('span', { textContent: `${path} · ${p.soon && p.tag === 'dragon' ? 'only a faded card on the Project Dragon page' : 'no page'} while it is a draft` }));
   const select = el('select', { ariaLabel: `Status of ${p.title}` }, ...Object.entries(LABELS).map(([value, textContent]) => el('option', { value, textContent })));
   const was = el('p', { className: 'post__was' });
   const li = el(
@@ -117,9 +114,8 @@ function row(p) {
     el('div', { className: 'post__text' }, el('h2', { textContent: p.title }), el('p', { className: 'post__excerpt', textContent: p.excerpt }), link),
     el('p', { className: 'post__date', textContent: date }),
     el('p', { className: 'post__tag' }, el('span', { textContent: TAGS[p.tag] ?? p.tag })),
-    el('div', { className: 'post__status' }, ...(p.soon ? [soon] : [select, was])),
+    el('div', { className: 'post__status' }, select, was),
   );
-  if (p.soon) return li;
   const mark = () => {
     select.value = picked.get(p.id) ?? p.status ?? '';
     select.dataset.status = select.value;
@@ -144,7 +140,7 @@ function bar() {
   $('count').textContent = changes(picked.size);
   $('what').textContent = posts.filter((p) => picked.has(p.id)).map((p) => `${p.title} → ${LABELS[picked.get(p.id)]}`).join(', ');
 }
-const isIn = (p, key) => key === 'all' || (!p.soon && p.status === key);
+const isIn = (p, key) => key === 'all' || p.status === key;
 // The pills count and filter what is saved, so a row stays in place while its status is being changed.
 function pills() {
   const all = { all: 'All', ...LABELS };
@@ -178,7 +174,7 @@ async function load() {
   ({ posts } = await call('posts'));
   for (const [id, status] of picked) {
     const p = posts.find((x) => x.id === id);
-    if (!p || p.soon || p.status === status) picked.delete(id);
+    if (!p || p.status === status) picked.delete(id);
   }
   draw();
 }

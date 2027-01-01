@@ -24,7 +24,7 @@ const devlog = defineCollection({
     /** Shorter summary for the narrow cards on the Project Dragon page. */
     strip: z.string().optional(),
     minutes: z.number().optional(),
-    /** Not out yet: only on the Project Dragon page, faded, "Coming soon". No page of its own. */
+    /** Not written yet. published: on the list under "Coming soon", with a page that says so. draft: no page, only a faded card on the Project Dragon page (tag dragon). */
     soon: z.boolean().default(false),
   }).refine((p) => p.soon || p.date, { message: 'A post needs a date, or soon: true', path: ['date'] }),
 });

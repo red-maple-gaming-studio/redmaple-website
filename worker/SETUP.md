@@ -85,7 +85,7 @@ The **Sign in** link shows in the top bar and in the phone menu after the next p
 
 ## Good to know
 
-- **Coming soon entries are not posts.** They have no text and no page, only a faded card on the Project Dragon page, so they have no status to pick. To make one a post, its file in `src/content/devlog/` needs its text and a `date`, and the line `soon: true` has to go.
+- **Coming soon entries** (`soon: true` in the file) have no text yet. Published: on the Devlog list under "Coming soon", with a page that says so. Hidden: only the page. Draft: no page; one about Project Dragon keeps its faded card on the Project Dragon page. To make one a full post, add its text and a `date` to its file, and remove the line `soon: true`.
 - **Drafts are not private.** This repository is public, so anyone can read a draft's text on GitHub. Don't put anything secret in one.
 - Saves show on GitHub under the name of the person who made the token. Who pressed Save is only in the Worker's log in Cloudflare.
 - Everyone with a neoprototype.ca account can use the admin. For fewer people, name their emails in the policy in step 4 instead.

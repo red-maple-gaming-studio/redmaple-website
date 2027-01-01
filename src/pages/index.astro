@@ -2,7 +2,7 @@
 import Base from '../layouts/Base.astro';
 import Intro from '../components/Intro.astro';
 import PostPicture from '../components/PostPicture.astro';
-import { POSTS, postDate, postHref, postTag } from '../lib/devlog';
+import { READY, postDate, postHref, postTag } from '../lib/devlog';
 import Wave from '../components/Wave.astro';
 import Icon from '../components/Icon.astro';
 import DragonArt from '../components/DragonArt.astro';
@@ -183,13 +183,13 @@ import { KIT_URL, GAME_URL, GAME_NAME, GAME_LINE, GAME_LOGO, LAB_NAME, LAB_URL, 
       </div>
       <div class="latest__row" id="latest-row">
         {
-          POSTS.slice(0, 3).map((p) => (
+          READY.slice(0, 3).map((p) => (
             <a class="lcard" href={postHref(p)}>
               <PostPicture post={p} class="lcard__pic" />
               <div class="lcard__text">
                 <span class="pill pill--amber pill--sm">{postTag(p)}</span>
                 <h3>{p.data.title}</h3>
-                {p.data.date && <p>{postDate(p)}</p>}
+                <p>{postDate(p) ?? 'Coming soon'}</p>
               </div>
             </a>
           ))

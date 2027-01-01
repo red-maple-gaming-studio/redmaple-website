@@ -17,7 +17,7 @@ const style = frame ? `background: ${frame.color}; --at: ${frame.at}` : focus &&
 
 {
   !cover ? (
-    <Placeholder class={cls} label="Picture to come" />
+    <Placeholder class={cls} label={post.data.soon ? 'Coming soon' : 'Picture to come'} />
   ) : cover === GAME_LOGO ? (
     <DragonArt class={cls} />
   ) : (

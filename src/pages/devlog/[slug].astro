@@ -25,7 +25,7 @@ const { newer, older } = neighbours(post);
       <nav class="crumbs" aria-label="Breadcrumb"><a href="/devlog/">Devlog</a><i aria-hidden="true">/</i>{tagHref(post) ? <a href={tagHref(post)}>{postTag(post)}</a> : <span>{postTag(post)}</span>}</nav>
       <h1 class="phero__title">{title}</h1>
       <p class="phero__text">
-        {postTag(post)}{minutes && <><i aria-hidden="true">·</i>{minutes} min read</>}<i aria-hidden="true">·</i>{date ? <time datetime={date.toISOString().slice(0, 10)}>{postDate(post)}</time> : 'date to come'}
+        {postTag(post)}{minutes && <><i aria-hidden="true">·</i>{minutes} min read</>}<i aria-hidden="true">·</i>{date ? <time datetime={date.toISOString().slice(0, 10)}>{postDate(post)}</time> : 'Coming soon'}
       </p>
     </div>
     <Wave />
@@ -35,7 +35,9 @@ const { newer, older } = neighbours(post);
       <article class="post__article">
         <PostPicture post={post} class="post__cover" large />
         <div class="post__col">
-          <div class="post__body"><Content /></div>
+          <div class="post__body">
+            {post.data.soon && !post.body?.trim() ? <><p>{summary}</p><p>This post is coming soon. We are still writing it.</p></> : <Content />}
+          </div>
           {
             isDragon(post) && (
               <aside class="follow">
