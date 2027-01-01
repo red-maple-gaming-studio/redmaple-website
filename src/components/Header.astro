@@ -1,6 +1,6 @@
 ---
 import MenuTile from './MenuTile.astro';
-import { NAV, UTIL, ext } from '../data/site';
+import { ADMIN_URL, NAV, UTIL, ext } from '../data/site';
 interface Props {
   current?: string;
 }
@@ -16,6 +16,7 @@ const { current = '' } = Astro.props;
       </a>
       <nav class="hdr__util" aria-label="Studio">
         {UTIL.map((l) => <a href={l.href} {...ext(l.href)}>{l.label}</a>)}
+        {ADMIN_URL && <a class="signin" href={ADMIN_URL} rel="nofollow">Sign in</a>}
       </nav>
       <button class="hdr__burger" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="menu" data-menu-open>
         <span></span><span></span><span></span>

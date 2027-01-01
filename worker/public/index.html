@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex" />
+    <title>Devlog admin · Red Maple Gaming Studio</title>
+    <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+    <link rel="stylesheet" href="admin.css" />
+    <script type="module" src="admin.js"></script>
+  </head>
+  <body>
+    <header class="top">
+      <div class="top__in">
+        <a class="top__brand" href="https://redmaple.neoprototype.ca/" aria-label="Red Maple Gaming Studio, home"><img src="logo.svg" width="78" height="36" alt="" /></a>
+        <nav class="top__links" aria-label="Studio">
+          <a href="https://redmaple.neoprototype.ca/studio/#contact">Join the studio</a>
+          <a href="https://redmaple.neoprototype.ca/press-kit/">Press kit</a>
+          <a href="https://redmaple.neoprototype.ca/studio/#contact">Support</a>
+          <a href="https://discord.gg/zpW6JG34F" target="_blank" rel="noopener">Discord</a>
+        </nav>
+        <div class="me" id="me" hidden>
+          <button type="button" class="me__open" id="me-open" aria-expanded="false" aria-controls="me-menu"><span class="me__face" id="face" aria-hidden="true"></span>Admin<i aria-hidden="true"></i></button>
+          <div class="me__menu" id="me-menu" hidden>
+            <p id="email"></p>
+            <a href="./" aria-current="page">Devlog admin</a>
+            <a href="/cdn-cgi/access/logout">Sign out</a>
+          </div>
+        </div>
+      </div>
+    </header>
+    <main id="main">
+      <div class="head">
+        <h1>Devlog admin</h1>
+        <a class="head__view" href="https://redmaple.neoprototype.ca/devlog/" target="_blank" rel="noopener">View Devlog <span aria-hidden="true">↗</span></a>
+      </div>
+      <div class="tools">
+        <div class="pills" id="pills" role="group" aria-label="Show"></div>
+        <input class="search" id="search" type="search" placeholder="Search posts" aria-label="Search posts" autocomplete="off" />
+      </div>
+      <div class="cols" aria-hidden="true"><span>Post</span><span>Date</span><span>Tag</span><span>Status</span></div>
+      <ul class="posts" id="posts" aria-label="Posts" aria-busy="true"><li class="posts__none">Loading the posts…</li></ul>
+    </main>
+    <div class="toast" id="toast" role="status"></div>
+    <section class="bar" id="bar" aria-label="Changes" hidden>
+      <div class="bar__in">
+        <p class="bar__text"><b id="count"></b><span id="what"></span></p>
+        <button type="button" class="btn btn--line" id="discard">Discard</button>
+        <button type="button" class="btn" id="save">SAVE</button>
+      </div>
+    </section>
+  </body>
+</html>

@@ -9,18 +9,17 @@ import PostPicture from '../../components/PostPicture.astro';
 import DevlogContact from '../../components/DevlogContact.astro';
 import DragonArt from '../../components/DragonArt.astro';
 import { DISCORD_URL, GAME_NAME, GAME_STEAM_URL, ext } from '../../data/site';
-import { POSTS, isDragon, morePosts, postDate, postHref, postTag, tagHref } from '../../lib/devlog';
+import { PAGES, isDragon, morePosts, neighbours, postDate, postHref, postTag, tagHref } from '../../lib/devlog';
 
-export const getStaticPaths = () => POSTS.map((post) => ({ params: { slug: post.id }, props: { post } }));
+export const getStaticPaths = () => PAGES.map((post) => ({ params: { slug: post.id }, props: { post } }));
 
 const { post } = Astro.props;
 const { title, summary, minutes, cover, date } = post.data;
 const { Content } = await render(post);
-const at = POSTS.findIndex((p) => p.id === post.id);
-const [newer, older] = [POSTS[at - 1], POSTS[at + 1]];
+const { newer, older } = neighbours(post);
 ---
 
-<Base title={`${title} · Devlog · Red Maple Gaming Studio`} description={summary} current="/devlog/" image={cover}>
+<Base title={`${title} · Devlog · Red Maple Gaming Studio`} description={summary} current="/devlog/" image={cover} noindex={post.data.status === 'hidden'}>
   <section class="phero phero--post">
     <div class="wrap phero__inner">
       <nav class="crumbs" aria-label="Breadcrumb"><a href="/devlog/">Devlog</a><i aria-hidden="true">/</i>{tagHref(post) ? <a href={tagHref(post)}>{postTag(post)}</a> : <span>{postTag(post)}</span>}</nav>
