@@ -65,8 +65,8 @@ export const UTIL = [
 ];
 
 // The devlog admin (worker/SETUP.md, step 7) is at https://redmaple-devlog-admin.<name>.workers.dev/
-// Put only the <name> of the Cloudflare account here. Empty until it is set up: no Sign in link until then.
-const WORKERS_DEV_NAME: string = '';
+// Put only the <name> of the Cloudflare account here. While it is empty, there is no Sign in link.
+const WORKERS_DEV_NAME: string = 'nam-phan-8a8';
 export const ADMIN_URL = WORKERS_DEV_NAME && `https://redmaple-devlog-admin.${WORKERS_DEV_NAME}.workers.dev/`;
 
 export const FOOTER_LINKS = [
