@@ -6,7 +6,7 @@ cover: /games/project-dragon/logo.png
 summary: "A first look at Project Dragon: the kind of game it is, and what we can share so far."
 strip: A first look at the game and what we can share so far.
 minutes: 4
-status: hidden
+status: published
 ---
 
 Project Dragon is our first game. It is a tactics RPG: you lead a small army across a map, place your units, and win battles by thinking a few moves ahead.
