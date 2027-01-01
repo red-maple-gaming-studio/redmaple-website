@@ -8,9 +8,9 @@ workers_dev = true
 preview_urls = false
 
 [vars]
-# From Cloudflare Zero Trust (SETUP.md, step 4). While they are empty the Worker lets nobody in.
-TEAM_DOMAIN = ""
-POLICY_AUD = ""
+# From Cloudflare Zero Trust (SETUP.md, step 4). If either were empty, the Worker would let nobody in.
+TEAM_DOMAIN = "shrill-mouse-65d7.cloudflareaccess.com"
+POLICY_AUD = "07bdf2c5ad4c57b5d1beff0d11d5cecee3ada0f797a0760e806bd7f3a949b0bb"
 
 [assets]
 directory = "./public"
