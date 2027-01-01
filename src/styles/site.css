@@ -1737,7 +1737,7 @@ img.lcard__pic {
   overflow-y: auto;
   scrollbar-width: thin;
 }
-.rail__label {
+.mrail__label {
   font-weight: 700;
   font-size: 12px;
   line-height: 20px;
@@ -1745,21 +1745,21 @@ img.lcard__pic {
   text-transform: uppercase;
   color: var(--mute);
 }
-.rail__year {
+.mrail__year {
   margin-top: 6px;
   font-weight: 900;
   font-size: 40px;
   line-height: 50px;
 }
-.rail__months ul {
+.mrail__months ul {
   position: relative;
   margin: 0;
   padding: 24px 0 0;
   list-style: none;
 }
 /* The line: a red start, then a piece from each month's dot to the next, red once read */
-.rail__months ul::before,
-.rail__months li::before {
+.mrail__months ul::before,
+.mrail__months li::before {
   content: '';
   position: absolute;
   top: 12px;
@@ -1768,22 +1768,22 @@ img.lcard__pic {
   height: 40px;
   background: var(--red);
 }
-.rail__months li {
+.mrail__months li {
   position: relative;
   height: 56px;
 }
-.rail__months li::before {
+.mrail__months li::before {
   top: 28px;
   height: 56px;
   background: var(--line);
 }
-.rail__months li.is-read::before {
+.mrail__months li.is-read::before {
   background: var(--red);
 }
-.rail__months li:last-child::before {
+.mrail__months li:last-child::before {
   height: 28px; /* the last month of a year: the next year's heading follows */
 }
-.rail__months a {
+.mrail__months a {
   position: relative;
   display: flex;
   justify-content: space-between;
@@ -1793,7 +1793,7 @@ img.lcard__pic {
   font-weight: 500;
   font-size: 16px;
 }
-.rail__months a::before {
+.mrail__months a::before {
   content: '';
   position: absolute;
   left: 1px;
@@ -1804,22 +1804,22 @@ img.lcard__pic {
   border-radius: 50%;
   background: #fff;
 }
-.rail__months a[aria-current]::before {
+.mrail__months a[aria-current]::before {
   border-color: #fff;
   background: var(--red);
   box-shadow: inset 0 0 0 2px var(--red);
 }
-.rail__months a[href]:hover,
-.rail__months a[aria-current] {
+.mrail__months a[href]:hover,
+.mrail__months a[aria-current] {
   color: var(--red-dark);
 }
-.rail__months a[aria-current] {
+.mrail__months a[aria-current] {
   font-weight: 700;
 }
-.rail__months a.is-empty {
+.mrail__months a.is-empty {
   color: #94838a;
 }
-.rail__months b {
+.mrail__months b {
   min-width: 23px;
   box-sizing: border-box;
   padding: 0 7px;
@@ -1831,11 +1831,11 @@ img.lcard__pic {
   text-align: center;
   color: var(--red-dark);
 }
-.rail__months a[aria-current] b {
+.mrail__months a[aria-current] b {
   background: var(--red-dark);
   color: #fff;
 }
-.rail__months .rail__none {
+.mrail__months .mrail__none {
   box-sizing: border-box;
   height: 176px;
   padding: 24px 0 0 32px;
@@ -1843,23 +1843,23 @@ img.lcard__pic {
   line-height: 20px;
   color: var(--mute);
 }
-.rail__months ul .rail__none::before {
+.mrail__months ul .mrail__none::before {
   height: 148px;
 }
-.rail__none strong {
+.mrail__none strong {
   display: block;
   font-weight: 900;
   font-size: 19px;
   line-height: 28px;
   color: #cdbfb3;
 }
-.rail__none span {
+.mrail__none span {
   display: block;
 }
-.rail__open {
+.mrail__open {
   display: none;
 }
-.rail__show {
+.mrail__show {
   margin-top: 8px;
   padding-top: 13px;
   border-top: 1px solid var(--line);
@@ -3560,18 +3560,18 @@ html.intro-film.intro-leaving .footer {
     border-radius: 0;
     overflow: visible;
   }
-  .rail__label {
+  .mrail__label {
     grid-column: 1 / -1;
     font-size: 11px;
   }
-  .rail__bar {
+  .mrail__bar {
     grid-column: 1 / -1;
     height: 3px;
     margin: 5px 0 12px;
     border-radius: 2px;
     background: var(--line);
   }
-  .rail__bar i {
+  .mrail__bar i {
     display: block;
     width: var(--at, 33%);
     height: 100%;
@@ -3579,34 +3579,34 @@ html.intro-film.intro-leaving .footer {
     background: var(--red);
     transition: width 0.25s;
   }
-  .rail__year,
-  .rail__show .rail__label,
-  .rail__none span,
-  .rail__months ul::before,
-  .rail__months li::before,
-  .rail__months a::before {
+  .mrail__year,
+  .mrail__show .mrail__label,
+  .mrail__none span,
+  .mrail__months ul::before,
+  .mrail__months li::before,
+  .mrail__months a::before {
     display: none;
   }
-  .rail__months {
+  .mrail__months {
     display: flex;
     gap: 8px;
     overflow-x: auto;
     scrollbar-width: none;
   }
-  .rail__months ul {
+  .mrail__months ul {
     display: flex;
     gap: 8px;
     padding: 0;
   }
-  .rail__months li,
-  .rail__months .rail__none {
+  .mrail__months li,
+  .mrail__months .mrail__none {
     flex: none;
     height: auto;
     padding: 0;
   }
-  .rail__months a,
-  .rail__none strong,
-  .rail__open {
+  .mrail__months a,
+  .mrail__none strong,
+  .mrail__open {
     display: flex;
     align-items: center;
     box-sizing: border-box;
@@ -3621,39 +3621,39 @@ html.intro-film.intro-leaving .footer {
     text-transform: uppercase;
     white-space: nowrap;
   }
-  .rail__none strong {
+  .mrail__none strong {
     background: #fff;
     color: #94838a;
   }
-  .rail__months b,
-  .rail__months a[aria-current] b {
+  .mrail__months b,
+  .mrail__months a[aria-current] b {
     min-width: 0;
     padding: 0;
     background: none;
     color: inherit;
   }
-  .rail__months b::before {
+  .mrail__months b::before {
     content: '·';
     margin: 0 4px;
   }
-  .rail__months a[aria-current] {
+  .mrail__months a[aria-current] {
     border-color: var(--red);
     background: var(--red);
     color: #fff;
   }
-  .rail__open {
+  .mrail__open {
     border-color: var(--wine);
     background: var(--wine);
     color: #fff;
     cursor: pointer;
   }
-  .rail__show {
+  .mrail__show {
     display: none;
     grid-column: 1 / -1;
     margin-top: 12px;
     padding-top: 12px;
   }
-  .mrail.is-open .rail__show {
+  .mrail.is-open .mrail__show {
     display: block;
   }
   .mrail .pills {
