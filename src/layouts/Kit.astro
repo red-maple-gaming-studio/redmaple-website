@@ -24,11 +24,13 @@ interface Props {
   /** The picture shown when the page's link is shared. */
   image?: string;
 }
+// Docs, API and tutorial pages: their translations are in a file of their own (tools/i18n/pages.mjs).
+const i18n = Astro.props.lang && !Astro.props.dict ? Astro.url.pathname.replace(/^\/kit\/(.*?)\/?$/, '/kit/i18n/$1') : undefined;
 const { title, description, tab, lang = false, dict, noindex = false, image = '/kit/lite/classes.webp' } = Astro.props;
 ---
 
 <!doctype html>
-<html lang="en" class="kit-html">
+<html lang="en" class="kit-html" data-i18n={i18n}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -41,13 +43,29 @@ const { title, description, tab, lang = false, dict, noindex = false, image = '/
     <meta name="theme-color" content="#1D1A2E" />
     {noindex && <meta name="robots" content="noindex" />}
     <title>{title}</title>
+    {
+      i18n && (
+        <script is:inline>
+          // Another language was chosen earlier: fetch its texts now and show the page with them (or in English after 2 s).
+          try {
+            const l = localStorage.getItem('kit-lang');
+            const h = document.documentElement;
+            if (['vi', 'zh-Hans', 'zh-Hant', 'ja', 'ko'].includes(l)) {
+              window.kitTexts = { [l]: fetch(`${h.dataset.i18n}.${l}.json`).then((r) => (r.ok ? r.json() : Promise.reject(r.status))) };
+              h.classList.add('is-translating');
+              setTimeout(() => h.classList.remove('is-translating'), 2000);
+            }
+          } catch {}
+        </script>
+      )
+    }
   </head>
   <body class="kit">
     <a class="skip-link" href="#main">Skip to content</a>
     <CookieConsent />
     <KitTop tab={tab} lang={lang} dict={dict} />
     <main id="main"><slot /></main>
-    <KitFooter translate={!!dict} />
+    <KitFooter translate={lang} />
     <script>
       import '../scripts/kit';
     </script>

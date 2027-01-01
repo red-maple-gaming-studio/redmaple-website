@@ -57,7 +57,7 @@
   flex-wrap: wrap;
   gap: 4px 10px;
   color: var(--gold);
-  font: 13px/1.5 'JetBrains Mono', monospace;
+  font: 13px/1.5 'JetBrains Mono', system-ui, monospace;
   letter-spacing: 0.06em;
   text-transform: uppercase;
 }
@@ -81,7 +81,7 @@
   border-radius: 999px;
   background: var(--kpanel2);
   color: #d9ccff;
-  font: 13px/1.5 'JetBrains Mono', monospace;
+  font: 13px/1.5 'JetBrains Mono', system-ui, monospace;
 }
 .guide--api .gbody a:not([class]) {
   color: var(--gold);
@@ -104,7 +104,7 @@
   line-height: 1.6;
 }
 .guide--api code {
-  font-family: 'JetBrains Mono', monospace;
+  font-family: 'JetBrains Mono', system-ui, monospace;
   font-size: 0.92em;
 }
 .guide--api .gbody h2 {
@@ -149,7 +149,7 @@
   display: block;
   margin-bottom: 4px;
   color: var(--kmute);
-  font: 12px/1.5 'JetBrains Mono', monospace;
+  font: 12px/1.5 'JetBrains Mono', system-ui, monospace;
   text-transform: uppercase;
 }
 .asteps a[aria-current] small {
@@ -165,7 +165,7 @@
 }
 .asec__n {
   color: var(--gold);
-  font: 13px/1.5 'JetBrains Mono', monospace;
+  font: 13px/1.5 'JetBrains Mono', system-ui, monospace;
   text-transform: uppercase;
 }
 .guide--api .gbody .asec h2 {
@@ -181,7 +181,7 @@
   padding: 16px 20px;
   border-radius: 12px;
   background: var(--kpanel);
-  font: 14px/1.6 'JetBrains Mono', monospace;
+  font: 14px/1.6 'JetBrains Mono', system-ui, monospace;
 }
 .afacts dt {
   color: var(--kmute);
@@ -216,7 +216,7 @@
   gap: 12px;
   padding: 12px 20px 0;
   color: var(--kmute);
-  font: 12px/1.5 'JetBrains Mono', monospace;
+  font: 12px/1.5 'JetBrains Mono', system-ui, monospace;
   text-transform: uppercase;
 }
 .acode__top button {
@@ -226,7 +226,7 @@
   border-radius: 8px;
   background: transparent;
   color: var(--ktext);
-  font: 13px 'JetBrains Mono', monospace;
+  font: 13px 'JetBrains Mono', system-ui, monospace;
 }
 .acode__top button:hover {
   border-color: var(--gold);
@@ -290,7 +290,7 @@
 .atable th {
   background: #25213a;
   color: var(--kmute);
-  font: 12px/1.6 'JetBrains Mono', monospace;
+  font: 12px/1.6 'JetBrains Mono', system-ui, monospace;
   text-transform: uppercase;
 }
 .atable th:first-child {
@@ -323,7 +323,7 @@
 .aname,
 .atype,
 .akindc {
-  font: 13.5px/1.75 'JetBrains Mono', monospace;
+  font: 13.5px/1.75 'JetBrains Mono', system-ui, monospace;
 }
 .aname,
 .guide--api .gbody .aname a {
@@ -359,7 +359,7 @@
   border: 0;
   background: none;
   color: var(--gold);
-  font: 14px 'JetBrains Mono', monospace;
+  font: 14px 'JetBrains Mono', system-ui, monospace;
 }
 .amore::after {
   content: ' ▾';
@@ -389,7 +389,7 @@
 }
 .alinks a {
   color: var(--gold) !important;
-  font: 15px 'JetBrains Mono', monospace;
+  font: 15px 'JetBrains Mono', system-ui, monospace;
   text-decoration: underline;
   text-underline-offset: 4px;
 }
@@ -399,7 +399,7 @@
   align-items: center;
   gap: 8px;
   color: var(--kmute);
-  font: 12px 'JetBrains Mono', monospace;
+  font: 12px 'JetBrains Mono', system-ui, monospace;
 }
 .achips span {
   text-transform: uppercase;
@@ -427,12 +427,12 @@
   margin-top: 0;
   padding-right: 32px;
   color: var(--gold);
-  font: 700 21px/1.4 'JetBrains Mono', monospace;
+  font: 700 21px/1.4 'JetBrains Mono', system-ui, monospace;
 }
 .amember h3 small,
 .aover h4 small {
   color: var(--kmute);
-  font: 400 16px/1.4 'JetBrains Mono', monospace;
+  font: 400 16px/1.4 'JetBrains Mono', system-ui, monospace;
 }
 .guide--api .gbody .ahash {
   position: absolute;
@@ -453,7 +453,7 @@
 .aover h5 {
   margin-top: 22px;
   color: var(--kmute);
-  font: 400 12px/1.5 'JetBrains Mono', monospace;
+  font: 400 12px/1.5 'JetBrains Mono', system-ui, monospace;
   text-transform: uppercase;
 }
 .aover h5 + * {
@@ -498,7 +498,7 @@
 }
 .ause__tag {
   color: var(--gold);
-  font: 13px 'JetBrains Mono', monospace;
+  font: 13px 'JetBrains Mono', system-ui, monospace;
 }
 .gbody .ause h2 {
   margin: 8px 0;
@@ -632,7 +632,7 @@
   top: 12px;
   right: 14px;
   color: var(--kmute);
-  font: 12px/18px 'JetBrains Mono', monospace;
+  font: 12px/18px 'JetBrains Mono', system-ui, monospace;
   pointer-events: none;
 }
 .atree__find input:not(:placeholder-shown) + kbd {
@@ -690,7 +690,7 @@
   min-width: 0;
   padding-left: 6px;
   color: var(--ktext);
-  font: 14px/1.6 'JetBrains Mono', monospace;
+  font: 14px/1.6 'JetBrains Mono', system-ui, monospace;
 }
 .atree__row small {
   color: var(--kmute);
@@ -702,13 +702,13 @@
 .atree__types p {
   margin: 10px 12px 4px;
   color: var(--kmute);
-  font: 12px/1.5 'JetBrains Mono', monospace;
+  font: 12px/1.5 'JetBrains Mono', system-ui, monospace;
   text-transform: uppercase;
 }
 .side__nav .atree__types a {
   padding-block: 4px;
   color: var(--ktext);
-  font: 13.5px/1.5 'JetBrains Mono', monospace;
+  font: 13.5px/1.5 'JetBrains Mono', system-ui, monospace;
 }
 .side__nav.atree a.is-current,
 .side__nav.atree .atree__guide {

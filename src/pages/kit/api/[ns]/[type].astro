@@ -52,12 +52,12 @@ const toc = [
   events.length && { id: 'events', label: 'Events' },
   !isInterface && methods.length && { id: 'methods', label: callsTitle },
   !isInterface && methods.length && { id: 'details', label: onlyMethods ? 'Method details' : 'Details' },
-  ...(isInterface ? [] : methods.slice(0, TOC_MAX).map(([id, l]) => ({ id, label: label(l[0]), sub: true }))),
+  ...(isInterface ? [] : methods.slice(0, TOC_MAX).map(([id, l]) => ({ id, label: label(l[0]), sub: true, name: true }))),
   !isInterface && methods.length > TOC_MAX && { label: `+ ${methods.length - TOC_MAX} more`, sub: true },
-  ...(t.nested ?? []).map((x) => ({ id: x.name.toLowerCase().replace('.', '-'), label: x.name })),
+  ...(t.nested ?? []).map((x) => ({ id: x.name.toLowerCase().replace('.', '-'), label: x.name, name: true })),
   uses.length && { id: 'used-by', label: 'Used by' },
   see.length && { id: 'see-also', label: 'See also' },
-].filter(Boolean) as { id?: string; label: string; sub?: boolean }[];
+].filter(Boolean) as { id?: string; label: string; sub?: boolean; name?: boolean }[];
 const lists = (blocks: string[] = []) => blocks.reduce<(string | string[])[]>((o, b) => {
   if (!b.startsWith('* ')) return [...o, b];
   const l = o.at(-1);
@@ -114,7 +114,7 @@ const sig = (m: ApiMember) => `(${(m.types ?? []).join(', ')})`;
               <tr class:list={[i >= 5 && 'is-extra-phone']}>
                 <td class="aname"><a href={`#${id}`}>{label(l[0])}</a></td>
                 <td class="atype aret" set:html={typeHtml(l[0].returnType ?? t.name)} />
-                <td>{plain(memberShort(l[0]))}{l.length > 1 && !l[0].short && ` ${l.length} overloads.`}</td>
+                <td><span>{plain(memberShort(l[0]))}</span>{l.length > 1 && !l[0].short && <>{' '}<span>{l.length} overloads.</span></>}</td>
               </tr>
             ))}
           </tbody>
@@ -124,12 +124,12 @@ const sig = (m: ApiMember) => `(${(m.types ?? []).join(', ')})`;
       <h2 id="details">{onlyMethods ? 'Method details' : 'Details'}</h2>
       {methods.map(([id, l]) => (
         <section class="amember">
-          <h3 id={id}><span>{label(l[0])}</span>{l.length > 1 ? <small> {l.length} overloads</small> : <small>{sig(l[0])}</small>}<a href={`#${id}`} class="ahash" aria-label={`Link to ${label(l[0])}`}>#</a></h3>
+          <h3 id={id}><span translate="no">{label(l[0])}</span>{l.length > 1 ? <small> {l.length} overloads</small> : <small translate="no">{sig(l[0])}</small>}<a href={`#${id}`} class="ahash" aria-label={`Link to ${label(l[0])}`}>#</a></h3>
           {l.map((m) => {
             const also = memberSee(t, m).filter((x) => refHref(x));
             return (
               <div class="aover">
-                {l.length > 1 && <h4><small>{label(m)}{sig(m)}</small></h4>}
+                {l.length > 1 && <h4 translate="no"><small>{label(m)}{sig(m)}</small></h4>}
                 <Code code={m.decl} label="C# · Declaration" />
                 {m.summary.map((s) => <p set:html={rich(s, t.name)} />)}
                 {m.remarks?.length && <><h5>Remarks</h5>{lists(m.remarks).map((b) => (Array.isArray(b) ? <ul>{b.map((x) => <li set:html={rich(x, t.name)} />)}</ul> : <p set:html={rich(b, t.name)} />))}</>}
@@ -144,7 +144,7 @@ const sig = (m: ApiMember) => `(${(m.types ?? []).join(', ')})`;
                     </div>
                   </>
                 )}
-                {m.returnType && m.returnType !== 'void' && <><h5>Returns</h5><p class="areturns"><span class="akind" set:html={typeHtml(m.returnType)} /> <span set:html={(m.returns ?? []).map((s) => rich(s, t.name)).join(' ')} /></p></>}
+                {m.returnType && m.returnType !== 'void' && <><h5>Returns</h5><p class="areturns"><span class="akind" translate="no" set:html={typeHtml(m.returnType)} /> <span set:html={(m.returns ?? []).map((s) => rich(s, t.name)).join(' ')} /></p></>}
                 {m.exceptions?.length && (
                   <>
                     <h5>Exceptions</h5>
@@ -157,7 +157,7 @@ const sig = (m: ApiMember) => `(${(m.types ?? []).join(', ')})`;
                   </>
                 )}
                 {m.example && <><h5>Example</h5><Code code={m.example} /></>}
-                {also.length > 0 && <p class="achips"><span>See also</span>{also.map((x) => <a href={refHref(x)}>{x.replace(`${t.name}.`, '')}</a>)}</p>}
+                {also.length > 0 && <p class="achips"><span>See also</span>{also.map((x) => <a href={refHref(x)} translate="no">{x.replace(`${t.name}.`, '')}</a>)}</p>}
               </div>
             );
           })}
@@ -167,7 +167,7 @@ const sig = (m: ApiMember) => `(${(m.types ?? []).join(', ')})`;
   )}
   {t.nested?.map((x) => (
     <section>
-      <h2 id={x.name.toLowerCase().replace('.', '-')}>{x.name}</h2>
+      <h2 id={x.name.toLowerCase().replace('.', '-')} translate="no">{x.name}</h2>
       {x.summary.map((s) => <p set:html={rich(s, t.name)} />)}
       <Code code={x.decl} label="C# · Declaration" />
       <ApiMembers type={x} members={x.members ?? []} head="Member" id={false} />

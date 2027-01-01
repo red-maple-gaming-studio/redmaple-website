@@ -28,14 +28,14 @@ const { ns, type } = Astro.props;
             <svg viewBox="0 0 6 8" aria-hidden="true"><path d="M0 0l6 4-6 4z" /></svg>
           </button>
           <a href={nsHref(n)} class:list={[n.slug === ns && !type && 'is-current']} aria-current={n.slug === ns && !type ? 'page' : undefined}>
-            <span>{i ? `.${n.label}` : n.label}</span><small>{n.types.length}</small>
+            <span translate="no">{i ? `.${n.label}` : n.label}</span><small>{n.types.length}</small>
           </a>
         </div>
         <div class="atree__types" id={`tree-${n.slug}`} hidden={n.slug !== ns}>
           {byKind(n).map((g) => (
             <div data-api-kind>
               <p>{g.label}<span> · {g.types.length}</span></p>
-              {g.types.map((t) => <a href={typeHref(t)} class:list={[t.name === type && 'is-current']} aria-current={t.name === type ? 'page' : undefined}>{t.name}</a>)}
+              {g.types.map((t) => <a href={typeHref(t)} class:list={[t.name === type && 'is-current']} aria-current={t.name === type ? 'page' : undefined} translate="no">{t.name}</a>)}
             </div>
           ))}
         </div>

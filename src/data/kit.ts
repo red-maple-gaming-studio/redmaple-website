@@ -121,7 +121,7 @@ export const LANGS = [
   { code: 'ko', name: '한국어' },
 ];
 
-// Labels around the guides. Editor names match the kit's own translations. The guides themselves are English for now.
+// Labels around the guides. Editor names match the kit's own translations. The texts of the pages are in src/i18n/kit/.
 // Order: vi, zh-Hans, zh-Hant, ja, ko.
 const T: Record<string, [string, string, string, string, string]> = {
   Overview: ['Tổng quan', '概览', '概覽', '概要', '개요'],
@@ -151,6 +151,8 @@ const T: Record<string, [string, string, string, string, string]> = {
   'Data files': ['Tệp dữ liệu', '数据文件', '資料檔案', 'データファイル', '데이터 파일'],
   'C# API': ['C# API', 'C# API', 'C# API', 'C# API', 'C# API'],
   'MCP instructions': ['Hướng dẫn MCP', 'MCP 说明', 'MCP 說明', 'MCP の手順', 'MCP 안내'],
+  API: ['API', 'API', 'API', 'API', 'API'],
+  types: ['kiểu', '个类型', '個類型', '個の型', '개 타입'],
   Changelog: ['Nhật ký thay đổi', '更新日志', '更新日誌', '変更履歴', '변경 기록'],
   'On this page': ['Trên trang này', '本页内容', '本頁內容', 'このページの内容', '이 페이지에서'],
   Previous: ['Trước', '上一页', '上一頁', '前へ', '이전'],
@@ -163,13 +165,6 @@ const T: Record<string, [string, string, string, string, string]> = {
   'Search the docs': ['Tìm trong tài liệu', '搜索文档', '搜尋文件', 'ドキュメントを検索', '문서 검색'],
   'Get Lite Kit (Free)': ['Tải Lite Kit (Miễn phí)', '获取 Lite Kit（免费）', '取得 Lite Kit（免費）', 'Lite Kit を入手（無料）', 'Lite Kit 받기(무료)'],
   'Get Core Kit': ['Tải Core Kit', '获取 Core Kit', '取得 Core Kit', 'Core Kit を入手', 'Core Kit 받기'],
-  'This page is in English for now. Only the menus are translated.': [
-    'Trang này hiện chỉ có tiếng Anh. Mới dịch phần menu.',
-    '本页内容目前只有英文，仅菜单已翻译。',
-    '本頁內容目前只有英文，僅選單已翻譯。',
-    'このページの本文は現在英語のみです。翻訳済みなのはメニューだけです。',
-    '이 페이지의 본문은 아직 영어로만 제공됩니다. 메뉴만 번역되어 있습니다.',
-  ],
 };
 export const I18N: Record<string, Record<string, string>> = Object.fromEntries(
   LANGS.slice(1).map((l, i) => [l.code, Object.fromEntries(Object.entries(T).map(([k, v]) => [k, v[i]]))]),

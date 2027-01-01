@@ -28,7 +28,7 @@ interface Props {
   /** API pages: what the tree marks. */
   tree?: { ns?: string; type?: string };
   /** sub: one step in, under the entry before it. No id: plain text. */
-  toc?: { id?: string; label: string; sub?: boolean }[];
+  toc?: { id?: string; label: string; sub?: boolean; /** A name from the code: never translated. */ name?: boolean }[];
   /** C# API pages: the path above the title. The title then stands in the page, with no band; the API tab has its own band above. */
   path?: (Link | string)[];
   /** The label of the phone's side menu button; the current page's name when left out. */
@@ -38,6 +38,8 @@ interface Props {
 }
 const { title, heading = title, description, tab, chip, home, parent, image, groups = [], tree, toc = [], prev, next, path, menuLabel } = Astro.props;
 const root = { docs: { href: '/kit/docs/', label: 'Docs' }, api: { href: '/kit/api/', label: 'API' }, tutorials: { href: '/kit/tutorials/', label: 'Tutorials' } }[tab];
+/** Previous / Next of the API pages is a type's name. */
+const nameOnly = (l: Link) => (l.note && !l.label.includes(' ') ? 'no' : undefined);
 const current = groups.flatMap((g) => g.items).find((i) => i.current);
 ---
 
@@ -83,7 +85,7 @@ const current = groups.flatMap((g) => g.items).find((i) => i.current);
     <aside class="side">
       {!tree && <DocsSearch />}
       <button type="button" class="side__btn" aria-expanded="false" aria-controls="side-nav" data-side-btn>
-        <span>{!tree && <small data-t={tab === 'docs' ? 'Docs menu' : 'Tutorials'}>{tab === 'docs' ? 'Docs menu' : 'Tutorials'}</small>}<b>{menuLabel ?? current?.label}</b></span>
+        <span>{!tree && <small data-t={tab === 'docs' ? 'Docs menu' : 'Tutorials'}>{tab === 'docs' ? 'Docs menu' : 'Tutorials'}</small>}<b translate={tree?.ns ? 'no' : undefined} data-t={menuLabel ? undefined : current?.label}>{menuLabel && !tree?.ns ? menuLabel.split(' · ').map((l, i) => <>{i > 0 && ' · '}<span data-t={l}>{l}</span></>) : (menuLabel ?? current?.label)}</b></span>
         <svg viewBox="0 0 10 6" aria-hidden="true"><path d="M1 1l4 4 4-4"></path></svg>
       </button>
       {tree ? <ApiTree {...tree} /> : <nav id="side-nav" class="side__nav" aria-label={root.label}>
@@ -102,22 +104,21 @@ const current = groups.flatMap((g) => g.items).find((i) => i.current);
       </nav>}
     </aside>
     <article class="gbody">
-      <p class="gnote" hidden data-lang-note data-t="This page is in English for now. Only the menus are translated.">This page is in English for now. Only the menus are translated.</p>
       {tab === 'tutorials' && <a class="gall" href="/kit/tutorials/">← <span data-t="All tutorials">All tutorials</span></a>}
       {
         path && (
           <header class="ahead">
             <nav class="ahead__path" aria-label={tree ? 'Path in the API' : 'Breadcrumb'}>
-              {path.map((p, i) => <>{i > 0 && <span aria-hidden="true">·</span>}{typeof p === 'string' ? <span aria-current="page">{p}</span> : <a href={p.href}>{p.label}</a>}</>)}
+              {path.map((p, i) => <>{i > 0 && <span aria-hidden="true">·</span>}{typeof p === 'string' ? <span aria-current="page" translate={tree?.ns ? 'no' : undefined}>{p}</span> : <a href={p.href}>{p.label}</a>}</>)}
             </nav>
-            <div class="ahead__title"><h1>{heading}</h1>{chip && <span class="akind">{chip}</span>}</div>
+            <div class="ahead__title"><h1 translate={tree?.type ? 'no' : undefined}>{heading}</h1>{chip && <span class="akind">{chip}</span>}</div>
           </header>
         )
       }
       <slot />
       <nav class="gpager" aria-label="Previous and next">
-        {prev ? <a href={prev.href}><small>← <span data-t="Previous">Previous</span>{prev.note && ` · ${prev.note}`}</small><b>{prev.label}</b></a> : <span />}
-        {next && <a class="gpager__next" href={next.href}><small><span data-t="Next">Next</span>{next.note && ` · ${next.note}`} →</small><b>{next.label}</b></a>}
+        {prev ? <a href={prev.href}><small>← <span data-t="Previous">Previous</span>{prev.note && <span translate="no"> · {prev.note}</span>}</small><b translate={nameOnly(prev)}>{prev.label}</b></a> : <span />}
+        {next && <a class="gpager__next" href={next.href}><small><span data-t="Next">Next</span>{next.note && <span translate="no"> · {next.note}</span>} →</small><b translate={nameOnly(next)}>{next.label}</b></a>}
       </nav>
     </article>
     <aside class="toc" aria-label="On this page">
@@ -125,7 +126,7 @@ const current = groups.flatMap((g) => g.items).find((i) => i.current);
         toc.length > 0 && (
           <>
             <p data-t="On this page">On this page</p>
-            <ul data-toc>{toc.map((t) => <li class:list={[t.sub && 'toc__sub']}>{t.id ? <a href={`#${t.id}`}>{t.label}</a> : <span>{t.label}</span>}</li>)}</ul>
+            <ul data-toc>{toc.map((t) => <li class:list={[t.sub && 'toc__sub']}>{t.id ? <a href={`#${t.id}`} translate={t.name ? 'no' : undefined}>{t.label}</a> : <span>{t.label}</span>}</li>)}</ul>
           </>
         )
       }

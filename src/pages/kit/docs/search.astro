@@ -25,13 +25,16 @@ import { KIT_NAME } from '../../../data/kit';
   </div>
   <script>
     import type { Entry } from './search-index.json';
+    import { onLang, tr } from '../../../scripts/lang';
     const q = (new URLSearchParams(location.search).get('q') ?? '').trim();
     const input = document.querySelector<HTMLInputElement>('[data-search] [data-docs-q]')!;
     const count = document.querySelector<HTMLElement>('[data-search-count]')!;
     const list = document.querySelector<HTMLElement>('[data-search-list]')!;
+    const get = async (file: string): Promise<Entry[]> => (await fetch(`/kit/docs/${file}.json`)).json();
+    let turn = 0;
     input.value = q;
     if (!q) input.focus();
-    else run().catch(() => (count.textContent = 'The search could not load. Reload the page to try again.'));
+    else onLang((code) => run(code).catch(() => (count.textContent = tr('The search could not load. Reload the page to try again.'))));
 
     /** Text with the searched words marked, built from text nodes only. */
     function marked(text: string, words: string[]) {
@@ -43,19 +46,28 @@ import { KIT_NAME } from '../../../data/kit';
       });
       return f;
     }
-    async function run() {
-      const all: Entry[] = await (await fetch('/kit/docs/search-index.json')).json();
+    async function run(code: string) {
+      const mine = ++turn;
+      // English words also find a page in another language.
+      const [english, all] = await Promise.all([get('search-index'), code === 'en' ? null : get(`search-index.${code}`)]).then(([en, x]) => [en, x ?? en]);
+      if (mine !== turn) return;
       const words = q.toLowerCase().split(/\s+/);
       const hits = all
-        .map((e) => {
-          const head = `${e.section || e.title}`.toLowerCase();
-          const body = `${e.title} ${e.section} ${e.text}`.toLowerCase();
+        .map((e, i) => {
+          const en = english[i];
+          const head = `${e.section || e.title} ${en.section || en.title}`.toLowerCase();
+          const body = `${e.title} ${e.section} ${e.text} ${en.title} ${en.section} ${en.text}`.toLowerCase();
           if (!words.every((w) => body.includes(w))) return { e, score: 0 };
           return { e, score: words.reduce((n, w) => n + (head.includes(w) ? (e.section ? 5 : 8) : 1), 0) };
         })
         .filter((h) => h.score)
         .sort((a, b) => b.score - a.score);
-      count.textContent = hits.length ? `${hits.length} result${hits.length === 1 ? '' : 's'} for “${q}”${hits.length > 20 ? ', best 20 shown' : ''}` : `Nothing found for “${q}”`;
+      count.textContent = !hits.length
+        ? tr('Nothing found for “{q}”', { q })
+        : hits.length === 1
+          ? tr('1 result for “{q}”', { q })
+          : tr('{n} results for “{q}”', { n: hits.length, q }) + (hits.length > 20 ? tr(', best 20 shown') : '');
+      list.replaceChildren();
       document.querySelector<HTMLElement>('[data-search-empty]')!.hidden = hits.length > 0;
       for (const { e } of hits.slice(0, 20)) {
         const at = Math.max(0, e.text.toLowerCase().indexOf(words[0]) - 60);
@@ -66,6 +78,7 @@ import { KIT_NAME } from '../../../data/kit';
         const p = document.createElement('p');
         p.append(marked((at ? '…' : '') + e.text.slice(at, at + 170) + (e.text.length > at + 170 ? '…' : ''), words));
         a.append(b, kind, p);
+        if (code !== 'en') a.lang = code;
         const li = document.createElement('li');
         li.append(a);
         list.append(li);

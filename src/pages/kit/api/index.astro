@@ -24,7 +24,7 @@ const toc = [{ id: 'overview', label: 'Overview' }, { id: 'quick-start', label: 
   <div class="atable atable--ns">
     <table>
       <thead><tr><th scope="col">Namespace</th><th scope="col">Types</th><th scope="col">What it is for</th></tr></thead>
-      <tbody>{NAMESPACES.map((n, i) => <tr><td class="aname"><a href={nsHref(n)}>{i ? `.${n.label}` : n.ns}</a></td><td class="atype">{n.types.length}<span class="ansn"> types</span></td><td>{n.use}</td></tr>)}</tbody>
+      <tbody>{NAMESPACES.map((n, i) => <tr><td class="aname"><a href={nsHref(n)}>{i ? `.${n.label}` : n.ns}</a></td><td class="atype">{n.types.length}{' '}<span class="ansn" data-t="types">types</span></td><td>{n.use}</td></tr>)}</tbody>
     </table>
   </div>
 </GuideShell>

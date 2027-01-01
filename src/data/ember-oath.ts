@@ -579,10 +579,10 @@ t.defeated = 0.8f;          // time to see who fell`,
   },
 ];
 
-export const partSearchText = (part: Part, step: number) =>
+const noTags = (s: string) => s.replace(/<[^>]+>/g, '').replace(/\s+/g, ' ').trim();
+export const partSearchText = (part: Part, step: number, tr = (s: string) => s) =>
   part.steps[step].blocks
-    .map((b) => ('p' in b ? b.p : 'list' in b ? b.list.join(' ') : 'tip' in b ? `${b.tip} ${b.text}` : 'table' in b ? b.table.rows.flat().join(' ') : 'caption' in b ? b.caption : ''))
+    .flatMap((b) => ('p' in b ? [b.p] : 'list' in b ? b.list : 'tip' in b ? [b.tip, b.text] : 'table' in b ? b.table.rows.flat() : 'caption' in b ? [b.caption ?? ''] : []))
+    .map((s) => tr(noTags(s)))
     .join(' ')
-    .replace(/<[^>]+>/g, '')
-    .replace(/\s+/g, ' ')
     .trim();

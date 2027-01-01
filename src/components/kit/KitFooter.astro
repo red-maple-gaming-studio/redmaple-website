@@ -4,7 +4,7 @@ import NeoLogo from '../NeoLogo.astro';
 import UnityBadge from './UnityBadge.astro';
 import { KIT_TABS, KIT_DISCORD_URL, UNITY_NOTICE } from '../../data/kit';
 import { SOCIALS, ext } from '../../data/site';
-// Only a page that is translated as a whole has its footer links translated.
+// Only a page with the language dropdown has its footer links translated.
 const { translate = false } = Astro.props as { translate?: boolean };
 const t = (label: string) => (translate ? label : undefined);
 ---

@@ -6,7 +6,7 @@ const { ns, link } = Astro.props;
 ---
 
 <dl class="afacts" id="overview">
-  <dt>Namespace</dt><dd>{link ? <a href={nsHref(NAMESPACES.find((n) => n.ns === ns)!)}>{ns}</a> : ns}</dd>
-  <dt>Assembly</dt><dd>{ASSEMBLY}</dd>
+  <dt>Namespace</dt><dd translate="no">{link ? <a href={nsHref(NAMESPACES.find((n) => n.ns === ns)!)}>{ns}</a> : ns}</dd>
+  <dt>Assembly</dt><dd translate="no">{ASSEMBLY}</dd>
   <dt>In</dt><dd><span class="akind">Lite Kit</span> <span class="akind">Core Kit</span> <small>Same API in both</small></dd>
 </dl>

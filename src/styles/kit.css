@@ -34,9 +34,14 @@
 .kbtn {
   font-family: var(--head);
 }
+/* A page opened in another language: its texts are on their way */
+.is-translating #main {
+  visibility: hidden;
+}
 /* Space Grotesk sets Vietnamese double accents beside their letters, so those headings and buttons use Inter */
-.kit :is(h1, h2, h3, h4, .kbtn):lang(vi),
-.kit :is(h1, h2, h3, h4, .kbtn) :lang(vi) {
+.kit :is(h1, h2, h3, h4, .kbtn, .gband__title):lang(vi),
+.kit :is(h1, h2, h3, h4, .kbtn, .gband__title) :lang(vi),
+.kit .sres :lang(vi) b {
   font-family: 'Inter', system-ui, sans-serif;
 }
 .kit-html {
@@ -211,10 +216,12 @@
 
 /* ---------- Overview ---------- */
 /* Translated text breaks between words or phrases, not inside them */
-:is(.khero, .ksec) :lang(ko) {
+:is(.khero, .ksec, .gband, .guide, .tuts) :lang(ko) {
   word-break: keep-all;
 }
-:is(.khero, .ksec) :lang(ja) {
+:is(.khero, .ksec) :lang(ja),
+:is(.gband, .guide, .tuts) :is(h1, h2, h3, h4):lang(ja),
+:is(.gband, .guide, .tuts) :is(h1, h2, h3, h4) :lang(ja) {
   word-break: auto-phrase;
 }
 .ksec .kcmp :lang(ja) {
@@ -312,7 +319,7 @@
   line-height: 24px;
 }
 .kseries__label {
-  font-family: 'JetBrains Mono', monospace;
+  font-family: 'JetBrains Mono', system-ui, monospace;
   font-size: 11px;
   line-height: 16px;
   letter-spacing: 0.055em;
@@ -823,7 +830,7 @@
 .gcode {
   padding: 16px 18px;
   background: var(--kdeep);
-  font-family: 'JetBrains Mono', monospace;
+  font-family: 'JetBrains Mono', system-ui, monospace;
   font-size: 14px;
   line-height: 1.6;
 }
@@ -1412,7 +1419,7 @@
   padding: 1px 6px;
   border-radius: 5px;
   background: var(--kpanel2);
-  font-family: 'JetBrains Mono', monospace;
+  font-family: 'JetBrains Mono', system-ui, monospace;
   font-size: 0.86em;
 }
 .gshot video {
@@ -1488,7 +1495,7 @@
   padding: 16px 18px;
   overflow: auto;
   background: var(--kdeep) !important;
-  font-family: 'JetBrains Mono', monospace;
+  font-family: 'JetBrains Mono', system-ui, monospace;
   font-size: 13.5px;
   line-height: 1.6;
   overflow-wrap: normal;

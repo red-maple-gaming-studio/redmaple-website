@@ -1,4 +1,4 @@
-import './lang';
+import { onLang, tr } from './lang';
 // Kit pages: the docs side menu.
 
 // ---------- Docs ----------
@@ -69,23 +69,33 @@ document.querySelectorAll<HTMLButtonElement>('[data-copy]').forEach((b) =>
     const code = b.closest('.ecode')?.querySelector('pre')?.textContent ?? '';
     try {
       await navigator.clipboard.writeText(code);
-      b.textContent = 'Copied';
+      b.textContent = tr('Copied');
     } catch {
-      b.textContent = 'Press Ctrl+C';
+      b.textContent = tr('Press Ctrl+C');
     }
-    setTimeout(() => (b.textContent = 'Copy'), 1600);
+    setTimeout(() => (b.textContent = tr('Copy')), 1600);
   }),
 );
 
 // ---------- C# API reference ----------
 // "Show all" under a long table.
-document.querySelectorAll<HTMLButtonElement>('[data-more]').forEach((b) =>
+document.querySelectorAll<HTMLButtonElement>('[data-more]').forEach((b) => {
+  const write = () => (b.textContent = tr(b.classList.contains('is-open') ? 'Show fewer' : b.dataset.more!));
   b.addEventListener('click', () => {
-    const folded = b.previousElementSibling!.classList.toggle('is-folded');
-    b.classList.toggle('is-open', !folded);
-    b.textContent = folded ? b.dataset.more! : 'Show fewer';
-  }),
-);
+    b.classList.toggle('is-open', !b.previousElementSibling!.classList.toggle('is-folded'));
+    write();
+  });
+  onLang(write);
+});
+// "Link to …" on the # beside a member, and "… types" on the arrows of the side menu.
+const named = [...document.querySelectorAll('.ahash, .atree__row > button')].map((el) => ({ el, label: el.getAttribute('aria-label')! }));
+if (named.length)
+  onLang(() =>
+    named.forEach(({ el, label }) => {
+      const link = label.match(/^Link to (.+)$/)?.[1];
+      el.setAttribute('aria-label', link ? tr('Link to {name}', { name: link }) : tr('{name} types', { name: label.replace(/ types$/, '') }));
+    }),
+  );
 // The side menu of the API pages: namespaces open and shut, and the filter looks through every type.
 const tree = document.querySelector<HTMLElement>('[data-api-tree]');
 if (tree) {
@@ -125,7 +135,7 @@ if (tree) {
     }
     rest.forEach((r) => (r.hidden = !!q));
     tree.classList.toggle('is-filtered', !!q);
-    none.textContent = !q ? '' : total ? `${total} type${total === 1 ? '' : 's'} found` : 'No types match.';
+    none.textContent = !q ? '' : total === 1 ? tr('1 type found') : total ? tr('{n} types found', { n: total }) : tr('No types match.');
   };
   box.addEventListener('input', run);
   box.addEventListener('keydown', (e) => {
@@ -146,5 +156,5 @@ if (tree) {
     box.focus();
     box.select();
   });
-  if (box.value) run(); // kept by the browser on Back
+  onLang(() => box.value && run()); // also kept by the browser on Back
 }
