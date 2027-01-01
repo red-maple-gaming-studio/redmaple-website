@@ -124,6 +124,7 @@ export async function savePosts(env, changes) {
     const { head, files } = await load(env);
     const stale = changes.filter((c) => files.get(c.id)?.sha !== c.sha).map((c) => c.id);
     if (stale.length) throw new Problem(409, 'Someone changed these posts since you opened this page. Nothing was saved.', { stale });
+    if (changes.some((c) => readPost('', '', files.get(c.id).text).soon)) throw new Problem(422, 'A "Coming soon" entry is not a post yet, so it has no status. Nothing was saved.');
     // Paths come from the list GitHub gave, never from the request.
     const edits = changes.map((c) => ({ ...c, file: files.get(c.id), text: withStatus(files.get(c.id).text, c.status) })).filter((e) => e.text !== e.file.text);
     if (!edits.length) return { commit: null, saved: 0 };

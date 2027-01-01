@@ -2,10 +2,10 @@
 import { signedIn } from './access.js';
 import { Problem, listPosts, readChanges, savePosts } from './posts.js';
 
-// Pictures also come from the site: the posts' covers.
+// From the site come the posts' covers, and the page looks there whether a change is live.
 const SAFE = {
   'Cache-Control': 'no-store',
-  'Content-Security-Policy': "default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' https://redmaple.neoprototype.ca; font-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'",
+  'Content-Security-Policy': "default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' https://redmaple.neoprototype.ca; font-src 'self'; connect-src 'self' https://redmaple.neoprototype.ca; base-uri 'none'; form-action 'none'; frame-ancestors 'none'",
   'Referrer-Policy': 'no-referrer',
   'X-Content-Type-Options': 'nosniff',
   'X-Robots-Tag': 'noindex',

@@ -16,7 +16,7 @@ The admin is at `https://redmaple-devlog-admin.<name>.workers.dev`. `<name>` is 
 
 ## 2. Put the Worker online
 
-It lets nobody in until step 4 is done. You need [Node.js](https://nodejs.org) and a copy of this repository on the branch `devlog-admin` (on `main` once the trial is merged). In a terminal, in the `worker` folder:
+It lets nobody in until step 4 is done. You need [Node.js](https://nodejs.org) and a copy of this repository. In a terminal, in the `worker` folder:
 
 ```
 npm install
@@ -69,10 +69,8 @@ Write down the address it prints. Open it: it should say "You are not signed in.
 
 ## 6. Try it
 
-The site only follows a post's status once the branch `devlog-admin` is merged into `main`. Before that, a save is stored on GitHub but the site does not change.
-
 1. Reload the admin page. The posts show.
-2. Set one post to Hidden and save. A few minutes later it is gone from the Devlog list, and its link still works.
+2. Set one post to Hidden and save. After about 2 minutes the admin says that the change is live: the post is gone from the Devlog list, and its link still works. If a Devlog page was already open, reload it: browsers keep the old page for up to 10 minutes.
 3. Set it back to Published.
 
 ## 7. Turn on Sign in on the site
@@ -87,6 +85,7 @@ The **Sign in** link shows in the top bar and in the phone menu after the next p
 
 ## Good to know
 
+- **Coming soon entries are not posts.** They have no text and no page, only a faded card on the Project Dragon page, so they have no status to pick. To make one a post, its file in `src/content/devlog/` needs its text and a `date`, and the line `soon: true` has to go.
 - **Drafts are not private.** This repository is public, so anyone can read a draft's text on GitHub. Don't put anything secret in one.
 - Saves show on GitHub under the name of the person who made the token. Who pressed Save is only in the Worker's log in Cloudflare.
 - Everyone with a neoprototype.ca account can use the admin. For fewer people, name their emails in the policy in step 4 instead.

@@ -69,6 +69,14 @@ test('a save is one commit and changes only the status line', async () => {
   assert.equal(withStatus(A, 'published'), A);
 });
 
+test('a coming soon entry has no status to save', async () => {
+  const soon = '---\ntitle: Later\ntag: dragon\nsummary: x\nsoon: true\n---\n';
+  const gh = standIn({ 'first.md': A, 'later.md': soon });
+  const res = await save([{ id: 'first', sha: sha(A), status: 'draft' }, { id: 'later', sha: sha(soon), status: 'hidden' }]);
+  assert.equal(res.status, 422);
+  assert.equal(gh.commits.length, 0);
+});
+
 test('409 on a stale sha, and nothing is saved', async () => {
   const gh = fresh();
   const res = await save([{ id: 'first', sha: sha(A), status: 'draft' }, { id: 'second', sha: 'b'.repeat(40), status: 'draft' }]);
