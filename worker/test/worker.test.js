@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import worker from '../src/index.js';
-import { withStatus } from '../src/posts.js';
+import { readPost, withStatus } from '../src/posts.js';
 import { env, sha, standIn, token } from './stand-in.js';
 
 const A = '---\ntitle: "First: ünï"\ntag: news\ndate: 2026-11-01 # a note\nsummary: One\n---\n\nText\nstatus: not this one\n';
@@ -43,6 +43,18 @@ test('posts come with sha and status, newest first', async () => {
   fresh();
   const { posts } = await (await ask('/admin/api/posts')).json();
   assert.deepEqual(posts.map((p) => [p.id, p.sha, p.status, p.date]), [['second', sha(B), 'hidden', '2026-12-01'], ['first', sha(A), 'published', '2026-11-01']]);
+});
+
+test('posts come with their cover and an excerpt', () => {
+  const read = (front, body = '') => readPost('x.md', 'sha', `---\ntitle: X\n${front}---\n${body}`);
+  const p = read('cover: /devlog/team.webp\nsummary: "Who we are: a team."\n', '\nText\n');
+  assert.deepEqual([p.cover, p.excerpt], ['/devlog/team.webp', 'Who we are: a team.']);
+  assert.equal(read('tag: kit\n', '\n## Head\n\n<figure>\n</figure>\n\nWe *made* a\n[kit](/kit/).\n\nMore\n').excerpt, 'We made a kit.');
+  const long = read('tag: kit\n', 'word '.repeat(200)).excerpt;
+  assert.ok(long.length <= 241 && long.endsWith('word…'));
+  assert.equal(read('tag: kit\n').excerpt, '');
+  for (const c of ['//evil.com/a.png', 'https://evil.com/a.png', '/../a.png', '/a/../b.png', '/a.html', '[1]', 'javascript:x.png', '/a.png?x']) assert.equal(read(`cover: ${c}\n`).cover, null, c);
+  assert.equal(read('tag: kit\n').cover, null);
 });
 
 test('a save is one commit and changes only the status line', async () => {

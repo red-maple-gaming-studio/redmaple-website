@@ -11,25 +11,43 @@
   </head>
   <body>
     <header class="top">
-      <a href="https://redmaple.neoprototype.ca/" aria-label="Red Maple Gaming Studio, home"><img src="logo.svg" width="78" height="36" alt="Red Maple" /></a>
-      <span class="top__who" id="who"></span>
-      <a class="top__out" href="/cdn-cgi/access/logout">Sign out</a>
+      <div class="top__in">
+        <a class="top__brand" href="https://redmaple.neoprototype.ca/" aria-label="Red Maple Gaming Studio, home"><img src="logo.svg" width="78" height="36" alt="" /></a>
+        <nav class="top__links" aria-label="Studio">
+          <a href="https://redmaple.neoprototype.ca/studio/#contact">Join the studio</a>
+          <a href="https://redmaple.neoprototype.ca/press-kit/">Press kit</a>
+          <a href="https://redmaple.neoprototype.ca/studio/#contact">Support</a>
+          <a href="https://discord.gg/zpW6JG34F" target="_blank" rel="noopener">Discord</a>
+        </nav>
+        <div class="me" id="me" hidden>
+          <button type="button" class="me__open" id="me-open" aria-expanded="false" aria-controls="me-menu"><span class="me__face" id="face" aria-hidden="true"></span>Admin<i aria-hidden="true"></i></button>
+          <div class="me__menu" id="me-menu" hidden>
+            <p id="email"></p>
+            <a href="./" aria-current="page">Devlog admin</a>
+            <a href="/cdn-cgi/access/logout">Sign out</a>
+          </div>
+        </div>
+      </div>
     </header>
-    <main>
-      <h1>Devlog admin</h1>
-      <p class="lead">Choose what visitors see, then save. The site updates a few minutes later.</p>
-      <ul class="key">
-        <li><b>Published</b> On the site.</li>
-        <li><b>Hidden</b> Only people with the link can open it.</li>
-        <li><b>Draft</b> Not on the site. The text can still be read on GitHub.</li>
-      </ul>
-      <p class="note" id="note" role="status" hidden></p>
-      <ul class="posts" id="posts" aria-busy="true"><li class="posts__wait">Loading the posts…</li></ul>
+    <main id="main">
+      <div class="head">
+        <h1>Devlog admin</h1>
+        <a class="head__view" href="https://redmaple.neoprototype.ca/devlog/" target="_blank" rel="noopener">View Devlog <span aria-hidden="true">↗</span></a>
+      </div>
+      <div class="tools">
+        <div class="pills" id="pills" role="group" aria-label="Show"></div>
+        <input class="search" id="search" type="search" placeholder="Search posts" aria-label="Search posts" autocomplete="off" />
+      </div>
+      <div class="cols" aria-hidden="true"><span>Post</span><span>Date</span><span>Tag</span><span>Status</span></div>
+      <ul class="posts" id="posts" aria-label="Posts" aria-busy="true"><li class="posts__none">Loading the posts…</li></ul>
     </main>
-    <div class="bar" id="bar" hidden>
-      <p id="count"></p>
-      <button type="button" class="btn btn--line" id="undo">Undo</button>
-      <button type="button" class="btn" id="save">Save</button>
-    </div>
+    <div class="toast" id="toast" role="status"></div>
+    <section class="bar" id="bar" aria-label="Changes" hidden>
+      <div class="bar__in">
+        <p class="bar__text"><b id="count"></b><span id="what"></span></p>
+        <button type="button" class="btn btn--line" id="discard">Discard</button>
+        <button type="button" class="btn" id="save">SAVE</button>
+      </div>
+    </section>
   </body>
 </html>

@@ -30,11 +30,22 @@ async function github(env, query, variables) {
 
 const FRONT = /^(\uFEFF?---\r?\n)([\s\S]*?\r?\n)(---[ \t]*(?:\r?\n|$))/;
 
+/** The post's summary, or else its first paragraph as plain text. The page cuts it to two lines. */
+function excerpt(summary, body) {
+  if (summary) return String(summary);
+  const first = body.split(/\r?\n\s*\r?\n/).map((p) => p.trim()).find((p) => p && !/^(#|<|!\[|>|[-*+] |\d+\. |```|---)/.test(p)) ?? '';
+  const text = first.replace(/!?\[([^\]]*)\]\([^)]*\)/g, '$1').replace(/<[^>]*>|[*`]/g, '').replace(/\s+/g, ' ');
+  return text.length > 240 ? `${text.slice(0, 240).replace(/\s\S*$/, '')}…` : text;
+}
+/** The cover's path on the site, or null. Only a plain path: the page adds the site's address. */
+const cover = (path) => (typeof path === 'string' && /^\/[\w-][\w./-]*\.(webp|png|jpe?g|svg|gif|avif)$/i.test(path) && !path.includes('..') && !path.includes('//') ? path : null);
+
 /** What the page shows of a post. */
 export function readPost(name, sha, text) {
+  const front = FRONT.exec(text);
   let data;
   try {
-    data = parse(FRONT.exec(text)?.[2] ?? '') ?? {};
+    data = parse(front?.[2] ?? '') ?? {};
   } catch {
     data = {};
   }
@@ -43,7 +54,8 @@ export function readPost(name, sha, text) {
     id: name.slice(0, -3),
     sha,
     title: String(data.title ?? name),
-    summary: String(data.summary ?? ''),
+    excerpt: excerpt(data.summary, text.slice(front?.[0].length ?? 0)),
+    cover: cover(data.cover),
     tag: String(data.tag ?? ''),
     date: data.date ? String(data.date instanceof Date ? data.date.toISOString() : data.date).slice(0, 10) : null,
     soon: data.soon === true,

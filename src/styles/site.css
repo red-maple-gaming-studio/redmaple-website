@@ -277,6 +277,9 @@ input {
   font-size: 13px;
   color: #fff;
 }
+.signin {
+  color: var(--amber);
+}
 .hdr__util a:hover,
 .footer a:hover,
 .footer .linkbtn:hover {
