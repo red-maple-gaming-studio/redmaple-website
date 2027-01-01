@@ -4,6 +4,7 @@ import '@fontsource/lato/700.css';
 import '@fontsource/lato/900.css';
 import '../../styles/lite-demo.css';
 import Kit from '../../layouts/Kit.astro';
+import HeroUnits from '../../components/kit/HeroUnits.astro';
 import LiteDemo from '../../components/kit/LiteDemo.astro';
 import UnityBadge from '../../components/kit/UnityBadge.astro';
 import { KIT_NAME, CORE_URL, LITE_URL, WHY, FEATURES, COMPARE, GET, ACTION, FAQ, GET_CORE, GET_LITE, TUTORIALS, tutorialHref } from '../../data/kit';
@@ -25,6 +26,7 @@ const guides = [
       <div class="khero__cta">
         <a class="kbtn kbtn--gold" href={LITE_URL}>{GET_LITE}</a>
         <a class="kbtn" href={CORE_URL}>{GET_CORE}</a>
+        <HeroUnits />
       </div>
       <p class="kunity"><UnityBadge /><span>Unity 6 LTS</span></p>
       <p class="khero__soon">Coming soon to the Unity Asset Store</p>

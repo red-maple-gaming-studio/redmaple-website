@@ -1,6 +1,6 @@
 ---
 title: How a battle map is built
-tags: [dragon]
+tag: dragon
 summary: How we lay out a battlefield, tile by tile.
 soon: true
 ---

@@ -193,7 +193,7 @@ const FEATURES = [true, false, false]; // the first row shows the Front / Middle
         {
           DRAGON_POSTS.slice(0, 3).map((p) => (
             <li class:list={['gpost', p.data.soon && 'is-soon']}>
-              <div class="gpost__pic">{p.data.cover ? <img src={p.data.cover} alt="" loading="lazy" /> : <span data-t={PIC}>{PIC}</span>}</div>
+              <div class="gpost__pic">{p.data.cover ? <img class:list={[p.data.cover !== GAME_LOGO && 'is-full']} style={p.data.frame && `background: ${p.data.frame.color}; object-fit: contain`} src={p.data.cover} alt="" loading="lazy" /> : <span data-t={PIC}>{PIC}</span>}</div>
               <span class="gpost__plate">{GAME_NAME}</span>
               <h3>{p.data.soon ? p.data.title : <a href={postHref(p)}>{p.data.title}</a>}</h3>
               <p>{p.data.strip ?? p.data.summary}</p>

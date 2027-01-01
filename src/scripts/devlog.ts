@@ -4,7 +4,7 @@ if (rail) {
   const posts = document.getElementById('posts')!;
   const year = rail.querySelector<HTMLElement>('[data-rail-year]')!;
   const openBtn = rail.querySelector<HTMLButtonElement>('[data-rail-open]')!;
-  const row = rail.querySelector<HTMLElement>('.rail__months')!;
+  const row = rail.querySelector<HTMLElement>('.mrail__months')!;
   const months = [...rail.querySelectorAll<HTMLAnchorElement>('a[data-year]')].map((link) => ({ link, section: document.getElementById(link.hash.slice(1))! }));
   let current: HTMLAnchorElement | undefined;
 
@@ -52,10 +52,7 @@ if (rail) {
   // /devlog/?tag=dragon opens the list with that tag picked.
   const tag = new URLSearchParams(location.search).get('tag');
   const pill = [...rail.querySelectorAll<HTMLButtonElement>('[data-tag]')].find((b) => b.dataset.tag === tag);
-  if (pill) {
-    pill.hidden = false;
-    pill.click();
-  }
+  pill?.click();
 }
 
 // Copy link, on a post.

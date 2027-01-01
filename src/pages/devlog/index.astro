@@ -6,27 +6,25 @@ import PostCard from '../../components/PostCard.astro';
 import PostMeta from '../../components/PostMeta.astro';
 import PostPicture from '../../components/PostPicture.astro';
 import DevlogContact from '../../components/DevlogContact.astro';
-import { MONTHS, POSTS, TAGS, postHref, postTag } from '../../lib/devlog';
+import { FILTERS, MONTHS, POSTS, TAGS, postHref, postTag } from '../../lib/devlog';
 
 const latest = POSTS[0];
 const years = [...new Set(MONTHS.map((m) => m.year))];
 const before = years.at(-1)! - 1;
-// A pill for each tag that leads a post. The others stay hidden unless a link asks for them (/devlog/?tag=design).
-const lead = new Set(POSTS.map((p) => p.data.tags[0] as string));
 ---
 
 <Base title="Devlog · Red Maple Gaming Studio" description="Notes from the studio: how we design, build and test our games and tools." current="/devlog/">
   <PageHero title="Devlog" text="Notes from the studio: how we design, build and test our games and tools." />
   <section class="section devlog">
     <div class="devlog__cols">
-      <div class="rail" data-rail>
-        <p class="rail__label">Timeline<span class="show-phone" data-rail-year>&nbsp;· {years[0]}</span></p>
-        <span class="rail__bar show-phone" aria-hidden="true"><i></i></span>
-        <nav class="rail__months" aria-label="Posts by month">
+      <div class="mrail" data-rail>
+        <p class="mrail__label">Timeline<span class="show-phone" data-rail-year>&nbsp;· {years[0]}</span></p>
+        <span class="mrail__bar show-phone" aria-hidden="true"><i></i></span>
+        <nav class="mrail__months" aria-label="Posts by month">
           {
             years.map((year) => (
               <>
-                <p class="rail__year">{year}</p>
+                <p class="mrail__year">{year}</p>
                 <ul>
                   {MONTHS.filter((m) => m.year === year).map((m) => (
                     <li>
@@ -38,7 +36,7 @@ const lead = new Set(POSTS.map((p) => p.data.tags[0] as string));
                     </li>
                   ))}
                   {year === years.at(-1) && (
-                    <li class="rail__none">
+                    <li class="mrail__none">
                       <strong>{before}</strong>
                       <span>No posts yet</span>
                     </li>
@@ -48,12 +46,12 @@ const lead = new Set(POSTS.map((p) => p.data.tags[0] as string));
             ))
           }
         </nav>
-        <button type="button" class="rail__open" data-rail-open aria-expanded="false" aria-controls="rail-show">Filter</button>
-        <div class="rail__show" id="rail-show" data-filter="#posts">
-          <p class="rail__label" id="rail-show-label">Show</p>
-          <div class="pills" role="group" aria-labelledby="rail-show-label">
+        <button type="button" class="mrail__open" data-rail-open aria-expanded="false" aria-controls="mrail-show">Filter</button>
+        <div class="mrail__show" id="mrail-show" data-filter="#posts">
+          <p class="mrail__label" id="mrail-show-label">Show</p>
+          <div class="pills" role="group" aria-labelledby="mrail-show-label">
             <button type="button" class="fpill" data-tag="all" aria-pressed="true">All</button>
-            {Object.entries(TAGS).map(([tag, label]) => <button type="button" class="fpill" data-tag={tag} aria-pressed="false" hidden={!lead.has(tag)}>{label}</button>)}
+            {FILTERS.map((tag) => <button type="button" class="fpill" data-tag={tag} aria-pressed="false">{TAGS[tag]}</button>)}
           </div>
         </div>
       </div>
@@ -68,7 +66,7 @@ const lead = new Set(POSTS.map((p) => p.data.tags[0] as string));
               <div class="month__grid">
                 {m.posts.map((p) =>
                   p === latest ? (
-                    <article class="dfeat" data-tags={p.data.tags.join(' ')}>
+                    <article class="dfeat" data-tags={p.data.tag}>
                       <PostPicture post={p} class="dfeat__art" large />
                       <div class="dfeat__text">
                         <div class="dfeat__top">

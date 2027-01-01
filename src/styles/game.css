@@ -1070,6 +1070,11 @@ a.gwish:hover {
   height: calc(160 * var(--u));
   object-fit: contain;
 }
+.gpost__pic img.is-full {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
 .gpost > .gpost__plate {
   display: grid;
   place-items: center;

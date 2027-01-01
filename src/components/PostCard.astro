@@ -10,7 +10,7 @@ interface Props {
 const { post, wide = false } = Astro.props;
 ---
 
-<article class:list={['pcard', wide && 'pcard--wide']} data-tags={post.data.tags.join(' ')}>
+<article class:list={['pcard', wide && 'pcard--wide']} data-tags={post.data.tag}>
   <PostPicture post={post} class="pcard__pic" />
   <div class="pcard__text">
     {

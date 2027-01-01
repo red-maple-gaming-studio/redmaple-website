@@ -1,6 +1,6 @@
 ---
 title: Why we are making a tactics RPG
-tags: [dragon, news]
+tag: dragon
 date: 2026-12-29 # placeholder, the real date is to come
 cover: /games/project-dragon/logo.png
 summary: "A first look at Project Dragon: the kind of game it is, and what we can share so far."

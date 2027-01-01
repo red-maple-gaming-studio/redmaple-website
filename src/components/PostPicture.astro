@@ -11,7 +11,8 @@ interface Props {
   large?: boolean;
 }
 const { post, class: cls = '', large = false } = Astro.props;
-const { cover } = post.data;
+const { cover, frame, focus } = post.data;
+const style = frame ? `background: ${frame.color}; --at: ${frame.at}` : focus && `object-position: ${focus}`;
 ---
 
 {
@@ -20,6 +21,6 @@ const { cover } = post.data;
   ) : cover === GAME_LOGO ? (
     <DragonArt class={cls} />
   ) : (
-    <img class={cls} src={large ? cover : smallCover(cover)} alt="" loading={large ? 'eager' : 'lazy'} />
+    <img class:list={[cls, frame && 'is-whole']} style={style} src={large ? cover : smallCover(cover)} alt="" loading={large ? 'eager' : 'lazy'} />
   )
 }

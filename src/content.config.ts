@@ -8,12 +8,16 @@ const devlog = defineCollection({
   loader: glob({ pattern: '*.md', base: './src/content/devlog' }),
   schema: z.object({
     title: z.string(),
-    /** The first tag is the one shown on the cards. */
-    tags: z.array(z.enum(['dragon', 'design', 'tools', 'art', 'news'])).min(1),
+    /** See TAGS in lib/devlog.ts. news has no filter: those posts show under All only. */
+    tag: z.enum(['dragon', 'kit', 'lab', 'news']),
     /** The day it came out, as 2026-12-29. Sets the order and the month on the list. Every post needs one, unless it is "soon". */
     date: z.coerce.date().optional(),
     /** A picture from public/. Leave out for "Picture to come". Cards use the -sm file next to it when there is one. */
     cover: z.string().optional(),
+    /** Never crop the cover (made at 2:1): this colour fills the rest of the frame. at: where the picture stands in it. */
+    frame: z.object({ color: z.string(), at: z.enum(['center', 'bottom']).default('center') }).optional(),
+    /** The part of a cropped cover to keep in sight, as a CSS object-position: 50% 60%. */
+    focus: z.string().optional(),
     summary: z.string(),
     /** Shorter summary for the narrow cards on the Project Dragon page. */
     strip: z.string().optional(),

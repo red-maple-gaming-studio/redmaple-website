@@ -227,6 +227,7 @@
   font-size: 18px;
 }
 .khero__cta {
+  position: relative;
   display: flex;
   flex-wrap: wrap;
   justify-content: center;

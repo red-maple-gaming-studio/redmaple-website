@@ -1725,7 +1725,7 @@ img.lcard__pic {
   width: min(1120px, calc(100% - 40px));
   margin: 0 auto 72px;
 }
-.rail {
+.mrail {
   position: sticky;
   top: 96px; /* clear of the slim top bar */
   box-sizing: border-box;
@@ -1864,11 +1864,11 @@ img.lcard__pic {
   padding-top: 13px;
   border-top: 1px solid var(--line);
 }
-.rail .pills {
+.mrail .pills {
   gap: 4px;
   margin-top: 4px;
 }
-.rail .fpill {
+.mrail .fpill {
   height: 28px;
   padding: 0 12px;
   border: 0;
@@ -1876,12 +1876,9 @@ img.lcard__pic {
   font-size: 12px;
   color: var(--red-dark);
 }
-.rail .fpill[aria-pressed='true'] {
+.mrail .fpill[aria-pressed='true'] {
   background: var(--wine);
   color: #fff;
-}
-.fpill[hidden] {
-  display: none;
 }
 .month + .month {
   margin-top: 56px;
@@ -2070,6 +2067,21 @@ img.pcard__pic {
   line-height: 19px;
   color: var(--mute);
 }
+/* A cover that is never cropped: its own colour fills the rest of the frame (PostPicture.astro) */
+img.is-whole:is(.pcard__pic, .post__cover, .lcard__pic, .dfeat__art) {
+  object-fit: contain;
+  object-position: center var(--at);
+}
+/* Where the list's cards are a little wider than 2:1, fill them: only a strip of the top goes */
+@media (min-width: 360px) and (max-width: 659px), (min-width: 1160px) {
+  .pcard--wide img.is-whole.pcard__pic {
+    object-fit: cover;
+  }
+}
+/* On the home page the title covers the lower half */
+.lcard img.is-whole.lcard__pic {
+  object-position: center top;
+}
 /* On the list: bigger, with the date */
 .pcard--wide {
   min-height: 350px;
@@ -2212,6 +2224,15 @@ img.pcard__pic {
   line-height: 38px;
   color: var(--wine);
 }
+.post__body ul {
+  padding-left: 22px;
+}
+.post__body li + li {
+  margin-top: 10px;
+}
+.post__body li::marker {
+  color: var(--red-dark);
+}
 .post__body img,
 .post__soon {
   display: block;
@@ -2307,7 +2328,7 @@ img.pcard__pic {
   padding: 0;
   list-style: none;
 }
-.post__tags a {
+.post__tags > * {
   display: block;
   padding: 8px 12px;
   border-radius: 6px;
@@ -3527,7 +3548,7 @@ html.intro-film.intro-leaving .footer {
   #posts {
     padding: 28px 20px 0;
   }
-  .rail {
+  .mrail {
     top: 54px;
     z-index: 20;
     display: grid;
@@ -3632,14 +3653,14 @@ html.intro-film.intro-leaving .footer {
     margin-top: 12px;
     padding-top: 12px;
   }
-  .rail.is-open .rail__show {
+  .mrail.is-open .rail__show {
     display: block;
   }
-  .rail .pills {
+  .mrail .pills {
     gap: 8px;
     margin: 0;
   }
-  .rail .fpill {
+  .mrail .fpill {
     height: 36px;
     padding: 0 14px;
   }
@@ -3647,7 +3668,7 @@ html.intro-film.intro-leaving .footer {
   .month {
     scroll-margin-top: 70px;
   }
-  .rail.is-open + #posts .month {
+  .mrail.is-open + #posts .month {
     scroll-margin-top: 175px;
   }
   .month + .month {

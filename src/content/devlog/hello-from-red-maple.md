@@ -1,8 +1,9 @@
 ---
 title: Hello from Red Maple
-tags: [news]
+tag: news
 date: 2026-11-05 # placeholder, the real date is to come
-cover: /shots/home.webp
+cover: /devlog/team.webp
+frame: { color: '#f3e6e8', at: bottom } # the Team cards' pink
 summary: Who we are and what we are making.
 minutes: 2
 ---
