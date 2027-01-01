@@ -45,6 +45,7 @@ document.querySelectorAll<HTMLElement>('[data-filter]').forEach((bar) => {
       });
       const none = target?.querySelector<HTMLElement>('[data-none]');
       if (none) none.hidden = !!target!.querySelector('[data-tags]:not([hidden])');
+      target?.dispatchEvent(new CustomEvent('filtered', { detail: tag }));
     }),
   );
 });

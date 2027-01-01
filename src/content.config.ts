@@ -10,10 +10,8 @@ const devlog = defineCollection({
     title: z.string(),
     /** The first tag is the one shown on the cards. */
     tags: z.array(z.enum(['dragon', 'design', 'tools', 'art', 'news'])).min(1),
-    /** Leave out until the day is known: the page says "date to come". */
+    /** The day it came out, as 2026-12-29. Sets the order and the month on the list. Every post needs one, unless it is "soon". */
     date: z.coerce.date().optional(),
-    /** Order of the posts without a date: 1 is the newest. */
-    order: z.number().default(99),
     /** A picture from public/. Leave out for "Picture to come". Cards use the -sm file next to it when there is one. */
     cover: z.string().optional(),
     summary: z.string(),
@@ -22,7 +20,7 @@ const devlog = defineCollection({
     minutes: z.number().optional(),
     /** Not out yet: only on the Project Dragon page, faded, "Coming soon". No page of its own. */
     soon: z.boolean().default(false),
-  }),
+  }).refine((p) => p.soon || p.date, { message: 'A post needs a date, or soon: true', path: ['date'] }),
 });
 
 export const collections = { devlog };

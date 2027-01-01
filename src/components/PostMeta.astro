@@ -1,0 +1,11 @@
+---
+// "Dec 29, 2026 · 4 min read"
+import { postDate, type Post } from '../lib/devlog';
+interface Props {
+  post: Post;
+}
+const { post } = Astro.props;
+const { date, minutes } = post.data;
+---
+
+<p class="pmeta"><time datetime={date!.toISOString().slice(0, 10)}>{postDate(post)}</time>{minutes && <><i aria-hidden="true">·</i>{minutes} min read</>}</p>

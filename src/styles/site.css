@@ -1716,31 +1716,229 @@ img.lcard__pic {
   color: var(--mute);
 }
 
-/* Devlog */
+/* Devlog list (Figma S23): the month rail at the side, the posts month by month */
+.devlog__cols {
+  display: grid;
+  grid-template-columns: 230px minmax(0, 1fr);
+  gap: clamp(28px, 3.5vw, 50px);
+  align-items: start;
+  width: min(1120px, calc(100% - 40px));
+  margin: 0 auto 72px;
+}
+.rail {
+  position: sticky;
+  top: 96px; /* clear of the slim top bar */
+  box-sizing: border-box;
+  max-height: calc(100vh - 116px);
+  padding: 22px 23px 14px;
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  background: #fff;
+  overflow-y: auto;
+  scrollbar-width: thin;
+}
+.rail__label {
+  font-weight: 700;
+  font-size: 12px;
+  line-height: 20px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--mute);
+}
+.rail__year {
+  margin-top: 6px;
+  font-weight: 900;
+  font-size: 40px;
+  line-height: 50px;
+}
+.rail__months ul {
+  position: relative;
+  margin: 0;
+  padding: 24px 0 0;
+  list-style: none;
+}
+/* The line: a red start, then a piece from each month's dot to the next, red once read */
+.rail__months ul::before,
+.rail__months li::before {
+  content: '';
+  position: absolute;
+  top: 12px;
+  left: 7px;
+  width: 3px;
+  height: 40px;
+  background: var(--red);
+}
+.rail__months li {
+  position: relative;
+  height: 56px;
+}
+.rail__months li::before {
+  top: 28px;
+  height: 56px;
+  background: var(--line);
+}
+.rail__months li.is-read::before {
+  background: var(--red);
+}
+.rail__months li:last-child::before {
+  height: 28px; /* the last month of a year: the next year's heading follows */
+}
+.rail__months a {
+  position: relative;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  height: 56px;
+  padding-left: 32px;
+  font-weight: 500;
+  font-size: 16px;
+}
+.rail__months a::before {
+  content: '';
+  position: absolute;
+  left: 1px;
+  box-sizing: border-box;
+  width: 15px;
+  height: 15px;
+  border: 3px solid #cdbfb3;
+  border-radius: 50%;
+  background: #fff;
+}
+.rail__months a[aria-current]::before {
+  border-color: #fff;
+  background: var(--red);
+  box-shadow: inset 0 0 0 2px var(--red);
+}
+.rail__months a[href]:hover,
+.rail__months a[aria-current] {
+  color: var(--red-dark);
+}
+.rail__months a[aria-current] {
+  font-weight: 700;
+}
+.rail__months a.is-empty {
+  color: #94838a;
+}
+.rail__months b {
+  min-width: 23px;
+  box-sizing: border-box;
+  padding: 0 7px;
+  border-radius: 999px;
+  background: var(--blush);
+  font-weight: 700;
+  font-size: 11px;
+  line-height: 21px;
+  text-align: center;
+  color: var(--red-dark);
+}
+.rail__months a[aria-current] b {
+  background: var(--red-dark);
+  color: #fff;
+}
+.rail__months .rail__none {
+  box-sizing: border-box;
+  height: 176px;
+  padding: 24px 0 0 32px;
+  font-size: 12px;
+  line-height: 20px;
+  color: var(--mute);
+}
+.rail__months ul .rail__none::before {
+  height: 148px;
+}
+.rail__none strong {
+  display: block;
+  font-weight: 900;
+  font-size: 19px;
+  line-height: 28px;
+  color: #cdbfb3;
+}
+.rail__none span {
+  display: block;
+}
+.rail__open {
+  display: none;
+}
+.rail__show {
+  margin-top: 8px;
+  padding-top: 13px;
+  border-top: 1px solid var(--line);
+}
+.rail .pills {
+  gap: 4px;
+  margin-top: 4px;
+}
+.rail .fpill {
+  height: 28px;
+  padding: 0 12px;
+  border: 0;
+  background: var(--blush);
+  font-size: 12px;
+  color: var(--red-dark);
+}
+.rail .fpill[aria-pressed='true'] {
+  background: var(--wine);
+  color: #fff;
+}
+.fpill[hidden] {
+  display: none;
+}
+.month + .month {
+  margin-top: 56px;
+}
+.month[hidden],
+.month[hidden] + .month {
+  margin-top: 0;
+}
+.month__head {
+  display: flex;
+  align-items: baseline;
+  gap: 17px;
+  padding-bottom: 21px;
+  border-bottom: 1px solid var(--line);
+}
+.month__head h2 {
+  font-weight: 900;
+  font-size: 32px;
+  line-height: 36px;
+}
+.month__head p {
+  font-weight: 500;
+  font-size: 14px;
+  color: var(--mute);
+}
+.month__grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 30px;
+  margin-top: 26px;
+}
+.pmeta i {
+  margin: 0 4px;
+  font-style: normal;
+}
 .dfeat {
   position: relative;
   box-sizing: border-box;
+  grid-column: 1 / -1;
   display: flex;
-  align-items: flex-end;
-  min-height: 380px;
-  padding: 40px;
+  align-items: center;
+  min-height: 280px;
+  padding: 32px 40px;
   border-radius: 20px;
-  background: linear-gradient(#1e070e, #270812 45%, #20060e);
+  background: var(--ink);
   color: #fff;
 }
 .dfeat[hidden],
 .pcard[hidden] {
   display: none;
 }
-.dfeat[hidden] + .pgrid {
-  margin-top: 0;
-}
 .dfeat__art {
   position: absolute;
-  right: 50px;
-  top: 25px;
-  width: 220px;
-  height: 330px;
+  right: 40px;
+  top: calc(50% - 122px);
+  width: 163px;
+  height: 244px;
   object-fit: cover;
 }
 .dfeat__art.dragon,
@@ -1757,20 +1955,29 @@ img.lcard__pic {
   padding: 0;
 }
 .dfeat__text {
-  width: min(600px, calc(100% - 250px));
+  width: min(530px, calc(100% - 190px));
+}
+.dfeat__top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 14px;
+  font-weight: 500;
+  font-size: 13px;
+  line-height: 20px;
+  color: var(--pink-text);
 }
 .dfeat__text .pill {
   text-transform: uppercase;
   line-height: 18px;
 }
-.dfeat h2 {
-  margin-top: 12px;
+.dfeat h3 {
+  margin-top: 14px;
   font-weight: 900;
-  font-size: 38px;
-  line-height: 44px;
+  font-size: 34px;
+  line-height: 42px;
 }
-.dfeat p {
-  max-width: 560px;
+.dfeat__sum {
   margin-top: 8px;
   font-weight: 500;
   font-size: 15px;
@@ -1778,37 +1985,36 @@ img.lcard__pic {
   color: var(--pink-text);
 }
 .dfeat__btn {
-  height: 42px;
-  margin-top: 20px;
-  padding: 0 20px;
+  height: 44px;
+  margin-top: 18px;
+  padding: 0 22px;
   font-size: 13px;
 }
 /* The title's link covers the whole card */
-.dfeat h2 a::after,
+.dfeat h3 a::after,
 .pcard h3 a::after {
   content: '';
   position: absolute;
   inset: 0;
   border-radius: inherit;
 }
-.dfeat:hover h2 a,
+.dfeat:hover h3 a,
 .pcard:hover h3 a {
   text-decoration: underline;
   text-decoration-thickness: 2px;
   text-underline-offset: 3px;
 }
+.devlog__end {
+  margin-top: 40px;
+  font-size: 14px;
+  color: var(--mute);
+}
 .devlog__none {
   padding: 40px 0;
   color: var(--mute);
 }
-.devlog__more {
+.devlog__end:has(+ .devlog__none:not([hidden])) {
   display: none;
-}
-.pgrid {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 30px 36px;
-  margin-top: 40px;
 }
 .pcard {
   position: relative;
@@ -1858,34 +2064,42 @@ img.pcard__pic {
   font-size: 18px;
   line-height: 23px;
 }
-.pcard p {
+.pcard__text > p {
   margin-top: 6px;
   font-size: 13px;
   line-height: 19px;
   color: var(--mute);
 }
-.pager {
-  display: flex;
-  justify-content: center;
-  gap: 10px;
-  margin: 60px 0 52px;
+/* On the list: bigger, with the date */
+.pcard--wide {
+  min-height: 350px;
 }
-.pager span {
+.pcard--wide .pcard__pic {
+  height: 199px;
+  object-position: center;
+}
+.pcard--wide .pcard__text {
+  padding: 16px 19px 20px;
+}
+.pcard__top {
   display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
   align-items: center;
-  justify-content: center;
-  min-width: 34px;
-  height: 36px;
-  padding: 0 10px;
-  border: 1.5px solid var(--line);
-  border-radius: 6px;
-  font-weight: 700;
-  font-size: 14px;
+  gap: 6px 10px;
+  font-size: 12px;
+  line-height: 20px;
+  color: var(--mute);
 }
-.pager .is-current {
-  background: var(--wine);
-  border-color: var(--wine);
-  color: #fff;
+.pcard--wide h3 {
+  min-height: 0;
+  margin-top: 11px;
+  font-size: 20px;
+  line-height: 28px;
+}
+.pcard--wide .pcard__text > p {
+  font-size: 13.5px;
+  line-height: 20px;
 }
 .strip {
   display: flex;
@@ -3294,7 +3508,6 @@ html.intro-film.intro-leaving .footer {
     font-size: 13px;
   }
   .ggrid,
-  .pgrid,
   .cards3 {
     grid-template-columns: 1fr;
     gap: 20px;
@@ -3305,40 +3518,190 @@ html.intro-film.intro-leaving .footer {
   .gcard--more {
     height: 300px;
   }
-  .filters--row {
+  /* The rail is a bar that stays under the top bar; its filters open below the months */
+  .devlog__cols {
     display: block;
-    margin: 0 -20px 20px;
+    width: auto;
+    margin-bottom: 40px;
   }
-  .filters--row .pills {
-    flex-wrap: nowrap;
+  #posts {
+    padding: 28px 20px 0;
+  }
+  .rail {
+    top: 54px;
+    z-index: 20;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 0 10px;
+    max-height: none;
+    padding: 9px 20px 13px;
+    border-width: 1px 0;
+    border-radius: 0;
+    overflow: visible;
+  }
+  .rail__label {
+    grid-column: 1 / -1;
+    font-size: 11px;
+  }
+  .rail__bar {
+    grid-column: 1 / -1;
+    height: 3px;
+    margin: 5px 0 12px;
+    border-radius: 2px;
+    background: var(--line);
+  }
+  .rail__bar i {
+    display: block;
+    width: var(--at, 33%);
+    height: 100%;
+    border-radius: inherit;
+    background: var(--red);
+    transition: width 0.25s;
+  }
+  .rail__year,
+  .rail__show .rail__label,
+  .rail__none span,
+  .rail__months ul::before,
+  .rail__months li::before,
+  .rail__months a::before {
+    display: none;
+  }
+  .rail__months {
+    display: flex;
     gap: 8px;
-    padding: 2px 20px;
     overflow-x: auto;
     scrollbar-width: none;
   }
-  .filters--row .fpill {
+  .rail__months ul {
+    display: flex;
+    gap: 8px;
+    padding: 0;
+  }
+  .rail__months li,
+  .rail__months .rail__none {
     flex: none;
-    height: 40px;
-    padding: 0 18px;
-    font-size: 14px;
+    height: auto;
+    padding: 0;
   }
-  .devlog .pgrid {
-    grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr));
-    gap: 16px;
-    margin-top: 20px;
+  .rail__months a,
+  .rail__none strong,
+  .rail__open {
+    display: flex;
+    align-items: center;
+    box-sizing: border-box;
+    height: 32px;
+    padding: 0 11px;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    background: var(--blush);
+    font-weight: 700;
+    font-size: 11px;
+    letter-spacing: 0.03em;
+    text-transform: uppercase;
+    white-space: nowrap;
   }
-  .devlog .dfeat[hidden] + .pgrid {
-    margin-top: 0;
+  .rail__none strong {
+    background: #fff;
+    color: #94838a;
   }
-  .pgrid.is-short > :nth-child(n + 4) {
+  .rail__months b,
+  .rail__months a[aria-current] b {
+    min-width: 0;
+    padding: 0;
+    background: none;
+    color: inherit;
+  }
+  .rail__months b::before {
+    content: '·';
+    margin: 0 4px;
+  }
+  .rail__months a[aria-current] {
+    border-color: var(--red);
+    background: var(--red);
+    color: #fff;
+  }
+  .rail__open {
+    border-color: var(--wine);
+    background: var(--wine);
+    color: #fff;
+    cursor: pointer;
+  }
+  .rail__show {
+    display: none;
+    grid-column: 1 / -1;
+    margin-top: 12px;
+    padding-top: 12px;
+  }
+  .rail.is-open .rail__show {
+    display: block;
+  }
+  .rail .pills {
+    gap: 8px;
+    margin: 0;
+  }
+  .rail .fpill {
+    height: 36px;
+    padding: 0 14px;
+  }
+  /* A month jumped to stops under the bar (the page already keeps 96px clear) */
+  .month {
+    scroll-margin-top: 70px;
+  }
+  .rail.is-open + #posts .month {
+    scroll-margin-top: 175px;
+  }
+  .month + .month {
+    margin-top: 24px;
+  }
+  .month__head {
+    padding: 0 0 0 10px;
+    border: 0;
+    border-left: 4px solid var(--red);
+  }
+  .month__head h2 {
+    font-size: 20px;
+    line-height: 22px;
+  }
+  .month__head p {
     display: none;
   }
-  .devlog__more:not([hidden]) {
-    display: flex;
-    width: 100%;
-    height: 44px;
-    margin-top: 20px;
-    border-radius: 8px;
+  .month__grid {
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr));
+    gap: 20px;
+    margin-top: 18px;
+  }
+  .pmeta {
+    font-weight: 600;
+    font-size: 11px;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+  .dfeat__top,
+  .pcard__top {
+    flex-direction: column-reverse;
+    align-items: flex-start;
+    gap: 5px;
+  }
+  .pcard--wide {
+    min-height: 0;
+  }
+  .pcard--wide .pcard__pic {
+    height: 159px;
+  }
+  .pcard--wide .pcard__text {
+    padding: 12px 15px 16px;
+  }
+  .pcard--wide h3 {
+    margin-top: 6px;
+    font-size: 17px;
+    line-height: 26px;
+  }
+  .pcard--wide .pcard__text > p {
+    margin-top: 2px;
+    font-size: 13px;
+  }
+  .devlog__end {
+    margin-top: 24px;
   }
   .devlog .strip {
     margin-top: 40px;
@@ -3352,7 +3715,7 @@ html.intro-film.intro-leaving .footer {
     padding: 106px 0 36px;
   }
   .phero + .devlog {
-    padding-top: 24px;
+    padding-top: 16px;
   }
   .phero:has(+ .devlog) .phero__text {
     margin-top: 8px;
@@ -3362,30 +3725,35 @@ html.intro-film.intro-leaving .footer {
   .dfeat {
     display: block;
     min-height: 0;
-    padding: 16px 20px 20px;
-    border-radius: 16px;
+    padding: 0 16px 16px;
     background: var(--wine);
   }
   .dfeat__art {
     position: static;
-    width: 140px;
+    width: 133px;
     height: 200px;
-    margin: 0 auto 16px;
+    margin: 0 auto 10px;
   }
   .dfeat__text {
     width: auto;
   }
-  .dfeat h2 {
-    margin-top: 10px;
-    font-size: min(26px, 7.8vw); /* two lines at 320 too */
-    line-height: 32px;
+  .dfeat .pmeta {
+    color: var(--amber);
   }
-  .dfeat p {
+  .dfeat .pill {
+    padding: 2px 10px;
+    font-size: 10.5px;
+  }
+  .dfeat h3 {
+    margin-top: 8px;
+    font-weight: 700;
+    font-size: 20px;
+    line-height: 25px;
+  }
+  .dfeat__sum {
+    margin-top: 6px;
     font-size: 13px;
-    line-height: 20px;
-  }
-  .dfeat__btn {
-    margin-top: 14px;
+    line-height: 19px;
   }
   .phero--post {
     min-height: 0;

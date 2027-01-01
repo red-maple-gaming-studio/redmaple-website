@@ -1,17 +1,28 @@
 ---
-// A devlog card: on the list and under "More from the devlog". The whole card opens the post.
+// A devlog card: on the list (wide, with the date) and under "More from the devlog". The whole card opens the post.
 import PostPicture from './PostPicture.astro';
+import PostMeta from './PostMeta.astro';
 import { postHref, postTag, type Post } from '../lib/devlog';
 interface Props {
   post: Post;
+  wide?: boolean;
 }
-const { post } = Astro.props;
+const { post, wide = false } = Astro.props;
 ---
 
-<article class="pcard" data-tags={post.data.tags.join(' ')}>
+<article class:list={['pcard', wide && 'pcard--wide']} data-tags={post.data.tags.join(' ')}>
   <PostPicture post={post} class="pcard__pic" />
   <div class="pcard__text">
-    <span class="tag">{postTag(post)}</span>
+    {
+      wide ? (
+        <div class="pcard__top">
+          <span class="tag">{postTag(post)}</span>
+          <PostMeta post={post} />
+        </div>
+      ) : (
+        <span class="tag">{postTag(post)}</span>
+      )
+    }
     <h3><a href={postHref(post)}>{post.data.title}</a></h3>
     <p>{post.data.summary}</p>
   </div>

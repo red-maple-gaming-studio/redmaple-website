@@ -1,49 +1,98 @@
 ---
+// The devlog list (Figma S23, idea B "Month rail"): the months and the filters at the side, the posts month by month.
 import Base from '../../layouts/Base.astro';
 import PageHero from '../../components/PageHero.astro';
 import PostCard from '../../components/PostCard.astro';
+import PostMeta from '../../components/PostMeta.astro';
 import PostPicture from '../../components/PostPicture.astro';
 import DevlogContact from '../../components/DevlogContact.astro';
-import { POSTS, TAGS, isDragon, postHref, postTag } from '../../lib/devlog';
+import { MONTHS, POSTS, TAGS, postHref, postTag } from '../../lib/devlog';
 
-const featured = POSTS.find(isDragon) ?? POSTS[0];
-const posts = POSTS.filter((p) => p !== featured);
+const latest = POSTS[0];
+const years = [...new Set(MONTHS.map((m) => m.year))];
+const before = years.at(-1)! - 1;
+// A pill for each tag that leads a post. The others stay hidden unless a link asks for them (/devlog/?tag=design).
+const lead = new Set(POSTS.map((p) => p.data.tags[0] as string));
 ---
 
 <Base title="Devlog · Red Maple Gaming Studio" description="Notes from the studio: how we design, build and test our games and tools." current="/devlog/">
   <PageHero title="Devlog" text="Notes from the studio: how we design, build and test our games and tools." />
   <section class="section devlog">
-    <div class="wrap">
-      <div class="filters filters--row" data-filter="#posts">
-        <div class="pills" role="group" aria-label="Show posts about">
-          <button type="button" class="fpill" data-tag="all" aria-pressed="true">All</button>
-          {Object.entries(TAGS).map(([tag, label]) => <button type="button" class="fpill" data-tag={tag} aria-pressed="false">{label}</button>)}
+    <div class="devlog__cols">
+      <div class="rail" data-rail>
+        <p class="rail__label">Timeline<span class="show-phone" data-rail-year>&nbsp;· {years[0]}</span></p>
+        <span class="rail__bar show-phone" aria-hidden="true"><i></i></span>
+        <nav class="rail__months" aria-label="Posts by month">
+          {
+            years.map((year) => (
+              <>
+                <p class="rail__year">{year}</p>
+                <ul>
+                  {MONTHS.filter((m) => m.year === year).map((m) => (
+                    <li>
+                      <a href={`#${m.id}`} data-year={year}>
+                        <span class="hide-phone">{m.name}</span>
+                        <span class="show-phone">{m.short} {year}</span>
+                        <b><span data-count>{m.posts.length}</span><span class="sr-only"> posts</span></b>
+                      </a>
+                    </li>
+                  ))}
+                  {year === years.at(-1) && (
+                    <li class="rail__none">
+                      <strong>{before}</strong>
+                      <span>No posts yet</span>
+                    </li>
+                  )}
+                </ul>
+              </>
+            ))
+          }
+        </nav>
+        <button type="button" class="rail__open" data-rail-open aria-expanded="false" aria-controls="rail-show">Filter</button>
+        <div class="rail__show" id="rail-show" data-filter="#posts">
+          <p class="rail__label" id="rail-show-label">Show</p>
+          <div class="pills" role="group" aria-labelledby="rail-show-label">
+            <button type="button" class="fpill" data-tag="all" aria-pressed="true">All</button>
+            {Object.entries(TAGS).map(([tag, label]) => <button type="button" class="fpill" data-tag={tag} aria-pressed="false" hidden={!lead.has(tag)}>{label}</button>)}
+          </div>
         </div>
       </div>
       <div id="posts">
-        <article class="dfeat" data-tags={featured.data.tags.join(' ')}>
-          <PostPicture post={featured} class="dfeat__art" large />
-          <div class="dfeat__text">
-            <span class="pill pill--amber pill--sm">Latest · {postTag(featured)}</span>
-            <h2><a href={postHref(featured)}>{featured.data.title}</a></h2>
-            <p>{featured.data.summary}</p>
-            <span class="btn btn--white dfeat__btn" aria-hidden="true">Read post</span>
-          </div>
-        </article>
-        <div class="pgrid" data-short>
-          {posts.map((p) => <PostCard post={p} />)}
-        </div>
+        {
+          MONTHS.map((m) => (
+            <section class="month" id={m.id} aria-labelledby={`${m.id}-t`}>
+              <div class="month__head">
+                <h2 id={`${m.id}-t`}>{m.name} {m.year}</h2>
+                <p data-month-count>{m.posts.length} {m.posts.length === 1 ? 'post' : 'posts'}</p>
+              </div>
+              <div class="month__grid">
+                {m.posts.map((p) =>
+                  p === latest ? (
+                    <article class="dfeat" data-tags={p.data.tags.join(' ')}>
+                      <PostPicture post={p} class="dfeat__art" large />
+                      <div class="dfeat__text">
+                        <div class="dfeat__top">
+                          <span class="pill pill--amber pill--sm"><span class="hide-phone">Latest ·&nbsp;</span>{postTag(p)}</span>
+                          <PostMeta post={p} />
+                        </div>
+                        <h3><a href={postHref(p)}>{p.data.title}</a></h3>
+                        <p class="dfeat__sum">{p.data.summary}</p>
+                        <span class="btn btn--white dfeat__btn hide-phone" aria-hidden="true">Read post</span>
+                      </div>
+                    </article>
+                  ) : (
+                    <PostCard post={p} wide />
+                  ),
+                )}
+              </div>
+            </section>
+          ))
+        }
+        <p class="devlog__end">You reached the first post.</p>
         <p class="devlog__none" data-none role="status" hidden>No posts here yet.</p>
       </div>
-      <button type="button" class="btn btn--outline-wine devlog__more" data-more hidden>Show more posts</button>
-      <nav class="pager hide-phone" aria-label="Pages">
-        <span class="is-current" aria-current="page">1</span>
-        <span aria-disabled="true">2</span>
-        <span aria-disabled="true">3</span>
-        <span aria-disabled="true" aria-label="Next page">→</span>
-      </nav>
-      <DevlogContact />
     </div>
+    <div class="wrap"><DevlogContact /></div>
   </section>
 </Base>
 <script>
