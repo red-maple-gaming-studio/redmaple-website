@@ -6,6 +6,7 @@ cover: /devlog/sprite-lab.webp
 frame: { color: '#150b24', at: bottom }
 summary: "All of our 8-bit animations now have a home. Play them, slow them down or make them bigger."
 minutes: 2
+status: hidden
 ---
 
 Sprite Lab is a new page on our site. It puts every 8-bit animation from the studio in one place, and you can play with them right in your browser.
