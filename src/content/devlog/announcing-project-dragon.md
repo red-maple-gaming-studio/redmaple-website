@@ -28,8 +28,7 @@ We are building Project Dragon with the [Turn-Based RPG Kit](/kit/), the same to
 A battle map in the kit is made of tiles. You pick a type of ground, like forest, hill or water, and paint it onto the map. The ground matters: each type has its own move cost, and it can help or block the units that step on it.
 
 <figure>
-  <img src="/shots/map.webp" alt="A battle map in the Turn-Based RPG Kit, with a river, forests and two forts" loading="lazy" />
-  <figcaption>A map from the kit's sample battle. It is not from Project Dragon.</figcaption>
+  <img src="/devlog/project-dragon-logos.webp" width="1440" height="720" alt="The Project Dragon logos: a sword between a Medusa shield and a red dragon, and the gold title Project D with a dragon on the D" loading="lazy" />
 </figure>
 
 ## Battles
