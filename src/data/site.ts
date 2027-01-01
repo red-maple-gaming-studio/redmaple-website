@@ -64,6 +64,9 @@ export const UTIL = [
   { href: DISCORD_URL, label: 'Discord' },
 ];
 
+// The devlog admin (worker/SETUP.md): the address of the Worker. Empty until it is set up: no Sign in button until then.
+export const ADMIN_URL = import.meta.env.PUBLIC_ADMIN_URL ?? '';
+
 export const FOOTER_LINKS = [
   { href: '/studio/#contact', label: 'Contact us' },
   { href: '/studio/#contact', label: 'Support' },

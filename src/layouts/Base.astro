@@ -18,10 +18,12 @@ interface Props {
   home?: boolean;
   /** The top bar takes the knight picture's dark colour (the studio page). */
   darkTop?: boolean;
+  /** Keep the page out of search engines (a hidden devlog post). */
+  noindex?: boolean;
   /** Picture for shared links, from public/. With its size and alt text it is shared as a large card. */
   image?: string | { src: string; width: number; height: number; alt: string };
 }
-const { title, description, current = '', home = false, darkTop = false, image = '/shots/class.webp' } = Astro.props;
+const { title, description, current = '', home = false, darkTop = false, noindex = false, image = '/shots/class.webp' } = Astro.props;
 const share = typeof image === 'string' ? null : image;
 ---
 
@@ -49,6 +51,7 @@ const share = typeof image === 'string' ? null : image;
       )
     }
     <meta name="theme-color" content={darkTop ? '#1A0508' : '#3A0E1C'} />
+    {noindex && <meta name="robots" content="noindex" />}
     <title>{title}</title>
     {
       home && (

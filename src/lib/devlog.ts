@@ -19,11 +19,21 @@ export const smallCover = (src: string) => {
   return hasFile(small) ? small : src;
 };
 
-const all = await getCollection('devlog');
+const all = await getCollection('devlog', (p) => p.data.status !== 'draft');
 // Newest first.
 all.sort((a, b) => (b.data.date?.getTime() ?? 0) - (a.data.date?.getTime() ?? 0));
 
-export const POSTS = all.filter((p) => !p.data.soon);
+const listed = (p: Post) => p.data.status === 'published';
+/** Every post with a page: hidden ones too. */
+export const PAGES = all.filter((p) => !p.data.soon);
+/** The posts visitors are led to: the list, the home page, the sitemap and so on. */
+export const POSTS = PAGES.filter(listed);
+
+/** The listed posts just after and just before this one. */
+export const neighbours = (post: Post) => {
+  const at = PAGES.indexOf(post);
+  return { newer: PAGES.slice(0, at).findLast(listed), older: PAGES.slice(at + 1).find(listed) };
+};
 
 /** The list's months, newest first, each with its posts. */
 export const MONTHS: { id: string; year: number; name: string; short: string; posts: Post[] }[] = [];
@@ -38,7 +48,7 @@ for (const p of POSTS) {
 }
 
 /** For the Project Dragon page: its posts, then what is coming. */
-export const DRAGON_POSTS = [...POSTS.filter(isDragon), ...all.filter((p) => p.data.soon && isDragon(p))];
+export const DRAGON_POSTS = [...POSTS.filter(isDragon), ...all.filter((p) => p.data.soon && listed(p) && isDragon(p))];
 
 /** Other posts, those with the same tag first. */
 export const morePosts = (post: Post, count = 3) => {

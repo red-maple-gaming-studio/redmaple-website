@@ -1,7 +1,7 @@
 ---
 import MenuTile from './MenuTile.astro';
 import SocialIcon from './SocialIcon.astro';
-import { NAV, UTIL, SOCIALS, DISCORD_URL, ext } from '../data/site';
+import { ADMIN_URL, NAV, UTIL, SOCIALS, DISCORD_URL, ext } from '../data/site';
 interface Props {
   current?: string;
 }
@@ -29,6 +29,7 @@ const { current = '' } = Astro.props;
   <nav class="menu__util" aria-label="Studio">
     <a href="/">Home</a>
     {UTIL.filter((l) => l.label !== 'Discord').map((l) => <a href={l.href}>{l.label}</a>)}
+    {ADMIN_URL && <a href={ADMIN_URL} rel="nofollow">Sign in</a>}
   </nav>
   <a class="btn btn--red menu__discord" href={DISCORD_URL} {...ext(DISCORD_URL)}>Join our Discord</a>
   <div class="menu__socials">

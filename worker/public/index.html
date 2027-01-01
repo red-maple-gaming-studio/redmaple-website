@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex" />
+    <title>Devlog admin · Red Maple Gaming Studio</title>
+    <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+    <link rel="stylesheet" href="admin.css" />
+    <script type="module" src="admin.js"></script>
+  </head>
+  <body>
+    <header class="top">
+      <a href="https://redmaple.neoprototype.ca/" aria-label="Red Maple Gaming Studio, home"><img src="logo.svg" width="78" height="36" alt="Red Maple" /></a>
+      <span class="top__who" id="who"></span>
+      <a class="top__out" href="/cdn-cgi/access/logout">Sign out</a>
+    </header>
+    <main>
+      <h1>Devlog admin</h1>
+      <p class="lead">Choose what visitors see, then save. The site updates a few minutes later.</p>
+      <ul class="key">
+        <li><b>Published</b> On the site.</li>
+        <li><b>Hidden</b> Only people with the link can open it.</li>
+        <li><b>Draft</b> Not on the site. The text can still be read on GitHub.</li>
+      </ul>
+      <p class="note" id="note" role="status" hidden></p>
+      <ul class="posts" id="posts" aria-busy="true"><li class="posts__wait">Loading the posts…</li></ul>
+    </main>
+    <div class="bar" id="bar" hidden>
+      <p id="count"></p>
+      <button type="button" class="btn btn--line" id="undo">Undo</button>
+      <button type="button" class="btn" id="save">Save</button>
+    </div>
+  </body>
+</html>

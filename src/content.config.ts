@@ -19,6 +19,8 @@ const devlog = defineCollection({
     /** The part of a cropped cover to keep in sight, as a CSS object-position: 50% 60%. */
     focus: z.string().optional(),
     summary: z.string(),
+    /** published: on the site. hidden: its page works for those who have the link, but nothing leads to it. draft: not on the site at all. */
+    status: z.enum(['published', 'draft', 'hidden']).default('published'),
     /** Shorter summary for the narrow cards on the Project Dragon page. */
     strip: z.string().optional(),
     minutes: z.number().optional(),
