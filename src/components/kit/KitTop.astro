@@ -8,8 +8,9 @@ import { KIT_NAME, KIT_TABS, LITE_URL, CORE_URL, KIT_DISCORD_URL, GET_CORE, GET_
 interface Props {
   tab: string;
   lang?: boolean;
+  dict?: Record<string, Record<string, string>>;
 }
-const { tab, lang = false } = Astro.props;
+const { tab, lang = false, dict } = Astro.props;
 ---
 
 <div class="ktop" data-ktop>
@@ -29,7 +30,7 @@ const { tab, lang = false } = Astro.props;
       }
     </nav>
     <div class="kbar__end">
-      {lang && <LangSelect />}
+      {lang && <LangSelect dict={dict} />}
       <a class="kdisc" href={KIT_DISCORD_URL} target="_blank" rel="noopener" aria-label="Discord"><SocialIcon name="discord" size={18} /><span>Discord</span></a>
       <a class="kbtn kbtn--gold kbtn--sm kbar__cta" href={LITE_URL} data-t={GET_LITE}>{GET_LITE}</a>
       <a class="kbtn kbtn--sm kbar__cta kbar__cta--core" href={CORE_URL} data-t={GET_CORE}>{GET_CORE}</a>

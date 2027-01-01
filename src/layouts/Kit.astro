@@ -18,11 +18,13 @@ interface Props {
   description: string;
   tab: 'overview' | 'docs' | 'api' | 'tutorials' | '';
   lang?: boolean;
+  /** The page's own translations, for a page that is translated as a whole (the footer too). */
+  dict?: Record<string, Record<string, string>>;
   noindex?: boolean;
   /** The picture shown when the page's link is shared. */
   image?: string;
 }
-const { title, description, tab, lang = false, noindex = false, image = '/kit/lite/classes.webp' } = Astro.props;
+const { title, description, tab, lang = false, dict, noindex = false, image = '/kit/lite/classes.webp' } = Astro.props;
 ---
 
 <!doctype html>
@@ -43,9 +45,9 @@ const { title, description, tab, lang = false, noindex = false, image = '/kit/li
   <body class="kit">
     <a class="skip-link" href="#main">Skip to content</a>
     <CookieConsent />
-    <KitTop tab={tab} lang={lang} />
+    <KitTop tab={tab} lang={lang} dict={dict} />
     <main id="main"><slot /></main>
-    <KitFooter />
+    <KitFooter translate={!!dict} />
     <script>
       import '../scripts/kit';
     </script>

@@ -4,6 +4,9 @@ import NeoLogo from '../NeoLogo.astro';
 import UnityBadge from './UnityBadge.astro';
 import { KIT_TABS, KIT_DISCORD_URL, UNITY_NOTICE } from '../../data/kit';
 import { SOCIALS, ext } from '../../data/site';
+// Only a page that is translated as a whole has its footer links translated.
+const { translate = false } = Astro.props as { translate?: boolean };
+const t = (label: string) => (translate ? label : undefined);
 ---
 
 <footer class="kfoot">
@@ -11,12 +14,12 @@ import { SOCIALS, ext } from '../../data/site';
     <div class="kfoot__row">
       <a href="/" aria-label="Red Maple Gaming Studio, home"><img src="/logo/red-maple-logo-on-dark.svg" width="96" height="44" alt="Red Maple" loading="lazy" /></a>
       <nav class="kfoot__links" aria-label="Footer">
-        {KIT_TABS.map((t) => <a href={t.href}>{t.label}</a>)}
-        <a href="/kit/docs/changelog/">Changelog</a>
-        <a href={KIT_DISCORD_URL} {...ext(KIT_DISCORD_URL)}>Ask on Discord</a>
-        <a href="/studio/#contact">Support</a>
-        <a href="/cookies/">Cookies</a>
-        <button type="button" class="linkbtn" data-cc="settings">Cookie settings</button>
+        {KIT_TABS.map((tab) => <a href={tab.href} data-t={t(tab.label)}>{tab.label}</a>)}
+        <a href="/kit/docs/changelog/" data-t={t('Changelog')}>Changelog</a>
+        <a href={KIT_DISCORD_URL} {...ext(KIT_DISCORD_URL)} data-t={t('Ask on Discord')}>Ask on Discord</a>
+        <a href="/studio/#contact" data-t={t('Support')}>Support</a>
+        <a href="/cookies/" data-t={t('Cookies')}>Cookies</a>
+        <button type="button" class="linkbtn" data-cc="settings" data-t={t('Cookie settings')}>Cookie settings</button>
       </nav>
       <div class="kfoot__soc">
         {SOCIALS.map((s) => <a href={s.href} {...ext(s.href)} aria-label={s.name}><SocialIcon name={s.key} size={20} /></a>)}

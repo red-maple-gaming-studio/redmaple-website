@@ -17,6 +17,12 @@ if (box) {
       if (code === 'en') el.removeAttribute('lang');
       else el.lang = code;
     });
+    document.querySelectorAll<HTMLImageElement>('[data-t-alt]').forEach((el) => {
+      el.dataset.alt ??= el.alt; // the English words
+      el.alt = dict[code]?.[el.dataset.tAlt!] ?? el.dataset.alt;
+      if (code === 'en') el.removeAttribute('lang');
+      else el.lang = code;
+    });
     document.querySelectorAll<HTMLInputElement>('[data-docs-q]').forEach((el) => (el.placeholder = dict[code]?.['Search the docs'] ?? 'Search the docs'));
     document.querySelectorAll<HTMLElement>('[data-lang-note]').forEach((el) => (el.hidden = code === 'en'));
   };

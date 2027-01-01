@@ -1,6 +1,7 @@
 ---
 // Hero of the kit page: the interactive Lite editor on 1024 px and up, Lite screenshots below that.
 import { LITE_VERSION } from '../../data/kit';
+import { DEMO_NOTE } from '../../data/kit-page-i18n';
 const shots = [
   { src: '/kit/lite/classes.webp', caption: 'Class editor' },
   { src: '/kit/lite/home.webp', caption: 'Home' },
@@ -11,14 +12,14 @@ const shots = [
 <div class="demo">
   <div class="demo__live">
     <div class="lite" data-lite role="region" aria-label="Interactive demo of the Lite Kit editor"><p class="lite__wait">Loading the demo…</p></div>
-    <p class="demo__note">A mini web version of Lite Kit {LITE_VERSION}, made for this page. The full editor in Unity has much more detail. Nothing you change here is saved.</p>
+    <p class="demo__note" data-t={DEMO_NOTE}>{DEMO_NOTE}</p>
   </div>
   <div class="demo__shots" tabindex="0" role="region" aria-label="Lite Kit screenshots">
     {
       shots.map((s, i) => (
         <figure>
-          <img src={s.src} width="1440" height="810" alt={s.caption} loading={i ? 'lazy' : 'eager'} />
-          <figcaption>{i + 1} / {shots.length} · {s.caption} · Lite Kit {LITE_VERSION}</figcaption>
+          <img src={s.src} width="1440" height="810" alt={s.caption} data-t-alt={s.caption} loading={i ? 'lazy' : 'eager'} />
+          <figcaption>{i + 1} / {shots.length} · <span data-t={s.caption}>{s.caption}</span> · Lite Kit {LITE_VERSION}</figcaption>
         </figure>
       ))
     }

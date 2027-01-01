@@ -34,6 +34,11 @@
 .kbtn {
   font-family: var(--head);
 }
+/* Space Grotesk sets Vietnamese double accents beside their letters, so those headings and buttons use Inter */
+.kit :is(h1, h2, h3, h4, .kbtn):lang(vi),
+.kit :is(h1, h2, h3, h4, .kbtn) :lang(vi) {
+  font-family: 'Inter', system-ui, sans-serif;
+}
 .kit-html {
   background: #1d1a2e;
   scroll-padding-top: 84px;
@@ -205,6 +210,16 @@
 }
 
 /* ---------- Overview ---------- */
+/* Translated text breaks between words or phrases, not inside them */
+:is(.khero, .ksec) :lang(ko) {
+  word-break: keep-all;
+}
+:is(.khero, .ksec) :lang(ja) {
+  word-break: auto-phrase;
+}
+.ksec .kcmp :lang(ja) {
+  word-break: normal; /* whole phrases are too wide for the cells on phones */
+}
 .khero {
   padding: 56px 0 64px;
   background:
@@ -1716,5 +1731,11 @@
   }
   .eparts img {
     aspect-ratio: 16 / 8;
+  }
+}
+/* The Japanese tab names are the longest */
+@media (max-width: 340px) {
+  .kbar__tabs a {
+    padding-inline: 5px;
   }
 }
