@@ -154,9 +154,6 @@
   transform: rotate(180deg);
 }
 .kbar__brand {
-  display: inline-flex;
-  align-items: center;
-  gap: 12px;
   font-weight: 700;
   font-size: 17px;
   white-space: nowrap;
@@ -1105,7 +1102,6 @@
   }
   .kbar__brand {
     font-size: 15px;
-    gap: 10px;
   }
   .kbar__tabs {
     order: 3;
@@ -1193,12 +1189,8 @@
     margin-right: -10px;
   }
   .kbar__brand {
-    gap: 8px;
+    margin-left: 4px;
     font-size: 14px;
-  }
-  .kbar__brand img {
-    width: 32px;
-    height: 32px;
   }
   .kbar .kdisc {
     width: 36px;
@@ -1215,9 +1207,6 @@
     gap: 6px;
   }
   .kbar__cta {
-    display: none;
-  }
-  .kbar:has(.lang) .kbar__brand span {
     display: none;
   }
   .gband__in {
@@ -1269,18 +1258,14 @@
   }
 }
 
-/* Narrower headers: the kit icon stands for its name, then Discord is its icon, so every button fits. */
-@media (min-width: 768px) and (max-width: 1240px) {
-  .kbar__brand span {
-    position: absolute;
-    width: 1px;
-    height: 1px;
-    overflow: hidden;
-    clip-path: inset(50%);
+/* Narrower headers: no room for the kit's name (the Overview tab goes to the same page), then Discord is its icon, so every button fits. */
+@media (max-width: 379px), (min-width: 601px) and (max-width: 1240px) {
+  .kbar__brand {
+    display: none;
   }
 }
-@media (min-width: 1241px) and (max-width: 1400px) {
-  .kbar:has(.lang) .kbar__brand span {
+@media (min-width: 1241px) and (max-width: 1360px) {
+  .kbar:has(.lang) .kbar__brand {
     display: none;
   }
 }
