@@ -1269,7 +1269,7 @@
     display: none;
   }
 }
-@media (min-width: 768px) and (max-width: 1160px) {
+@media (min-width: 601px) and (max-width: 1160px) {
   .kbar:has(.lang) .kdisc {
     width: 40px;
   }
@@ -1280,6 +1280,15 @@
     margin-left: 0;
   }
   .kbar:has(.lang) .kbar__tabs a {
+    padding-inline: 10px;
+  }
+}
+/* The longest buttons (Vietnamese) still fit beside the tile */
+@media (min-width: 601px) and (max-width: 660px) {
+  .kbar:has(.lang) .kbar__end {
+    gap: 8px;
+  }
+  .kbar:has(.lang) .kbar__cta {
     padding-inline: 10px;
   }
 }
