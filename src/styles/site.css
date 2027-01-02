@@ -2106,7 +2106,7 @@ img.is-whole:is(.pcard__pic, .post__cover, .lcard__pic, .dfeat__art) {
 }
 /* Where the list's cards are a little wider than 2:1, fill them: only a strip of the top goes */
 @media (min-width: 360px) and (max-width: 659px), (min-width: 1160px) {
-  .pcard--wide img.is-whole.pcard__pic {
+  .pcard--wide img.is-whole.pcard__pic:not(.is-strict) {
     object-fit: cover;
   }
 }

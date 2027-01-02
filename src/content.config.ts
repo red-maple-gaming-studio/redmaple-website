@@ -14,8 +14,9 @@ const devlog = defineCollection({
     date: z.coerce.date().optional(),
     /** A picture from public/. Leave out for "Picture to come". Cards use the -sm file next to it when there is one. */
     cover: z.string().optional(),
-    /** Never crop the cover (made at 2:1): this colour fills the rest of the frame. at: where the picture stands in it. */
-    frame: z.object({ color: z.string(), at: z.enum(['center', 'bottom']).default('center') }).optional(),
+    /** Never crop the cover (made at 2:1): this colour fills the rest of the frame. at: where the picture stands in it.
+        strict: not even the strip of the top that the list's cards take off. */
+    frame: z.object({ color: z.string(), at: z.enum(['center', 'bottom']).default('center'), strict: z.boolean().default(false) }).optional(),
     /** The part of a cropped cover to keep in sight, as a CSS object-position: 50% 60%. */
     focus: z.string().optional(),
     summary: z.string(),

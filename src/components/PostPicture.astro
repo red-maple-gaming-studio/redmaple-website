@@ -21,6 +21,6 @@ const style = frame ? `background: ${frame.color}; --at: ${frame.at}` : focus &&
   ) : cover === GAME_LOGO ? (
     <DragonArt class={cls} />
   ) : (
-    <img class:list={[cls, frame && 'is-whole']} style={style} src={large ? cover : smallCover(cover)} alt="" loading={large ? 'eager' : 'lazy'} />
+    <img class:list={[cls, frame && 'is-whole', frame?.strict && 'is-strict']} style={style} src={large ? cover : smallCover(cover)} alt="" loading={large ? 'eager' : 'lazy'} />
   )
 }
