@@ -1,10 +1,6 @@
 ---
-// Stand-in kit icon: a 3x3 grid with gold corners and centre. Replace when a real icon exists.
+// The kit's logo in its small, flat version, for 32 to 64 px (the full version turns muddy below 64 px).
 const { size = 40 } = Astro.props as { size?: number };
-const cells = Array.from({ length: 9 }, (_, i) => ({ x: 14.5 + (i % 3) * 12.5, y: 14.5 + Math.floor(i / 3) * 12.5, on: i % 2 === 0 }));
 ---
 
-<svg width={size} height={size} viewBox="0 0 64 64" aria-hidden="true">
-  <rect x="0.5" y="0.5" width="63" height="63" rx="14" fill="#120F1F" stroke="#FFCC33" stroke-opacity="0.5"></rect>
-  {cells.map((c) => <rect x={c.x} y={c.y} width="11" height="11" rx="2.5" fill={c.on ? '#FFCC33' : '#4A4270'} />)}
-</svg>
+<img src="/kit/logo/rpg-kit-64.png" srcset="/kit/logo/rpg-kit-64.png 1x, /kit/logo/rpg-kit-128.png 2x" width={size} height={size} alt="" />

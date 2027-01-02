@@ -1196,9 +1196,9 @@
     gap: 8px;
     font-size: 14px;
   }
-  .kbar__brand svg {
-    width: 28px;
-    height: 28px;
+  .kbar__brand img {
+    width: 32px;
+    height: 32px;
   }
   .kbar .kdisc {
     width: 36px;
