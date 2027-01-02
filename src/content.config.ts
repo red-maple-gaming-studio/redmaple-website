@@ -9,7 +9,7 @@ const devlog = defineCollection({
   schema: z.object({
     title: z.string(),
     /** See TAGS in lib/devlog.ts. news has no filter: those posts show under All only. */
-    tag: z.enum(['dragon', 'kit', 'lab', 'news']),
+    tag: z.enum(['dragon', 'kit', 'lab', 'vn', 'news']),
     /** The day it came out, as 2026-12-29. Sets the order and the month on the list. Every post needs one, unless it is "soon". */
     date: z.coerce.date().optional(),
     /** A picture from public/. Leave out for "Picture to come". Cards use the -sm file next to it when there is one. */

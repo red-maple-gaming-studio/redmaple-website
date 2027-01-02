@@ -3,9 +3,9 @@ import { hasFile } from './public-file';
 
 export type Post = CollectionEntry<'devlog'>;
 /** The label on each post. */
-export const TAGS = { dragon: 'Project Dragon', kit: 'RPG Kit', lab: 'Sprite Lab', news: 'Studio news' } as const;
+export const TAGS = { dragon: 'Project Dragon', kit: 'RPG Kit', lab: 'Sprite Lab', vn: 'Visual Novel Kit', news: 'Studio news' } as const;
 /** The tags with a filter pill, in order. Studio news has none. */
-export const FILTERS = ['dragon', 'kit', 'lab'] as const;
+export const FILTERS = ['dragon', 'kit', 'lab', 'vn'] as const;
 
 export const postHref = (p: Post) => `/devlog/${p.id}/`;
 export const postTag = (p: Post) => TAGS[p.data.tag];

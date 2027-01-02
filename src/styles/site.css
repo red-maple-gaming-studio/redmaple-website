@@ -578,6 +578,43 @@ html.menu-open {
   font-size: clamp(56px, 6.6667vw, 96px);
   line-height: 1;
 }
+/* Visual Novel Kit: navy with a blue glow behind the logo */
+.slide--vn {
+  background: #0b1130;
+}
+.slide--vn .slide__pic {
+  background: radial-gradient(circle 560px at 74% 48%, rgba(47, 77, 184, 0.85), rgba(47, 77, 184, 0.35) 50%, rgba(47, 77, 184, 0) 100%);
+}
+.slide__vnlogo {
+  position: absolute;
+  top: 364px;
+  left: 76%;
+  width: clamp(250px, 27.8vw, 400px);
+  height: auto;
+  transform: translate(-50%, -50%);
+}
+.slide__title--vn {
+  white-space: nowrap;
+}
+.slide__title--vn span {
+  color: #f2b630;
+}
+.slide--vn .slide__sub {
+  max-width: min(520px, 50vw);
+}
+.slide__btns .btn:disabled {
+  border-color: rgba(255, 255, 255, 0.35);
+  background: rgba(255, 255, 255, 0.16);
+  color: rgba(255, 255, 255, 0.6);
+  cursor: not-allowed;
+}
+.slide__btns .btn:disabled:hover {
+  transform: none;
+}
+.pill--gold {
+  background: #f2b630;
+  color: #0b1130;
+}
 /* The editor's screen, floating over its dimmed copy: 510 x 287 at 830, 258 in the 1440 drawing, 56 px after the title.
    It grows to the Next card's right edge, up to 640 px wide. Its middle is the words' middle, but it ends 40 px or more above the card (at 578). */
 .slide__shot {
@@ -750,7 +787,7 @@ html.menu-open {
 .slider__dots {
   position: absolute;
   top: 688px;
-  left: calc(50% - 57px);
+  left: calc(50% - 70px);
   z-index: 2;
   display: flex;
 }
@@ -801,7 +838,8 @@ html.menu-open {
 }
 .slider[data-at='0'] .slider__peek--game,
 .slider[data-at='1'] .slider__peek--lab,
-.slider[data-at='2'] .slider__peek--kit {
+.slider[data-at='2'] .slider__peek--vn,
+.slider[data-at='3'] .slider__peek--kit {
   display: flex;
 }
 .slider__peek img {
@@ -814,7 +852,8 @@ html.menu-open {
   object-position: left top;
 }
 .slider__peek--game img,
-.slider__peek--lab img {
+.slider__peek--lab img,
+.slider__peek--vn img {
   padding: 4px;
   object-fit: contain;
   object-position: center;
@@ -895,8 +934,14 @@ html.menu-open {
     max-width: calc(62.5vw - 96px);
   }
 }
-/* Three dots between the count and the arrow */
+/* Four dots between the count and the arrow */
 @media (max-width: 839px) {
+  .slider__bar {
+    width: 48px;
+  }
+  .slider__dots {
+    left: 256px;
+  }
   .slider__arrow--prev {
     right: 328px;
   }
@@ -957,6 +1002,20 @@ html.menu-open {
     bottom: auto;
     left: calc(50% - 77px);
     width: 160px;
+  }
+  .slide--vn .slide__pic {
+    background: radial-gradient(circle 320px at 50% 30%, rgba(47, 77, 184, 0.85), rgba(47, 77, 184, 0.35) 50%, rgba(47, 77, 184, 0) 100%);
+  }
+  .slide__vnlogo {
+    top: 200px;
+    left: 50%;
+    width: 290px;
+  }
+  .slide--vn .slide__title--vn {
+    font-size: min(34px, calc((100vw - 40px) / 9.3)); /* under 356 px it shrinks to stay on one line */
+  }
+  .slide--vn .slide__sub {
+    max-width: 440px;
   }
   .slide--lab .slide__text {
     top: auto;
@@ -1985,6 +2044,16 @@ img.lcard__pic {
 }
 .dfeat__text {
   width: min(530px, calc(100% - 190px));
+}
+/* A wide cover that is never cropped, not the tall frame of the dragon's art */
+.dfeat__art.is-strict {
+  top: calc(50% - 80px);
+  width: 320px;
+  height: 160px;
+  border-radius: 12px;
+}
+.dfeat__art.is-strict + .dfeat__text {
+  width: calc(100% - 348px);
 }
 .dfeat__top {
   display: flex;
@@ -3787,7 +3856,17 @@ html.intro-film.intro-leaving .footer {
     height: 200px;
     margin: 0 auto 10px;
   }
-  .dfeat__text {
+  .dfeat__art.is-strict {
+    display: block;
+    width: calc(100% + 32px);
+    max-width: none;
+    height: auto;
+    margin: 0 -16px 14px;
+    border-radius: 20px 20px 0 0;
+    aspect-ratio: 2 / 1;
+  }
+  .dfeat__text,
+  .dfeat__art.is-strict + .dfeat__text {
     width: auto;
   }
   .dfeat .pmeta {

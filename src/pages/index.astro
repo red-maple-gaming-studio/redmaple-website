@@ -12,7 +12,7 @@ import LabTitle from '../components/LabTitle.astro';
 import ContactButtons from '../components/ContactButtons.astro';
 import UnityBadge from '../components/kit/UnityBadge.astro';
 import GetKit from '../components/GetKit.astro';
-import { KIT_URL, GAME_URL, GAME_NAME, GAME_LINE, GAME_LOGO, LAB_NAME, LAB_URL, LAB_EMBLEM, LAB_HOW_URL, SHARE_IMAGE } from '../data/site';
+import { KIT_URL, GAME_URL, GAME_NAME, GAME_LINE, GAME_LOGO, LAB_NAME, LAB_URL, LAB_EMBLEM, LAB_HOW_URL, VN_NAME, VN_LOGO, VN_LOGO_SMALL, DISCORD_URL, SHARE_IMAGE, ext } from '../data/site';
 
 ---
 
@@ -26,7 +26,7 @@ import { KIT_URL, GAME_URL, GAME_NAME, GAME_LINE, GAME_LOGO, LAB_NAME, LAB_URL, 
 
   <!-- Project slider (Figma S10) with the top bar floating over it. How it moves: scripts/slider.ts -->
   <section class="slider" data-slider data-at="0" aria-roledescription="carousel" aria-label="Our projects">
-    <article class="slide slide--kit is-on" data-slide role="group" aria-roledescription="slide" aria-label="1 of 3">
+    <article class="slide slide--kit is-on" data-slide role="group" aria-roledescription="slide" aria-label="1 of 4">
       <div class="slide__pic"><img class="slide__bg" src="/shots/class.webp" width="1440" height="900" alt="" /></div>
       <img class="slide__shot" src="/shots/scenario.webp" width="1440" height="900" alt="The Turn-Based RPG Kit's map screen with the Bridge ambush scenario" />
       <img class="slide__kitlogo" src="/kit/logo/rpg-kit-full.webp" width="480" height="737" alt="" />
@@ -41,7 +41,7 @@ import { KIT_URL, GAME_URL, GAME_NAME, GAME_LINE, GAME_LOGO, LAB_NAME, LAB_URL, 
         <div class="slide__unity"><UnityBadge /></div>
       </div>
     </article>
-    <article class="slide slide--game" data-slide inert role="group" aria-roledescription="slide" aria-label="2 of 3">
+    <article class="slide slide--game" data-slide inert role="group" aria-roledescription="slide" aria-label="2 of 4">
       <div class="slide__pic"><DragonArt class="slide__art" /></div>
       <div class="slide__text">
         <span class="pill pill--red">In development</span>
@@ -55,7 +55,7 @@ import { KIT_URL, GAME_URL, GAME_NAME, GAME_LINE, GAME_LOGO, LAB_NAME, LAB_URL, 
       </div>
     </article>
 
-    <article class="slide slide--lab" data-slide inert role="group" aria-roledescription="slide" aria-label="3 of 3">
+    <article class="slide slide--lab" data-slide inert role="group" aria-roledescription="slide" aria-label="3 of 4">
       <div class="slide__pic"><img class="slide__emblem" src={LAB_EMBLEM} width="272" height="491" alt="" /></div>
       <div class="slide__text">
         <span class="pill pill--red">New</span>
@@ -69,15 +69,30 @@ import { KIT_URL, GAME_URL, GAME_NAME, GAME_LINE, GAME_LOGO, LAB_NAME, LAB_URL, 
       </div>
     </article>
 
+    <article class="slide slide--vn" data-slide inert role="group" aria-roledescription="slide" aria-label="4 of 4">
+      <div class="slide__pic"><img class="slide__vnlogo" src={VN_LOGO} width="862" height="1089" alt="" /></div>
+      <div class="slide__text">
+        <span class="pill pill--gold">Coming soon</span>
+        <p class="slide__eyebrow">Story editor for Unity</p>
+        <h2 class="slide__title slide__title--vn">Visual Novel <span>Kit</span></h2>
+        <p class="slide__sub">Write branching stories in Unity: scenes, choices and characters in one editor.</p>
+        <div class="slide__btns">
+          <button type="button" class="btn btn--outline" disabled aria-disabled="true">Read more</button>
+          <a class="btn btn--white" href={DISCORD_URL} {...ext(DISCORD_URL)}>Follow on Discord</a>
+        </div>
+      </div>
+    </article>
+
     <div class="slider__time" aria-hidden="true">
       <span class="slider__bar"><span data-bar></span></span>
-      <span class="slider__count"><span data-now>01</span> / 03</span>
+      <span class="slider__count"><span data-now>01</span> / 04</span>
       <span class="slider__paused">Paused</span>
     </div>
     <div class="slider__dots">
       <button type="button" data-dot aria-label="Show Turn-Based RPG Kit" aria-current="true"></button>
       <button type="button" data-dot aria-label={`Show ${GAME_NAME}`}></button>
       <button type="button" data-dot aria-label={`Show ${LAB_NAME}`}></button>
+      <button type="button" data-dot aria-label={`Show ${VN_NAME}`}></button>
     </div>
     <p class="slider__swipe">Swipe for the next project</p>
     <button type="button" class="slider__arrow slider__arrow--prev" data-step="-1" aria-label="Previous project">
@@ -91,6 +106,10 @@ import { KIT_URL, GAME_URL, GAME_NAME, GAME_LINE, GAME_LOGO, LAB_NAME, LAB_URL, 
       <span class="slider__peek slider__peek--lab">
         <img src={LAB_EMBLEM} alt="" />
         <span><small>Next</small><b>{LAB_NAME}</b></span>
+      </span>
+      <span class="slider__peek slider__peek--vn">
+        <img src={VN_LOGO_SMALL} alt="" />
+        <span><small>Next</small><b>{VN_NAME}</b></span>
       </span>
       <span class="slider__peek slider__peek--kit">
         <img src="/shots/class-sm.webp" alt="" />

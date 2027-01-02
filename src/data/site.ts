@@ -26,6 +26,11 @@ export const LAB_EMBLEM = '/sprite-lab/emblem.webp';
 // Where "How we make them" goes. Swap this one path when there is a page or post about it.
 export const LAB_HOW_URL = '/devlog/';
 
+// The Visual Novel Kit: its slide on the home page. No page of its own yet.
+export const VN_NAME = 'Visual Novel Kit';
+export const VN_LOGO = '/vn-kit/logo.webp';
+export const VN_LOGO_SMALL = '/vn-kit/logo-sm.webp';
+
 // The picture shown when a page's link is shared (Base.astro's image prop).
 export const SHARE_IMAGE = {
   src: '/art/red-maple-share.jpg',
