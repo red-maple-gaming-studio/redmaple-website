@@ -2,7 +2,8 @@
 title: We started building the Turn-Based RPG Kit
 tag: kit
 date: 2026-11-28 # placeholder, the real date is to come
-cover: /shots/class.webp
+cover: /devlog/rpg-kit.webp
+focus: 80% 55%
 summary: "What our kit for tactics RPGs is, what you can make with it, and what comes next."
 minutes: 3
 ---
