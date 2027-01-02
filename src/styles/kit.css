@@ -132,7 +132,7 @@
   outline-offset: -4px;
 }
 .leaf img {
-  height: 34px;
+  height: 46px;
   width: auto;
 }
 .leaf__arrow {
@@ -1101,7 +1101,7 @@
     height: 60px;
   }
   .leaf img {
-    height: 30px;
+    height: 44px;
   }
   .kbar__brand {
     font-size: 15px;

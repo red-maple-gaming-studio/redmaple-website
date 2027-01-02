@@ -1,5 +1,5 @@
 ---
-// Top of every kit page: the studio site as one tile (opens a full-width sheet) and the kit's own bar.
+// Top of every kit page: a tile with the kit's full logo that opens the studio menu (a full-width sheet) and the kit's own bar.
 import KitIcon from './KitIcon.astro';
 import LangSelect from './LangSelect.astro';
 import StudioSheet from '../StudioSheet.astro';
@@ -16,7 +16,7 @@ const { tab, lang = false, dict } = Astro.props;
 <div class="ktop" data-ktop>
   <div class="kbar">
     <button type="button" class="leaf" aria-expanded="false" aria-controls="studio-sheet" aria-label="Red Maple studio menu" data-leaf>
-      <img src="/logo/red-maple-mark-on-dark.svg" width="25" height="34" alt="" />
+      <img src="/kit/logo/rpg-kit-full-sm.webp" width="150" height="230" alt="" />
       <svg class="leaf__arrow" viewBox="0 0 10 6" aria-hidden="true"><path d="M1 1l4 4 4-4"></path></svg>
     </button>
     <a class="kbar__brand" href="/kit/"><KitIcon size={40} /><span>{KIT_NAME}</span></a>

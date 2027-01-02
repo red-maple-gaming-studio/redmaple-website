@@ -596,6 +596,19 @@ html.menu-open {
   box-shadow: 0 18px 40px rgba(0, 0, 0, 0.55);
   object-fit: cover;
 }
+/* The kit's logo, in the room between the editor's screen and the right edge, level with the screen's middle */
+.slide__kitlogo {
+  --left: calc(135.8px + 9.6419 * var(--kt));
+  --gap: max(100px, 100% - var(--left) - 640px);
+  position: absolute;
+  z-index: 1;
+  top: calc(361.5px + 0.5556 * var(--kt) + min(0px, 176.5px - 0.28125 * min(100vw - 100px - var(--left), 640px)));
+  left: calc(100% - var(--gap) + min(var(--gap) / 2, 200px));
+  width: min(var(--gap) - 16px, 240px);
+  height: auto;
+  transform: translate(-50%, -50%);
+  filter: drop-shadow(0 10px 20px rgba(0, 0, 0, 0.5));
+}
 /* .slide in front: beats .dragon's own blue card background */
 .slide .slide__art {
   position: absolute;
@@ -850,6 +863,11 @@ html.menu-open {
     width: min(100% - 221px - 8.545 * var(--kt), 300px);
     transform: none;
   }
+  .slide__kitlogo {
+    top: calc(138px + 0.28125 * min(100vw - 221px - 8.545 * var(--kt), 300px));
+    left: calc(100% - 50px);
+    width: 80px;
+  }
 }
 @media (max-width: 1023px) {
   .slider__bar {
@@ -898,6 +916,9 @@ html.menu-open {
     top: 110px;
     width: 264px;
   }
+  .slide__kitlogo {
+    top: 184px;
+  }
 }
 /* Phone: picture on top, words under it, swipe instead of arrows */
 @media (max-width: 767px) {
@@ -913,6 +934,14 @@ html.menu-open {
     left: 20px;
     width: min(100% - 40px, 560px); /* on wide phones it would reach the words */
     border-radius: 10px;
+  }
+  /* No room beside the screen: under its right end, above the knight */
+  .slide__kitlogo {
+    top: calc(38px + 0.5625 * min(100vw - 40px, 560px));
+    right: 20px;
+    left: auto;
+    width: 66px;
+    transform: none;
   }
   .slide--game .slide__pic {
     background: radial-gradient(circle 230px at 50% 30%, rgba(244, 38, 59, 0.38), rgba(244, 38, 59, 0.14) 50%, rgba(244, 38, 59, 0) 100%);
